@@ -1,0 +1,71 @@
+/*
+ * WP Last Modified Info docs theme, on top of Docsify's core theme.
+ * Accent: the blue of the plugin's settings screen (#005ae0).
+ */
+
+:root {
+	--theme-color: #005ae0;
+	--content-max-width: 52rem;
+	--sidebar-width: 18rem;
+	--font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen-Sans, Ubuntu, Cantarell, 'Helvetica Neue', sans-serif;
+	--heading-font-weight: 650;
+	--border-radius: 8px;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--theme-color: #4c8dff;
+	}
+}
+
+/* Sidebar: the site name and the section titles. */
+.sidebar .app-name-link {
+	font-weight: 700;
+}
+
+.sidebar-nav > ul > li > p,
+.sidebar-nav > ul > li > strong {
+	margin-top: 1.25em;
+	font-size: 0.78rem;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	opacity: 0.75;
+}
+
+/* Tables: keep wide option tables readable and scrollable on phones. */
+.markdown-section table {
+	display: block;
+	overflow-x: auto;
+}
+
+.markdown-section td,
+.markdown-section th {
+	vertical-align: top;
+}
+
+/* FAQ answers written as <details>. */
+.markdown-section details {
+	margin: 0.6em 0;
+	padding: 0.65em 1em;
+	border: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+	border-radius: var(--border-radius);
+}
+
+.markdown-section details[open] {
+	padding-bottom: 0.2em;
+}
+
+.markdown-section summary {
+	cursor: pointer;
+	font-weight: 600;
+}
+
+.markdown-section details[open] > summary {
+	margin-bottom: 0.6em;
+}
+
+/* The "Related:" line at the end of each page. */
+.markdown-section hr + p {
+	font-size: 0.95em;
+}

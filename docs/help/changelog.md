@@ -6,7 +6,7 @@
 > notes for 1.9.7 before you update if you use human-readable dates or custom
 > code.
 
-The full history is in [`changelog.txt`](../../changelog.txt) (1.8.9 and
+The full history is in [`changelog.txt`](https://github.com/iamsayan/wp-last-modified-info/blob/master/changelog.txt) (1.8.9 and
 earlier) and in the `CHANGELOG.md` file of the plugin.
 
 ## 1.9.7
@@ -264,7 +264,7 @@ Release date: March 17, 2024. Tested with WordPress 6.5.
 ## Older versions
 
 A short summary of the main milestones. See
-[`changelog.txt`](../../changelog.txt) for every change.
+[`changelog.txt`](https://github.com/iamsayan/wp-last-modified-info/blob/master/changelog.txt) for every change.
 
 ### 1.8.x (May 2022 to February 2024)
 

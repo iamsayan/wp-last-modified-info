@@ -3,6 +3,9 @@
 
 Every relative link must point to a file that exists, and every #anchor to a
 heading in that file (GitHub's anchor rules). Links inside code are ignored.
+A link starting with / inside docs/ (used by docs/_sidebar.md for the docs
+website) is read from the docs/ folder. Every docs page must be listed in
+docs/_sidebar.md, except README.md and WRITING.md.
 Run from the repository root:  python3 .github/scripts/check-docs-links.py
 Exits with 1 when a link is broken.
 """
@@ -11,6 +14,7 @@ import re
 import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+DOCS = os.path.join(ROOT, 'docs')
 
 
 def slug(heading):
@@ -50,13 +54,27 @@ def main():
             if re.match(r'[a-z]+:', url):
                 continue
             target, _, fragment = url.partition('#')
-            full = os.path.normpath(os.path.join(os.path.dirname(path), target)) if target else path
+            if target.startswith('/') and path.startswith(DOCS):
+                full = os.path.normpath(os.path.join(DOCS, target.lstrip('/')))
+            elif target:
+                full = os.path.normpath(os.path.join(os.path.dirname(path), target))
+            else:
+                full = path
             where = os.path.relpath(path, ROOT)
             if not os.path.exists(full):
                 print('missing file: %s -> %s' % (where, url))
                 problems += 1
             elif fragment and full in anchors and fragment not in anchors[full]:
                 print('missing anchor: %s -> %s' % (where, url))
+                problems += 1
+
+    sidebar = os.path.join(DOCS, '_sidebar.md')
+    if os.path.exists(sidebar):
+        listed = set(re.findall(r'\]\(/([^)#]+)\)', bodies[sidebar]))
+        for path in files:
+            name = os.path.relpath(path, DOCS)
+            if path.startswith(DOCS) and name not in listed and name not in ('README.md', 'WRITING.md', '_sidebar.md'):
+                print('not in docs/_sidebar.md: docs/%s' % name)
                 problems += 1
 
     print('%d files checked, %d problems' % (len(files), problems))

@@ -118,6 +118,8 @@ No. …
 
 ## Page list
 
+A new page also goes in `docs/_sidebar.md`, the menu of the docs website (see "Docs website" in `AGENTS.md`). Its links start with `/`.
+
 Each file is `docs/<path>`. The home page `docs/README.md` links to all of
 them in this order.
 

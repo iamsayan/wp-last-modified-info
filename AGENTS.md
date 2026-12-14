@@ -33,7 +33,7 @@ assets/css/*.sass           Admin styles, compiled to committed *.min.css
 assets/block-editor/src/    Block editor sidebar control (React); built to assets/block-editor/build/ (git-ignored)
 blocks/src/                 Four blocks (post-modified-date, post-template-tag, site-modified-date, recently-updated-posts); built to blocks/build/ (git-ignored).
                             The two date blocks share blocks/src/shared/date-block-edit.js
-docs/                       User documentation (GitHub Markdown); not shipped to wordpress.org
+docs/                       User documentation (GitHub Markdown), also served as a Docsify site on GitHub Pages; not shipped to wordpress.org
 vendor/                     Committed Composer autoloader and deliciousbrains/wp-background-processing
 ```
 
@@ -102,6 +102,7 @@ A change is not done until every place that describes it says the same thing. Do
 | An option, post meta, user meta, transient, cron event, or what uninstall/reset deletes | `docs/developers/data-reference.md` |
 | A main feature added or removed | The feature lists in `README.md` and `readme.txt` (Description), `docs/getting-started/introduction.md` and `docs/README.md` |
 | Requirements (WordPress or PHP version) | `$wordpress_version`, `$php_version` and the header Description in `wp-last-modified-info.php`, `readme.txt` header, `README.md` (badges and Requirements), `docs/getting-started/installation.md`, `docs/WRITING.md`, this file |
+| A docs page added | Link it from `docs/README.md` and add it to `docs/_sidebar.md` (the link checker fails if it is missing) |
 | A docs page renamed, moved or a heading renamed | Every link to it: other docs pages, `README.md`, and the links the plugin opens (`grep -rn "blob/master/docs" inc templates`) |
 | A file, class or folder layout | "Project layout" and "How the plugin works" in this file |
 | A user-facing string | Use the text domain and a `translators:` comment; the `.pot` is regenerated at release (`composer pot`) |
@@ -121,6 +122,16 @@ A change is not done until every place that describes it says the same thing. Do
 4. In your summary, list the docs and changelog files you updated.
 
 `docs/` holds the user docs as plain GitHub Markdown (no build). `docs/README.md` is the index. `docs/` and `.github/` are in `.distignore`, so they are not shipped to wordpress.org.
+
+### Docs website
+
+The same Markdown files are also a website on GitHub Pages (repository **Settings → Pages**: source "Deploy from a branch", branch `master`, folder `/docs`). The site is [Docsify](https://docsify.js.org/), which renders the `.md` files in the browser, so there is no build and the pages read the same on github.com.
+
+- `docs/index.html` loads Docsify from jsDelivr at pinned versions with `integrity` hashes. To upgrade, change the version and compute the new hash from the published file (`openssl dgst -sha384 -binary FILE | openssl base64 -A`); a wrong hash stops the site from loading.
+- `docs/_sidebar.md` is the site menu. Its links start with `/` (from the `docs/` folder), because Docsify reads relative links in the sidebar from the current page.
+- `docs/theme.css` holds the colors and small style changes; `docs/.nojekyll` stops GitHub from running Jekyll on the folder.
+- Preview locally with `python3 -m http.server 8300 --directory docs` and open `http://127.0.0.1:8300/`.
+- Pages keep using relative `.md` links and GitHub alerts (`> [!TIP]`); Docsify turns both into site links and callout boxes. Do not add front matter or Docsify-only syntax to the pages.
 
 ## Releasing
 

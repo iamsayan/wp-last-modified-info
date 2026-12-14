@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>WP Last Modified Info Docs</title>
+	<meta name="description" content="Documentation for WP Last Modified Info, the WordPress plugin that shows, changes and locks the last modified date of posts.">
+	<meta name="color-scheme" content="light dark">
+
+	<!--
+		The docs site for GitHub Pages (source: master branch, /docs folder).
+		Docsify renders the Markdown pages in the browser, so the .md files stay
+		plain GitHub Markdown. Versions are pinned and checked with `integrity`;
+		see "Docs website" in AGENTS.md before you change them.
+	-->
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/docsify@5.1.0/dist/themes/core.min.css" integrity="sha384-EHVG4GyaSD3YEuLBkKV9+uYAxVxDbhmNuPVXRdvHjrC0+eLbs8F7fFiR2aeuXY5S" crossorigin="anonymous">
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/docsify@5.1.0/dist/themes/addons/core-dark.min.css" integrity="sha384-0nrMf7u5/wUF0pWYWts1RzfUixk93lq2QuCgzLlH5YIAjqgIqoaZq4H4tuYp1k60" crossorigin="anonymous" media="(prefers-color-scheme: dark)">
+	<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+	<div id="app">Loading the documentation…</div>
+
+	<script>
+		window.$docsify = {
+			name: 'WP Last Modified Info',
+			nameLink: '#/',
+			repo: 'iamsayan/wp-last-modified-info',
+			homepage: 'README.md',
+			loadSidebar: '_sidebar.md',
+			alias: {
+				'/.*/_sidebar.md': '/_sidebar.md',
+			},
+			relativePath: true,
+			maxLevel: 3,
+			subMaxLevel: 2,
+			auto2top: true,
+			externalLinkTarget: '_blank',
+			search: {
+				placeholder: 'Search the docs',
+				noData: 'No results',
+				depth: 3,
+			},
+			copyCode: {
+				buttonText: 'Copy',
+				successText: 'Copied',
+			},
+		};
+	</script>
+	<script src="https://cdn.jsdelivr.net/npm/docsify@5.1.0/dist/docsify.min.js" integrity="sha384-hx+mDRaRp2tw2tlDV9AVMMkU5zRLpaEIGGYt3k1ZiWSxGxIzCyP3FceVHUAMb1bI" crossorigin="anonymous"></script>
+	<script src="https://cdn.jsdelivr.net/npm/docsify@5.1.0/dist/plugins/search.min.js" integrity="sha384-mkjQDRnwrfyRbChj7+qlTfCEvrsSsxs6VVslNDhuufsMKuF4STph3BezVwzTknga" crossorigin="anonymous"></script>
+	<script src="https://cdn.jsdelivr.net/npm/docsify-copy-code@3.0.2/dist/docsify-copy-code.min.js" integrity="sha384-xvU4Qmx14Fe/3hDKuOUUQ8eOzoa7OVTL0vp3amTSv2KY8lCjlrga7DoqecFFOT7j" crossorigin="anonymous"></script>
+</body>
+</html>
