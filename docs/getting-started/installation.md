@@ -68,7 +68,7 @@ The settings screen has seven tabs:
 | **Notification** | E-mails sent when someone changes a post. | [Notification tab](../settings/notification-tab.md) |
 | **Misc.** | Admin bar, plugins screen info, sorting, locking new posts, replacing the published date, custom field format, custom CSS, data removal. | [Misc. tab](../settings/misc-tab.md) |
 | **Tools** | Lock or unlock all posts, export, import and reset the settings. | [Tools tab](../settings/tools-tab.md) |
-| **Help** | Short answers to common questions. | — |
+| **Help** | Links to these docs and short answers to common questions. | — |
 
 All five settings tabs (Posts to Misc.) are one form. Click **Save Settings**
 on any of them to save every tab at once. On Windows and Linux you can also
@@ -122,8 +122,9 @@ Some features work right away. Others wait until you turn them on.
 On the **Plugins** screen the plugin adds:
 
 - A **Settings** link under the plugin name, which opens the settings screen.
-- **Support** and **Donate** links next to the version number. **Support**
-  opens the plugin's support forum on WordPress.org.
+- **Documentation**, **Support** and **Donate** links next to the version
+  number. **Documentation** opens these docs. **Support** opens the plugin's
+  support forum on WordPress.org.
 
 After about ten days of use, the plugin may show a notice that asks for a
 rating. After two weeks, it may show another that asks for a donation. Each

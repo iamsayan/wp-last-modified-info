@@ -43,6 +43,10 @@ Release date: December 14, 2026. Tested with WordPress 7.2.
 - These docs: step-by-step pages for every feature and setting. The "Use
   these tags" and "Available Dynamic Tags" links on the settings screen now
   open them.
+- **Documentation** links that open these docs: on the **Plugins** screen
+  (next to **Support**), at the top of the settings screen, and on the
+  **Help** tab, which also links to the quick start, the FAQ and
+  troubleshooting.
 
 ### Security
 

@@ -81,6 +81,7 @@ for f in $(git ls-files '*.php' | grep -v '^vendor/'); do php -l "$f"; done
 - **New classes:** put them under `inc/` with the matching namespace, add them to `Loader::get_services()` if they need `register()`, then run `composer dump-autoload`.
 - **WooCommerce and other plugins:** guard calls with `function_exists()` / `class_exists()`. Never write to another plugin's tables.
 - **Translations:** every user-facing string uses the `wp-last-modified-info` text domain, with a `translators:` comment when it has placeholders. Date formats shown to users (`'M j, Y'`, `'g:i a'`) are translatable too.
+- **Links to the docs:** build them with `$this->docs_url( 'folder/page.md', 'anchor' )` from the `HelperFunctions` trait; never hard-code the docs address. It is the only place to change if the docs move (for example to the GitHub Pages site).
 - **No copies:** before adding code, look for an existing helper (see above). Markup repeated across forms (for example the month list in `EditScreen::month_options()`) belongs in one method.
 
 ## Keep everything in sync (required for every change)
@@ -103,7 +104,7 @@ A change is not done until every place that describes it says the same thing. Do
 | A main feature added or removed | The feature lists in `README.md` and `readme.txt` (Description), `docs/getting-started/introduction.md` and `docs/README.md` |
 | Requirements (WordPress or PHP version) | `$wordpress_version`, `$php_version` and the header Description in `wp-last-modified-info.php`, `readme.txt` header, `README.md` (badges and Requirements), `docs/getting-started/installation.md`, `docs/WRITING.md`, this file |
 | A docs page added | Link it from `docs/README.md` and add it to `docs/_sidebar.md` (the link checker fails if it is missing) |
-| A docs page renamed, moved or a heading renamed | Every link to it: other docs pages, `README.md`, and the links the plugin opens (`grep -rn "blob/master/docs" inc templates`) |
+| A docs page renamed, moved or a heading renamed | Every link to it: other docs pages, `README.md`, and the links the plugin opens (`grep -rn "docs_url(" inc templates`) |
 | A file, class or folder layout | "Project layout" and "How the plugin works" in this file |
 | A user-facing string | Use the text domain and a `translators:` comment; the `.pot` is regenerated at release (`composer pot`) |
 | Something behaves differently after an update (a migration, a removed option, a changed default) | `== Upgrade Notice ==` in `readme.txt` for the unreleased version |
