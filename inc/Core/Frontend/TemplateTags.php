@@ -66,7 +66,7 @@ class TemplateTags extends PostView
 
 		$format = '';
 		if ( $date_type === 'default' ) {
-			$format = (string) $this->get_data( 'lmt_tt_set_format_box', get_option( 'date_format' ) );
+			$format = $this->validate_date_format( (string) $this->get_data( 'lmt_tt_set_format_box', get_option( 'date_format' ) ), get_option( 'date_format' ) );
 			$format = $this->do_filter( 'template_tags_datetime_format', $format, $post->ID );
 		}
 

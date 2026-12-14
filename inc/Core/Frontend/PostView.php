@@ -246,7 +246,7 @@ class PostView
 		$type   = $this->do_filter( 'post_datetime_type', $this->get_data( 'lmt_last_modified_format_post', 'default' ), $post_id );
 		$format = '';
 		if ( 'default' === $type ) {
-			$format = $this->do_filter( 'post_datetime_format', $this->get_data( 'lmt_date_time_format', get_option( 'date_format' ) ), $post_id );
+			$format = $this->do_filter( 'post_datetime_format', $this->validate_date_format( (string) $this->get_data( 'lmt_date_time_format', get_option( 'date_format' ) ), get_option( 'date_format' ) ), $post_id );
 		}
 
 		$date = $this->do_filter( 'post_formatted_date', $this->format_modified( $post_id, $type, $format ), $post_id );
@@ -341,12 +341,14 @@ class PostView
 
 		// Original author of *this* post (not the global $authordata, which can point
 		// to another post when used in the footer or with the shortcode's id attribute).
-		$original_author = get_the_author_meta( 'display_name', (int) get_post_field( 'post_author', $post_id ) );
+		$original_author = esc_html( get_the_author_meta( 'display_name', (int) get_post_field( 'post_author', $post_id ) ) );
 
 		// Author data
-		$author_name   = get_the_author_meta( 'display_name', $author_id );
+		// Escaped (quotes included), so a name cannot break out of an attribute
+		// such as title="%author_name%" in a template.
+		$author_name   = esc_html( get_the_author_meta( 'display_name', $author_id ) );
 		$author_url    = esc_url( get_the_author_meta( 'url', $author_id ) );
-		$author_email  = sanitize_email( get_the_author_meta( 'user_email', $author_id ) );
+		$author_email  = esc_html( sanitize_email( get_the_author_meta( 'user_email', $author_id ) ) );
 		$author_posts  = esc_url( get_author_posts_url( $author_id ) );
 
 		// Post data
@@ -372,7 +374,7 @@ class PostView
 			'%published_date%'       => $published,
 			'%post_link%'            => $permalink,
 			'%post_categories%'      => $categories,
-			'%comment_count%'        => $comments,
+			'%comment_count%'        => (int) $comments,
 			'%post_modified%'        => $timestamp,
 			'%modified_date%'        => $timestamp,
 		];

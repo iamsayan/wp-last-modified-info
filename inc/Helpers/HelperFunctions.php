@@ -236,6 +236,12 @@ trait HelperFunctions
 	 * @return string
 	 */
 	protected function validate_date_format( string $format, string $fallback ): string {
+		// An escaped character is printed literally (`\<` gives "<"), so the format
+		// could otherwise produce markup. Dates never need these characters.
+		if ( preg_match( '/\\\\[<>"\'&]/', $format ) ) {
+			return $fallback;
+		}
+
 		// Remove any backslash-escaped character first (treat as literal).
 		$unescaped = preg_replace('/\\\\./', '', $format);
 

@@ -193,6 +193,9 @@ Release Date: December 14, 2026
 **Security**
 
 * Fixed: Any author could use the `id` and `template` attributes of `[lmt-post-modified-info]` to read the link and dates of private posts and other users' drafts, and other users' e-mail addresses with `%author_email%`. The shortcode now shows only posts the visitor can read, and `%author_email%` in a template typed into the shortcode works only in posts written by users who can list users.
+* Fixed: `[lmt-post-modified-info author_id="…"]` could show any user's e-mail address when the site's template used `%author_email%`. The e-mail is now left out unless the post's author can list users, as for the `template` attribute.
+* Fixed: Author names in the HTML templates (`%author_name%` and similar) were not escaped, so a display name with quotes could add attributes such as `style` when used inside an attribute (for example `title="%author_name%"`). They are escaped now.
+* Hardened: Date formats can no longer print `<`, `>`, quotes or `&` through backslash escapes (for example `\<\b\>`); such a format falls back to the default. The post and template tag date formats are now validated like the other formats.
 * Fixed: The "Reset All Settings", "Check All / Un-Check All" and "Copy settings" AJAX actions only checked a nonce. They now also require the `manage_options` capability.
 * Fixed: The admin notice dismiss link now requires `manage_options` and accepts only the plugin's own notices.
 * Fixed: The Modified Date block printed the date unescaped, so a crafted date format could inject HTML. The output is now escaped, and block styles go through `safecss_filter_attr()`.

@@ -98,10 +98,12 @@ class Shortcode extends PostView
 			return '';
 		}
 
-		// A template typed into the shortcode comes from the post's author. Only
-		// authors who can see every user's email may print one, so a contributor
-		// cannot use %author_email% to read other users' addresses.
-		if ( isset( $atts_raw['template'] ) && false !== strpos( $template, '%author_email%' ) && ! user_can( (int) $post->post_author, 'list_users' ) ) {
+		// The `template` and `author_id` attributes come from the post's author.
+		// Only authors who can see every user's email may print one, so a
+		// contributor cannot use %author_email% (in their own template, or in the
+		// site template with `author_id`) to read other users' addresses.
+		$author_input = isset( $atts_raw['template'] ) || ! empty( $atts_raw['author_id'] );
+		if ( $author_input && false !== strpos( $template, '%author_email%' ) && ! user_can( (int) $post->post_author, 'list_users' ) ) {
 			$template = str_replace( '%author_email%', '', $template );
 		}
 
