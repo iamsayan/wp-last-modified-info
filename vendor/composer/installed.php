@@ -3,7 +3,7 @@
         'name' => 'iamsayan/wp-last-modified-info',
         'pretty_version' => 'dev-master',
         'version' => 'dev-master',
-        'reference' => '8e3f901b83ad739eb19a6dac4158148bfbbffd49',
+        'reference' => 'd2be27293f7bdf1b5b1f34c90542c02e9a2654fb',
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -22,7 +22,7 @@
         'iamsayan/wp-last-modified-info' => array(
             'pretty_version' => 'dev-master',
             'version' => 'dev-master',
-            'reference' => '8e3f901b83ad739eb19a6dac4158148bfbbffd49',
+            'reference' => 'd2be27293f7bdf1b5b1f34c90542c02e9a2654fb',
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

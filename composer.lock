@@ -54,7 +54,8 @@
                 "issues": "https://github.com/deliciousbrains/wp-background-processing/issues",
                 "source": "https://github.com/deliciousbrains/wp-background-processing/tree/1.4.0"
             },
-            "time": "2024-12-17T14:04:30+00:00"
+            "time": "2024-12-17T14:04:30+00:00",
+            "published-time": "2024-12-17T14:11:45+00:00"
         }
     ],
     "packages-dev": [],
@@ -65,5 +66,5 @@
     "prefer-lowest": false,
     "platform": {},
     "platform-dev": {},
-    "plugin-api-version": "2.6.0"
+    "plugin-api-version": "2.11.0"
 }
