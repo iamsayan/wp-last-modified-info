@@ -31,6 +31,8 @@ class MiscActions
 		// Registered globally (not on admin_init) so block editor saves, which go
 		// through the REST API, also update the custom field and site modified time.
 		$this->action( 'save_post', 'save_post', 10, 2 );
+		// Format the custom field when it is read, so a new format applies to all posts.
+		$this->filter( 'get_post_metadata', 'custom_field_value', 10, 4 );
 		$this->action( 'wp_head', 'custom_css' );
 		$this->action( 'pre_get_posts', 'sorting_order' );
 		$this->action( 'pre_get_posts', 'frontend_sorting_order' );
@@ -107,33 +109,76 @@ class MiscActions
 			return;
 		}
 
-		// exclude post types from being updated
+		// check if post type is supported
+		if ( $this->is_excluded( $post ) ) {
+			return;
+		}
+
+		// Stored for code that reads the database directly; get_post_meta() goes
+		// through custom_field_value() and always uses the current format.
+		$this->update_meta( $post_id, 'wp_last_modified_info', $this->format_custom_field( $post_id ) );
+
+		// update global site update time
+		update_option( 'wplmi_site_global_update_info', current_time( 'timestamp', 0 ) );
+	}
+
+	/**
+	 * Return the `wp_last_modified_info` custom field in the current format.
+	 *
+	 * The value used to be formatted only when a post was saved, so changing the
+	 * format (or the site's date format) left every older post unchanged.
+	 *
+	 * @since 1.9.7
+	 * @param mixed  $value     Value from other filters, null by default.
+	 * @param int    $object_id Post ID.
+	 * @param string $meta_key  Requested key.
+	 * @param bool   $single    Whether one value is requested.
+	 * @return mixed
+	 */
+	public function custom_field_value( $value, $object_id, $meta_key, $single ) {
+		if ( 'wp_last_modified_info' !== $meta_key || null !== $value ) {
+			return $value;
+		}
+
+		$post = get_post( $object_id );
+		if ( ! $post instanceof \WP_Post || 'auto-draft' === $post->post_status || $this->is_excluded( $post ) ) {
+			return $value;
+		}
+
+		$formatted = $this->format_custom_field( $post->ID );
+
+		return $single ? $formatted : [ $formatted ];
+	}
+
+	/**
+	 * Format the modified date for the custom field.
+	 *
+	 * @since 1.9.7
+	 * @param int $post_id Post ID.
+	 * @return string
+	 */
+	private function format_custom_field( $post_id ) {
+		$default = get_option( 'date_format' ) . ' @ ' . get_option( 'time_format' );
+		$format  = $this->validate_date_format( (string) $this->get_data( 'lmt_custom_field_format', $default ), $default );
+
+		return (string) get_post_modified_time( $this->do_filter( 'custom_field_date_time_format', $format ), false, $post_id, true );
+	}
+
+	/**
+	 * Post types that never get the custom field (orders and similar).
+	 *
+	 * @param \WP_Post $post Post.
+	 * @return bool
+	 */
+	private function is_excluded( $post ) {
 		$exclude_post_types = $this->do_filter( 'exclude_post_types', [
 			'shop_order_placehold',
 			'shop_order',
 			'shop_order_refund',
 			'shop_subscription',
-		], $post_id, $post );
+		], $post->ID, $post );
 
-		// check if post type is supported
-		if ( in_array( $post->post_type, $exclude_post_types, true ) ) {
-			return;
-		}
-
-		// get WordPress date time format
-		$get_df = get_option( 'date_format' );
-		$get_tf = get_option( 'time_format' );
-
-		// get post meta data
-		$m_orig    = get_post_field( 'post_modified', $post_id, 'raw' );
-		$m_stamp   = strtotime( $m_orig );
-		$modified  = date_i18n( $this->do_filter( 'custom_field_date_time_format', $get_df . ' @ ' . $get_tf ), $m_stamp );
-
-		// update post meta
-		$this->update_meta( $post_id, 'wp_last_modified_info', $modified );
-
-		// update global site update time
-		update_option( 'wplmi_site_global_update_info', current_time( 'timestamp', 0 ) );
+		return in_array( $post->post_type, (array) $exclude_post_types, true );
 	}
 
 	/**

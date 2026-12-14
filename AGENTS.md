@@ -59,7 +59,7 @@ for f in $(git ls-files '*.php' | grep -v '^vendor/'); do php -l "$f"; done
   - `_lmt_disableupdate` (`yes`/`no`): Lock Modified Date.
   - `_lmt_disable` (`yes`/`no`): Hide on Frontend.
   - `_wplmi_last_modified`: copy of `post_modified`, used to restore the date after WooCommerce stock changes.
-  - `wp_last_modified_info`: formatted date for themes.
+  - `wp_last_modified_info`: formatted date for themes and page builders. Stored on save, but `MiscActions::custom_field_value()` formats it on read (`get_post_metadata`) with the `lmt_custom_field_format` setting, so format changes apply to all posts.
   - `wplmi_bulk_update_datetime`: one-shot flag for bulk edit.
 - **Saving the modified date:** everything goes through `EditScreen::update_data()` on `wp_insert_post_data`. It handles bulk edit, the block editor (REST fields `modified` and `meta._lmt_disableupdate`, mapped in `BlockEditor::modified_params()`) and the classic editor / quick edit (`wplmi_modified`, `wplmi_change`, `wplmi_disable`, `mmm`, `jjm`, `aam`, `hhm`, `mnm`, `ssm`). The date chosen in the block editor is kept in a one-minute transient (`wplmi_temp_date_{ID}`) so the follow-up meta-box request does not overwrite it.
 - **Time zones:** `post_modified` and `post_date` are site-local; the `_gmt` columns are UTC. `get_post_time( 'U', false )`, `get_post_modified_time( 'U', false )` and `current_time( 'U' )` all return site-local timestamps, so compare them only with each other. Never mix in a `true` (GMT) value.

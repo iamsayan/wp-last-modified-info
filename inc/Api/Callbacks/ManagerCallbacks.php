@@ -454,6 +454,21 @@ class ManagerCallbacks
 		] );
 	}
 
+	public function custom_field_format( $args ) {
+		$this->do_field( [
+			'id'          => $args['label_for'],
+			'name'        => 'lmt_custom_field_format',
+			'value'       => $this->get_data( 'lmt_custom_field_format', get_option( 'date_format' ) . ' @ ' . get_option( 'time_format' ) ),
+			'description' => sprintf(
+				/* translators: 1: Custom field name, 2: Example date-only format, 3: Link to the date format documentation. */
+				__( 'Format of the %1$s custom field, which page builders and themes can show (for example with Divi Dynamic Content or Elementor). Use %2$s to show the date only. Applies to all posts at once. %3$s', 'wp-last-modified-info' ),
+				'<code>wp_last_modified_info</code>',
+				'<code>' . esc_html( get_option( 'date_format' ) ) . '</code>',
+				'<a href="https://wordpress.org/documentation/article/customize-date-and-time-format/" target="_blank" rel="noopener">' . __( 'Learn more', 'wp-last-modified-info' ) . '</a>'
+			),
+		] );
+	}
+
 	public function custom_css( $args ) {
 		$this->do_field( [
 			'type'        => 'textarea',

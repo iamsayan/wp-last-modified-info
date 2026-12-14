@@ -212,6 +212,7 @@ class Dashboard
 			    'admin_sort_order'    => __( 'Default Admin Post Sorting Order', 'wp-last-modified-info' ),
 				'sort_order'          => __( 'Default Frontend Post Sorting Order', 'wp-last-modified-info' ),
 				'replace_date'        => __( 'Post Date Time Change or Removal', 'wp-last-modified-info' ),
+				'custom_field_format' => __( 'Custom Field Date Time Format', 'wp-last-modified-info' ),
 				'custom_css'          => __( 'Custom CSS Code (if required)', 'wp-last-modified-info' ),
 				'delete_data'         => __( 'Delete Plugin Data upon Uninstallation', 'wp-last-modified-info' ),
 			],

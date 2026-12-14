@@ -165,6 +165,10 @@ Sometimes you may want to show last modified date only. For that reason, post pu
 
 Set the format to "Human Readable Format" and put the word in your HTML template, for example `Last updated %post_modified% ago`. The plugin does not add "ago" on its own, so the same template works for the shortcode, the template tags and the automatic output.
 
+#### How do I show only the date in Divi, Elementor or another page builder? ####
+
+Page builders usually show the `wp_last_modified_info` custom field (in Divi: Dynamic Content → Custom Field). Set its format under Settings → WP Last Modified Info → Misc → Custom Field Date Time Format, for example `F j, Y` for the date only. The change applies to all posts at once.
+
 #### The plugin isn't working or have a bug? ####
 
 Post detailed information about the issue in the [support forum](https://wordpress.org/support/plugin/wp-last-modified-info) and I will work to fix it.
