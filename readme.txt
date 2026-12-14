@@ -237,6 +237,7 @@ Release Date: December 14, 2026
 * Fixed: The "Check All / Un-Check All" confirmation described the frontend output instead of the "Lock Modified Date" option, and skipped private posts.
 * Fixed: The "Lock Modified" view on the post list counted only some post statuses and loaded the ID of every locked post to count them.
 * Fixed: The dashboard widget said "Tomorrow" instead of "Yesterday", its "Edit" label was used for view-only links, and its post count was not limited to the allowed 3 to 100.
+* Fixed: On the Posts screen the "Last Modified" column took 14% of the table, which together with the category and tag columns and the columns of SEO plugins left the title almost no width, so its letters wrapped one per line. The column now takes 10%, its text can wrap, and the width can be changed with the `wplmi/admin_column_width` filter.
 * Fixed: The admin column date, the classic editor "Updated on" date and the dashboard widget dates could not be translated. The admin column was registered twice.
 * Fixed: In the block editor, the calendar dots marked posts published in the month instead of posts modified in it.
 * Fixed: The default HTML templates and the default notification e-mail subject and body could not be translated. They are now translatable as whole sentences, so translators can change the word order.

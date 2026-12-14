@@ -156,8 +156,24 @@ class AdminColumn
 
 	/**
 	 * Output column width CSS.
+	 *
+	 * List tables use `table-layout: fixed`, so the title column only gets the
+	 * space the other columns leave. On the Posts screen core already takes about
+	 * 54% (author, categories, tags, date, comments); a 14% column plus the
+	 * columns of SEO plugins left the title almost no width, and its letters
+	 * wrapped one per line. The column is now as narrow as core's author column.
+	 * Change the width with the `wplmi/admin_column_width` filter, or hide the
+	 * column in Screen Options.
 	 */
 	public function style() {
-		echo '<style>.fixed th.column-lastmodified{width:14%}</style>' . "\n";
+		$width = (string) $this->do_filter( 'admin_column_width', '10%' );
+		if ( ! preg_match( '/^\d+(\.\d+)?(%|px|em|rem|ch)$/', $width ) ) {
+			$width = '10%';
+		}
+
+		printf(
+			'<style>.fixed th.column-lastmodified{width:%s}.fixed .column-lastmodified{overflow-wrap:anywhere}</style>' . "\n",
+			esc_attr( $width )
+		);
 	}
 }
