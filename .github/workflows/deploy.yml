@@ -3,26 +3,35 @@ name: Deploy to WordPress.org
 on:
   release:
     types: [published]
-    
+
 jobs:
   deploy:
     name: New release
     runs-on: ubuntu-latest
     environment: wp.org plugin
-    
+    permissions:
+      contents: write # upload the zip to the GitHub release
+
     steps:
     - name: Install Subversion
-      run: sudo apt-get install subversion
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y subversion
 
     - name: Checkout code
       uses: actions/checkout@v4
 
+    - name: Set up Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: 20
+        cache: npm
+
     - name: Build Block Assets
       run: |
-        npm install
-        npm run build:be
-        npm run build:blocks
-      
+        npm ci
+        npm run build
+
     - name: WordPress Plugin Deploy
       id: deploy
       uses: 10up/action-wordpress-plugin-deploy@stable
@@ -32,13 +41,11 @@ jobs:
         SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
         SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
         SLUG: wp-last-modified-info
-        
+
     - name: Upload release asset
-      uses: actions/upload-release-asset@v1
       env:
-        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      with:
-        upload_url: ${{ github.event.release.upload_url }}
-        asset_path: ${{ steps.deploy.outputs.zip-path }}
-        asset_name: ${{ github.event.repository.name }}.zip
-        asset_content_type: application/zip
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        TAG: ${{ github.event.release.tag_name }}
+        ZIP_PATH: ${{ steps.deploy.outputs.zip-path }}
+      # The asset is named after the file: wp-last-modified-info.zip (the SLUG above).
+      run: gh release upload "$TAG" "$ZIP_PATH" --clobber --repo "$GITHUB_REPOSITORY"

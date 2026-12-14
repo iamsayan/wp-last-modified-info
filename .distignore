@@ -10,7 +10,6 @@
 /assets/js/edit.js
 /assets/js/post.js
 /blocks/src
-/includes/Core/Blocks/src
 /vendor/bin
 
 _config.yml
@@ -25,6 +24,5 @@ package-lock.json
 phpcs.xml
 README.md
 AGENTS.md
-LICENSE
 todo
 /docs
