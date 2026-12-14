@@ -399,6 +399,16 @@ class ManagerCallbacks
 		] );
     }
 
+	public function lock_new_posts( $args ) {
+		$this->do_field( [
+			'type'        => 'checkbox',
+			'id'          => $args['label_for'],
+			'name'        => 'lmt_lock_new_posts',
+			'checked'     => 1 == $this->get_data( 'lmt_lock_new_posts' ),
+			'description' => __( 'Check "Lock Modified Date" on every new post, page and custom post, so small changes after publishing (a category, a tag, a typo) do not change the modified date. The date is set when the post is published, and the lock can be unchecked on each post. Existing posts are not changed; use the "Check All" tool for those.', 'wp-last-modified-info' ),
+		] );
+	}
+
 	public function disable_plugin_info( $args ) {
 		$this->do_field( [
 			'type'        => 'checkbox',

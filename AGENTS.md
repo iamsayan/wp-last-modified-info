@@ -56,7 +56,7 @@ for f in $(git ls-files '*.php' | grep -v '^vendor/'); do php -l "$f"; done
 - **Multi-selects** (post type lists, archives) are not sent when empty, so `get_data()` would bring the default back. Read them with `get_list( 'lmt_key', $default )`: the default applies only until the settings are first saved. Use the same default in `ManagerCallbacks` and in the code that reads it.
 - **Saving settings:** the form, the file import and the paste import all go through `Dashboard::sanitizeOutput()`, which keeps only `lmt_*` keys. Add a key there when it needs more than `sanitize_text_field()`.
 - **Post meta used by the plugin:**
-  - `_lmt_disableupdate` (`yes`/`no`): Lock Modified Date.
+  - `_lmt_disableupdate` (`yes`/`no`): Lock Modified Date. Added to new posts by `EditScreen::lock_new_post()` when `lmt_lock_new_posts` is on; a locked date is never kept earlier than the publish date.
   - `_lmt_disable` (`yes`/`no`): Hide on Frontend.
   - `_wplmi_last_modified`: copy of `post_modified`, used to restore the date after WooCommerce stock changes.
   - `wp_last_modified_info`: formatted date for themes and page builders. Stored on save, but `MiscActions::custom_field_value()` formats it on read (`get_post_metadata`) with the `lmt_custom_field_format` setting, so format changes apply to all posts.

@@ -12,7 +12,7 @@ namespace Wplmi\Core\Backend;
 
 use Wplmi\Helpers\Ajax;
 use Wplmi\Helpers\Hooker;
-use Wplmi\Helpers\SettingsData;
+use Wplmi\Helpers\HelperFunctions;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -23,7 +23,7 @@ class EditScreen
 {
 	use Ajax;
     use Hooker;
-    use SettingsData;
+    use HelperFunctions; // includes SettingsData
 
 	/**
 	 * Register functions.
@@ -34,6 +34,36 @@ class EditScreen
 		$this->action( 'bulk_edit_custom_box', 'bulk_edit', 10, 2 );
 		$this->ajax( 'process_bulk_edit', 'bulk_save' );
 		$this->filter( 'wp_insert_post_data', 'update_data', 9999, 2 );
+		$this->action( 'wp_insert_post', 'lock_new_post', 10, 3 );
+	}
+
+	/**
+	 * Lock the modified date of a new post when "Lock New Posts" is on.
+	 *
+	 * Runs once, when the post is created (the auto-draft in the editors, or a
+	 * post created directly). The editor then shows "Lock Modified Date" checked,
+	 * and the author can still uncheck it. A value already set by the code that
+	 * created the post is kept.
+	 *
+	 * @since 1.9.7
+	 * @param int      $post_id Post ID.
+	 * @param \WP_Post $post    Post.
+	 * @param bool     $update  Whether an existing post was updated.
+	 */
+	public function lock_new_post( $post_id, $post, $update ) {
+		if ( $update || ! $this->is_enabled( 'lock_new_posts' ) || ! $post instanceof \WP_Post ) {
+			return;
+		}
+
+		if ( ! array_key_exists( $post->post_type, $this->get_post_types() ) ) {
+			return;
+		}
+
+		if ( ! $this->do_filter( 'lock_new_post', true, $post ) ) {
+			return;
+		}
+
+		add_post_meta( $post_id, '_lmt_disableupdate', 'yes', true );
 	}
 
 	/**
@@ -349,6 +379,7 @@ class EditScreen
 			if ( 'yes' === $disabled && $this->is_valid_datetime( $stored_modified ) ) {
 				$data['post_modified']     = $stored_modified;
 				$data['post_modified_gmt'] = $this->is_valid_datetime( $stored_modified_gmt ) ? $stored_modified_gmt : get_gmt_from_date( $stored_modified );
+				$data                      = $this->not_before_published( $data );
 			} else {
 				$data['post_modified']     = current_time( 'mysql' );
 				$data['post_modified_gmt'] = current_time( 'mysql', 1 );
@@ -404,6 +435,7 @@ class EditScreen
 			if ( 'yes' === $disabled && $this->is_valid_datetime( $modified ) ) {
 				$data['post_modified']     = $modified;
 				$data['post_modified_gmt'] = get_gmt_from_date( $modified );
+				$data                      = $this->not_before_published( $data );
 			} else {
 				$data['post_modified']     = current_time( 'mysql' );
 				$data['post_modified_gmt'] = current_time( 'mysql', 1 );
@@ -423,6 +455,30 @@ class EditScreen
 
 		// Update post meta for future reference
 		$this->update_meta( $current_post_id, '_wplmi_last_modified', $data['post_modified'] );
+
+		return $data;
+	}
+
+	/**
+	 * Keep a locked modified date from being earlier than the publish date.
+	 *
+	 * A post locked while it was a draft (for example by "Lock New Posts") would
+	 * otherwise be published with the date it was created as its modified date.
+	 * It gets the publish date instead, as WordPress does for a new post.
+	 *
+	 * @param array $data Post data about to be saved.
+	 * @return array
+	 */
+	private function not_before_published( array $data ): array {
+		$published = $data['post_date'] ?? '';
+		if ( ! $this->is_valid_datetime( $published ) || $data['post_modified'] >= $published ) {
+			return $data;
+		}
+
+		$published_gmt = $data['post_date_gmt'] ?? '';
+
+		$data['post_modified']     = $published;
+		$data['post_modified_gmt'] = $this->is_valid_datetime( $published_gmt ) ? $published_gmt : get_gmt_from_date( $published );
 
 		return $data;
 	}

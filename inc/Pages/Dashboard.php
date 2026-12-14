@@ -211,6 +211,7 @@ class Dashboard
 			    'disable_plugin_info' => __( 'Hide Plugins Last Modified Info', 'wp-last-modified-info' ),
 			    'admin_sort_order'    => __( 'Default Admin Post Sorting Order', 'wp-last-modified-info' ),
 				'sort_order'          => __( 'Default Frontend Post Sorting Order', 'wp-last-modified-info' ),
+				'lock_new_posts'      => __( 'Lock Modified Date of New Posts', 'wp-last-modified-info' ),
 				'replace_date'        => __( 'Post Date Time Change or Removal', 'wp-last-modified-info' ),
 				'custom_field_format' => __( 'Custom Field Date Time Format', 'wp-last-modified-info' ),
 				'custom_css'          => __( 'Custom CSS Code (if required)', 'wp-last-modified-info' ),
