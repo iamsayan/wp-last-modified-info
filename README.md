@@ -39,7 +39,7 @@ This plugin automatically inserts last modified or updated info on your WordPres
 * Allows you to sort posts/pages in last updated/modified date time order.
 * Allows you to replace post published date with post modified info.
 * Allows you to display last modified info on your post as human readable format, i.e. Days/weeks/months/years ago.
-* Shows your **recently updated posts to visitors** in a sidebar or footer with the **Recently Updated Posts widget** or the `[lmt-recently-updated-posts]` shortcode.
+* Shows your **recently updated posts to visitors** in a sidebar or footer with the **Recently Updated Posts block**, the **Recently Updated Posts widget** or the `[lmt-recently-updated-posts]` shortcode.
 * Allows you to display last modified info of all posts in the WordPress admin bar.
 * Allows you to display last modified author info in posts, pages.
 * Allows you to add last modified timestamp in post/page's custom field.

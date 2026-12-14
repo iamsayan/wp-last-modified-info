@@ -8,6 +8,7 @@ Release Date: December 14, 2026
 
 * Added: A "Lock Modified Date of New Posts" setting (Misc tab). New posts, pages and custom posts start with "Lock Modified Date" checked, so small changes after publishing (a category, a tag) do not change the modified date. Can be unchecked per post; the `wplmi/lock_new_post` filter can skip posts.
 * Added: A "Custom Field Date Time Format" setting (Misc tab) for the `wp_last_modified_info` custom field that page builders and themes show, for example Divi Dynamic Content. It was always "date @ time". The format is now applied when the field is read, so a change takes effect on every post at once instead of only on posts saved afterwards.
+* Added: A "Recently Updated Posts" block with the same options as the widget (number of posts, post type, date or time since the update, date format) plus color, spacing, alignment and font size. Block themes have no widgets screen, so this is how they show the list.
 * Added: A "Recently Updated Posts" widget and the `[lmt-recently-updated-posts]` shortcode, to show visitors your recently updated posts in a sidebar, footer or anywhere else. Choose the number of posts (up to 50), the post type, and whether and how to show the modified date. Posts that were never edited after publishing are not listed.
 
 **Security**
@@ -24,10 +25,12 @@ Release Date: December 14, 2026
 
 **Bug fixes**
 
+* Fixed: On pages built with Elementor the automatic modified info was missing, because Elementor replaces the post content after the plugin added it. The info is now added after Elementor renders the page (not inside the Elementor editor).
+* Fixed: The Elementor "Author URL" dynamic tag with the "Author Website" option returned an empty link for users without a website. It now falls back to the author's archive.
 * Fixed: A post locked while still a draft was published with its creation time as the modified date, earlier than the publish date. It now gets the publish date.
 * Fixed: "Replace Published Date" replaced every element matching the CSS selectors, so related and latest post lists on a single post showed that post's date for all of them. Only the first match is replaced now; the `wplmi/replace_all_matches` filter restores the old behavior.
 * Fixed: `%author_url%` (used by the default template) produced an empty link for users without a website. It now falls back to the author's archive page.
-* Fixed: The `modified_by` REST API field was only added to posts, not to pages and custom post types. The `wplmi/rest_post_types` filter changes the list.
+* Fixed: The `modified_by` REST API field was only added to posts, not to pages and other public post types, and it no longer depends on `id` being among the requested `_fields`. The `wplmi/rest_post_types` filter changes the list.
 * Fixed: The exported settings file name lost the colon of a site address with a port (for example `example.test8080`).
 * Fixed: The "Thanks for installing" notice appeared on the plugin's own settings page.
 * Changed: The help text of "Hide on Frontend" in the block editor now says that it only stops the automatic insert; shortcodes, blocks and template tags still show the info.

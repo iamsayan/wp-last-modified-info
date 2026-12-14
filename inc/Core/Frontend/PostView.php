@@ -56,6 +56,9 @@ class PostView
 	 */
 	public function register() {
 		$this->filter( 'the_content', 'show_info', $this->do_filter( 'display_priority', 5 ) );
+		// Elementor replaces the content of its pages at priority 9, which would
+		// drop the info added at priority 5; those pages get it afterwards.
+		$this->filter( 'the_content', 'show_info_elementor', $this->do_filter( 'elementor_display_priority', 20 ) );
 		$this->action( 'wp_footer', 'run_replace', 99 );
 	}
 
@@ -66,6 +69,56 @@ class PostView
 	 * @return string
 	 */
 	public function show_info( $content ) {
+		if ( $this->is_elementor_page( get_the_ID() ) ) {
+			return $content;
+		}
+
+		return $this->insert_info( $content );
+	}
+
+	/**
+	 * Add the info to pages built with Elementor, after Elementor rendered them.
+	 *
+	 * @since 1.9.7
+	 * @param string $content Post content.
+	 * @return string
+	 */
+	public function show_info_elementor( $content ) {
+		if ( ! $this->is_elementor_page( get_the_ID() ) ) {
+			return $content;
+		}
+
+		// Not inside the Elementor editor preview.
+		if ( \Elementor\Plugin::$instance->preview && \Elementor\Plugin::$instance->preview->is_preview_mode() ) {
+			return $content;
+		}
+
+		return $this->insert_info( $content );
+	}
+
+	/**
+	 * Whether a post is built with Elementor.
+	 *
+	 * @param int|false $post_id Post ID.
+	 * @return bool
+	 */
+	private function is_elementor_page( $post_id ) {
+		if ( ! $post_id || ! did_action( 'elementor/loaded' ) || ! class_exists( '\Elementor\Plugin' ) || empty( \Elementor\Plugin::$instance->documents ) ) {
+			return false;
+		}
+
+		$document = \Elementor\Plugin::$instance->documents->get( $post_id );
+
+		return $document && $document->is_built_with_elementor();
+	}
+
+	/**
+	 * Append / prepend the info to the content.
+	 *
+	 * @param string $content Post content.
+	 * @return string
+	 */
+	private function insert_info( $content ) {
 		$position = $this->get_data( 'lmt_show_last_modified_time_date_post', 'before_content' );
 		if ( ! in_array( $position, [ 'before_content', 'after_content' ], true ) ) {
 			return $content;

@@ -45,7 +45,8 @@ Class AuthorUrl extends Data_Tag {
 		    if ( 'archive' === $this->get_settings( 'url' ) ) {
 		    	$value = get_author_posts_url( $author_id );
 		    } elseif ( 'website' === $this->get_settings( 'url' ) ) {
-		    	$value = get_the_author_meta( 'url', $author_id );
+		    	// Users without a website get their archive instead of an empty link.
+		    	$value = get_the_author_meta( 'url', $author_id ) ?: get_author_posts_url( $author_id );
 		    } else {
                 $value = 'mailto:' . get_the_author_meta( 'user_email', $author_id );
 		    }

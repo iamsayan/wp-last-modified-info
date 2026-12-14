@@ -56,6 +56,10 @@ class Blocks extends BaseController
 				'callback' => 'site_modified',
 				'visible'  => true,
 			],
+			'recently-updated-posts' => [
+				'callback' => 'recently_updated',
+				'visible'  => true,
+			],
 		];
 
 		foreach ( $blocks as $name => $params ) {
@@ -121,6 +125,35 @@ class Blocks extends BaseController
 		] );
 
 		return $this->render_date_block( 'wplmi-site-modified', $content, $attributes );
+	}
+
+	/**
+	 * Callback method for the 'recently-updated-posts' block.
+	 *
+	 * Uses the same list as the widget and the [lmt-recently-updated-posts]
+	 * shortcode, so block themes (which have no widgets screen) get it too.
+	 *
+	 * @since 1.9.7
+	 * @param array $attributes Block attributes.
+	 *
+	 * @return string
+	 */
+	public function recently_updated( $attributes ) {
+		$attributes = (array) $attributes;
+
+		$list = ( new \Wplmi\Core\Frontend\RecentlyUpdated() )->render( [
+			'number'      => $attributes['number'] ?? 5,
+			'post_type'   => $attributes['postType'] ?? 'post',
+			'show_date'   => ! empty( $attributes['showDate'] ),
+			'date_type'   => ( 'human_readable' === ( $attributes['dateType'] ?? '' ) ) ? 'human_readable' : 'default',
+			'date_format' => (string) ( $attributes['dateFormat'] ?? '' ),
+		] );
+
+		if ( '' === $list ) {
+			return '';
+		}
+
+		return sprintf( '<div %1$s>%2$s</div>', get_block_wrapper_attributes( [ 'class' => 'wplmi-recently-updated-block' ] ), $list );
 	}
 
 	/**

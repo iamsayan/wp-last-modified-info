@@ -31,7 +31,7 @@ templates/admin.php         Settings page markup
 assets/js/*.js              Admin scripts (jQuery). Each has a committed *.min.js that is the file actually enqueued
 assets/css/*.sass           Admin styles, compiled to committed *.min.css
 assets/block-editor/src/    Block editor sidebar control (React); built to assets/block-editor/build/ (git-ignored)
-blocks/src/                 Three blocks (post-modified-date, post-template-tag, site-modified-date); built to blocks/build/ (git-ignored).
+blocks/src/                 Four blocks (post-modified-date, post-template-tag, site-modified-date, recently-updated-posts); built to blocks/build/ (git-ignored).
                             The two date blocks share blocks/src/shared/date-block-edit.js
 vendor/                     Committed Composer autoloader and deliciousbrains/wp-background-processing
 ```
@@ -66,7 +66,8 @@ for f in $(git ls-files '*.php' | grep -v '^vendor/'); do php -l "$f"; done
 - **Templates:** `PostView::generate()` replaces the `%placeholders%` and runs the result through `wp_kses()`. Human-readable dates do not include "ago"; that word belongs in the user's template.
 - **Shared frontend helpers** live in `PostView` (extended by `Shortcode` and `TemplateTags`): `format_modified()` (date or time since the change), `is_past_gap()` (published/modified gap) and `get_author_id()` (last editor, custom author or post author). Use them instead of repeating the logic. Filters: `wplmi/post_datetime_format` receives a date **format**; `wplmi/post_formatted_date` receives the formatted date.
 - **Shortcode attributes are author input:** any author can type a shortcode, so attributes must not reveal data the visitor or that author could not see (see `Shortcode::render()`: readable posts only, `%author_email%` only for authors who can list users).
-- **Recently updated list:** `RecentlyUpdated::render()` builds the list for both the widget and the shortcode; add options there and in `defaults()`. Its query sets `wplmi_updated_only`, which the `posts_where` filter turns into `post_modified > post_date`. `RecentlyUpdatedWidget` extends `WP_Widget`, so it is only referenced from `widgets_init`.
+- **Recently updated list:** `RecentlyUpdated::render()` builds the list for the widget, the shortcode and the block (`Blocks::recently_updated()`); add options there and in `defaults()`. Its query sets `wplmi_updated_only`, which the `posts_where` filter turns into `post_modified > post_date`. `RecentlyUpdatedWidget` extends `WP_Widget`, so it is only referenced from `widgets_init`.
+- **Elementor:** Elementor replaces the content of its pages at `the_content` priority 9, so `PostView` inserts the info at priority 5 for normal posts and at priority 20 (`show_info_elementor()`) for Elementor-built ones. The dynamic tags load only with Elementor Pro.
 - **Admin scripts:** `assets/js/admin.js` uses `showAlert()` / `showProgress()` for its dialogs; every AJAX call needs `.fail()` handling so a dialog never stays open. `edit.js` depends on core's `inline-edit-post` script.
 
 ## Rules for changes

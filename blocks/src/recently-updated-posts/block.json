@@ -1,0 +1,54 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 2,
+	"name": "wplmi/recently-updated-posts",
+	"title": "Recently Updated Posts",
+	"description": "Lists the posts that were updated most recently.",
+	"icon": "update",
+	"keywords": [ "last-modified", "updated", "recent", "posts", "list" ],
+	"category": "widgets",
+	"textdomain": "wp-last-modified-info",
+	"attributes": {
+		"number": {
+			"type": "integer",
+			"default": 5,
+			"minimum": 1,
+			"maximum": 50
+		},
+		"postType": {
+			"type": "string",
+			"default": "post"
+		},
+		"showDate": {
+			"type": "boolean",
+			"default": true
+		},
+		"dateType": {
+			"type": "string",
+			"default": "default",
+			"enum": [ "default", "human_readable" ]
+		},
+		"dateFormat": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ],
+		"color": {
+			"text": true,
+			"background": true,
+			"link": true
+		},
+		"spacing": {
+			"margin": true,
+			"padding": true
+		},
+		"typography": {
+			"fontSize": true,
+			"lineHeight": true
+		}
+	},
+	"editorScript": "file:index.js"
+}
