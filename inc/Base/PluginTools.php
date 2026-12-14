@@ -63,7 +63,7 @@ class PluginTools
 		ignore_user_abort( true );
 		nocache_headers();
 		header( 'Content-Type: application/json; charset=utf-8' );
-		header( 'Content-Disposition: attachment; filename=' . sanitize_file_name( str_replace( '/', '-', $output ) . '-wplmi-export-' . current_time( 'm-d-Y' ) . '.json' ) );
+		header( 'Content-Disposition: attachment; filename=' . sanitize_file_name( str_replace( [ '/', ':' ], '-', $output ) . '-wplmi-export-' . current_time( 'm-d-Y' ) . '.json' ) );
 		header( "Expires: 0" );
 
 		echo wp_json_encode( $settings );

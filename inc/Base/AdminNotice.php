@@ -49,6 +49,11 @@ class AdminNotice extends BaseController
 		}
 
 		// Check transient, if available display notice
+		// Not on the settings page itself, where "click here to configure" points to.
+		if ( isset( $_GET['page'] ) && 'wp-last-modified-info' === $_GET['page'] ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			delete_transient( 'wplmi-show-notice-on-activation' );
+		}
+
 		if ( get_transient( 'wplmi-show-notice-on-activation' ) !== false ) { ?>
 			<div class="notice notice-success">
 				<p><strong><?php

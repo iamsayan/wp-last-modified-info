@@ -186,12 +186,12 @@ Release Date: December 14, 2026
 **New**
 
 * Added: A "Lock Modified Date of New Posts" setting (Misc tab). New posts, pages and custom posts start with "Lock Modified Date" checked, so small changes after publishing (a category, a tag) do not change the modified date. Can be unchecked per post; the `wplmi/lock_new_post` filter can skip posts.
-* Fixed: A post locked while still a draft was published with its creation time as the modified date, earlier than the publish date. It now gets the publish date.
 * Added: A "Custom Field Date Time Format" setting (Misc tab) for the `wp_last_modified_info` custom field that page builders and themes show, for example Divi Dynamic Content. It was always "date @ time". The format is now applied when the field is read, so a change takes effect on every post at once instead of only on posts saved afterwards.
 * Added: A "Recently Updated Posts" widget and the `[lmt-recently-updated-posts]` shortcode, to show visitors your recently updated posts in a sidebar, footer or anywhere else. Choose the number of posts (up to 50), the post type, and whether and how to show the modified date. Posts that were never edited after publishing are not listed.
 
 **Security**
 
+* Fixed: Any author could use the `id` and `template` attributes of `[lmt-post-modified-info]` to read the link and dates of private posts and other users' drafts, and other users' e-mail addresses with `%author_email%`. The shortcode now shows only posts the visitor can read, and `%author_email%` in a template typed into the shortcode works only in posts written by users who can list users.
 * Fixed: The "Reset All Settings", "Check All / Un-Check All" and "Copy settings" AJAX actions only checked a nonce. They now also require the `manage_options` capability.
 * Fixed: The admin notice dismiss link now requires `manage_options` and accepts only the plugin's own notices.
 * Fixed: The Modified Date block printed the date unescaped, so a crafted date format could inject HTML. The output is now escaped, and block styles go through `safecss_filter_attr()`.
@@ -203,6 +203,13 @@ Release Date: December 14, 2026
 
 **Bug fixes**
 
+* Fixed: A post locked while still a draft was published with its creation time as the modified date, earlier than the publish date. It now gets the publish date.
+* Fixed: "Replace Published Date" replaced every element matching the CSS selectors, so related and latest post lists on a single post showed that post's date for all of them. Only the first match is replaced now; the `wplmi/replace_all_matches` filter restores the old behavior.
+* Fixed: `%author_url%` (used by the default template) produced an empty link for users without a website. It now falls back to the author's archive page.
+* Fixed: The `modified_by` REST API field was only added to posts, not to pages and custom post types. The `wplmi/rest_post_types` filter changes the list.
+* Fixed: The exported settings file name lost the colon of a site address with a port (for example `example.test8080`).
+* Fixed: The "Thanks for installing" notice appeared on the plugin's own settings page.
+* Changed: The help text of "Hide on Frontend" in the block editor now says that it only stops the automatic insert; shortcodes, blocks and template tags still show the info.
 * Fixed: Until the settings were saved for the first time (for example on every site of a network-activated multisite install), posts in the admin list and on the home, category and tag pages were sorted by modified date instead of the default order. Only an explicit "modified" or "published" choice changes the order now.
 * Fixed: The "modified by" author was not updated when a post was saved in the block editor, so it showed the previous editor on some posts and the right one on others. WordPress records the last editor only for classic saves; the plugin now records it for REST API saves too. Developers can turn this off with the `wplmi/update_modified_author` filter.
 * Fixed: Saving in the block editor did not update the `wp_last_modified_info` custom field or the site-wide modified date used by `[lmt-site-modified-info]` and the Site Modified Date block.

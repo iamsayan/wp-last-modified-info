@@ -34,11 +34,20 @@ class RestApi
 	 * Register Rest field.
 	 */
 	public function rest_init() {
+		// Every post type in the REST API, not only posts (pages were missing).
+		$post_types = $this->do_filter( 'rest_post_types', array_values( get_post_types( [ 'show_in_rest' => true ] ) ) );
+
 		register_rest_field(
-			'post', // object type
+			(array) $post_types,
 			$this->do_filter( 'modified_rest_field_name', 'modified_by' ), // field name
 			[
 				'get_callback' => [ $this, 'rest_output' ], // callback
+				'schema'       => [
+					'description' => __( 'Display name of the user who last modified the post.', 'wp-last-modified-info' ),
+					'type'        => [ 'string', 'null' ],
+					'context'     => [ 'view', 'edit' ],
+					'readonly'    => true,
+				],
 			]
 		);
 	}

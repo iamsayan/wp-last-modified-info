@@ -245,7 +245,7 @@ const PostModifiedField = () => {
 										onChange={ () =>
 											editPost( { meta: { _lmt_disable: frontHidden ? 'no' : 'yes' } } )
 										}
-										help={ __( 'Hide post modified data from frontend.', 'wp-last-modified-info' ) }
+										help={ __( 'Do not add the modified info to this post automatically. Shortcodes, blocks and template tags still show it.', 'wp-last-modified-info' ) }
 									/>
 								) }
 

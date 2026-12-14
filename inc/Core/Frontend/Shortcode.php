@@ -36,7 +36,8 @@ class Shortcode extends PostView
 	 * @return string Shortcode output.
 	 */
 	public function render( $atts ) {
-		$post = get_post();
+		$atts_raw = (array) $atts;
+		$post     = get_post();
 		if ( ! $post instanceof \WP_Post ) {
 			return '';
 		}
@@ -60,6 +61,12 @@ class Shortcode extends PostView
 
 		$_post = get_post( absint( $atts['id'] ) );
 		if ( ! $_post ) {
+			return '';
+		}
+
+		// Any author can type this shortcode, so `id` must not reveal a post the
+		// visitor cannot read (a private post or someone else's draft).
+		if ( $_post->ID !== $post->ID && ! is_post_publicly_viewable( $_post ) && ! current_user_can( 'read_post', $_post->ID ) ) {
 			return '';
 		}
 
@@ -89,6 +96,13 @@ class Shortcode extends PostView
 		$template = (string) $atts['template'];
 		if ( $template === '' ) {
 			return '';
+		}
+
+		// A template typed into the shortcode comes from the post's author. Only
+		// authors who can see every user's email may print one, so a contributor
+		// cannot use %author_email% to read other users' addresses.
+		if ( isset( $atts_raw['template'] ) && false !== strpos( $template, '%author_email%' ) && ! user_can( (int) $post->post_author, 'list_users' ) ) {
+			$template = str_replace( '%author_email%', '', $template );
 		}
 
 		if ( ! $this->is_past_gap( $_post, (int) $atts['gap'] ) ) {

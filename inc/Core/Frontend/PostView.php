@@ -131,6 +131,10 @@ class PostView
 		// or line breaks cannot break out of the script.
 		$selectors = wp_json_encode( str_replace( [ "\r", "\n" ], ' ', wp_strip_all_tags( $selectors ) ) );
 
+		// Only the first match is the date of this post: later ones usually belong
+		// to related or latest post lists, which must keep their own dates.
+		$replace_all = (bool) $this->do_filter( 'replace_all_matches', false, $post->ID );
+
 		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		echo '<div class="wplmi-frontend-template" style="display:none;">' . $markup . '</div>';
 		?>
@@ -144,7 +148,8 @@ class PostView
 			} catch ( e ) {
 				return;
 			}
-			Array.prototype.forEach.call( nodes, function( el ) {
+			Array.prototype.forEach.call( nodes, function( el, i ) {
+				if ( i > 0 && ! <?php echo $replace_all ? 'true' : 'false'; ?> ) { return; }
 				el.outerHTML = tpl.innerHTML;
 			} );
 		} )();
@@ -303,7 +308,9 @@ class PostView
 			'%post_original_author%' => $original_author,
 			'%author_name%'          => $author_name,
 			'%post_author%'          => $author_name,
-			'%author_url%'           => $author_url,
+			// The default template links the name with %author_url%; a user without
+			// a website would get href="", so fall back to the author's archive.
+			'%author_url%'           => '' !== $author_url ? $author_url : $author_posts,
 			'%author_website%'       => $author_url,
 			'%author_email%'         => $author_email,
 			'%author_archive%'       => $author_posts,
