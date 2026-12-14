@@ -11,6 +11,7 @@
 namespace Wplmi\Base;
 
 use Wplmi\Helpers\Hooker;
+use Wplmi\Helpers\HelperFunctions;
 use Wplmi\Base\BaseController;
 
 defined( 'ABSPATH' ) || exit;
@@ -20,6 +21,7 @@ defined( 'ABSPATH' ) || exit;
  */
 class MiscActions extends BaseController
 {
+	use HelperFunctions;
 	use Hooker;
 
 	/**
@@ -53,6 +55,7 @@ class MiscActions extends BaseController
 	 */
 	public function meta_links( $links, $file ) {
 		if ( $file === $this->plugin ) { // only for this plugin
+			$links[] = '<a href="' . esc_url( $this->docs_url() ) . '" target="_blank" rel="noopener">' . esc_html__( 'Documentation', 'wp-last-modified-info' ) . '</a>';
 			$links[] = '<a href="https://wordpress.org/support/plugin/wp-last-modified-info" target="_blank">' . __( 'Support', 'wp-last-modified-info' ) . '</a>';
 			$links[] = '<a href="https://www.paypal.me/iamsayan/" target="_blank">' . __( 'Donate', 'wp-last-modified-info' ) . '</a>';
 		}

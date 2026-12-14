@@ -283,6 +283,24 @@ trait HelperFunctions
 	}
 
 	/**
+	 * Link to a page of the plugin's documentation.
+	 *
+	 * The docs are the Markdown files in the docs/ folder of the GitHub
+	 * repository. Every link the plugin shows to its docs is built here, so the
+	 * address only has to change in one place.
+	 *
+	 * @since 1.9.7
+	 * @param string $page   Docs page, relative to the docs/ folder. Empty for the home page.
+	 * @param string $anchor Section of the page, without the # sign.
+	 * @return string Unescaped URL.
+	 */
+	protected function docs_url( $page = '', $anchor = '' ) {
+		$url = 'https://github.com/iamsayan/wp-last-modified-info/blob/master/docs/' . ( $page ? $page : 'README.md' );
+
+		return $anchor ? $url . '#' . $anchor : $url;
+	}
+
+	/**
 	 * Default notification e-mail subject.
 	 *
 	 * @since 1.9.7

@@ -510,13 +510,11 @@ class ManagerCallbacks
 	 * @return string
 	 */
 	private function generate_template_tags( $tags, $doc_page = 'show-the-date/html-template.md', $use_anchor = 'examples' ) {
-		// The docs live in the plugin's GitHub repository (docs/ folder).
-		$doc_url = 'https://github.com/iamsayan/wp-last-modified-info/blob/master/docs/' . $doc_page;
 		ob_start() ?>
 		<div class="dynamic-tags">
 			<div class="dynamic-tags-label">
-				<a href="<?php echo esc_url( $doc_url . '#' . $use_anchor ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Use these tags', 'wp-last-modified-info' ); ?></a>.
-				<a href="<?php echo esc_url( $doc_url . '#placeholders' ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Available Dynamic Tags', 'wp-last-modified-info' ); ?></a>:
+				<a href="<?php echo esc_url( $this->docs_url( $doc_page, $use_anchor ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Use these tags', 'wp-last-modified-info' ); ?></a>.
+				<a href="<?php echo esc_url( $this->docs_url( $doc_page, 'placeholders' ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Available Dynamic Tags', 'wp-last-modified-info' ); ?></a>:
 			</div>
 			<div class="dynamic-tags-content"><?= $this->get_available_tags( $tags ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
 		</div>

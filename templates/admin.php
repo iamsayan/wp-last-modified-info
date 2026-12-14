@@ -21,6 +21,7 @@
     <a href="#help" class="wplmi-tab" id="wplmi-tab-help"><?php esc_html_e( 'Help', 'wp-last-modified-info' ); ?></a>
 
     <div class="top-sharebar">
+        <a class="share-btn docs-btn no-popup" href="<?php echo esc_url( $this->docs_url() ); ?>" target="_blank" rel="noopener"><span class="dashicons dashicons-book"></span> <?php esc_html_e( 'Documentation', 'wp-last-modified-info' ); ?></a>
         <a class="share-btn rate-btn no-popup" href="https://wordpress.org/support/plugin/wp-last-modified-info/reviews/?filter=5#new-post" target="_blank" title="<?php esc_attr_e( 'Please rate 5 stars if you like WP Last Modified Info', 'wp-last-modified-info' ); ?>" rel="noopener"><span class="dashicons dashicons-star-filled"></span> <?php esc_html_e( 'Rate 5 stars', 'wp-last-modified-info' ); ?></a>
         <a class="share-btn twitter" href="https://twitter.com/intent/tweet?text=Checkout%20WP%20Last%20Modified%20Info%20a%20%23WordPress%20plugin%20that%20shows%20last%20update%20date%20and%20time%20on%20pages%20and%20posts%20very%20easily%20with%20%40Gutenberg%20block%20integration.&tw_p=tweetbutton&url=https://wordpress.org/plugins/wp-last-modified-info/&via=im_sayaan" target="_blank" rel="noopener"><span class="dashicons dashicons-twitter"></span> <?php esc_html_e( 'Tweet', 'wp-last-modified-info' ); ?></a>
         <a class="share-btn facebook" href="https://www.facebook.com/sharer/sharer.php?u=https://wordpress.org/plugins/wp-last-modified-info/&quote=Checkout%20WP%20Last%20Modified%20Info%20a%20%23WordPress%20plugin%20that%20shows%20last%20update%20date%20and%20time%20on%20pages%20and%20posts%20very%20easily%20with%20%40Gutenberg%20block%20integration.%20https%3A//wordpress.org/plugins/wp-last-modified-info/" target="_blank" rel="noopener"><span class="dashicons dashicons-facebook"></span> <?php esc_html_e( 'Share', 'wp-last-modified-info' ); ?></a>
@@ -128,6 +129,13 @@
                         <div class="wplmi-metabox-td">
                             <h3 class="wplmi-metabox-title"><?php esc_html_e( 'Help', 'wp-last-modified-info' ); ?></h3>
                             <p class="wplmi-metabox-description"><?php esc_html_e( 'Do you need help with this plugin? Here are some FAQ for you.', 'wp-last-modified-info' ); ?></p>
+                            <p class="wplmi-docs-links">
+                                <?php esc_html_e( 'The documentation explains every feature and setting step by step:', 'wp-last-modified-info' ); ?>
+                                <a href="<?php echo esc_url( $this->docs_url() ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Documentation', 'wp-last-modified-info' ); ?></a> |
+                                <a href="<?php echo esc_url( $this->docs_url( 'getting-started/quick-start.md' ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Quick start', 'wp-last-modified-info' ); ?></a> |
+                                <a href="<?php echo esc_url( $this->docs_url( 'help/faq.md' ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'FAQ', 'wp-last-modified-info' ); ?></a> |
+                                <a href="<?php echo esc_url( $this->docs_url( 'help/troubleshooting.md' ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Troubleshooting', 'wp-last-modified-info' ); ?></a>
+                            </p>
                         </div>
                     </div>
                     <div class="inside">

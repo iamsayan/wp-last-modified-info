@@ -11,6 +11,7 @@
 namespace Wplmi\Api\Callbacks;
 
 use Wplmi\Base\BaseController;
+use Wplmi\Helpers\HelperFunctions;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -19,6 +20,8 @@ defined( 'ABSPATH' ) || exit;
  */
 class AdminCallbacks extends BaseController
 {
+	use HelperFunctions;
+
 	/**
 	 * Call dashboard template.
 	 */

@@ -31,9 +31,12 @@ The same check protects every button on the **Tools** tab.
 | **Notification** | **Email Notification** | E-mails sent when someone changes a post. See [the Notification tab](notification-tab.md). |
 | **Misc.** | **Miscellaneous Options** | Admin bar, Plugins screen info, sorting, locking new posts, replacing the published date, custom field format, custom CSS, uninstall cleanup. See [the Misc. tab](misc-tab.md). |
 | **Tools** | **Plugin Tools** | Lock or unlock all posts, export, import and reset settings. See [the Tools tab](tools-tab.md). |
-| **Help** | **Help** | A short list of frequent questions and links. |
+| **Help** | **Help** | Links to these docs (**Documentation**, **Quick start**, **FAQ**, **Troubleshooting**) and a short list of frequent questions. |
 
 The screen remembers the last tab you opened. Next time, it opens on that tab.
+
+The **Documentation** button at the top right of the screen, next to
+**Rate 5 stars**, opens these docs in a new tab.
 
 ## Save your changes
 
