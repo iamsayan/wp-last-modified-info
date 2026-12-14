@@ -197,6 +197,7 @@ Release Date: December 14, 2026
 **Bug fixes**
 
 * Fixed: On a new install, before the settings were saved for the first time, posts in the admin list and on the home, category and tag pages were sorted by modified date instead of the default order.
+* Fixed: The "modified by" author was not updated when a post was saved in the block editor, so it showed the previous editor on some posts and the right one on others. WordPress records the last editor only for classic saves; the plugin now records it for REST API saves too. Developers can turn this off with the `wplmi/update_modified_author` filter.
 * Fixed: Saving in the block editor did not update the `wp_last_modified_info` custom field or the site-wide modified date used by `[lmt-site-modified-info]` and the Site Modified Date block.
 * Fixed: A modified date set in the block editor could be reused by a later, unrelated save of the same post. The temporary value now expires after one minute.
 * Fixed: Bulk edit set the year to 1970, and the day and time to defaults, when only some date fields were filled. Empty fields now keep each post's current value. Impossible dates (for example 31 February) and dates before the publish date are skipped.

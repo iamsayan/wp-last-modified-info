@@ -89,6 +89,36 @@ class BlockEditor extends BaseController
 	public function init_rest_api() {
 		foreach ( get_post_types( [ 'show_in_rest' => true ] ) as $post_type ) {
 			$this->filter( "rest_pre_insert_$post_type", 'modified_params', 99, 2 );
+			$this->action( "rest_after_insert_$post_type", 'update_modified_author', 10, 3 );
+		}
+	}
+
+	/**
+	 * Record the user who saved the post through the REST API (the block editor).
+	 *
+	 * WordPress updates `_edit_last` ("last modified by") only for classic saves:
+	 * edit_post(), quick and bulk edit, and revision restores. Block editor saves
+	 * go through REST and keep the previous editor, unless a legacy meta box
+	 * happens to trigger a second, classic request. That made the modified
+	 * author wrong on some posts and right on others.
+	 *
+	 * @since 1.9.7
+	 * @param \WP_Post         $post     Saved post.
+	 * @param \WP_REST_Request $request  Request.
+	 * @param bool             $creating Whether the post was just created.
+	 */
+	public function update_modified_author( $post, $request, $creating ) {
+		$user_id = get_current_user_id();
+		if ( ! $user_id || ! $post instanceof \WP_Post || ! current_user_can( 'edit_post', $post->ID ) ) {
+			return;
+		}
+
+		if ( ! $this->do_filter( 'update_modified_author', true, $post, $request, $creating ) ) {
+			return;
+		}
+
+		if ( (int) $this->get_meta( $post->ID, '_edit_last' ) !== $user_id ) {
+			$this->update_meta( $post->ID, '_edit_last', $user_id );
 		}
 	}
 
