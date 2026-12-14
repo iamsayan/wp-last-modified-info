@@ -1,10 +1,10 @@
 <?php
 /**
- * Admin notices.
+ * Block editor integration.
  *
  * @since      1.8.0
  * @package    WP Last Modified Info
- * @subpackage Wplmi\Core\Backend;
+ * @subpackage Wplmi\Core\Backend
  * @author     Sayan Datta <iamsayan@protonmail.com>
  */
 
@@ -17,7 +17,7 @@ use Wplmi\Helpers\HelperFunctions;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Admin Notice class.
+ * Block Editor class.
  */
 class BlockEditor extends BaseController
 {
@@ -41,7 +41,7 @@ class BlockEditor extends BaseController
 	}
 
 	/**
-	 * Add support for `custom-fields` for all posts.
+	 * Add `custom-fields` support to REST-enabled post types that lack it.
 	 *
 	 * @param array  $args      Post type data
 	 * @param string $post_type Post type name
@@ -187,7 +187,7 @@ class BlockEditor extends BaseController
 	}
 
 	/**
-	 * Conditional hooking for Rank Math Plugin integration.
+	 * Filter Rank Math's lock-modified-date flag through wplmi/rank_math_lock_modified_date.
      *
      * @param bool $enabled Whether Rank Math's modified date is enabled.
      * @return bool

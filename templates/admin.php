@@ -149,7 +149,7 @@
                             <li>
                                 <?php esc_html_e( 'How to set custom date/time format?', 'wp-last-modified-info' ); ?>
                                 <p><?php printf(
-                                /* translators: %s: html tags */
+                                /* translators: 1: Opening link tag, 2: Closing link tag. */
                                 esc_html__( 'Go to %1$sWordPress Date/Time Syntax%2$s page and read instructions about Date/Time Syntax.', 'wp-last-modified-info' ), '<a href="https://wordpress.org/documentation/article/customize-date-and-time-format/" target="_blank" rel="noopener">', '</a>' ); ?></p>
                             </li>
                             <li>
@@ -164,7 +164,7 @@
                             </li>
                             <li><?php esc_html_e( 'How to use shortcodes?', 'wp-last-modified-info' ); ?>
                                 <p><?php printf(
-                                /* translators: %s: shortcodes */
+                                /* translators: 1: Post shortcode, 2: PHP do_shortcode() example, 3: Site shortcode. */
                                 esc_html__( 'You can insert the last modified info by simply using the shortcode. Shortcode for posts/pages/custom post types is %1$s. To enter the shortcode directly into templates using PHP, use %2$s for any post types. You can use %3$s to display global site modified info on website frontend.', 'wp-last-modified-info' ), '<code>[lmt-post-modified-info]</code>', '<code>echo do_shortcode( &#39;[lmt-post-modified-info]&#39; );</code>', '<code>[lmt-site-modified-info]</code>' ); ?></p>
                             </li>
                             <li><?php esc_html_e( 'How do I show only the date, without the time?', 'wp-last-modified-info' ); ?>

@@ -17,7 +17,7 @@ use Wplmi\Helpers\HelperFunctions;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Admin Notice class.
+ * Plugin tools: settings import, export and reset, and bulk post meta actions.
  */
 class PluginTools
 {

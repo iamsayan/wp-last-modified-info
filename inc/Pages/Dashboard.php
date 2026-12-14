@@ -36,14 +36,14 @@ class Dashboard
 	/**
 	 * Callbacks.
 	 *
-	 * @var array
+	 * @var AdminCallbacks
 	 */
 	public $callbacks;
 
 	/**
 	 * Callback Managers.
 	 *
-	 * @var array
+	 * @var ManagerCallbacks
 	 */
 	public $callbacks_manager;
 
@@ -228,8 +228,8 @@ class Dashboard
      *
      * @since 1.7.0
      *
-     * @param   array  $input   The address input.
-     * @return  array  $output  The sanitized input.
+     * @param   mixed  $input   Submitted or imported settings.
+     * @return  array  Sanitized lmt_* settings, filtered by 'wplmi/validate_input'.
      */
     public function sanitizeOutput( $input ) {
     	$output = [];

@@ -1,6 +1,6 @@
 <?php
 /**
- * Show Original Republish Data.
+ * Show the last modified info on the frontend.
  *
  * @since      1.7.0
  * @package    WP Last Modified Info
@@ -329,7 +329,7 @@ class PostView
 			$schema = $this->get_data( 'lmt_enable_jsonld_markup_cb', 'disable' );
 		}
 
-		// Schema markup for inline JSON-LD
+		// Inline (microdata) schema: wrap the date in <time itemprop="dateModified">.
 		if ( 'inline' === $schema && ! $this->is_archive() ) {
 			$datetime  = get_post_modified_time( 'Y-m-d\TH:i:sP', false, $post_id );
 			$timestamp = sprintf(

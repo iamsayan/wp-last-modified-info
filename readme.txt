@@ -207,6 +207,7 @@ Release Date: December 14, 2026
 
 **Bug fixes**
 
+* Fixed: The `wplmi/default_checkbox_check` filter, which starts new posts with "Hide on Frontend" checked, did nothing: its script ran on the "Add New" screen, where that box is not shown, and never in the block editor. The value is now set when the post is created, so it works in both editors. The filter also receives the post.
 * Fixed: On pages built with Elementor the automatic modified info was missing, because Elementor replaces the post content after the plugin added it. The info is now added after Elementor renders the page (not inside the Elementor editor).
 * Fixed: The Elementor "Author URL" dynamic tag with the "Author Website" option returned an empty link for users without a website. It now falls back to the author's archive.
 * Fixed: A post locked while still a draft was published with its creation time as the modified date, earlier than the publish date. It now gets the publish date.

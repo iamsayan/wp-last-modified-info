@@ -16,7 +16,7 @@ use Wplmi\Base\BaseController;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Localizationclass.
+ * Localization class.
  */
 class Localization extends BaseController
 {

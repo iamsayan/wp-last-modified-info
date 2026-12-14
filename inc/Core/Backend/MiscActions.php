@@ -49,11 +49,11 @@ class MiscActions
 	}
 
 	/**
-	 * Generate column data.
+	 * Show the modified date in the "post updated" admin notice.
 	 *
-	 * @param string   $messages   Messages
+	 * @param array $messages Post updated messages, keyed by post type.
 	 *
-	 * @return string  $time
+	 * @return array
 	 */
 	public function messages( $messages ) {
 		global $post;
@@ -109,7 +109,7 @@ class MiscActions
 			return;
 		}
 
-		// check if post type is supported
+		// skip excluded post types (orders and similar)
 		if ( $this->is_excluded( $post ) ) {
 			return;
 		}
@@ -186,9 +186,9 @@ class MiscActions
 	 *
 	 * @param string   $time     Post published time
 	 * @param string   $format   Post date format
-	 * @param int      $post_id  Post ID
+	 * @param int|\WP_Post $post Post ID or object
 	 *
-	 * @return string  $time
+	 * @return string
 	 */
 	public function replace_time( $time, $format, $post ) {
 		if ( ! $this->is_equal( 'replace_published_date', 'replace' ) || is_admin() ) {
@@ -203,9 +203,9 @@ class MiscActions
 	 *
 	 * @param string   $date     Post published date
 	 * @param string   $format   Post date format
-	 * @param int      $post_id  Post ID
+	 * @param int|\WP_Post $post Post ID or object
 	 *
-	 * @return string  $time
+	 * @return string
 	 */
 	public function replace_date( $date, $format, $post ) {
 		if ( ! $this->is_equal( 'replace_published_date', 'replace' ) || is_admin() ) {
@@ -277,7 +277,7 @@ class MiscActions
 	}
 
 	/**
-	 * Custom CSS Ouput.
+	 * Custom CSS output.
 	 */
 	public function custom_css() {
 		$css = (string) $this->get_data( 'lmt_custom_style_box', '' );

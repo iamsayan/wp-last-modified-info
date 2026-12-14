@@ -23,7 +23,8 @@ const EmptyList = () => (
 const Edit = ( { attributes, setAttributes } ) => {
 	const { number, postType, showDate, dateType, dateFormat } = attributes;
 
-	// Public post types, the same list the server accepts (media excluded).
+	// Viewable post types without media. The server accepts public post types only
+	// (no media or Elementor templates) and shows nothing for any other type.
 	const postTypes = useSelect( ( select ) => {
 		const types = select( coreStore ).getPostTypes( { per_page: -1 } ) || [];
 		return types.filter( ( type ) => type.viewable && 'attachment' !== type.slug );

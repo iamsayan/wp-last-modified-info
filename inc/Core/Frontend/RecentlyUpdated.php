@@ -2,7 +2,7 @@
 /**
  * List of recently updated posts for visitors.
  *
- * Shared by the "Recently Updated Posts" widget and the
+ * Shared by the "Recently Updated Posts" widget, the block and the
  * [lmt-recently-updated-posts] shortcode.
  *
  * @since      1.9.7

@@ -42,7 +42,7 @@ class PluginsData extends WP_Background_Process
 	}
 
 	/**
-	 * Cron cleanup on request.
+	 * Schedule the weekly plugin data fetch.
 	 */
 	public function generate_cron() {
 		if ( ! wp_next_scheduled( 'wplmi/fetch_plugin_data' ) ) {
@@ -86,7 +86,7 @@ class PluginsData extends WP_Background_Process
 	 */
 	protected function task( $item ) {
         $this->call_api( $item );
-		sleep( 2 ); // stop for 2 seconds to optimize memory usage
+		sleep( 2 ); // wait 2 seconds between API requests
 
 		return false;
 	}
@@ -158,7 +158,7 @@ class PluginsData extends WP_Background_Process
 	}
 
 	/**
-	 * Register meta links.
+	 * Append wordpress.org data (last update, ratings, tested up to) to the plugin row meta.
 	 */
 	public function display( $links, $file ) {
 		global $wp_version;
@@ -312,7 +312,7 @@ class PluginsData extends WP_Background_Process
 	}
 
 	/**
-	 * Get plugin file or path name.
+	 * Get the plugin slug (folder name, or file name without .php) from a plugin basename.
 	 */
 	private function get_path( $file ) {
 		$file_parts = explode( '/', $file );

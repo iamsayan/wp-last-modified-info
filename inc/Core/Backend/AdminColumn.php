@@ -1,6 +1,6 @@
 <?php
 /**
- * Shows last modified infos on admin colums.
+ * Shows last modified infos on admin columns.
  *
  * @since      1.7.0
  * @package    WP Last Modified Info

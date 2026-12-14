@@ -41,7 +41,7 @@ class Blocks extends BaseController
 		}
 
 		/**
-		 * List of Blocks in Name => Callback pair.
+		 * Blocks to register: name => [ render callback, visible in the inserter ].
 		 */
 		$blocks = [
 			'post-modified-date' => [
@@ -78,7 +78,7 @@ class Blocks extends BaseController
 	 * @param string   $content    Block default content.
 	 * @param WP_Block $block      Block instance.
 	 *
-	 * @return string|null  Returns the post modified date markup or null if postId missing.
+	 * @return string Post modified date markup, or an empty string when there is no postId.
 	 */
 	public function post_modified( $attributes, $content, $block ) {
 		if ( ! isset( $block->context['postId'] ) ) {
@@ -221,7 +221,7 @@ class Blocks extends BaseController
 	}
 
 	/**
-	 * Normalize block attributes to match shortcode expectations.
+	 * Map the block's style attributes to CSS properties (in 'styles') and keep the original attributes.
 	 *
 	 * Also appends 'px' to font-size when numeric.
 	 *

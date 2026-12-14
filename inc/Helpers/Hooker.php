@@ -76,7 +76,7 @@ trait Hooker {
 	}
 
 	/**
-	 * Do action with league as prefix
+	 * Run a plugin action; the hook name gets the 'wplmi/' prefix.
 	 */
 	protected function do_action( ...$args ) {
 		if ( ! isset( $args[0] ) || empty( $args[0] ) ) {
@@ -90,7 +90,7 @@ trait Hooker {
 	}
 
 	/**
-	 * Do filter with league as prefix
+	 * Apply a plugin filter; the hook name gets the 'wplmi/' prefix.
 	 */
 	protected function do_filter( ...$args ) {
 		if ( ! isset( $args[0] ) || empty( $args[0] ) ) {

@@ -29,7 +29,7 @@ class MetaBox
 	public function register() {
 		$this->action( 'add_meta_boxes', 'meta_box', 10, 2 );
 		$this->action( 'save_post', 'save_metadata' );
-		$this->action( 'admin_print_footer_scripts-post-new.php', 'default_check', 99 );
+		$this->action( 'wp_insert_post', 'hide_new_post', 10, 3 );
 	}
 
 	/**
@@ -94,7 +94,7 @@ class MetaBox
 	}
 
 	/**
-	 * Store custom field meta box data.
+	 * Save the "Hide on Frontend" meta box value (_lmt_disable).
 	 *
 	 * @param int $post_id The post ID.
 	 */
@@ -120,19 +120,35 @@ class MetaBox
 	}
 
 	/**
-	 * Auto-check the meta box checkbox on new post creation.
+	 * Hide the modified info of new posts when `wplmi/default_checkbox_check` returns true.
+	 *
+	 * Runs once, when the post is created (the auto-draft in the editors, or a
+	 * post created directly), so "Hide on Frontend" starts checked in both the
+	 * classic and block editors and the author can still uncheck it. This used
+	 * to tick the checkbox with a script on the "Add New" screen, where the meta
+	 * box is not shown, so it never worked. A value already set by the code that
+	 * created the post is kept.
+	 *
+	 * @since 1.9.7
+	 * @param int      $post_id Post ID.
+	 * @param \WP_Post $post    Post.
+	 * @param bool     $update  Whether an existing post was updated.
 	 */
-	public function default_check() {
-		if ( $this->do_filter( 'default_checkbox_check', false ) ) {
-			printf(
-				"<script type='text/javascript'>
-					jQuery( function( $ ) {
-						$( '#wplmi_status' ).prop( 'checked', true );
-					} );
-				</script>%s",
-				PHP_EOL
-			);
+	public function hide_new_post( $post_id, $post, $update ) {
+		if ( $update || ! $post instanceof \WP_Post ) {
+			return;
 		}
+
+		// Same post types as the meta box and the frontend output.
+		if ( ! in_array( $post->post_type, $this->get_list( 'lmt_custom_post_types_list', [ 'post' ] ), true ) ) {
+			return;
+		}
+
+		if ( ! $this->do_filter( 'default_checkbox_check', false, $post ) ) {
+			return;
+		}
+
+		add_post_meta( $post_id, '_lmt_disable', 'yes', true );
 	}
 
 	/**

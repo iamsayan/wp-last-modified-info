@@ -299,7 +299,7 @@ class EditScreen
 			$update_status = 'none' !== $disable; // disable selector != “No Change”
 
 			foreach ( $post_ids as $post_id ) {
-				// Skip drafts & scheduled posts
+				// Skip auto-drafts and scheduled posts
 				if ( in_array( get_post_status( $post_id ), [ 'auto-draft', 'future' ], true ) ) {
 					continue;
 				}
@@ -331,10 +331,10 @@ class EditScreen
 	/**
 	 * Save post modified info to db.
 	 *
-	 * @param array   $data     Old Data
-	 * @param array   $postarr  Current Data
+	 * @param array   $data     Sanitized post data about to be saved.
+	 * @param array   $postarr  Raw post data passed to wp_insert_post(), including the plugin's form and REST fields.
 	 *
-	 * @return array  $data
+	 * @return array
 	 */
 	public function update_data( $data, $postarr ) {
 		if ( empty( $postarr['ID'] ) || in_array( $postarr['post_status'] ?? '', [ 'auto-draft', 'future' ], true ) ) {
@@ -441,7 +441,7 @@ class EditScreen
 				$data['post_modified_gmt'] = current_time( 'mysql', 1 );
 			}
 
-			// check is current state is changed
+			// the date was changed in the form
 			if ( 'yes' === $change ) {
 				$newdate             = $this->build_datetime( $postarr );
 				$published_timestamp = get_post_time( 'U', false, $current_post_id );
@@ -518,7 +518,9 @@ class EditScreen
 	}
 
 	/**
-	 * Build Y-m-d H:i:s from classic-editor inputs; returns empty string on failure.
+	 * Build a Y-m-d H:i:s string from the classic and quick edit inputs (mmm, jjm, aam, hhm, mnm, ssm).
+	 *
+	 * Out-of-range parts are clamped; the caller validates the result.
 	 *
 	 * @param array $postarr
 	 * @return string

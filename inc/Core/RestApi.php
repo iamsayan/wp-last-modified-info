@@ -58,9 +58,9 @@ class RestApi
 	 *
      * @since 1.7.0
      *
-	 * @param object  $rest_object WP Post Object
+	 * @param array   $rest_object Prepared post data for the response.
 	 * @param string  $field_name  Field Name
-	 * @param string  $request     Request
+	 * @param \WP_REST_Request $request Request.
 	 *
 	 * @return string|null
 	 */

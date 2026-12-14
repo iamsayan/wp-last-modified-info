@@ -86,10 +86,10 @@ class DashboardWidget
 			    	// core's scheduled posts widget this was copied from).
 			    	$relative = __( 'Yesterday', 'wp-last-modified-info' );
 			    } elseif ( gmdate( 'Y', $modified_timestamp ) !== gmdate( 'Y', $timestamp ) ) {
-			    	/* translators: Date and time format for recent posts on the dashboard, from a different calendar year, see https://www.php.net/date */
+			    	/* translators: Date format for recent posts on the dashboard, from a different calendar year, see https://www.php.net/date */
 			    	$relative = date_i18n( __( 'M jS Y', 'wp-last-modified-info' ), $modified_timestamp );
 			    } else {
-			    	/* translators: Date and time format for recent posts on the dashboard, see https://www.php.net/date */
+			    	/* translators: Date format for recent posts on the dashboard, see https://www.php.net/date */
 			    	$relative = date_i18n( __( 'M jS', 'wp-last-modified-info' ), $modified_timestamp );
 			    }
 

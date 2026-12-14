@@ -127,7 +127,7 @@ class Shortcode extends PostView
 	}
 
 	/**
-	 * Callback to register template tags shortcodes.
+	 * Render the [lmt-template-tags] shortcode.
 	 *
 	 * @since v1.7.1
 	 * @param array $atts Shortcode attributes.

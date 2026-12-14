@@ -13,17 +13,16 @@ namespace Wplmi\Helpers;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Ajax class.
+ * Fields trait: renders the settings form fields.
  */
 trait Fields {
 
 	private $option_name = 'lmt_plugin_global_settings';
 
 	/**
-	 * Send AJAX response.
+	 * Render a settings field (checkbox, text, textarea, select, multi-select, editor or hidden input).
 	 *
-	 * @param array $data    Data to send using ajax.
-	 * @param boolean $success Optional. If this is an error. Defaults: true.
+	 * @param array $data Field arguments: type, id, name, value, options, description, condition, show_if and so on.
 	 */
 	protected function do_field( array $data ) {
 		if ( empty( $data['type'] ) ) {

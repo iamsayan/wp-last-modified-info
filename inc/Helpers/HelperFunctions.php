@@ -39,7 +39,7 @@ trait HelperFunctions
 				$label = $post_type->name;
 			}
 
-			// Skip media by its name: the label is translated (e.g. "Medien").
+			// Skip media and Elementor templates by name: labels are translated (e.g. "Medien").
 			if ( in_array( $post_type->name, [ 'attachment', 'elementor_library' ], true ) ) {
 				continue;
 			}
@@ -56,7 +56,7 @@ trait HelperFunctions
 	 * @param string     $format Date Format.
 	 * @param object|int $post
 	 *
-	 * @return string
+	 * @return string|false Formatted modified date, or false if the post does not exist.
 	 */
 	protected function get_modified_date( $format = '', $post = null ) {
 		$post = get_post( $post );
@@ -101,7 +101,7 @@ trait HelperFunctions
 	 * Check plugin settings has a particular value
 	 *
 	 * @param string $name   Settings field name.
-	 * @param  string  $value  Settings field value.
+	 * @param mixed  $value  Value to compare (loosely).
 	 *
 	 * @return bool
 	 */
@@ -115,8 +115,9 @@ trait HelperFunctions
 	}
 
 	/**
-	 * Check current user roles.
+	 * Get users as an ID => display name list.
 	 *
+	 * @param array $args Optional. get_users() arguments.
 	 * @return array
 	 * @since  1.8.0
 	 */
@@ -211,10 +212,10 @@ trait HelperFunctions
 	/**
 	 * Determines whether the passed post type is public and shows an admin bar.
 	 *
-	 * @param string $post_type The post_type to copy.
+	 * @param string $post_type Post type name.
 	 *
 	 * @since 1.8.0
-	 * @return bool Whether or not the post can be copied to a new draft.
+	 * @return bool Whether the post type is public and shown in the admin bar.
 	 */
 	protected function post_type_has_admin_bar( $post_type ): bool {
 		$post_type_object = \get_post_type_object( $post_type );

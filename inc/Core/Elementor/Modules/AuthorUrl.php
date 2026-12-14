@@ -17,7 +17,7 @@ use Elementor\Modules\DynamicTags\Module;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Republish info class.
+ * Elementor dynamic tag: last modified author URL (archive, website or email).
  */
 Class AuthorUrl extends Data_Tag {
 

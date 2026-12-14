@@ -20,7 +20,7 @@ trait SettingsData
 	/**
 	 * Get meta by post id.
 	 *
-	 * @param int    $post_id     Post id for destination where to save.
+	 * @param int    $post_id     Post ID.
 	 * @param string $key         The meta key to retrieve. If no key is provided, fetches all metadata.
 	 * @param bool   $single      Whether to return a single value.
 	 *
@@ -33,7 +33,7 @@ trait SettingsData
 	/**
 	 * Add new meta by post id.
 	 *
-	 * @param int    $post_id     Post id for destination where to save.
+	 * @param int    $post_id     Post ID.
 	 * @param string $key         Metadata key.
 	 * @param mixed  $value       Metadata value.
 	 *
@@ -46,7 +46,7 @@ trait SettingsData
 	/**
 	 * Update meta by post id.
 	 *
-	 * @param int    $post_id     Post id for destination where to save.
+	 * @param int    $post_id     Post ID.
 	 * @param string $key         Metadata key.
 	 * @param mixed  $value       Metadata value.
 	 *
@@ -59,7 +59,7 @@ trait SettingsData
 	/**
 	 * delete meta by post id.
 	 *
-	 * @param int    $post_id     Post id for destination where to save.
+	 * @param int    $post_id     Post ID.
 	 * @param string $key         Metadata key.
 	 * @param mixed  $value       Metadata value.
 	 *
@@ -106,10 +106,13 @@ trait SettingsData
 	}
 
 	/**
-	 * Retrieve plugin data.
+	 * Retrieve post meta, or a default when it is empty.
 	 *
-	 * @param string $key         Option key.
-	 * @param mixed  $value       Default value
+	 * @param int    $post_id       Post ID.
+	 * @param string $meta_key      Meta key.
+	 * @param mixed  $default_value Value returned when the meta is empty.
+	 * @param bool   $unserialize   Whether to run maybe_unserialize() on the value.
+	 * @param bool   $single        Whether to return a single value.
 	 *
 	 * @return mixed
 	 */

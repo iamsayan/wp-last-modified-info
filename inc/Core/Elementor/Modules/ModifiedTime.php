@@ -17,7 +17,7 @@ use Elementor\Modules\DynamicTags\Module;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Republish info class.
+ * Elementor dynamic tag: post modified time.
  */
 Class ModifiedTime extends Tag {
 

@@ -4,7 +4,7 @@
  *
  * @since      1.7.0
  * @package    WP Last Modified Info
- * @subpackage Wplmi\Core
+ * @subpackage Wplmi
  * @author     Sayan Datta <iamsayan@protonmail.com>
  */
 
@@ -68,7 +68,7 @@ final class Loader
 	 * Initialize the class
 	 *
 	 * @param string $wplmi_class  class from the services array
-	 * @return class instance      new instance of the class
+	 * @return object              New instance of the class.
 	 */
 	private static function instantiate( string $wplmi_class ) {
 		return new $wplmi_class();

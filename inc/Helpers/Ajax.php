@@ -67,8 +67,9 @@ trait Ajax {
 	/**
 	 * Send AJAX response.
 	 *
-	 * @param array   $data    Data to send using ajax.
-	 * @param boolean $success Optional. If this is an error. Defaults: true.
+	 * @param mixed    $data        Data to send; a string is sent as 'message' (success) or 'error'.
+	 * @param bool     $success     Optional. Whether the response is a success. Default true.
+	 * @param int|null $status_code Optional. HTTP status code.
 	 */
 	private function send( $data = null, $success = true, $status_code = null ) {
 		if ( is_string( $data ) ) {

@@ -10,11 +10,12 @@
 if ( ! function_exists( 'get_the_last_modified_info' ) ) {
 
     /**
-     * Call the republish function directly
+     * Get the last modified info of the current post, built from the template tag settings.
      *
      * @since 1.8.0
      * @param bool   $escape     Escape true|false
      * @param bool   $only_date  Return only date true|false
+     * @return string
      */
     function get_the_last_modified_info( $escape = false, $only_date = false ) {
         $template = new \Wplmi\Core\Frontend\TemplateTags( compact( 'escape', 'only_date' ) );
@@ -29,7 +30,7 @@ if ( ! function_exists( 'get_the_last_modified_info' ) ) {
 if ( ! function_exists( 'the_last_modified_info' ) ) {
 
     /**
-     * Call the republish function directly
+     * Print the last modified info of the current post (see get_the_last_modified_info()).
      *
      * @since 1.8.0
      * @param bool   $escape   Escape true|false

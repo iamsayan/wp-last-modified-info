@@ -31,7 +31,7 @@
  *
  */
 
-// If this file is called firectly, abort!!!
+// If this file is called directly, abort!!!
 defined( 'ABSPATH' ) || exit;
 
 /**
