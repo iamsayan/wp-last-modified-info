@@ -36,14 +36,14 @@ class Dashboard
 	/**
 	 * Callbacks.
 	 *
-	 * @var array
+	 * @var AdminCallbacks
 	 */
 	public $callbacks;
 
 	/**
 	 * Callback Managers.
 	 *
-	 * @var array
+	 * @var ManagerCallbacks
 	 */
 	public $callbacks_manager;
 
@@ -202,7 +202,7 @@ class Dashboard
 			    'author_notification'        => __( 'Send Notification to Post Author?', 'wp-last-modified-info' ),
 				'draft_notification'         => __( 'Send Notification when Draft Changes?', 'wp-last-modified-info' ),
 				'recipients_list'            => __( 'Send Email to these Email Recipient(s)', 'wp-last-modified-info' ),
-				'notification_post_types'    => __( 'Select Posts Types for Diff Detection', 'wp-last-modified-info' ),
+				'notification_post_types'    => __( 'Select Post Types for Diff Detection', 'wp-last-modified-info' ),
 				'email_notification_subject' => __( 'Enter Email Notification Subject', 'wp-last-modified-info' ),
 				'email_notification_message' => __( 'Enter Email Notification Message Body', 'wp-last-modified-info' ),
 			],
@@ -211,7 +211,9 @@ class Dashboard
 			    'disable_plugin_info' => __( 'Hide Plugins Last Modified Info', 'wp-last-modified-info' ),
 			    'admin_sort_order'    => __( 'Default Admin Post Sorting Order', 'wp-last-modified-info' ),
 				'sort_order'          => __( 'Default Frontend Post Sorting Order', 'wp-last-modified-info' ),
+				'lock_new_posts'      => __( 'Lock Modified Date of New Posts', 'wp-last-modified-info' ),
 				'replace_date'        => __( 'Post Date Time Change or Removal', 'wp-last-modified-info' ),
+				'custom_field_format' => __( 'Custom Field Date Time Format', 'wp-last-modified-info' ),
 				'custom_css'          => __( 'Custom CSS Code (if required)', 'wp-last-modified-info' ),
 				'delete_data'         => __( 'Delete Plugin Data upon Uninstallation', 'wp-last-modified-info' ),
 			],
@@ -226,18 +228,33 @@ class Dashboard
      *
      * @since 1.7.0
      *
-     * @param   array  $input   The address input.
-     * @return  array  $output  The sanitized input.
+     * @param   mixed  $input   Submitted or imported settings.
+     * @return  array  Sanitized lmt_* settings, filtered by 'wplmi/validate_input'.
      */
     public function sanitizeOutput( $input ) {
     	$output = [];
+		if ( ! is_array( $input ) ) {
+			return $this->do_filter( 'validate_input', $output, $input );
+		}
+
 		$fields = [ 'lmt_last_modified_info_template', 'lmt_last_modified_info_template_tt', 'lmt_email_subject', 'lmt_email_message' ];
 
 		foreach ( $input as $key => $value ) {
-			if ( in_array( $key, $fields ) ) {
-				$output[ $key ] = wp_kses_post( $value );
-			} else {
-				$output[ $key ] = $value;
+			// Only plugin settings belong in this option (imports may contain anything).
+			if ( ! is_string( $key ) || 0 !== strpos( $key, 'lmt_' ) ) {
+				continue;
+			}
+
+			if ( in_array( $key, $fields, true ) ) {
+				$output[ $key ] = is_string( $value ) ? wp_kses_post( $value ) : '';
+			} elseif ( 'lmt_custom_style_box' === $key ) {
+				$output[ $key ] = is_string( $value ) ? wp_strip_all_tags( $value ) : '';
+			} elseif ( is_array( $value ) ) {
+				// Multi-selects: post types, archives.
+				$output[ $key ] = array_values( array_map( 'sanitize_text_field', array_filter( $value, 'is_scalar' ) ) );
+			} elseif ( is_scalar( $value ) ) {
+				// Checkboxes, selects, date formats, CSS selectors, email recipients.
+				$output[ $key ] = sanitize_text_field( (string) $value );
 			}
 		}
 

@@ -38,6 +38,11 @@ class AdminBar
 	 */
 	public function admin_bar( $wp_admin_bar ) {
 		// Ensure we are on a singular view and have a valid post.
+		// (The posts page also has a WP_Post queried object, but it is an archive.)
+		if ( is_admin() || ! is_singular() ) {
+			return;
+		}
+
 		$post = get_queried_object();
 		if ( ! $post instanceof \WP_Post ) {
 			return;
@@ -102,7 +107,8 @@ class AdminBar
 			return sprintf(
 				/* translators: 1: date, 2: time */
 				__( 'Updated on %1$s at %2$s', 'wp-last-modified-info' ),
-				$this->get_modified_date( 'M j', $post->ID ),
+				/* translators: Short modified date in the admin bar. See https://www.php.net/manual/datetime.format.php */
+				$this->get_modified_date( __( 'M j', 'wp-last-modified-info' ), $post->ID ),
 				$this->get_modified_date( get_option( 'time_format' ), $post->ID )
 			);
 		}

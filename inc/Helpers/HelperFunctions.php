@@ -39,8 +39,9 @@ trait HelperFunctions
 				$label = $post_type->name;
 			}
 
-			if ( $label == 'Media' || $label == 'media' || $post_type->name == 'elementor_library' ) {
-				continue; // skip media
+			// Skip media and Elementor templates by name: labels are translated (e.g. "Medien").
+			if ( in_array( $post_type->name, [ 'attachment', 'elementor_library' ], true ) ) {
+				continue;
 			}
 
 			$data[ $post_type->name ] = $label;
@@ -55,7 +56,7 @@ trait HelperFunctions
 	 * @param string     $format Date Format.
 	 * @param object|int $post
 	 *
-	 * @return string
+	 * @return string|false Formatted modified date, or false if the post does not exist.
 	 */
 	protected function get_modified_date( $format = '', $post = null ) {
 		$post = get_post( $post );
@@ -100,7 +101,7 @@ trait HelperFunctions
 	 * Check plugin settings has a particular value
 	 *
 	 * @param string $name   Settings field name.
-	 * @param  string  $value  Settings field value.
+	 * @param mixed  $value  Value to compare (loosely).
 	 *
 	 * @return bool
 	 */
@@ -114,8 +115,9 @@ trait HelperFunctions
 	}
 
 	/**
-	 * Check current user roles.
+	 * Get users as an ID => display name list.
 	 *
+	 * @param array $args Optional. get_users() arguments.
 	 * @return array
 	 * @since  1.8.0
 	 */
@@ -143,6 +145,9 @@ trait HelperFunctions
 		}
 
 		$current_screen = \get_current_screen();
+		if ( ! $current_screen ) {
+			return false;
+		}
 
 		return $current_screen->base === 'post' && $current_screen->action !== 'add';
 	}
@@ -159,6 +164,9 @@ trait HelperFunctions
 		}
 
 		$current_screen = \get_current_screen();
+		if ( ! $current_screen ) {
+			return false;
+		}
 
 		return $current_screen->base === 'post' && $current_screen->action === 'add';
 	}
@@ -189,8 +197,12 @@ trait HelperFunctions
 	 * @return bool Whether we are currently editing a post with Block editor.
 	 */
 	protected function is_block_editor(): bool {
+		if ( ! \function_exists( 'get_current_screen' ) ) {
+			return false;
+		}
+
 		$screen = \get_current_screen();
-		if ( \method_exists( $screen, 'is_block_editor' ) && $screen->is_block_editor() ) {
+		if ( $screen instanceof \WP_Screen && \method_exists( $screen, 'is_block_editor' ) && $screen->is_block_editor() ) {
 			return true;
 		}
 
@@ -200,10 +212,10 @@ trait HelperFunctions
 	/**
 	 * Determines whether the passed post type is public and shows an admin bar.
 	 *
-	 * @param string $post_type The post_type to copy.
+	 * @param string $post_type Post type name.
 	 *
 	 * @since 1.8.0
-	 * @return bool Whether or not the post can be copied to a new draft.
+	 * @return bool Whether the post type is public and shown in the admin bar.
 	 */
 	protected function post_type_has_admin_bar( $post_type ): bool {
 		$post_type_object = \get_post_type_object( $post_type );
@@ -225,6 +237,12 @@ trait HelperFunctions
 	 * @return string
 	 */
 	protected function validate_date_format( string $format, string $fallback ): string {
+		// An escaped character is printed literally (`\<` gives "<"), so the format
+		// could otherwise produce markup. Dates never need these characters.
+		if ( preg_match( '/\\\\[<>"\'&]/', $format ) ) {
+			return $fallback;
+		}
+
 		// Remove any backslash-escaped character first (treat as literal).
 		$unescaped = preg_replace('/\\\\./', '', $format);
 
@@ -244,5 +262,58 @@ trait HelperFunctions
 		}
 
 		return $fallback;
+	}
+
+	/**
+	 * Default HTML template of the post content and the template tags.
+	 *
+	 * The sentence is translatable as a whole, with the dynamic tags passed in
+	 * as placeholders, so translators can change the word order.
+	 *
+	 * @since 1.9.7
+	 * @return string
+	 */
+	protected function default_info_template() {
+		return '<p class="post-modified-info">' . sprintf(
+			/* translators: 1: The %post_modified% tag (modified date), 2: Link to the author with the %author_name% tag. */
+			__( 'Last Updated on %1$s by %2$s', 'wp-last-modified-info' ),
+			'%post_modified%',
+			'<a href="%author_url%" target="_blank" class="last-modified-author">%author_name%</a>'
+		) . '</p>';
+	}
+
+	/**
+	 * Default notification e-mail subject.
+	 *
+	 * @since 1.9.7
+	 * @return string
+	 */
+	protected function default_email_subject() {
+		return sprintf(
+			/* translators: 1: The %site_name% tag, 2: The %post_type% tag, 3: The %author_name% tag. */
+			__( '[%1$s] A %2$s of %3$s has been modified on your blog.', 'wp-last-modified-info' ),
+			'%site_name%',
+			'%post_type%',
+			'%author_name%'
+		);
+	}
+
+	/**
+	 * Default notification e-mail body.
+	 *
+	 * @since 1.9.7
+	 * @return string
+	 */
+	protected function default_email_message() {
+		return sprintf(
+			/* translators: 1: The %post_type% tag, 2: The %modified_author_name% tag. */
+			__( 'The following changes are made on a %1$s of your blog by %2$s', 'wp-last-modified-info' ),
+			'%post_type%',
+			'%modified_author_name%'
+		) . "\n\n" . '<p><strong>' . sprintf(
+			/* translators: %s: The %post_title% tag. */
+			__( 'Post: %s', 'wp-last-modified-info' ),
+			'%post_title%'
+		) . '</strong></p><p>%post_diff%</p>';
 	}
 }

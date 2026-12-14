@@ -18,7 +18,7 @@ use Elementor\Modules\DynamicTags\Module;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Republish info class.
+ * Elementor dynamic tag: last modified author name.
  */
 Class AuthorName extends Tag {
 
@@ -70,7 +70,7 @@ Class AuthorName extends Tag {
         if ( 'yes' === $avatar ) {
             $author_id   = get_post_meta( get_the_ID(), '_edit_last', true );
             $author_name = get_the_author_meta( 'display_name', $author_id );
-            $avatar      = '<span class="wplmi-user-avatar"><img class="elementor-avatar wplmi-elementor-avatar" src="' . esc_url( get_avatar_url( $author_id, [ 'size' => $this->do_filter( 'avatar_default_size', 96 ) ] ) ) . '" alt="' . $author_name . '"></span> ';
+            $avatar      = '<span class="wplmi-user-avatar"><img class="elementor-avatar wplmi-elementor-avatar" src="' . esc_url( get_avatar_url( $author_id, [ 'size' => $this->do_filter( 'avatar_default_size', 96 ) ] ) ) . '" alt="' . esc_attr( $author_name ) . '"></span> ';
 
             $output = '<span class="wplmi-author-tag">' . $avatar . $text . '<span class="wplmi-author">' . $value . '</span></span>';
         } else {

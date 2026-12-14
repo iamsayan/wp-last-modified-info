@@ -67,7 +67,8 @@ class UserColumn
 
 		$format = $this->do_filter(
 			'user_column_datetime_format',
-			get_option( 'date_format' ) . ' <br>' . get_option( 'time_format' )
+			// `<br>` must be escaped, otherwise `r` is read as the RFC 2822 date token.
+			get_option( 'date_format' ) . '\<\b\r\>' . get_option( 'time_format' )
 		);
 
 		return date_i18n( $format, (int) $timestamp );
@@ -118,7 +119,8 @@ class UserColumn
 				$order = 'ASC';
 			}
 
-			$user_search->query_from  .= " INNER JOIN {$wpdb->usermeta} AS lum ON ({$wpdb->users}.ID = lum.user_id AND lum.meta_key = 'profile_last_modified') ";
+			// LEFT JOIN keeps users that never updated their profile in the list.
+			$user_search->query_from  .= " LEFT JOIN {$wpdb->usermeta} AS lum ON ({$wpdb->users}.ID = lum.user_id AND lum.meta_key = 'profile_last_modified') ";
 			$user_search->query_orderby = " ORDER BY CAST(lum.meta_value AS UNSIGNED) {$order} ";
 		}
 	}

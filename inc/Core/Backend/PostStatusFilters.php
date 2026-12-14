@@ -69,13 +69,17 @@ class PostStatusFilters
 		// Check if the current view is active.
 		$current = isset( $_GET['update_locked'] ) && '1' === $_GET['update_locked'] ? ' class="current" aria-current="page"' : '';
 
-		// Fast count query: only IDs, no post objects.
-		$locked_ids = get_posts( [
-			'post_type'        => $typenow,
-			'post_status'      => [ 'publish', 'draft', 'private' ],
-			'fields'           => 'ids',
-			'posts_per_page'   => -1,
-			'meta_query'       => [
+		// Count with one SQL query instead of loading every locked post ID. "any"
+		// matches the statuses listed under "All" (everything except trash and
+		// auto-draft), so the count agrees with the list it links to.
+		$locked = new \WP_Query( [
+			'post_type'              => $typenow,
+			'post_status'            => 'any',
+			'fields'                 => 'ids',
+			'posts_per_page'         => 1,
+			'update_post_meta_cache' => false,
+			'update_post_term_cache' => false,
+			'meta_query'             => [ // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
 				[
 					'key'     => '_lmt_disableupdate',
 					'value'   => 'yes',
@@ -83,10 +87,10 @@ class PostStatusFilters
 				],
 			],
 			// Ignore filters that might exclude posts.
-			'suppress_filters' => true,
+			'suppress_filters'       => true,
 		] );
 
-		$count = count( $locked_ids );
+		$count = (int) $locked->found_posts;
 
 		if ( $count > 0 ) {
 			$views['update_locked'] = sprintf(
@@ -122,7 +126,10 @@ class PostStatusFilters
 
 		// Apply the meta filter when the locked view is selected.
 		if ( isset( $_GET['update_locked'] ) && '1' === $_GET['update_locked'] ) {
-			$meta_query = $query->get( 'meta_query', [] );
+			$meta_query = $query->get( 'meta_query' );
+			if ( ! is_array( $meta_query ) ) {
+				$meta_query = [];
+			}
 			$meta_query[] = [
 				'key'     => '_lmt_disableupdate',
 				'value'   => 'yes',

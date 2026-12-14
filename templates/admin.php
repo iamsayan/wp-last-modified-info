@@ -21,7 +21,7 @@
     <a href="#help" class="wplmi-tab" id="wplmi-tab-help"><?php esc_html_e( 'Help', 'wp-last-modified-info' ); ?></a>
 
     <div class="top-sharebar">
-        <a class="share-btn rate-btn no-popup" href="https://wordpress.org/support/plugin/wp-last-modified-info/reviews/?filter=5#new-post" target="_blank" title="<?php esc_html_e( 'Please rate 5 stars if you like WP Last Modified Info', 'wp-last-modified-info' ); ?>" rel="noopener"><span class="dashicons dashicons-star-filled"></span> <?php esc_html_e( 'Rate 5 stars', 'wp-last-modified-info' ); ?></a>
+        <a class="share-btn rate-btn no-popup" href="https://wordpress.org/support/plugin/wp-last-modified-info/reviews/?filter=5#new-post" target="_blank" title="<?php esc_attr_e( 'Please rate 5 stars if you like WP Last Modified Info', 'wp-last-modified-info' ); ?>" rel="noopener"><span class="dashicons dashicons-star-filled"></span> <?php esc_html_e( 'Rate 5 stars', 'wp-last-modified-info' ); ?></a>
         <a class="share-btn twitter" href="https://twitter.com/intent/tweet?text=Checkout%20WP%20Last%20Modified%20Info%20a%20%23WordPress%20plugin%20that%20shows%20last%20update%20date%20and%20time%20on%20pages%20and%20posts%20very%20easily%20with%20%40Gutenberg%20block%20integration.&tw_p=tweetbutton&url=https://wordpress.org/plugins/wp-last-modified-info/&via=im_sayaan" target="_blank" rel="noopener"><span class="dashicons dashicons-twitter"></span> <?php esc_html_e( 'Tweet', 'wp-last-modified-info' ); ?></a>
         <a class="share-btn facebook" href="https://www.facebook.com/sharer/sharer.php?u=https://wordpress.org/plugins/wp-last-modified-info/&quote=Checkout%20WP%20Last%20Modified%20Info%20a%20%23WordPress%20plugin%20that%20shows%20last%20update%20date%20and%20time%20on%20pages%20and%20posts%20very%20easily%20with%20%40Gutenberg%20block%20integration.%20https%3A//wordpress.org/plugins/wp-last-modified-info/" target="_blank" rel="noopener"><span class="dashicons dashicons-facebook"></span> <?php esc_html_e( 'Share', 'wp-last-modified-info' ); ?></a>
     </div>
@@ -39,7 +39,7 @@
                             'id'          => 'wplmi-post',
                             'class'       => 'wplmi-post',
                             'title'       => __( 'Post Settings', 'wp-last-modified-info' ),
-                            'description' => __( 'Control the Auto Insertion of ast Modified Info here.', 'wp-last-modified-info' ),
+                            'description' => __( 'Control the Auto Insertion of Last Modified Info here.', 'wp-last-modified-info' ),
                             'name'        => 'wplmi_plugin_post_option',
                         ] );
 
@@ -63,7 +63,7 @@
                             'id'          => 'wplmi-notification',
                             'class'       => 'wplmi-notification d-none',
                             'title'       => __( 'Email Notification', 'wp-last-modified-info' ),
-                            'description' => __( 'Configure the settings to get Email Notiifcation after post update.', 'wp-last-modified-info' ),
+                            'description' => __( 'Configure the settings to get Email Notification after post update.', 'wp-last-modified-info' ),
                             'name'        => 'wplmi_plugin_notification_option',
                         ] );
 
@@ -85,10 +85,10 @@
                     </div>
                     <div class="inside wplmi-inside" style="padding: 10px 20px;">
                         <div class="wplmi-tools-box">
-                            <span><?php esc_html_e( 'Toogle "Lock Modified Date" Option', 'wp-last-modified-info' ); ?></span>
+                            <span><?php esc_html_e( 'Toggle "Lock Modified Date" Option', 'wp-last-modified-info' ); ?></span>
                             <p><?php esc_html_e( 'This will enable or disable "Lock Modified Date" option for all posts, pages and CPTs automatically.', 'wp-last-modified-info' ); ?></p>
-                            <p><input type="button" class="button button-large button-secondary default wplmi-reset" data-action="wplmi_process_set_meta" data-type="check" data-notice="<?php esc_attr_e( 'It will enable post modified info output on all activated post types. Do you want to continue?', 'wp-last-modified-info' ); ?>" data-success="<?php esc_attr_e( 'Success! Requested Action processed successfully.', 'wp-last-modified-info' ); ?>" data-process="<?php esc_attr_e( 'Processing...', 'wp-last-modified-info' ); ?>" value="<?php esc_attr_e( 'Check All', 'wp-last-modified-info' ); ?>">
-                            <input type="button" class="button button-large button-secondary default wplmi-reset" data-action="wplmi_process_set_meta" data-type="uncheck" data-notice="<?php esc_attr_e( 'It will disable post modified info output on all activated post types. Do you want to continue?', 'wp-last-modified-info' ); ?>" data-success="<?php esc_attr_e( 'Success! Requested Action processed successfully.', 'wp-last-modified-info' ); ?>" data-process="<?php esc_attr_e( 'Processing...', 'wp-last-modified-info' ); ?>" value="<?php esc_attr_e( 'Un-Check All', 'wp-last-modified-info' ); ?>"></p>
+                            <p><input type="button" class="button button-large button-secondary default wplmi-reset" data-action="wplmi_process_set_meta" data-type="check" data-notice="<?php esc_attr_e( 'It will lock the modified date of all posts, pages and custom posts, so saving them will not change it. Do you want to continue?', 'wp-last-modified-info' ); ?>" data-success="<?php esc_attr_e( 'Success! Requested Action processed successfully.', 'wp-last-modified-info' ); ?>" data-process="<?php esc_attr_e( 'Processing...', 'wp-last-modified-info' ); ?>" value="<?php esc_attr_e( 'Check All', 'wp-last-modified-info' ); ?>">
+                            <input type="button" class="button button-large button-secondary default wplmi-reset" data-action="wplmi_process_set_meta" data-type="uncheck" data-notice="<?php esc_attr_e( 'It will unlock the modified date of all posts, pages and custom posts, so saving them updates it again. Do you want to continue?', 'wp-last-modified-info' ); ?>" data-success="<?php esc_attr_e( 'Success! Requested Action processed successfully.', 'wp-last-modified-info' ); ?>" data-process="<?php esc_attr_e( 'Processing...', 'wp-last-modified-info' ); ?>" value="<?php esc_attr_e( 'Un-Check All', 'wp-last-modified-info' ); ?>"></p>
                         </div>
                         <div class="wplmi-tools-box">
                             <span><?php esc_html_e( 'Export Settings', 'wp-last-modified-info' ); ?></span>
@@ -126,7 +126,7 @@
                 <div id="wplmi-help" class="postbox wplmi-help d-none">
                     <div class="wplmi-metabox-holder">
                         <div class="wplmi-metabox-td">
-                            <h3 class="wplmi-metabox-title">Help</h3>
+                            <h3 class="wplmi-metabox-title"><?php esc_html_e( 'Help', 'wp-last-modified-info' ); ?></h3>
                             <p class="wplmi-metabox-description"><?php esc_html_e( 'Do you need help with this plugin? Here are some FAQ for you.', 'wp-last-modified-info' ); ?></p>
                         </div>
                     </div>
@@ -149,39 +149,46 @@
                             <li>
                                 <?php esc_html_e( 'How to set custom date/time format?', 'wp-last-modified-info' ); ?>
                                 <p><?php printf(
-                                /* translators: %s: html tags */
-                                esc_html__( 'Go to %1$sWordPress Date/Time Syntax%2$s page and read instructions about Date/Time Syntax.', 'wp-last-modified-info' ), '<a href="https://wordpress.org/support/article/formatting-date-and-time/" target="_blank">', '</a>' ); ?></p>
+                                /* translators: 1: Opening link tag, 2: Closing link tag. */
+                                esc_html__( 'Go to %1$sWordPress Date/Time Syntax%2$s page and read instructions about Date/Time Syntax.', 'wp-last-modified-info' ), '<a href="https://wordpress.org/documentation/article/customize-date-and-time-format/" target="_blank" rel="noopener">', '</a>' ); ?></p>
                             </li>
                             <li>
                                 <?php esc_html_e( 'How to use template tag functionality?', 'wp-last-modified-info' ); ?>
-                                <p><?php esc_html_e( 'Models the function naming convention used by WordPress for the_modified_time / get_the_modified_time and similar functions. In this case, you have to edit your theme\'s template files i.e. single.php, page.php etc. and add/replace default published date function with this:', 'wp-last-modified-info' ); ?> &nbsp;&nbsp;
+                                <p><?php esc_html_e( 'Models the function naming convention used by WordPress for the_modified_time / get_the_modified_time and similar functions. In this case, you have to edit your theme\'s template files i.e. single.php, page.php etc. and add/replace default published date function with this:', 'wp-last-modified-info' ); ?></p>
                                 <p><em><?php esc_html_e( 'Displays/echos the last modified info:', 'wp-last-modified-info' ); ?></em> <code>&lt;?php if ( function_exists( 'the_last_modified_info' ) ) {
                                 the_last_modified_info();
                                 } ?&gt;</code></p>
                                 <p><em><?php esc_html_e( 'Returns the last modified info:', 'wp-last-modified-info' ); ?></em> <code>&lt;?php if ( function_exists( 'get_the_last_modified_info' ) ) {
                                 get_the_last_modified_info();
-                                } ?&gt;</code></p></p>
+                                } ?&gt;</code></p>
                             </li>
                             <li><?php esc_html_e( 'How to use shortcodes?', 'wp-last-modified-info' ); ?>
                                 <p><?php printf(
-                                /* translators: %s: shortcodes */
+                                /* translators: 1: Post shortcode, 2: PHP do_shortcode() example, 3: Site shortcode. */
                                 esc_html__( 'You can insert the last modified info by simply using the shortcode. Shortcode for posts/pages/custom post types is %1$s. To enter the shortcode directly into templates using PHP, use %2$s for any post types. You can use %3$s to display global site modified info on website frontend.', 'wp-last-modified-info' ), '<code>[lmt-post-modified-info]</code>', '<code>echo do_shortcode( &#39;[lmt-post-modified-info]&#39; );</code>', '<code>[lmt-site-modified-info]</code>' ); ?></p>
                             </li>
-                            <li><?php esc_html_e( 'Is it possible to show last modified info to Search Engines and keep hidden form visitors?', 'wp-last-modified-info' ); ?>
+                            <li><?php esc_html_e( 'How do I show only the date, without the time?', 'wp-last-modified-info' ); ?>
+                                <p><?php printf(
+                                /* translators: 1: Example shortcode, 2: Name of the "Modified Info Date Time Format" setting. */
+                                esc_html__( 'Add a format to the site shortcode, for example %1$s. For the info of a post or page, set the date format in %2$s on the Posts tab, or use the date_format attribute of the post shortcode.', 'wp-last-modified-info' ), '<code>[lmt-site-modified-info format="F j, Y"]</code>', '<strong>' . esc_html__( 'Modified Info Date Time Format', 'wp-last-modified-info' ) . '</strong>' ); ?></p>
+                            </li>
+                            <li><?php esc_html_e( 'Is it possible to show last modified info to Search Engines and keep it hidden from visitors?', 'wp-last-modified-info' ); ?>
                                 <p><?php esc_html_e( 'Yes, it is possible. Just Enable JSON-LD Markup type from Schema Tab and save settings.', 'wp-last-modified-info' ); ?></p>
                             </li>
                         </ol>
                     </div><hr>
                     <div class="inside">
-                        <ul class="my-plugins">
-                            <h2><?php esc_html_e( 'My Other WordPress Plugins', 'wp-last-modified-info' ); ?></h2>
-                            <p><strong><?php esc_html_e( 'Like this plugin? Check out my other WordPress plugins:', 'wp-last-modified-info' ); ?></strong></p>
-                            <li><a href="https://wordpress.org/plugins/wp-auto-republish/" target="_blank" rel="noopener">RevivePress - Keep your Old Content Evergreen</a> - <?php esc_html_e( 'Automatically republish you old evergreen content to grab better SEO and share them of Social Media to boost your traffic.', 'wp-last-modified-info' ); ?></li>
+                        <div class="my-plugins">
+                        <h2><?php esc_html_e( 'My Other WordPress Plugins', 'wp-last-modified-info' ); ?></h2>
+                        <p><strong><?php esc_html_e( 'Like this plugin? Check out my other WordPress plugins:', 'wp-last-modified-info' ); ?></strong></p>
+                        <ul>
+                            <li><a href="https://wordpress.org/plugins/wp-auto-republish/" target="_blank" rel="noopener">RevivePress - Keep your Old Content Evergreen</a> - <?php esc_html_e( 'Automatically republish your old evergreen content to grab better SEO and share it on social media to boost your traffic.', 'wp-last-modified-info' ); ?></li>
                             <li><a href="https://wordpress.org/plugins/migrate-wp-cron-to-action-scheduler/" target="_blank" rel="noopener">Advanced Cron Scheduler for WordPress</a> - <?php esc_html_e( 'It alters the way that WordPress core runs cron events using the Action Scheduler Library.', 'wp-last-modified-info' ); ?></li>
                             <li><a href="https://wordpress.org/plugins/ultimate-facebook-comments/" target="_blank" rel="noopener">Ultimate Social Comments - Notification & Lazy Load</a> - <?php esc_html_e( 'Ultimate Facebook Comment Solution with instant email notification for any WordPress Website.', 'wp-last-modified-info' ); ?></li>
                             <li><a href="https://wordpress.org/plugins/change-wp-page-permalinks/" target="_blank" rel="noopener">WP Page Permalink Extension</a> - <?php esc_html_e( 'Add any page extension like .html, .php, .aspx, .htm, .asp, .shtml only to WordPress pages very easily.', 'wp-last-modified-info' ); ?></li>
                             <li><a href="https://wordpress.org/plugins/simple-posts-ticker/" target="_blank" rel="noopener">Simple Posts Ticker - Easy, Lightweight & Flexible</a> - <?php esc_html_e( 'Simple Posts Ticker is a small tool that shows your most recent posts in a marquee style.', 'wp-last-modified-info' ); ?></li>
                         </ul>
+                        </div>
                     </div>
                 </div>
                 <div class="coffee-box">
@@ -205,7 +212,7 @@
                     <span class="coffee-heading"><?php esc_html_e( 'Buy me a coffee!', 'wp-last-modified-info' ); ?></span>
                     <p style="text-align: justify;"><?php printf(
                         /* translators: %s: plugin name */
-                        esc_html__( 'Thank you for using %s. If you found the plugin useful buy me a coffee! Your donation will motivate and make me happy for all the efforts. You can donate via PayPal.', 'wp-last-modified-info' ), '<strong>WP Last Modified Info v' . esc_html( $this->version ) . '</strong>' ); ?></strong>
+                        esc_html__( 'Thank you for using %s. If you found the plugin useful buy me a coffee! Your donation will motivate and make me happy for all the efforts. You can donate via PayPal.', 'wp-last-modified-info' ), '<strong>WP Last Modified Info v' . esc_html( $this->version ) . '</strong>' ); ?>
                     </p>
                     <p style="text-align: justify; font-size: 12px; font-style: italic;">Developed with <span style="color:#e25555;">♥</span> by <a href="https://www.sayandatta.co.in" target="_blank" rel="noopener" style="font-weight: 500;">Sayan Datta</a> | <a href="https://www.sayandatta.co.in/contact/" target="_blank" rel="noopener" style="font-weight: 500;">Hire Me</a> | <a href="https://github.com/iamsayan/wp-last-modified-info" target="_blank" rel="noopener" style="font-weight: 500;">GitHub</a> | <a href="https://wordpress.org/support/plugin/wp-last-modified-info" target="_blank" rel="noopener" style="font-weight: 500;">Support</a> | <a href="https://translate.wordpress.org/projects/wp-plugins/wp-last-modified-info" target="_blank" rel="noopener" style="font-weight: 500;">Translate</a> | <a href="https://wordpress.org/support/plugin/wp-last-modified-info/reviews/?filter=5#new-post" target="_blank" rel="noopener" style="font-weight: 500;">Rate it</a> (<span style="color:#ffa000;">&#9733;&#9733;&#9733;&#9733;&#9733;</span>) on WordPress.org, if you like this plugin.</p>
                 </div>

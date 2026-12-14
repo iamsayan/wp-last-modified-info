@@ -41,7 +41,7 @@ class Blocks extends BaseController
 		}
 
 		/**
-		 * List of Blocks in Name => Callback pair.
+		 * Blocks to register: name => [ render callback, visible in the inserter ].
 		 */
 		$blocks = [
 			'post-modified-date' => [
@@ -54,6 +54,10 @@ class Blocks extends BaseController
 			],
 			'site-modified-date' => [
 				'callback' => 'site_modified',
+				'visible'  => true,
+			],
+			'recently-updated-posts' => [
+				'callback' => 'recently_updated',
 				'visible'  => true,
 			],
 		];
@@ -74,7 +78,7 @@ class Blocks extends BaseController
 	 * @param string   $content    Block default content.
 	 * @param WP_Block $block      Block instance.
 	 *
-	 * @return string|null  Returns the post modified date markup or null if postId missing.
+	 * @return string Post modified date markup, or an empty string when there is no postId.
 	 */
 	public function post_modified( $attributes, $content, $block ) {
 		if ( ! isset( $block->context['postId'] ) ) {
@@ -85,32 +89,14 @@ class Blocks extends BaseController
 		$attributes   = $this->normalize_attributes( $attributes );
 		$attributes   = $this->do_filter( 'post_modified_block_attributes', $attributes, $post_id );
 
-		$classes = [ 'wp-block', 'wplmi-post-modified' ];
-		if ( ! empty( $attributes['className'] ) ) {
-			$classes[] = $attributes['className'];
+		// The format is free text from the block settings, so escape the result.
+		$format = (string) ( $attributes['format'] ?? '' );
+		if ( '' !== $format ) {
+			$format = $this->validate_date_format( $format, get_option( 'date_format' ) );
 		}
+		$date_content = esc_html( (string) $this->get_modified_date( $format, $post_id ) );
 
-		$date_content = $this->get_modified_date( $attributes['format'] ?? '', $post_id );
-
-		if ( ! empty( $attributes['textBefore'] ) ) {
-			$date_content = '<span class="wplmi-site-modified-prefix">' . esc_html( $attributes['textBefore'] ) . '</span>' . $date_content;
-		}
-
-		if ( ! empty( $attributes['textAfter'] ) ) {
-			$date_content .= '<span class="wplmi-site-modified-suffix">' . esc_html( $attributes['textAfter'] ) . '</span>';
-		}
-
-		$styles = $this->convert_styles( $attributes['styles'] ?? [] );
-
-		$tag = ( ! empty( $attributes['display'] ) && $attributes['display'] === 'block' ) ? 'div' : 'span';
-
-		return sprintf(
-			'<%1$s class="%2$s" style="%3$s">%4$s</%1$s>',
-			$tag,
-			esc_attr( implode( ' ', $classes ) ),
-			esc_attr( $styles ),
-			$date_content
-		);
+		return $this->render_date_block( 'wplmi-post-modified', $date_content, $attributes );
 	}
 
 	/**
@@ -137,17 +123,64 @@ class Blocks extends BaseController
 		$attributes = $this->normalize_attributes( $attributes );
 		$attributes = $this->do_filter( 'site_modified_block_attributes', $attributes );
 
-		$classes = [ 'wp-block', 'wplmi-site-modified' ];
+		// Render directly instead of building a shortcode string from user input.
+		$content = ( new \Wplmi\Core\Frontend\Shortcode() )->render_global( [
+			'format' => ! empty( $attributes['format'] ) ? (string) $attributes['format'] : get_option( 'date_format' ) . ' @ ' . get_option( 'time_format' ),
+		] );
+
+		return $this->render_date_block( 'wplmi-site-modified', $content, $attributes );
+	}
+
+	/**
+	 * Callback method for the 'recently-updated-posts' block.
+	 *
+	 * Uses the same list as the widget and the [lmt-recently-updated-posts]
+	 * shortcode, so block themes (which have no widgets screen) get it too.
+	 *
+	 * @since 1.9.7
+	 * @param array $attributes Block attributes.
+	 *
+	 * @return string
+	 */
+	public function recently_updated( $attributes ) {
+		$attributes = (array) $attributes;
+
+		$list = ( new \Wplmi\Core\Frontend\RecentlyUpdated() )->render( [
+			'number'      => $attributes['number'] ?? 5,
+			'post_type'   => $attributes['postType'] ?? 'post',
+			'show_date'   => ! empty( $attributes['showDate'] ),
+			'date_type'   => ( 'human_readable' === ( $attributes['dateType'] ?? '' ) ) ? 'human_readable' : 'default',
+			'date_format' => (string) ( $attributes['dateFormat'] ?? '' ),
+		] );
+
+		if ( '' === $list ) {
+			return '';
+		}
+
+		return sprintf( '<div %1$s>%2$s</div>', get_block_wrapper_attributes( [ 'class' => 'wplmi-recently-updated-block' ] ), $list );
+	}
+
+	/**
+	 * Wrap the escaped date of a block with its prefix, suffix, classes and styles.
+	 *
+	 * @since 1.9.7
+	 * @param string $class_name Block class name.
+	 * @param string $content    Escaped date markup.
+	 * @param array  $attributes Normalized block attributes.
+	 *
+	 * @return string
+	 */
+	private function render_date_block( $class_name, $content, $attributes ) {
+		if ( '' === $content ) {
+			return '';
+		}
+
+		$classes = [ 'wp-block', $class_name ];
 		if ( ! empty( $attributes['className'] ) ) {
 			$classes[] = $attributes['className'];
 		}
 
-		$shortcode = sprintf(
-			'[lmt-site-modified-info%1$s]',
-			! empty( $attributes['format'] ) ? ' format="' . esc_attr( $attributes['format'] ) . '"' : ''
-		);
-		$content = do_shortcode( $shortcode );
-
+		// The prefix/suffix classes are shared by both blocks (kept for back compat).
 		if ( ! empty( $attributes['textBefore'] ) ) {
 			$content = '<span class="wplmi-site-modified-prefix">' . esc_html( $attributes['textBefore'] ) . '</span>' . $content;
 		}
@@ -157,14 +190,13 @@ class Blocks extends BaseController
 		}
 
 		$styles = $this->convert_styles( $attributes['styles'] ?? [] );
-
-		$tag = ( ! empty( $attributes['display'] ) && $attributes['display'] === 'block' ) ? 'div' : 'span';
+		$tag    = ( ! empty( $attributes['display'] ) && $attributes['display'] === 'block' ) ? 'div' : 'span';
 
 		return sprintf(
-			'<%1$s class="%2$s" style="%3$s">%4$s</%1$s>',
+			'<%1$s class="%2$s"%3$s>%4$s</%1$s>',
 			$tag,
 			esc_attr( implode( ' ', $classes ) ),
-			esc_attr( $styles ),
+			'' !== $styles ? ' style="' . esc_attr( $styles ) . '"' : '',
 			$content
 		);
 	}
@@ -183,16 +215,17 @@ class Blocks extends BaseController
 
 		$rules = [];
 		foreach ( $args as $key => $value ) {
-			if ( is_string( $key ) && is_scalar( $value ) ) {
-				$rules[] = sanitize_key( $key ) . ': ' . esc_html( $value );
+			if ( is_string( $key ) && is_scalar( $value ) && '' !== (string) $value ) {
+				$rules[] = sanitize_key( $key ) . ': ' . $value;
 			}
 		}
 
-		return implode( '; ', $rules );
+		// Let core drop any unsafe or unknown CSS declarations.
+		return safecss_filter_attr( implode( '; ', $rules ) );
 	}
 
 	/**
-	 * Normalize block attributes to match shortcode expectations.
+	 * Map the block's style attributes to CSS properties (in 'styles') and keep the original attributes.
 	 *
 	 * Also appends 'px' to font-size when numeric.
 	 *

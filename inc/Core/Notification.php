@@ -52,26 +52,22 @@ class Notification
 			return;
 		}
 
-		// Skip auto-draft → publish transitions.
-		if ( 'auto-draft' === $post_before->post_status && 'publish' === $post_after->post_status ) {
+		// Skip the first save of a brand-new post (auto-draft → draft or publish).
+		// This used to be detected by looking for revisions, which never exist for
+		// post types without revision support, so those never sent any email.
+		if ( 'auto-draft' === $post_before->post_status ) {
 			return;
 		}
 
 		// Skip if both sides are drafts and draft notifications are disabled.
-		if ( ! $this->is_enabled( 'lmt_enable_draft_noti_cb' )
-			&& in_array( $post_before->post_status, [ 'draft', 'auto-draft' ], true )
+		if ( ! $this->is_enabled( 'enable_draft_noti_cb' )
+			&& 'draft' === $post_before->post_status
 			&& 'draft' === $post_after->post_status
 		) {
 			return;
 		}
 
-		$post_types = (array) $this->get_data( 'lmt_enable_noti_post_types', [ 'post' ] );
-		if ( ! in_array( $post_before->post_type, $post_types, true ) ) {
-			return;
-		}
-
-		// Skip if no revision exists (brand-new post).
-		if ( ! wp_get_post_revisions( $post_id, [ 'numberposts' => 1 ] ) ) {
+		if ( ! in_array( $post_before->post_type, $this->get_list( 'lmt_enable_noti_post_types', [ 'post' ] ), true ) ) {
 			return;
 		}
 
@@ -114,7 +110,7 @@ class Notification
 		}
 
 		// Collect recipients.
-		$recipients = array_filter( array_map( 'trim', explode( ',', $this->get_data( 'lmt_email_recipient', '' ) ) ) );
+		$recipients = array_filter( array_map( 'trim', explode( ',', (string) $this->get_data( 'lmt_email_recipient', get_bloginfo( 'admin_email' ) ) ) ) );
 		if ( $this->is_enabled( 'enable_author_noti_cb' ) ) {
 			$author_email = get_the_author_meta( 'email', $post_before->post_author );
 			if ( $author_email && ! in_array( $author_email, $recipients, true ) ) {
@@ -127,8 +123,10 @@ class Notification
 			return;
 		}
 
-		$subject = $this->generate_html( $this->get_data( 'lmt_email_subject' ), $post_id, $post_before );
-		$body    = $this->generate_html( $this->get_data( 'lmt_email_message' ), $post_id, $post_before, $text, 'body' );
+		// Placeholders describe the post as it is now (its new title and author);
+		// the diff above already shows the old values.
+		$subject = $this->generate_html( (string) $this->get_data( 'lmt_email_subject', $this->default_email_subject() ), $post_id, $post_after );
+		$body    = $this->generate_html( (string) $this->get_data( 'lmt_email_message', $this->default_email_message() ), $post_id, $post_after, $text, 'body' );
 		$headers = $this->do_filter( 'email_headers', [ 'Content-Type: text/html; charset=UTF-8' ] );
 
 		wp_mail( $recipients, $subject, $body, $headers );
@@ -158,7 +156,9 @@ class Notification
 	 * @return string
 	 */
 	private function author_name( $user_id ) {
-		return get_the_author_meta( 'display_name', $user_id ) ?? __( 'Unknown', 'wp-last-modified-info' );
+		$name = get_the_author_meta( 'display_name', $user_id );
+
+		return '' !== (string) $name ? $name : __( 'Unknown', 'wp-last-modified-info' );
 	}
 
 	/**
@@ -182,31 +182,47 @@ class Notification
 	 * @return string
 	 */
 	private function generate_html( $text, $post_id, $post, $diff_html = '', $type = 'subject' ) {
-		$text = stripslashes( $text );
+		$text = stripslashes( (string) $text );
+
+		// Decode the stored template *before* the placeholders are replaced, so that
+		// escaped values (like the content diff) are not turned back into live HTML.
+		if ( 'body' === $type ) {
+			$text = htmlspecialchars_decode( $text );
+		}
+
+		// The user saving the post is the one who modified it; `_edit_last` is not
+		// updated yet when `post_updated` runs, and not at all for REST saves.
+		$modifier_id = get_current_user_id();
+		if ( ! $modifier_id ) {
+			$modifier_id = (int) $this->get_meta( $post_id, '_edit_last' );
+		}
 
 		$replacements = [
 			'%author_name%'          => $this->author_name( $post->post_author ),
-			'%modified_author_name%' => $this->author_name( $this->get_meta( $post_id, '_edit_last' ) ),
+			'%modified_author_name%' => $this->author_name( $modifier_id ),
 			'%post_title%'           => $post->post_title,
 			'%post_type%'            => get_post_type( $post_id ),
-			'%current_time%'         => date_i18n( $this->do_filter( 'notification_datetime_format', 'j F, Y @ g:i a', $post_id ), current_time( 'timestamp', 0 ) ),
+			'%current_time%'         => date_i18n( $this->do_filter( 'notification_datetime_format', /* translators: Date and time of the change in notification e-mails. See https://www.php.net/manual/datetime.format.php */ __( 'j F, Y @ g:i a', 'wp-last-modified-info' ), $post_id ), current_time( 'timestamp', 0 ) ),
 			'%site_name%'            => wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ),
 			'%site_url%'             => esc_url( home_url() ),
 		];
 
 		if ( 'body' === $type ) {
-			$replacements += [
+			$replacements = array_merge( $replacements, [
 				'%post_link%'      => esc_url( get_permalink( $post_id ) ),
-				'%post_edit_link%' => esc_url( get_edit_post_link( $post_id ) ),
+				'%post_edit_link%' => esc_url( (string) get_edit_post_link( $post_id, 'raw' ) ),
 				'%admin_email%'    => sanitize_email( get_bloginfo( 'admin_email' ) ),
 				'%post_diff%'      => nl2br( $diff_html ),
-			];
+				'%post_title%'     => esc_html( $post->post_title ),
+				'%author_name%'    => esc_html( $this->author_name( $post->post_author ) ),
+				'%modified_author_name%' => esc_html( $this->author_name( $modifier_id ) ),
+			] );
 		}
 
 		$text = str_replace( array_keys( $replacements ), array_values( $replacements ), $text );
 
 		return 'subject' === $type
-			? wp_strip_all_tags( stripslashes( $text ) )
-			: stripslashes( htmlspecialchars_decode( $text ) );
+			? wp_strip_all_tags( $text )
+			: $text;
 	}
 }

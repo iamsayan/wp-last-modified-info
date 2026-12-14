@@ -52,8 +52,7 @@ class Schema extends BaseController
 			return;
 		}
 
-		$post_types = (array) $this->get_data( 'lmt_enable_jsonld_markup_post_types', [ 'post' ] );
-		if ( empty( $post_types ) || ! in_array( get_post_type( $post->ID ), $post_types, true ) ) {
+		if ( ! in_array( get_post_type( $post->ID ), $this->get_list( 'lmt_enable_jsonld_markup_post_types', [ 'post' ] ), true ) ) {
 			return;
 		}
 
@@ -80,18 +79,18 @@ class Schema extends BaseController
 		$json = [
 			'@context'         => 'https://schema.org/',
 			'@type'            => 'CreativeWork',
-			'dateModified'     => esc_attr( get_post_modified_time( 'Y-m-d\TH:i:sP', false, $post ) ),
-			'headline'         => esc_html( $post->post_title ),
-			'description'      => wptexturize( $this->do_filter( 'wplmi_schema_description', $short_content, $post->ID ) ),
+			'dateModified'     => get_post_modified_time( 'Y-m-d\TH:i:sP', false, $post ),
+			'headline'         => $this->plain_text( get_the_title( $post ) ),
+			'description'      => $this->plain_text( wptexturize( $this->do_filter( 'wplmi_schema_description', $short_content, $post->ID ) ) ),
 			'mainEntityOfPage' => [
 				'@type' => 'WebPage',
-				'@id'   => esc_url( get_permalink( $post ) ),
+				'@id'   => esc_url_raw( get_permalink( $post ) ),
 			],
 			'author'           => [
 				'@type'       => 'Person',
-				'name'        => esc_html( get_the_author_meta( 'display_name', $author_id ) ),
-				'url'         => esc_url( get_author_posts_url( $author_id ) ),
-				'description' => esc_html( get_the_author_meta( 'description', $author_id ) ),
+				'name'        => $this->plain_text( get_the_author_meta( 'display_name', $author_id ) ),
+				'url'         => esc_url_raw( get_author_posts_url( $author_id ) ),
+				'description' => $this->plain_text( get_the_author_meta( 'description', $author_id ) ),
 			],
 		];
 
@@ -109,9 +108,22 @@ class Schema extends BaseController
 			echo "\n\n";
 			echo '<!-- Last Modified Schema is inserted by the WP Last Modified Info plugin v' . esc_html( $this->version ) . ' - https://wordpress.org/plugins/wp-last-modified-info/ -->';
 			echo "\n";
-			echo '<script type="application/ld+json">' . wp_json_encode( $json ) . '</script>';
+			echo '<script type="application/ld+json">' . wp_json_encode( $json, JSON_HEX_TAG | JSON_UNESCAPED_UNICODE ) . '</script>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			echo "\n\n";
 		}
+	}
+
+	/**
+	 * Convert a string to plain text for JSON-LD output.
+	 *
+	 * JSON-LD is not HTML, so HTML-escaping (e.g. `&amp;`) would end up literally
+	 * in the structured data. The JSON encoder handles escaping instead.
+	 *
+	 * @param string $text Input text.
+	 * @return string
+	 */
+	private function plain_text( $text ) {
+		return trim( html_entity_decode( wp_strip_all_tags( (string) $text ), ENT_QUOTES, get_bloginfo( 'charset' ) ) );
 	}
 
 	/**
@@ -146,9 +158,13 @@ class Schema extends BaseController
 	 * Runs output buffering for replacement.
 	 */
 	public function run_replace() {
-		if ( ! is_admin() ) {
-			ob_start( [ $this, 'replace' ] );
+		// Buffer the page only when a replacement can happen: the callback does
+		// nothing outside single views or when schema markup is disabled.
+		if ( is_admin() || ! is_singular() || $this->is_equal( 'enable_jsonld_markup_cb', 'disable' ) || ! $this->get_data( 'lmt_enable_jsonld_markup_cb' ) ) {
+			return;
 		}
+
+		ob_start( [ $this, 'replace' ] );
 	}
 
 	/**

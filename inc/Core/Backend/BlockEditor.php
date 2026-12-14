@@ -1,10 +1,10 @@
 <?php
 /**
- * Admin notices.
+ * Block editor integration.
  *
  * @since      1.8.0
  * @package    WP Last Modified Info
- * @subpackage Wplmi\Core\Backend;
+ * @subpackage Wplmi\Core\Backend
  * @author     Sayan Datta <iamsayan@protonmail.com>
  */
 
@@ -17,7 +17,7 @@ use Wplmi\Helpers\HelperFunctions;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Admin Notice class.
+ * Block Editor class.
  */
 class BlockEditor extends BaseController
 {
@@ -41,7 +41,7 @@ class BlockEditor extends BaseController
 	}
 
 	/**
-	 * Add support for `custom-fields` for all posts.
+	 * Add `custom-fields` support to REST-enabled post types that lack it.
 	 *
 	 * @param array  $args      Post type data
 	 * @param string $post_type Post type name
@@ -72,9 +72,12 @@ class BlockEditor extends BaseController
 				'show_in_rest'      => true,
 				'type'              => 'string',
 				'single'            => true,
-				'sanitize_callback' => 'sanitize_text_field',
-				'auth_callback'     => function () {
-					return current_user_can( 'edit_posts' );
+				'sanitize_callback' => function ( $value ) {
+					return 'yes' === $value ? 'yes' : 'no';
+				},
+				'auth_callback'     => function ( $allowed, $meta_key, $object_id ) {
+					// Only users who can edit this particular post may change its flags.
+					return $object_id ? current_user_can( 'edit_post', $object_id ) : current_user_can( 'edit_posts' );
 				},
 			] );
 		}
@@ -86,6 +89,36 @@ class BlockEditor extends BaseController
 	public function init_rest_api() {
 		foreach ( get_post_types( [ 'show_in_rest' => true ] ) as $post_type ) {
 			$this->filter( "rest_pre_insert_$post_type", 'modified_params', 99, 2 );
+			$this->action( "rest_after_insert_$post_type", 'update_modified_author', 10, 3 );
+		}
+	}
+
+	/**
+	 * Record the user who saved the post through the REST API (the block editor).
+	 *
+	 * WordPress updates `_edit_last` ("last modified by") only for classic saves:
+	 * edit_post(), quick and bulk edit, and revision restores. Block editor saves
+	 * go through REST and keep the previous editor, unless a legacy meta box
+	 * happens to trigger a second, classic request. That made the modified
+	 * author wrong on some posts and right on others.
+	 *
+	 * @since 1.9.7
+	 * @param \WP_Post         $post     Saved post.
+	 * @param \WP_REST_Request $request  Request.
+	 * @param bool             $creating Whether the post was just created.
+	 */
+	public function update_modified_author( $post, $request, $creating ) {
+		$user_id = get_current_user_id();
+		if ( ! $user_id || ! $post instanceof \WP_Post || ! current_user_can( 'edit_post', $post->ID ) ) {
+			return;
+		}
+
+		if ( ! $this->do_filter( 'update_modified_author', true, $post, $request, $creating ) ) {
+			return;
+		}
+
+		if ( (int) $this->get_meta( $post->ID, '_edit_last' ) !== $user_id ) {
+			$this->update_meta( $post->ID, '_edit_last', $user_id );
 		}
 	}
 
@@ -97,18 +130,19 @@ class BlockEditor extends BaseController
 	 * @return stdClass $prepared_post Resulting post object.
 	 */
 	public function modified_params( $prepared_post, $request ) {
-		if ( 'PUT' !== $request->get_method() ) {
+		// Only for updates of an existing post (PUT, PATCH or POST to /posts/<id>).
+		if ( empty( $prepared_post->ID ) || ! in_array( $request->get_method(), [ 'PUT', 'PATCH', 'POST' ], true ) ) {
 			return $prepared_post;
 		}
 
 		$params = $request->get_params();
 
-		if ( isset( $params['modified'] ) ) {
-			$prepared_post->wplmi_modified_rest = $params['modified'];
+		if ( isset( $params['modified'] ) && is_string( $params['modified'] ) ) {
+			$prepared_post->wplmi_modified_rest = sanitize_text_field( $params['modified'] );
 		}
 
 		if ( isset( $params['meta']['_lmt_disableupdate'] ) ) {
-			$prepared_post->wplmi_lockmodifiedupdate = $params['meta']['_lmt_disableupdate'];
+			$prepared_post->wplmi_lockmodifiedupdate = 'yes' === $params['meta']['_lmt_disableupdate'] ? 'yes' : 'no';
 		}
 
 		return $prepared_post;
@@ -124,12 +158,17 @@ class BlockEditor extends BaseController
 			return; // load assets only in post edit screen.
 		}
 
-		$asset_file = include $this->plugin_path . 'assets/block-editor/build/index.asset.php';
+		$asset_path = $this->plugin_path . 'assets/block-editor/build/index.asset.php';
+		if ( ! file_exists( $asset_path ) ) {
+			return; // assets are not built (e.g. a development checkout).
+		}
+
+		$asset_file = include $asset_path;
 
 		wp_enqueue_style( 'wplmi-block-editor', $this->plugin_url . 'assets/block-editor/build/style-index.css', [], $asset_file['version'] );
 		wp_enqueue_script( 'wplmi-block-editor', $this->plugin_url . 'assets/block-editor/build/index.js', $asset_file['dependencies'], $asset_file['version'], true );
 		wp_localize_script( 'wplmi-block-editor', 'wplmiBlockEditor', [
-			'postTypes' => $this->get_data( 'lmt_custom_post_types_list', [] ),
+			'postTypes' => $this->get_list( 'lmt_custom_post_types_list', [ 'post' ] ),
 			'isEnabled' => $this->is_enabled( 'enable_last_modified_cb' ),
 		] );
 	}
@@ -148,7 +187,7 @@ class BlockEditor extends BaseController
 	}
 
 	/**
-	 * Conditional hooking for Rank Math Plugin integration.
+	 * Filter Rank Math's lock-modified-date flag through wplmi/rank_math_lock_modified_date.
      *
      * @param bool $enabled Whether Rank Math's modified date is enabled.
      * @return bool

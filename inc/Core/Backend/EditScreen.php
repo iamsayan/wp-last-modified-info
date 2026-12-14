@@ -12,7 +12,7 @@ namespace Wplmi\Core\Backend;
 
 use Wplmi\Helpers\Ajax;
 use Wplmi\Helpers\Hooker;
-use Wplmi\Helpers\SettingsData;
+use Wplmi\Helpers\HelperFunctions;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -23,7 +23,7 @@ class EditScreen
 {
 	use Ajax;
     use Hooker;
-    use SettingsData;
+    use HelperFunctions; // includes SettingsData
 
 	/**
 	 * Register functions.
@@ -34,6 +34,36 @@ class EditScreen
 		$this->action( 'bulk_edit_custom_box', 'bulk_edit', 10, 2 );
 		$this->ajax( 'process_bulk_edit', 'bulk_save' );
 		$this->filter( 'wp_insert_post_data', 'update_data', 9999, 2 );
+		$this->action( 'wp_insert_post', 'lock_new_post', 10, 3 );
+	}
+
+	/**
+	 * Lock the modified date of a new post when "Lock New Posts" is on.
+	 *
+	 * Runs once, when the post is created (the auto-draft in the editors, or a
+	 * post created directly). The editor then shows "Lock Modified Date" checked,
+	 * and the author can still uncheck it. A value already set by the code that
+	 * created the post is kept.
+	 *
+	 * @since 1.9.7
+	 * @param int      $post_id Post ID.
+	 * @param \WP_Post $post    Post.
+	 * @param bool     $update  Whether an existing post was updated.
+	 */
+	public function lock_new_post( $post_id, $post, $update ) {
+		if ( $update || ! $this->is_enabled( 'lock_new_posts' ) || ! $post instanceof \WP_Post ) {
+			return;
+		}
+
+		if ( ! array_key_exists( $post->post_type, $this->get_post_types() ) ) {
+			return;
+		}
+
+		if ( ! $this->do_filter( 'lock_new_post', true, $post ) ) {
+			return;
+		}
+
+		add_post_meta( $post_id, '_lmt_disableupdate', 'yes', true );
 	}
 
 	/**
@@ -42,8 +72,6 @@ class EditScreen
 	 * @param WP_Post $post WP Post
 	 */
 	public function submitbox_edit( $post ) {
-		global $wp_locale;
-
 		if ( in_array( $post->post_status, [ 'auto-draft', 'future' ] ) ) {
 			return;
 		}
@@ -57,15 +85,13 @@ class EditScreen
 		$mn = mysql2date( 'i', $datemodified, false );
 		$ss = mysql2date( 's', $datemodified, false );
 
-		$stop_update = $this->get_meta( $post->ID, '_lmt_disableupdate' );
-		$post_types = get_post_type_object( $post->post_type );
-
-		// get modified time with a particular format
-		$orig_time = get_post_time( 'U', false, $post );
-		$mod_time = get_post_modified_time( 'U', false, $post ); ?>
+		$stop_update = $this->get_meta( $post->ID, '_lmt_disableupdate' ); ?>
 
 		<div class="misc-pub-section curtime misc-pub-last-updated">
-			<span id="wplmi-timestamp"> <?php esc_html_e( 'Updated on:', 'wp-last-modified-info' ) ?> <strong><?= esc_html( get_the_modified_time( 'M j, Y \a\t H:i' ) ); ?></strong></span>
+			<span id="wplmi-timestamp"> <?php esc_html_e( 'Updated on:', 'wp-last-modified-info' ) ?> <strong><?php
+				/* translators: Post modified date and time format. See https://www.php.net/manual/datetime.format.php */
+				echo esc_html( get_the_modified_time( __( 'M j, Y \a\t H:i', 'wp-last-modified-info' ), $post ) );
+			?></strong></span>
 			<a href="#edit_timestampmodified" class="edit-timestampmodified hide-if-no-js" role="button"><span aria-hidden="true"><?php esc_html_e( 'Edit', 'wp-last-modified-info' ); ?></span> <span class="screen-reader-text"><?php esc_html_e( 'Edit modified date and time', 'wp-last-modified-info' ); ?></span></a>
 			<fieldset id="timestampmodifieddiv" class="hide-if-js" data-prefix="<?php esc_attr_e( 'Updated on:', 'wp-last-modified-info' ); ?>" data-separator="<?php esc_attr_e( 'at', 'wp-last-modified-info' ); ?>" style="padding-top: 5px;line-height: 1.76923076;">
 				<legend class="screen-reader-text"><?php esc_html_e( 'Last modified date and time', 'wp-last-modified-info' ); ?></legend>
@@ -73,13 +99,7 @@ class EditScreen
 					<label>
 						<span class="screen-reader-text"><?php esc_html_e( 'Month', 'wp-last-modified-info' ); ?></span>
 						<select id="mmm" name="mmm" class="time-modified">
-							<?php
-							for ( $i = 1; $i < 13; $i++ ) {
-								$monthnum = zeroise( $i, 2 );
-								$monthtext = $wp_locale->get_month_abbrev( $wp_locale->get_month( $i ) );
-								echo '<option value="' . esc_attr( $monthnum ) . '" data-text="' . esc_attr( $monthtext ) . '" ' . selected( $monthnum, $mm, false ).'>' . sprintf( '%1$s-%2$s', esc_html( $monthnum ), esc_html( $monthtext ) ) . '</option>';
-							}
-							?>
+							<?php $this->month_options( $mm ); ?>
 						</select>
 					</label>
 					<label>
@@ -141,8 +161,6 @@ class EditScreen
 	 * @param string  $post_type    Post type
 	 */
 	public function quick_edit( $column_name, $post_type ) {
-		global $wp_locale;
-
 		if ( 'lastmodified' !== $column_name ) {
 			return;
 		} ?>
@@ -153,13 +171,7 @@ class EditScreen
 					<label class="inline-edit-group">
 						<span class="screen-reader-text"><?php esc_html_e( 'Month', 'wp-last-modified-info' ); ?></span>
 						<select id="mmm" class="time-modified" name="mmm">
-							<?php
-							for ( $i = 1; $i < 13; $i++ ) {
-								$monthnum = zeroise( $i, 2 );
-								$monthtext = $wp_locale->get_month_abbrev( $wp_locale->get_month( $i ) );
-								echo '<option value="' . esc_attr( $monthnum ) . '" data-text="' . esc_attr( $monthtext ) . '">' . sprintf( '%1$s-%2$s', esc_html( $monthnum ), esc_html( $monthtext ) ) . '</option>';
-							}
-							?>
+							<?php $this->month_options(); ?>
 						</select>
 					</label>
 					<label class="inline-edit-group">
@@ -188,14 +200,12 @@ class EditScreen
 	}
 
 	/**
-	 * Quick ecit HTML output.
+	 * Bulk edit HTML output.
 	 *
 	 * @param string  $column_name  Current column name
 	 * @param string  $post_type    Post type
 	 */
 	public function bulk_edit( $column_name, $post_type ) {
-		global $wp_locale;
-
 		if ( 'lastmodified' !== $column_name ) {
 			return;
 		} ?>
@@ -208,13 +218,7 @@ class EditScreen
 		    			<span class="screen-reader-text"><?php esc_html_e( 'Month', 'wp-last-modified-info' ); ?></span>
 		    			<select id="mmm" class="time-modified" name="mmm">
 		    			<option value="none">— <?php esc_html_e( 'No Change', 'wp-last-modified-info' ); ?> —</option>
-		    				<?php
-		    				for ( $i = 1; $i < 13; $i++ ) {
-		    					$monthnum = zeroise( $i, 2 );
-		    					$monthtext = $wp_locale->get_month_abbrev( $wp_locale->get_month( $i ) );
-		    					echo '<option value="' . esc_attr( $monthnum ) . '" data-text="' . esc_attr( $monthtext ) . '">' . sprintf( '%1$s-%2$s', esc_html( $monthnum ), esc_html( $monthtext ) ) . '</option>';
-		    				}
-		    				?>
+		    				<?php $this->month_options(); ?>
 		    			</select>
 		    		</label>
 		    		<label class="inline-edit-group">
@@ -229,7 +233,7 @@ class EditScreen
 		    		</label>:<label>
 		    			<span class="screen-reader-text"><?php esc_html_e( 'Minute', 'wp-last-modified-info' ); ?></span>
 		    			<input type="text" id="mnm" class="time-modified tm-mnm" name="mnm" value="" size="2" maxlength="2" placeholder="<?php esc_attr_e( 'Min', 'wp-last-modified-info' ); ?>" autocomplete="off" />
-		    		</label>&nbsp;&nbsp;<label for="wplmi_disable">
+		    		</label>&nbsp;&nbsp;<label for="wplmi-disable-update">
 						<span class="select-title"><?php esc_html_e( 'Update Status', 'wp-last-modified-info' ); ?></span>
 						<select id="wplmi-disable-update" class="disable-update" name="disable_update">
 		    			    <option value="none">— <?php esc_html_e( 'No Change', 'wp-last-modified-info' ); ?> —</option>
@@ -244,6 +248,29 @@ class EditScreen
 	}
 
 	/**
+	 * Print the month options used by the classic, quick and bulk edit forms.
+	 *
+	 * @since 1.9.7
+	 * @param string $selected Selected month number ("01" to "12"), if any.
+	 */
+	private function month_options( $selected = '' ) {
+		global $wp_locale;
+
+		for ( $i = 1; $i < 13; $i++ ) {
+			$monthnum  = zeroise( $i, 2 );
+			$monthtext = $wp_locale->get_month_abbrev( $wp_locale->get_month( $i ) );
+			printf(
+				'<option value="%1$s" data-text="%2$s"%3$s>%4$s-%5$s</option>',
+				esc_attr( $monthnum ),
+				esc_attr( $monthtext ),
+				selected( $monthnum, $selected, false ),
+				esc_html( $monthnum ),
+				esc_html( $monthtext )
+			);
+		}
+	}
+
+	/**
      * Process bulk post meta data update
      */
 	public function bulk_save() {
@@ -254,29 +281,25 @@ class EditScreen
 		$post_ids = ! empty( $_POST['post_ids'] ) ? wp_parse_id_list( array_map( 'intval', (array) wp_unslash( $_POST['post_ids'] ) ) ) : []; // sanitize & cast IDs
 
 		if ( $post_ids ) { // only proceed if we have posts to bulk-edit
-			// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotValidated
-			$mm = $this->clamp( sanitize_text_field( wp_unslash( $_POST['modified_month'] ?? '' ) ), 1, 12, 1 ); // month 1-12
-			// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotValidated
-			$jj = $this->clamp( sanitize_text_field( wp_unslash( $_POST['modified_day'] ?? '' ) ), 1, 31, 1 ); // day 1-31
-			// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotValidated
-			$aa = $this->clamp( sanitize_text_field( wp_unslash( $_POST['modified_year'] ?? '' ) ), 0, 9999, 1970 ); // year 0-9999
-			// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotValidated
-			$hh = $this->clamp( sanitize_text_field( wp_unslash( $_POST['modified_hour'] ?? '' ) ), 0, 23, 12 ); // hour 0-23
-			// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotValidated
-			$mn = $this->clamp( sanitize_text_field( wp_unslash( $_POST['modified_minute'] ?? '' ) ), 0, 59, 0 ); // minute 0-59
-			$ss = '00'; // seconds hard-coded for bulk
+			// Raw date parts; an empty part means "keep the post's current value".
+			$parts = [];
+			foreach ( [ 'month', 'day', 'year', 'hour', 'minute' ] as $part ) {
+				// phpcs:ignore WordPress.Security.NonceVerification.Missing
+				$parts[ $part ] = trim( sanitize_text_field( wp_unslash( $_POST[ 'modified_' . $part ] ?? '' ) ) );
+			}
 
-			$newdate   = sprintf( '%04d-%02d-%02d %02d:%02d:%02d', $aa, $mm, $jj, $hh, $mn, $ss ); // build MySQL datetime
-			// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotValidated
-			$disable   = sanitize_text_field( wp_unslash( $_POST['modified_disable'] ?? 'none' ) ); // lock status
+			// phpcs:ignore WordPress.Security.NonceVerification.Missing
+			$disable = sanitize_text_field( wp_unslash( $_POST['modified_disable'] ?? 'none' ) ); // lock status
+			if ( ! in_array( $disable, [ 'yes', 'no', 'none' ], true ) ) {
+				$disable = 'none';
+			}
 
 			// flags to decide which meta to update
-			// phpcs:ignore WordPress.Security.NonceVerification.Missing
-			$update_date   = 'none' !== ( sanitize_text_field( wp_unslash( $_POST['modified_month'] ?? 'none' ) ) ); // month selector != “No Change”
+			$update_date   = '' !== $parts['month'] && 'none' !== $parts['month']; // month selector != “No Change”
 			$update_status = 'none' !== $disable; // disable selector != “No Change”
 
 			foreach ( $post_ids as $post_id ) {
-				// Skip drafts & scheduled posts
+				// Skip auto-drafts and scheduled posts
 				if ( in_array( get_post_status( $post_id ), [ 'auto-draft', 'future' ], true ) ) {
 					continue;
 				}
@@ -288,8 +311,11 @@ class EditScreen
 
 				// Update modified datetime
 				if ( $update_date ) {
-					$this->update_meta( $post_id, '_wplmi_last_modified', $newdate );
-					$this->update_meta( $post_id, 'wplmi_bulk_update_datetime', $newdate ); // flag for update_data()
+					$newdate = $this->build_bulk_datetime( $post_id, $parts );
+					if ( $newdate ) {
+						$this->update_meta( $post_id, '_wplmi_last_modified', $newdate );
+						$this->update_meta( $post_id, 'wplmi_bulk_update_datetime', $newdate ); // flag for update_data()
+					}
 				}
 
 				// Update lock/unlock preference
@@ -305,17 +331,21 @@ class EditScreen
 	/**
 	 * Save post modified info to db.
 	 *
-	 * @param array   $data     Old Data
-	 * @param array   $postarr  Current Data
+	 * @param array   $data     Sanitized post data about to be saved.
+	 * @param array   $postarr  Raw post data passed to wp_insert_post(), including the plugin's form and REST fields.
 	 *
-	 * @return array  $data
+	 * @return array
 	 */
 	public function update_data( $data, $postarr ) {
-		if ( ! isset( $postarr['ID'] ) || in_array( $postarr['post_status'], [ 'auto-draft', 'future' ] ) ) {
+		if ( empty( $postarr['ID'] ) || in_array( $postarr['post_status'] ?? '', [ 'auto-draft', 'future' ], true ) ) {
 			return $data;
 		}
 
 		$current_post_id = (int) $postarr['ID'];
+
+		// The stored modified date, used whenever the date must not change.
+		$stored_modified     = ! empty( $postarr['post_modified'] ) ? $postarr['post_modified'] : get_post_field( 'post_modified', $current_post_id, 'raw' );
+		$stored_modified_gmt = ! empty( $postarr['post_modified_gmt'] ) ? $postarr['post_modified_gmt'] : get_post_field( 'post_modified_gmt', $current_post_id, 'raw' );
 
 		if ( $this->do_filter( 'force_update_author_id', false ) ) {
 		    $this->update_meta( $current_post_id, '_edit_last', get_current_user_id() );
@@ -346,60 +376,81 @@ class EditScreen
 				$disabled = $postarr['wplmi_lockmodifiedupdate'];
 			}
 
-			if ( 'yes' === $disabled ) {
-				$data['post_modified']     = $postarr['post_modified'];
-				$data['post_modified_gmt'] = $postarr['post_modified_gmt'];
+			if ( 'yes' === $disabled && $this->is_valid_datetime( $stored_modified ) ) {
+				$data['post_modified']     = $stored_modified;
+				$data['post_modified_gmt'] = $this->is_valid_datetime( $stored_modified_gmt ) ? $stored_modified_gmt : get_gmt_from_date( $stored_modified );
+				$data                      = $this->not_before_published( $data );
 			} else {
 				$data['post_modified']     = current_time( 'mysql' );
 				$data['post_modified_gmt'] = current_time( 'mysql', 1 );
 			}
 
-			// Check the duplicate request.
-			$temp_date = $this->get_meta( $current_post_id, 'wplmi_temp_date' );
-			if ( ! empty( $postarr['wplmi_modified_rest'] ) ) {
+			// The block editor saves the post through the REST API and then, if any
+			// legacy meta box is present, sends a second request to post.php. Keep the
+			// chosen date for that follow-up request only, for a short time, so that a
+			// later unrelated save does not reuse an old date.
+			$temp_key  = 'wplmi_temp_date_' . $current_post_id;
+			$temp_date = get_transient( $temp_key );
+
+			// Clean up the post meta used by older versions for the same purpose.
+			if ( '' !== (string) $this->get_meta( $current_post_id, 'wplmi_temp_date' ) ) {
+				$this->delete_meta( $current_post_id, 'wplmi_temp_date' );
+			}
+
+			// Parse like core's REST `date` field: a value with a time zone offset
+			// (`Z`, `+02:00`) is converted to site time; one without is site time.
+			// strtotime() + gmdate() used to keep the clock time and drop the offset.
+			$dates = ! empty( $postarr['wplmi_modified_rest'] ) ? rest_get_date_with_gmt( (string) $postarr['wplmi_modified_rest'] ) : null;
+			$modified_timestamp = ! empty( $dates[0] ) ? strtotime( $dates[0] ) : false;
+			if ( false !== $modified_timestamp ) {
 				$published_timestamp = get_post_time( 'U', false, $current_post_id );
-				$modified_timestamp  = strtotime( $postarr['wplmi_modified_rest'] );
-				$modified_date       = date( 'Y-m-d H:i:s', $modified_timestamp );
+				$modified_date       = gmdate( 'Y-m-d H:i:s', $modified_timestamp );
 
 				if ( $modified_timestamp >= $published_timestamp ) {
 					$data['post_modified']     = $modified_date;
-					$data['post_modified_gmt'] = get_gmt_from_date( $modified_date );
+					$data['post_modified_gmt'] = $dates[1];
 
-					$this->update_meta( $current_post_id, 'wplmi_temp_date', $modified_date );
+					set_transient( $temp_key, $modified_date, $this->do_filter( 'temp_date_expiration', MINUTE_IN_SECONDS, $current_post_id ) );
 				}
-			}
-			elseif ( ! empty( $temp_date ) ) {
+			} elseif ( ! empty( $temp_date ) && $this->is_valid_datetime( $temp_date ) ) {
 				$data['post_modified']     = $temp_date;
 				$data['post_modified_gmt'] = get_gmt_from_date( $temp_date );
 
-				$this->delete_meta( $current_post_id, 'wplmi_temp_date' );
+				delete_transient( $temp_key );
 			}
 		} else {
 			/**
 			 * Handle Classic editor save
 			 */
-			$modified = ! empty( $postarr['wplmi_modified'] ) ? sanitize_text_field( $postarr['wplmi_modified'] ) : $postarr['post_modified'];
+			$modified = ! empty( $postarr['wplmi_modified'] ) ? sanitize_text_field( $postarr['wplmi_modified'] ) : '';
+			if ( ! $this->is_valid_datetime( $modified ) ) {
+				$modified = $stored_modified; // never trust a malformed date from the request
+			}
 			$change   = ! empty( $postarr['wplmi_change'] ) ? sanitize_text_field( $postarr['wplmi_change'] ) : 'no';
 			$disabled = ! empty( $postarr['wplmi_disable'] ) ? sanitize_text_field( $postarr['wplmi_disable'] ) : $disabled;
+			if ( ! in_array( $disabled, [ 'yes', 'no' ], true ) ) {
+				$disabled = 'no';
+			}
 
 			// Update meta
 			$this->update_meta( $current_post_id, '_lmt_disableupdate', $disabled );
 
 			// Check if disable is set to 'yes'
-			if ( 'yes' === $disabled ) {
+			if ( 'yes' === $disabled && $this->is_valid_datetime( $modified ) ) {
 				$data['post_modified']     = $modified;
 				$data['post_modified_gmt'] = get_gmt_from_date( $modified );
+				$data                      = $this->not_before_published( $data );
 			} else {
 				$data['post_modified']     = current_time( 'mysql' );
 				$data['post_modified_gmt'] = current_time( 'mysql', 1 );
 			}
 
-			// check is current state is changed
+			// the date was changed in the form
 			if ( 'yes' === $change ) {
 				$newdate             = $this->build_datetime( $postarr );
 				$published_timestamp = get_post_time( 'U', false, $current_post_id );
 
-				if ( strtotime( $newdate ) >= $published_timestamp ) {
+				if ( $this->is_valid_datetime( $newdate ) && strtotime( $newdate ) >= $published_timestamp ) {
 					$data['post_modified']     = $newdate;
 					$data['post_modified_gmt'] = get_gmt_from_date( $newdate );
 				}
@@ -409,28 +460,71 @@ class EditScreen
 		// Update post meta for future reference
 		$this->update_meta( $current_post_id, '_wplmi_last_modified', $data['post_modified'] );
 
-		// WooCommerce compatibility: mirror the date to WC lookup tables
-		if ( function_exists( 'wc_get_order' ) && 'shop_order' === get_post_type( $current_post_id ) ) {
-			// Update the post_modified column in wc_orders (HPOS) if present
-			if ( class_exists( '\Automattic\WooCommerce\Internal\DataStores\Orders\OrdersTableDataStore' ) ) {
-				global $wpdb;
-				$wpdb->update(
-					$wpdb->prefix . 'wc_orders',
-					[ 'date_updated_gmt' => $data['post_modified_gmt'] ],
-					[ 'id' => $current_post_id ],
-					[ '%s' ],
-					[ '%d' ]
-				);
-			}
-			// Legacy post meta used by some WC extensions
-			update_post_meta( $current_post_id, '_date_updated', $data['post_modified'] );
+		return $data;
+	}
+
+	/**
+	 * Keep a locked modified date from being earlier than the publish date.
+	 *
+	 * A post locked while it was a draft (for example by "Lock New Posts") would
+	 * otherwise be published with the date it was created as its modified date.
+	 * It gets the publish date instead, as WordPress does for a new post.
+	 *
+	 * @param array $data Post data about to be saved.
+	 * @return array
+	 */
+	private function not_before_published( array $data ): array {
+		$published = $data['post_date'] ?? '';
+		if ( ! $this->is_valid_datetime( $published ) || $data['post_modified'] >= $published ) {
+			return $data;
 		}
+
+		$published_gmt = $data['post_date_gmt'] ?? '';
+
+		$data['post_modified']     = $published;
+		$data['post_modified_gmt'] = $this->is_valid_datetime( $published_gmt ) ? $published_gmt : get_gmt_from_date( $published );
 
 		return $data;
 	}
 
 	/**
-	 * Build Y-m-d H:i:s from classic-editor inputs; returns empty string on failure.
+	 * Build the bulk-edit date for one post.
+	 *
+	 * Empty fields keep the post's current value (previously they fell back to
+	 * 1 January 1970). Returns an empty string for an impossible date or a date
+	 * earlier than the publish date.
+	 *
+	 * @param int   $post_id Post ID.
+	 * @param array $parts   Submitted month, day, year, hour and minute.
+	 * @return string
+	 */
+	private function build_bulk_datetime( int $post_id, array $parts ): string {
+		$current = (string) get_post_field( 'post_modified', $post_id, 'raw' );
+		$base    = $this->is_valid_datetime( $current ) ? strtotime( $current ) : current_time( 'timestamp' ); // phpcs:ignore WordPress.DateTime.CurrentTimeTimestamp.Requested
+
+		$mm = $this->clamp( $parts['month'], 1, 12, (int) gmdate( 'n', $base ) );
+		$jj = $this->clamp( $parts['day'], 1, 31, (int) gmdate( 'j', $base ) );
+		$aa = $this->clamp( $parts['year'], 1000, 9999, (int) gmdate( 'Y', $base ) );
+		$hh = $this->clamp( $parts['hour'], 0, 23, (int) gmdate( 'G', $base ) );
+		$mn = $this->clamp( $parts['minute'], 0, 59, (int) gmdate( 'i', $base ) );
+
+		$newdate = sprintf( '%04d-%02d-%02d %02d:%02d:00', $aa, $mm, $jj, $hh, $mn );
+
+		if ( ! wp_checkdate( $mm, $jj, $aa, $newdate ) ) {
+			return '';
+		}
+
+		if ( strtotime( $newdate ) < (int) get_post_time( 'U', false, $post_id ) ) {
+			return '';
+		}
+
+		return $newdate;
+	}
+
+	/**
+	 * Build a Y-m-d H:i:s string from the classic and quick edit inputs (mmm, jjm, aam, hhm, mnm, ssm).
+	 *
+	 * Out-of-range parts are clamped; the caller validates the result.
 	 *
 	 * @param array $postarr
 	 * @return string
@@ -444,6 +538,20 @@ class EditScreen
 		$ss = $this->clamp( sanitize_text_field( $postarr['ssm'] ?? '' ), 0, 59, 0 );
 
 		return sprintf( '%04d-%02d-%02d %02d:%02d:%02d', $aa, $mm, $jj, $hh, $mn, $ss );
+	}
+
+	/**
+	 * Check that a value is a real `Y-m-d H:i:s` date.
+	 *
+	 * @param mixed $value Value to check.
+	 * @return bool
+	 */
+	private function is_valid_datetime( $value ): bool {
+		if ( ! is_string( $value ) || ! preg_match( '/^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2}):(\d{2})$/', $value, $m ) ) {
+			return false;
+		}
+
+		return checkdate( (int) $m[2], (int) $m[3], (int) $m[1] ) && (int) $m[4] < 24 && (int) $m[5] < 60 && (int) $m[6] < 60;
 	}
 
 	/**

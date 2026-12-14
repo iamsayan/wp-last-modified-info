@@ -102,7 +102,7 @@ const PostModifiedField = () => {
         if ( isSameDay( date, now ) ) {
             return sprintf(
                 // translators: %s: Time of day the post is modified.
-                __( 'Today at %s' ),
+                __( 'Today at %s', 'wp-last-modified-info' ),
                 // translators: If using a space between 'g:i' and 'a', use a non-breaking space.
                 dateI18n( _x( 'g:i\xa0a', 'post modified time format', 'wp-last-modified-info' ), date )
             );
@@ -149,8 +149,10 @@ const PostModifiedField = () => {
 		( select ) =>
 			select( coreStore ).getEntityRecords( 'postType', postType, {
 				status: 'publish',
-				after: startOfMonth( previewedMonth ).toISOString(),
-				before: endOfMonth( previewedMonth ).toISOString(),
+				// Dots mark other posts modified in this month, so filter by the
+				// modified date (`after`/`before` filter by the publish date).
+				modified_after: startOfMonth( previewedMonth ).toISOString(),
+				modified_before: endOfMonth( previewedMonth ).toISOString(),
 				exclude: [ postId ],
 				per_page: 100,
 				_fields: 'id,modified',
@@ -218,6 +220,7 @@ const PostModifiedField = () => {
 								tooltipPosition="middle left"
 								onClick={ onToggle }
 								aria-label={ sprintf(
+									// translators: %s: Current modified date.
 									__( 'Change modified date: %s', 'wp-last-modified-info' ),
 									shortLabel
 								) }
@@ -242,7 +245,7 @@ const PostModifiedField = () => {
 										onChange={ () =>
 											editPost( { meta: { _lmt_disable: frontHidden ? 'no' : 'yes' } } )
 										}
-										help={ __( 'Hide post modified data from frontend.', 'wp-last-modified-info' ) }
+										help={ __( 'Do not add the modified info to this post automatically. Shortcodes, blocks and template tags still show it.', 'wp-last-modified-info' ) }
 									/>
 								) }
 

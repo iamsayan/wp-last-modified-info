@@ -36,7 +36,8 @@ class Shortcode extends PostView
 	 * @return string Shortcode output.
 	 */
 	public function render( $atts ) {
-		$post = get_post();
+		$atts_raw = (array) $atts;
+		$post     = get_post();
 		if ( ! $post instanceof \WP_Post ) {
 			return '';
 		}
@@ -45,19 +46,14 @@ class Shortcode extends PostView
 			return '';
 		}
 
-		$author_id = $this->get_meta( $post->ID, '_edit_last' );
-		if ( $this->is_equal( 'show_author_cb', 'custom', 'default' ) ) {
-			$author_id = $this->get_data( 'lmt_show_author_list' );
-		}
-		
 		$default_format = get_option( 'date_format' );
 		$atts = shortcode_atts( [
 			'id'           => $post->ID,
-			'template'     => $this->get_data( 'lmt_last_modified_info_template' ),
+			'template'     => $this->get_data( 'lmt_last_modified_info_template', $this->default_info_template() ),
 			'date_format'  => $this->get_data( 'lmt_date_time_format', $default_format ),
 			'date_type'    => $this->get_data( 'lmt_last_modified_format_post', 'default' ),
 			'schema'       => $this->get_data( 'lmt_enable_jsonld_markup_cb', 'disable' ),
-			'author_id'    => (int) $author_id,
+			'author_id'    => 0,
 			'hide_archive' => '',
 			'filter_ids'   => '',
 			'gap'          => (int) $this->get_data( 'lmt_gap_on_post', 0 ),
@@ -68,43 +64,70 @@ class Shortcode extends PostView
 			return '';
 		}
 
+		// Any author can type this shortcode, so `id` must not reveal a post the
+		// visitor cannot read (a private post or someone else's draft).
+		if ( $_post->ID !== $post->ID && ! is_post_publicly_viewable( $_post ) && ! current_user_can( 'read_post', $_post->ID ) ) {
+			return '';
+		}
+
+		// Resolve the author from the post being displayed (which may differ from the
+		// current post when the `id` attribute is used).
+		$author_id = absint( $atts['author_id'] );
+		if ( ! $author_id ) {
+			$author_id = $this->get_author_id( $_post->ID, 'show_author_cb', 'lmt_show_author_list' );
+		}
+
 		if ( $atts['hide_archive'] !== '' ) {
 			foreach ( array_map( 'trim', explode( ',', $atts['hide_archive'] ) ) as $callback ) {
-				if ( in_array( $callback, $this->functions, true ) && is_callable( $callback ) && $callback() ) {
+				if ( $this->is_archive_page( $callback ) ) {
 					return '';
 				}
 			}
 		}
 
-		if ( $atts['filter_ids'] !== '' && is_singular( array_map( 'trim', explode( ',', $atts['filter_ids'] ) ) ) ) {
-			return '';
+		// Hide the output on the listed post IDs.
+		if ( $atts['filter_ids'] !== '' && is_singular() ) {
+			$filter_ids = array_filter( array_map( 'absint', explode( ',', $atts['filter_ids'] ) ) );
+			if ( in_array( (int) get_queried_object_id(), $filter_ids, true ) ) {
+				return '';
+			}
 		}
 
-		$template = $atts['template'];
+		$template = (string) $atts['template'];
 		if ( $template === '' ) {
 			return '';
 		}
 
-		$published = (int) get_post_time( 'U', false, $_post );
-		$modified  = (int) get_post_modified_time( 'U', false, $_post );
-		if ( ( $modified - $published ) < $atts['gap'] ) {
+		// The `template` and `author_id` attributes come from the post's author.
+		// Only authors who can see every user's email may print one, so a
+		// contributor cannot use %author_email% (in their own template, or in the
+		// site template with `author_id`) to read other users' addresses.
+		$author_input = isset( $atts_raw['template'] ) || ! empty( $atts_raw['author_id'] );
+		if ( $author_input && false !== strpos( $template, '%author_email%' ) && ! user_can( (int) $post->post_author, 'list_users' ) ) {
+			$template = str_replace( '%author_email%', '', $template );
+		}
+
+		if ( ! $this->is_past_gap( $_post, (int) $atts['gap'] ) ) {
 			return '';
 		}
 
 		$date_type = $this->do_filter( 'post_datetime_type', $atts['date_type'], $_post->ID );
 
-		$timestamp = ( $date_type === 'default' )
-			? $this->get_modified_date( $this->validate_date_format( $atts['date_format'], $default_format ), $_post )
-			: human_time_diff( $modified, current_time( 'U' ) );
-		$timestamp   = $this->do_filter( 'post_datetime_format', $timestamp, $_post->ID );
+		$format = '';
+		if ( 'default' === $date_type ) {
+			$format = $this->do_filter( 'post_datetime_format', $this->validate_date_format( (string) $atts['date_format'], $default_format ), $_post->ID );
+		}
 
-		$output = $this->generate( $template, $_post->ID, $timestamp, $atts['author_id'] );
+		$timestamp = $this->do_filter( 'post_formatted_date', $this->format_modified( $_post, $date_type, $format ), $_post->ID );
+
+		$schema = in_array( $atts['schema'], [ 'enable', 'inline', 'comp_mode', 'disable' ], true ) ? $atts['schema'] : null;
+		$output = $this->generate( $template, $_post->ID, $timestamp, $author_id, $schema );
 
 		return $this->wrapper( $output, $_post->ID, true, false, 'sc' );
 	}
 
 	/**
-	 * Callback to register template tags shortcodes.
+	 * Render the [lmt-template-tags] shortcode.
 	 *
 	 * @since v1.7.1
 	 * @param array $atts Shortcode attributes.
@@ -116,7 +139,8 @@ class Shortcode extends PostView
 			'only_date' => false,
 		], $atts, 'lmt-template-tags' );
 
-		return (string) get_the_last_modified_info( $atts['escape'], $atts['only_date'] );
+		// Shortcode attributes are strings, so escape="false" must not count as true.
+		return (string) get_the_last_modified_info( wp_validate_boolean( $atts['escape'] ), wp_validate_boolean( $atts['only_date'] ) );
 	}
 
 	/**
@@ -136,8 +160,8 @@ class Shortcode extends PostView
 			'format' => $default_format,
 		], $atts, 'lmt-site-modified-info' );
 
-		$format = $this->validate_date_format( $atts['format'], $default_format );
-		
-		return date_i18n( $format, (int) $option );
+		$format = $this->validate_date_format( (string) $atts['format'], $default_format );
+
+		return esc_html( date_i18n( $format, (int) $option ) );
 	}
 }

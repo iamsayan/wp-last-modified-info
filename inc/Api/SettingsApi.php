@@ -108,7 +108,7 @@ class SettingsApi
 	}
 
 	/**
-	 * Locate sub menu pages.
+	 * Add sub menu pages.
      *
      * @param array $pages The pages to register.
      * @return self

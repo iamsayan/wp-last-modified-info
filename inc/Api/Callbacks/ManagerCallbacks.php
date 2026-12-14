@@ -73,8 +73,8 @@ class ManagerCallbacks
 			'id'          => $args['label_for'],
 			'name'        => 'lmt_date_time_format',
 			'value'       => $this->get_data( 'lmt_date_time_format', get_option( 'date_format' ) ),
-			/* translators: %s: Link */
-			'description' => sprintf( __( 'Set post last modified date time format from here. %s', 'wp-last-modified-info' ), '<a href="https://wordpress.org/support/article/formatting-date-and-time/" target="_blank" rel="nopender">' . __( 'Learn more', 'wp-last-modified-info' ) . '</a>' ),
+			/* translators: %s: Link to the date format documentation. */
+			'description' => sprintf( __( 'Date format of the info added to the post content and of the [lmt-post-modified-info] shortcode. The Template Tag tab has its own format. %s', 'wp-last-modified-info' ), '<a href="https://wordpress.org/documentation/article/customize-date-and-time-format/" target="_blank" rel="noopener">' . __( 'Learn more', 'wp-last-modified-info' ) . '</a>' ),
 			'condition'   => [ 'wplmi_date_type', '=', 'default' ],
 			'show_if'     => 'wplmi_enable_plugin',
 		] );
@@ -134,7 +134,7 @@ class ManagerCallbacks
 			'type'        => 'multiple',
 			'id'          => $args['label_for'],
 			'name'        => 'lmt_archives',
-			'value'       => $this->get_data( 'lmt_archives', [ 'is_home', 'is_author', 'is_category', 'is_tag', 'is_search' ] ),
+			'value'       => $this->get_list( 'lmt_archives', \Wplmi\Core\Frontend\PostView::DEFAULT_ARCHIVES ),
 			'description' => __( 'Select the archives where you don\'t want to show last modified info.', 'wp-last-modified-info' ),
 			'options'     => [
 				'is_home'       => __( 'Home Page', 'wp-last-modified-info' ),
@@ -163,7 +163,7 @@ class ManagerCallbacks
 	}
 
 	public function display_info( $args ) {
-		$default = '<p class="post-modified-info">Last Updated on %post_modified% by <a href="%author_url%" target="_blank" class="last-modified-author">%author_name%</a></p>';
+		$default = $this->default_info_template();
 		$this->do_field( [
 			'type'        => 'textarea',
 			'id'          => $args['label_for'],
@@ -179,7 +179,7 @@ class ManagerCallbacks
 			'type'        => 'multiple',
 			'id'          => $args['label_for'],
 			'name'        => 'lmt_custom_post_types_list',
-			'value'       => $this->get_data( 'lmt_custom_post_types_list', [ 'post' ] ),
+			'value'       => $this->get_list( 'lmt_custom_post_types_list', [ 'post' ] ),
 			'description' => __( 'Select post types on which you want to show last modified info.', 'wp-last-modified-info' ),
 			'class'       => 'wplmi-post-types',
 			'options'     => $this->get_post_types(),
@@ -211,7 +211,7 @@ class ManagerCallbacks
 			'id'          => $args['label_for'],
 			'name'        => 'lmt_tt_set_format_box',
 			'value'       => $this->get_data( 'lmt_tt_set_format_box', get_option( 'date_format' ) ),
-			'description' => sprintf( '%s <a href="https://wordpress.org/support/article/formatting-date-and-time/" target="_blank">%s</a>', __( 'Set post last modified date time format from here.', 'wp-last-modified-info' ), __( 'Learn More', 'wp-last-modified-info' ) ),
+			'description' => sprintf( '%s <a href="https://wordpress.org/documentation/article/customize-date-and-time-format/" target="_blank" rel="noopener">%s</a>', __( 'Date format of the template tags only: the_last_modified_info(), [lmt-template-tags] and the Template Tag block. The info added to the post content uses the format on the Posts tab.', 'wp-last-modified-info' ), __( 'Learn More', 'wp-last-modified-info' ) ),
 			'condition'   => [ 'wplmi_template_date_type', '=', 'default' ],
 		] );
 	}
@@ -243,7 +243,7 @@ class ManagerCallbacks
 	}
 
 	public function template_display_info( $args ) {
-		$default = '<p class="post-modified-info">Last Updated on %post_modified% by <a href="%author_url%" target="_blank" class="last-modified-author">%author_name%</a></p>';
+		$default = $this->default_info_template();
 		$this->do_field( [
 			'type'        => 'textarea',
 			'id'          => $args['label_for'],
@@ -267,7 +267,7 @@ class ManagerCallbacks
 			'options'     => [
 				'enable'    => __( 'Default Mode (CreativeWork)', 'wp-last-modified-info' ),
 				'inline'    => __( 'Inline Mode (MicroData)', 'wp-last-modified-info' ),
-				'comp_mode' => __( 'Compatibilty Mode (Advanced)', 'wp-last-modified-info' ),
+				'comp_mode' => __( 'Compatibility Mode (Advanced)', 'wp-last-modified-info' ),
 				'disable'   => __( 'Disable Schema Markup', 'wp-last-modified-info' ),
 			],
 		] );
@@ -278,7 +278,7 @@ class ManagerCallbacks
 			'type'        => 'multiple',
 			'id'          => $args['label_for'],
 			'name'        => 'lmt_enable_jsonld_markup_post_types',
-			'value'       => $this->get_data( 'lmt_enable_jsonld_markup_post_types', [ 'post' ] ),
+			'value'       => $this->get_list( 'lmt_enable_jsonld_markup_post_types', [ 'post' ] ),
 			'description' => __( 'Select on which post types you want to enable JSON-LD Markup.', 'wp-last-modified-info' ),
 			'class'       => 'wplmi-post-types',
 			'options'     => $this->get_post_types(),
@@ -350,8 +350,8 @@ class ManagerCallbacks
 			'type'        => 'multiple',
 			'id'          => $args['label_for'],
 			'name'        => 'lmt_enable_noti_post_types',
-			'value'       => $this->get_data( 'lmt_enable_noti_post_types', [ 'post' ] ),
-			'description' => __( 'Select on which post types you want to enable JSON-LD Markup.', 'wp-last-modified-info' ),
+			'value'       => $this->get_list( 'lmt_enable_noti_post_types', [ 'post' ] ),
+			'description' => __( 'Select on which post types you want to receive email notifications.', 'wp-last-modified-info' ),
 			'class'       => 'wplmi-post-types',
 			'options'     => $this->get_post_types(),
 			'show_if'     => 'wplmi_enable_notification',
@@ -363,8 +363,8 @@ class ManagerCallbacks
 			'type'        => 'textarea',
 			'id'          => $args['label_for'],
 			'name'        => 'lmt_email_subject',
-			'value'       => $this->get_data( 'lmt_email_subject', '[%site_name%] A %post_type% of %author_name% has been modified on your blog.' ),
-			'description' => $this->generate_template_tags( [ 'post_title', 'post_type', 'author_name', 'site_name', 'site_url', 'current_time' ] ),
+			'value'       => $this->get_data( 'lmt_email_subject', $this->default_email_subject() ),
+			'description' => $this->generate_template_tags( [ 'post_title', 'post_type', 'author_name', 'modified_author_name', 'site_name', 'site_url', 'current_time' ], 'more-features/email-notifications.md', 'placeholders' ),
 			'attributes'  => [
 				'rows' => 2,
 				'cols' => 100,
@@ -374,13 +374,13 @@ class ManagerCallbacks
 	}
 
 	public function email_notification_message( $args ) {
-		$default = 'The following changes are made on a %post_type% of your blog by %modified_author_name%' . "\n\n" . '<p><strong>Post: %post_title%</strong></p><p>%post_diff%</p>';
+		$default = $this->default_email_message();
 		$this->do_field( [
 			'type'        => 'wp_editor',
 			'id'          => $args['label_for'],
 			'name'        => 'lmt_email_message',
 			'value'       => $this->get_data( 'lmt_email_message', $default ),
-			'description' => $this->generate_template_tags( [ 'post_title', 'post_type', 'author_name', 'modified_author_name', 'post_edit_link', 'post_diff', 'site_name', 'site_url', 'admin_email', 'current_time' ] ),
+			'description' => $this->generate_template_tags( [ 'post_title', 'post_type', 'author_name', 'modified_author_name', 'post_link', 'post_edit_link', 'post_diff', 'site_name', 'site_url', 'admin_email', 'current_time' ], 'more-features/email-notifications.md', 'placeholders' ),
 			'show_if'     => 'wplmi_enable_notification',
 		] );
 	}
@@ -398,6 +398,16 @@ class ManagerCallbacks
 			'description' => __( 'Enable this if you want to show last modified info on WordPress admin bar.', 'wp-last-modified-info' ),
 		] );
     }
+
+	public function lock_new_posts( $args ) {
+		$this->do_field( [
+			'type'        => 'checkbox',
+			'id'          => $args['label_for'],
+			'name'        => 'lmt_lock_new_posts',
+			'checked'     => 1 == $this->get_data( 'lmt_lock_new_posts' ),
+			'description' => __( 'Check "Lock Modified Date" on every new post, page and custom post, so small changes after publishing (a category, a tag, a typo) do not change the modified date. The date is set when the post is published, and the lock can be unchecked on each post. Existing posts are not changed; use the "Check All" tool for those.', 'wp-last-modified-info' ),
+		] );
+	}
 
 	public function disable_plugin_info( $args ) {
 		$this->do_field( [
@@ -454,12 +464,27 @@ class ManagerCallbacks
 		] );
 	}
 
+	public function custom_field_format( $args ) {
+		$this->do_field( [
+			'id'          => $args['label_for'],
+			'name'        => 'lmt_custom_field_format',
+			'value'       => $this->get_data( 'lmt_custom_field_format', get_option( 'date_format' ) . ' @ ' . get_option( 'time_format' ) ),
+			'description' => sprintf(
+				/* translators: 1: Custom field name, 2: Example date-only format, 3: Link to the date format documentation. */
+				__( 'Format of the %1$s custom field, which page builders and themes can show (for example with Divi Dynamic Content or Elementor). Use %2$s to show the date only. Applies to all posts at once. %3$s', 'wp-last-modified-info' ),
+				'<code>wp_last_modified_info</code>',
+				'<code>' . esc_html( get_option( 'date_format' ) ) . '</code>',
+				'<a href="https://wordpress.org/documentation/article/customize-date-and-time-format/" target="_blank" rel="noopener">' . __( 'Learn more', 'wp-last-modified-info' ) . '</a>'
+			),
+		] );
+	}
+
 	public function custom_css( $args ) {
 		$this->do_field( [
 			'type'        => 'textarea',
 			'id'          => $args['label_for'],
 			'name'        => 'lmt_custom_style_box',
-			'value'       => wp_unslash( wp_kses_post( $this->get_data( 'lmt_custom_style_box' ) ) ),
+			'value'       => wp_unslash( (string) $this->get_data( 'lmt_custom_style_box', '' ) ),
 			/* translators: %s: Tag */
 			'description' => sprintf( __( 'Do not add %s tag. This tag is not required, as it is already added.', 'wp-last-modified-info' ), '<code>&lt;style&gt;&lt;/style&gt;</code>' ),
 		] );
@@ -479,13 +504,19 @@ class ManagerCallbacks
 	 * Generate template tags output.
 	 *
 	 * @since 1.8.0
+	 * @param array  $tags         Placeholder names, without the % signs.
+	 * @param string $doc_page     Docs page, relative to the docs/ folder.
+	 * @param string $use_anchor   Section of that page the "Use these tags" link opens.
+	 * @return string
 	 */
-	private function generate_template_tags( $tags ) {
+	private function generate_template_tags( $tags, $doc_page = 'show-the-date/html-template.md', $use_anchor = 'examples' ) {
+		// The docs live in the plugin's GitHub repository (docs/ folder).
+		$doc_url = 'https://github.com/iamsayan/wp-last-modified-info/blob/master/docs/' . $doc_page;
 		ob_start() ?>
 		<div class="dynamic-tags">
 			<div class="dynamic-tags-label">
-				<a href="https://github.com/iamsayan/wp-last-modified-info/wiki/Temaplate-Use-Cases" target="_blank" rel="noopener"><?php esc_html_e( 'Use these tags', 'wp-last-modified-info' ); ?></a>.
-				<a href="https://github.com/iamsayan/wp-last-modified-info/wiki/Template-Tags" target="_blank" rel="noopener"><?php esc_html_e( 'Available Dynamic Tags', 'wp-last-modified-info' ); ?></a>:
+				<a href="<?php echo esc_url( $doc_url . '#' . $use_anchor ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Use these tags', 'wp-last-modified-info' ); ?></a>.
+				<a href="<?php echo esc_url( $doc_url . '#placeholders' ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Available Dynamic Tags', 'wp-last-modified-info' ); ?></a>:
 			</div>
 			<div class="dynamic-tags-content"><?= $this->get_available_tags( $tags ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
 		</div>

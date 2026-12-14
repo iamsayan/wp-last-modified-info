@@ -41,7 +41,7 @@ class Loader
 	/**
 	 * Register custom dynamic tags.
 	 * 
-	 * @param object  $dynamic_tags  Original Elementor dynamic tags object
+	 * @param \Elementor\Core\DynamicTags\Manager $dynamic_tags_manager Elementor dynamic tags manager.
 	 */
 	public function register_tags( $dynamic_tags_manager ) {
         // Register group
@@ -80,7 +80,7 @@ class Loader
     }
 
     /**
-	 * Allow HTMl Tag.
+	 * Allow the `time` tag (itemprop, datetime) in post HTML.
 	 * 
 	 * @param array  $tags    Tags array
 	 * @param string $context Current context

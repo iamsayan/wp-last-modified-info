@@ -36,8 +36,6 @@ class DashboardWidget
 	 * Register dashboard widgets.
 	 */
 	public function dashboard_widget() {
-		global $wp_meta_boxes;
-
 		\wp_add_dashboard_widget(
 			'dashboard_last_modified_posts', // Widget slug.
 			__( 'Last Updated', 'wp-last-modified-info' ), // Title.
@@ -53,7 +51,7 @@ class DashboardWidget
 		$timestamp = current_time( 'timestamp', 0 );
 
 		$widget_options = get_option( 'lmt_dashboard_widget_options' );
-        $num = ! empty( $widget_options['number'] ) ? intval( $widget_options['number'] ) : 5;
+		$num = ! empty( $widget_options['number'] ) ? $this->clamp_number( $widget_options['number'] ) : 5;
 
 		$args = $this->do_filter( 'dashboard_widget_args', [
 			'post_type'        => 'post',
@@ -74,8 +72,8 @@ class DashboardWidget
 			echo '<h3>' .  esc_html__( 'Recently Updated', 'wp-last-modified-info' ) . '</h3>';
 			echo '<ul>';
 
-			$today    = gmdate( 'Y-m-d', $timestamp );
-		    $tomorrow = gmdate( 'Y-m-d', strtotime( '+1 day', $timestamp ) );
+			$today     = gmdate( 'Y-m-d', $timestamp );
+			$yesterday = gmdate( 'Y-m-d', strtotime( '-1 day', $timestamp ) );
 
             while ( $posts->have_posts() ) {
 				$posts->the_post();
@@ -83,18 +81,23 @@ class DashboardWidget
 				$modified_timestamp = get_post_modified_time( 'U' );
 			    if ( gmdate( 'Y-m-d', $modified_timestamp ) == $today ) {
 			    	$relative = __( 'Today', 'wp-last-modified-info' );
-			    } elseif ( gmdate( 'Y-m-d', $modified_timestamp ) == $tomorrow ) {
-			    	$relative = __( 'Tomorrow', 'wp-last-modified-info' );
+			    } elseif ( gmdate( 'Y-m-d', $modified_timestamp ) == $yesterday ) {
+			    	// Modified dates are in the past, so "Yesterday" (not "Tomorrow" as in
+			    	// core's scheduled posts widget this was copied from).
+			    	$relative = __( 'Yesterday', 'wp-last-modified-info' );
 			    } elseif ( gmdate( 'Y', $modified_timestamp ) !== gmdate( 'Y', $timestamp ) ) {
-			    	/* translators: Date and time format for recent posts on the dashboard, from a different calendar year, see https://www.php.net/date */
-			    	$relative = date_i18n( 'M jS Y', $modified_timestamp );
+			    	/* translators: Date format for recent posts on the dashboard, from a different calendar year, see https://www.php.net/date */
+			    	$relative = date_i18n( __( 'M jS Y', 'wp-last-modified-info' ), $modified_timestamp );
 			    } else {
-			    	/* translators: Date and time format for recent posts on the dashboard, see https://www.php.net/date */
-			    	$relative = date_i18n( 'M jS', $modified_timestamp );
+			    	/* translators: Date format for recent posts on the dashboard, see https://www.php.net/date */
+			    	$relative = date_i18n( __( 'M jS', 'wp-last-modified-info' ), $modified_timestamp );
 			    }
 
 				// Use the post edit link for those who can edit, the permalink otherwise.
-			    $recent_post_link = current_user_can( 'edit_post', get_the_ID() ) ? get_edit_post_link() : get_permalink();
+				$can_edit         = current_user_can( 'edit_post', get_the_ID() );
+				$recent_post_link = $can_edit ? get_edit_post_link() : get_permalink();
+				/* translators: %s: Post title. */
+				$link_label       = $can_edit ? __( 'Edit &#8220;%s&#8221;', 'wp-last-modified-info' ) : __( 'View &#8220;%s&#8221;', 'wp-last-modified-info' );
 
 			    $draft_or_post_title = _draft_or_post_title();
 			    printf(
@@ -102,8 +105,7 @@ class DashboardWidget
 			    	/* translators: 1: Relative date, 2: Time. */
 			    	sprintf( esc_html_x( '%1$s, %2$s', 'dashboard', 'wp-last-modified-info' ), esc_html( $relative ), esc_html( date_i18n( get_option( 'time_format' ), $modified_timestamp ) ) ),
 			    	esc_url( $recent_post_link ),
-			    	/* translators: %s: Post title. */
-			    	esc_attr( sprintf( esc_html__( 'Edit &#8220;%s&#8221;', 'wp-last-modified-info' ), $draft_or_post_title ) ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			    	esc_attr( sprintf( $link_label, $draft_or_post_title ) ),
 					$draft_or_post_title // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 				);
 			}
@@ -129,14 +131,17 @@ class DashboardWidget
 	 */
 	public function widget_control_callback() {
 		// Update widget options
-		if ( 'POST' === $_SERVER['REQUEST_METHOD'] && isset( $_POST['wplmi_widget_options'] ) ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotValidated
+		if ( 'POST' === $_SERVER['REQUEST_METHOD'] && isset( $_POST['wplmi_widget_options'] ) && is_array( $_POST['wplmi_widget_options'] ) ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotValidated
 			check_admin_referer( 'wplmi-dashboard-widget' );
-			update_option( 'lmt_dashboard_widget_options', array_map( 'intval', $_POST['wplmi_widget_options'] ), false );
+			$number = $_POST['wplmi_widget_options']['number'] ?? ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+			update_option( 'lmt_dashboard_widget_options', [
+				'number' => '' === $number ? 0 : $this->clamp_number( $number ),
+			], false );
 		}
 
 		// Get widget options
 		$widget_options = get_option( 'lmt_dashboard_widget_options' );
-		$value = isset( $widget_options['number'] ) ? $widget_options['number'] : '';
+		$value = ! empty( $widget_options['number'] ) ? (int) $widget_options['number'] : '';
 
 		wp_nonce_field( 'wplmi-dashboard-widget' ); ?>
 		<table>
@@ -146,6 +151,17 @@ class DashboardWidget
 			</tr>
 		</table>
 		<?php
+	}
+
+	/**
+	 * Keep the number of posts within the range the form allows (3 to 100).
+	 *
+	 * @since 1.9.7
+	 * @param mixed $number Requested number.
+	 * @return int
+	 */
+	private function clamp_number( $number ) {
+		return max( 3, min( 100, absint( $number ) ) );
 	}
 
 	/**

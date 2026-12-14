@@ -24,5 +24,7 @@ package.json
 package-lock.json
 phpcs.xml
 README.md
+AGENTS.md
 LICENSE
 todo
+/docs

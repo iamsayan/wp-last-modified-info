@@ -20,7 +20,7 @@ trait SettingsData
 	/**
 	 * Get meta by post id.
 	 *
-	 * @param int    $post_id     Post id for destination where to save.
+	 * @param int    $post_id     Post ID.
 	 * @param string $key         The meta key to retrieve. If no key is provided, fetches all metadata.
 	 * @param bool   $single      Whether to return a single value.
 	 *
@@ -33,7 +33,7 @@ trait SettingsData
 	/**
 	 * Add new meta by post id.
 	 *
-	 * @param int    $post_id     Post id for destination where to save.
+	 * @param int    $post_id     Post ID.
 	 * @param string $key         Metadata key.
 	 * @param mixed  $value       Metadata value.
 	 *
@@ -46,7 +46,7 @@ trait SettingsData
 	/**
 	 * Update meta by post id.
 	 *
-	 * @param int    $post_id     Post id for destination where to save.
+	 * @param int    $post_id     Post ID.
 	 * @param string $key         Metadata key.
 	 * @param mixed  $value       Metadata value.
 	 *
@@ -59,7 +59,7 @@ trait SettingsData
 	/**
 	 * delete meta by post id.
 	 *
-	 * @param int    $post_id     Post id for destination where to save.
+	 * @param int    $post_id     Post ID.
 	 * @param string $key         Metadata key.
 	 * @param mixed  $value       Metadata value.
 	 *
@@ -70,7 +70,7 @@ trait SettingsData
 	}
 
 	/**
-	 * retreive plugin data.
+	 * Retrieve plugin data.
 	 *
 	 * @param string $key             Option key.
 	 * @param mixed  $default_value   Default value
@@ -84,10 +84,35 @@ trait SettingsData
 	}
 
 	/**
-	 * retreive plugin data.
+	 * Retrieve a multi-select setting (a list of post types or archives).
 	 *
-	 * @param string $key         Option key.
-	 * @param mixed  $value       Default value
+	 * An empty multi-select is not sent with the form, so `get_data()` would
+	 * return the default again and the user could never clear the list. The
+	 * default is used only while the settings have never been saved.
+	 *
+	 * @since 1.9.7
+	 * @param string $key           Option key.
+	 * @param array  $default_value Value used before the settings are first saved.
+	 *
+	 * @return array
+	 */
+	protected function get_list( $key, array $default_value = [] ): array {
+		$settings = get_option( 'lmt_plugin_global_settings' );
+		if ( ! is_array( $settings ) ) {
+			return $default_value;
+		}
+
+		return ! empty( $settings[ $key ] ) ? array_values( array_filter( (array) $settings[ $key ], 'is_string' ) ) : [];
+	}
+
+	/**
+	 * Retrieve post meta, or a default when it is empty.
+	 *
+	 * @param int    $post_id       Post ID.
+	 * @param string $meta_key      Meta key.
+	 * @param mixed  $default_value Value returned when the meta is empty.
+	 * @param bool   $unserialize   Whether to run maybe_unserialize() on the value.
+	 * @param bool   $single        Whether to return a single value.
 	 *
 	 * @return mixed
 	 */

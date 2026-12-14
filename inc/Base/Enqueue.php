@@ -69,7 +69,9 @@ class Enqueue extends BaseController
 				'processing'     => __( 'Please wait while we are processing your request...', 'wp-last-modified-info' ),
 				'save_button'    => __( 'Save Settings', 'wp-last-modified-info' ),
 				'save_success'   => __( 'Settings Saved Successfully!', 'wp-last-modified-info' ),
-				'process_failed' => __( 'Invalid Nonce! We could not process your request.', 'wp-last-modified-info' ),
+				'process_failed' => __( 'We could not process your request. Please reload the page and try again.', 'wp-last-modified-info' ),
+				'invalid_data'   => __( 'Please paste the settings data exported from this plugin.', 'wp-last-modified-info' ),
+				'copy_failed'    => __( 'Your browser blocked the clipboard. Please use the Export Settings button instead.', 'wp-last-modified-info' ),
 				'ok_button'      => __( 'OK', 'wp-last-modified-info' ),
 				'confirm_button' => __( 'Confirm', 'wp-last-modified-info' ),
 				'cancel_button'  => __( 'Cancel', 'wp-last-modified-info' ),
@@ -82,11 +84,11 @@ class Enqueue extends BaseController
 			];
 
 			if ( version_compare( $wp_version, '4.9', '>=' ) ) {
-				$current_user = wp_get_current_user();
-
 				$args['html_editor'] = wp_enqueue_code_editor( [ 'type' => 'text/html' ] );
-				$args['css_editor'] = wp_enqueue_code_editor( [ 'type' => 'text/css' ] );
-				$args['highlighting'] = ( $current_user->syntax_highlighting === 'true' ) ? 'on' : 'off';
+				$args['css_editor']  = wp_enqueue_code_editor( [ 'type' => 'text/css' ] );
+				// wp_enqueue_code_editor() returns false when highlighting is off for this
+				// user or disabled by a filter; the editors must not be started then.
+				$args['highlighting'] = ( false !== $args['html_editor'] && false !== $args['css_editor'] ) ? 'on' : 'off';
 			} else {
 				$args['highlighting'] = 'off';
 			}
@@ -105,7 +107,8 @@ class Enqueue extends BaseController
 
 		if ( 'edit.php' === $hook ) {
 			$this->load( 'css', 'edit', 'edit.min.css', $this->version );
-			$this->load( 'js', 'edit', 'edit.min.js', $this->version, [ 'jquery' ] );
+			// edit.js wraps inlineEditPost.edit, so it must load after core's script.
+			$this->load( 'js', 'edit', 'edit.min.js', $this->version, [ 'jquery', 'inline-edit-post' ] );
 
 			wp_localize_script( 'wplmi-edit', 'wplmi_edit_L10n', [
 				'ajaxurl'  => admin_url( 'admin-ajax.php' ),

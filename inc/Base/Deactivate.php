@@ -29,5 +29,11 @@ class Deactivate
         delete_option( 'wplmi_plugin_no_thanks_donate_notice' );
         delete_option( 'wplmi_plugin_installed_time' );
         delete_option( 'wplmi_plugin_installed_time_donate' );
+		delete_option( 'wplmi_plugin_dismissed_time' );
+		delete_option( 'wplmi_plugin_dismissed_time_donate' );
+
+		// Stop the weekly plugin-info fetch and its background queue.
+		wp_clear_scheduled_hook( 'wplmi/fetch_plugin_data' );
+		wp_clear_scheduled_hook( 'wp_wplmi_fetch_plugin_data_cron' );
 	}
 }

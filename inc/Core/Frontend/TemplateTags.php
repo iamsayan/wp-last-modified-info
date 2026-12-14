@@ -53,44 +53,38 @@ class TemplateTags extends PostView
 			return '';
 		}
 
-		$template = (string) $this->get_data( 'lmt_last_modified_info_template_tt' );
+		// Same default as the settings screen, so the tag works before the settings are saved.
+		$template = (string) $this->get_data( 'lmt_last_modified_info_template_tt', $this->default_info_template() );
 		if ( $template === '' ) {
 			return '';
 		}
 
-		$author_id = (int) $this->get_meta( $post->ID, '_edit_last' );
-		if ( $this->is_equal( 'show_author_tt_cb', 'custom', 'default' ) ) {
-			$custom_author = $this->get_data( 'lmt_show_author_list_tt' );
-			if ( is_numeric( $custom_author ) ) {
-				$author_id = (int) $custom_author;
-			}
-		}
+		$author_id = $this->get_author_id( $post->ID, 'show_author_tt_cb', 'lmt_show_author_list_tt' );
 
 		// Determine date type and format.
 		$date_type = (string) $this->get_data( 'lmt_last_modified_format_tt', 'default' );
 		$date_type = $this->do_filter( 'template_tags_datetime_type', $date_type, $post->ID );
 
-		// Build timestamp.
+		$format = '';
 		if ( $date_type === 'default' ) {
-			$format = (string) $this->get_data( 'lmt_tt_set_format_box', get_option( 'date_format' ) );
+			$format = $this->validate_date_format( (string) $this->get_data( 'lmt_tt_set_format_box', get_option( 'date_format' ) ), get_option( 'date_format' ) );
 			$format = $this->do_filter( 'template_tags_datetime_format', $format, $post->ID );
-			$timestamp = $this->get_modified_date( $format );
-		} else {
-			$timestamp = human_time_diff( get_post_modified_time( 'U', true, $post ), current_time( 'U' ) );
 		}
 
-		$final_timestamp = $timestamp;
-		$timestamp       = $this->do_filter( 'template_tags_formatted_date', $timestamp, $post->ID );
+		$timestamp = $this->format_modified( $post, $date_type, $format );
+
+		// Only the date was requested: no need to build the template.
+		if ( ! empty( $this->params['only_date'] ) ) {
+			return esc_html( $timestamp );
+		}
+
+		$timestamp = $this->do_filter( 'template_tags_formatted_date', $timestamp, $post->ID );
 
 		// Generate output.
 		$output = $this->generate( $template, $post->ID, $timestamp, $author_id );
 
 		if ( ! empty( $this->params['escape'] ) ) {
 			$output = wp_strip_all_tags( $output );
-		}
-
-		if ( ! empty( $this->params['only_date'] ) ) {
-			$output = $final_timestamp;
 		}
 
 		return (string) $output;

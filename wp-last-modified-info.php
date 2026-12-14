@@ -3,7 +3,7 @@
  * Plugin Name: WP Last Modified Info
  * Plugin URI: https://wordpress.org/plugins/wp-last-modified-info/
  * Description: Ultimate Last Modified Plugin for WordPress with Gutenberg Block Integration. It is possible to use shortcodes to display last modified info anywhere on a WordPress site running 4.7 and beyond.
- * Version: 1.9.6
+ * Version: 1.9.7
  * Author: Sayan Datta
  * Author URI: https://www.sayandatta.co.in
  * License: GPLv3
@@ -31,7 +31,7 @@
  *
  */
 
-// If this file is called firectly, abort!!!
+// If this file is called directly, abort!!!
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -46,7 +46,7 @@ final class WPLMI {
 	 *
 	 * @var string
 	 */
-	public $version = '1.9.6';
+	public $version = '1.9.7';
 
 	/**
 	 * Minimum version of WordPress required to run WPLMI.

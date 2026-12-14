@@ -17,9 +17,11 @@ use Elementor\Modules\DynamicTags\Module;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Republish info class.
+ * Elementor dynamic tag: post modified time.
  */
 Class ModifiedTime extends Tag {
+
+    use DateTagTrait;
 
     public function get_name() {
         return 'wplmi-modified-time';
@@ -73,7 +75,7 @@ Class ModifiedTime extends Tag {
             [
                 'label'       => __( 'Custom Format', 'wp-last-modified-info' ),
                 'default'     => '',
-                'description' => sprintf( '<a href="https://wordpress.org/support/article/formatting-date-and-time/" target="_blank">%s</a>', __( 'Documentation on date and time formatting', 'wp-last-modified-info' ) ),
+                'description' => $this->format_help(),
                 'condition'   => [
                     'format' => 'custom',
                 ],
@@ -82,36 +84,15 @@ Class ModifiedTime extends Tag {
     }
     
     public function render() {
-        $schema = $this->get_settings( 'schema' );
-        $format = $this->get_settings( 'format' );
-        
-        if ( 'human' === $format ) {
+        if ( 'human' === $this->get_settings( 'format' ) ) {
             /* translators: %s: Human readable date/time. */
-            $value = sprintf( __( '%s ago', 'wp-last-modified-info' ), human_time_diff( get_post_modified_time( 'U' ), current_time( 'U' ) ) );
-		} else {
-    		switch ( $format ) {
-    			case 'default':
-    				$time_format = '';
-    				break;
-    			case 'custom':
-    				$time_format = $this->get_settings( 'custom_format' );
-    				break;
-    			default:
-    				$time_format = $format;
-    				break;
-    		}
-    		$value = get_post_modified_time( $time_format, false, null, true );
-        }
-    
-        if ( 'yes' === $schema ) {
-            $start_tag = '<time itemprop="dateModified" datetime="'. get_post_modified_time( 'Y-m-d\TH:i:sP', true ) .'">';
-            $end_tag   = '</time>';
-
-            $output = $start_tag . $value . $end_tag;
+            $value = sprintf( __( '%s ago', 'wp-last-modified-info' ), human_time_diff( (int) get_post_modified_time( 'U' ), current_time( 'U' ) ) );
         } else {
-            $output = $value;
+            // An empty format would print nothing; fall back to the site's time format.
+            $format = $this->get_selected_format();
+            $value  = get_post_modified_time( $format ? $format : get_option( 'time_format' ), false, null, true );
         }
-     
-        echo wp_kses_post( $output );
+
+        $this->print_value( (string) $value );
     }
 }
