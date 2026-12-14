@@ -22,7 +22,7 @@ Release Date: December 14, 2026
 
 **Bug fixes**
 
-* Fixed: On a new install, before the settings were saved for the first time, posts in the admin list and on the home, category and tag pages were sorted by modified date instead of the default order.
+* Fixed: Until the settings were saved for the first time (for example on every site of a network-activated multisite install), posts in the admin list and on the home, category and tag pages were sorted by modified date instead of the default order. Only an explicit "modified" or "published" choice changes the order now.
 * Fixed: The "modified by" author was not updated when a post was saved in the block editor, so it showed the previous editor on some posts and the right one on others. WordPress records the last editor only for classic saves; the plugin now records it for REST API saves too. Developers can turn this off with the `wplmi/update_modified_author` filter.
 * Fixed: Saving in the block editor did not update the `wp_last_modified_info` custom field or the site-wide modified date used by `[lmt-site-modified-info]` and the Site Modified Date block.
 * Fixed: A modified date set in the block editor could be reused by a later, unrelated save of the same post. The temporary value now expires after one minute.
@@ -33,7 +33,7 @@ Release Date: December 14, 2026
 * Fixed: The "Last Updated" column on the Users screen printed a full RFC 2822 date instead of a line break, and sorting by it hid users who never updated their profile.
 * Fixed: The "Send Notification when Draft Changes?" option had no effect.
 * Fixed: E-mail notifications now fall back to the site admin e-mail when no recipient is saved.
-* Fixed: WooCommerce: since 1.9.3, locked products lost their modified date when an order changed their stock. Variations are now restored too, and the order hooks are registered reliably when HPOS is on.
+* Fixed: WooCommerce: since 1.9.3, "Lock Modified Date" did not work for products changed by WooCommerce itself, for example when a new review updated the rating or an order changed the stock. Variations are now restored too, and the order hooks are registered reliably when HPOS is on.
 * Removed: Code added in 1.9.3 that wrote the post modified date into WooCommerce's `wc_orders` table and an extra `_date_updated` meta on every order save.
 * Fixed: The `filter_ids` shortcode attribute never matched, because the IDs were compared as post types.
 * Fixed: With the `id` attribute, the shortcode showed the last editor of the current post instead of the requested post. `%original_author_name%` now always uses the author of the post being displayed.
