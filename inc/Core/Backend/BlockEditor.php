@@ -72,9 +72,12 @@ class BlockEditor extends BaseController
 				'show_in_rest'      => true,
 				'type'              => 'string',
 				'single'            => true,
-				'sanitize_callback' => 'sanitize_text_field',
-				'auth_callback'     => function () {
-					return current_user_can( 'edit_posts' );
+				'sanitize_callback' => function ( $value ) {
+					return 'yes' === $value ? 'yes' : 'no';
+				},
+				'auth_callback'     => function ( $allowed, $meta_key, $object_id ) {
+					// Only users who can edit this particular post may change its flags.
+					return $object_id ? current_user_can( 'edit_post', $object_id ) : current_user_can( 'edit_posts' );
 				},
 			] );
 		}
@@ -97,18 +100,19 @@ class BlockEditor extends BaseController
 	 * @return stdClass $prepared_post Resulting post object.
 	 */
 	public function modified_params( $prepared_post, $request ) {
-		if ( 'PUT' !== $request->get_method() ) {
+		// Only for updates of an existing post (PUT, PATCH or POST to /posts/<id>).
+		if ( empty( $prepared_post->ID ) || ! in_array( $request->get_method(), [ 'PUT', 'PATCH', 'POST' ], true ) ) {
 			return $prepared_post;
 		}
 
 		$params = $request->get_params();
 
-		if ( isset( $params['modified'] ) ) {
-			$prepared_post->wplmi_modified_rest = $params['modified'];
+		if ( isset( $params['modified'] ) && is_string( $params['modified'] ) ) {
+			$prepared_post->wplmi_modified_rest = sanitize_text_field( $params['modified'] );
 		}
 
 		if ( isset( $params['meta']['_lmt_disableupdate'] ) ) {
-			$prepared_post->wplmi_lockmodifiedupdate = $params['meta']['_lmt_disableupdate'];
+			$prepared_post->wplmi_lockmodifiedupdate = 'yes' === $params['meta']['_lmt_disableupdate'] ? 'yes' : 'no';
 		}
 
 		return $prepared_post;
@@ -124,7 +128,12 @@ class BlockEditor extends BaseController
 			return; // load assets only in post edit screen.
 		}
 
-		$asset_file = include $this->plugin_path . 'assets/block-editor/build/index.asset.php';
+		$asset_path = $this->plugin_path . 'assets/block-editor/build/index.asset.php';
+		if ( ! file_exists( $asset_path ) ) {
+			return; // assets are not built (e.g. a development checkout).
+		}
+
+		$asset_file = include $asset_path;
 
 		wp_enqueue_style( 'wplmi-block-editor', $this->plugin_url . 'assets/block-editor/build/style-index.css', [], $asset_file['version'] );
 		wp_enqueue_script( 'wplmi-block-editor', $this->plugin_url . 'assets/block-editor/build/index.js', $asset_file['dependencies'], $asset_file['version'], true );

@@ -74,37 +74,44 @@ class PluginTools
      * Process a settings import from a json file
      */
 	public function import_settings() {
-    	if ( empty( $_POST['wplmi_import_action'] ) || 'wplmi_import_settings' !== $_POST['wplmi_import_action'] ) {
-    		return;
+		if ( empty( $_POST['wplmi_import_action'] ) || 'wplmi_import_settings' !== $_POST['wplmi_import_action'] ) {
+			return;
 		}
 
-    	if ( ! isset( $_POST['wplmi_import_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['wplmi_import_nonce'] ) ), 'wplmi_import_nonce' ) ) {
-    		return;
+		if ( ! isset( $_POST['wplmi_import_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['wplmi_import_nonce'] ) ), 'wplmi_import_nonce' ) ) {
+			return;
 		}
 
-    	if ( ! current_user_can( 'manage_options' ) ) {
-    		return;
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return;
 		}
 
-        $extension = explode( '.', sanitize_text_field( $_FILES['import_file']['name'] ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotValidated
-        $file_extension = end( $extension );
-    	if ( 'json' !== $file_extension ) {
-    		wp_die( sprintf( '<strong>%s</strong>: %s',
-				esc_html__( 'Settings import failed', 'wp-last-modified-info' ),
-				esc_html__( 'Please upload a valid .json file to import settings in this website.', 'wp-last-modified-info' )
-			) );
-    	}
+		$invalid_file = sprintf( '<strong>%s</strong>: %s',
+			esc_html__( 'Settings import failed', 'wp-last-modified-info' ),
+			esc_html__( 'Please upload a valid .json file to import settings in this website.', 'wp-last-modified-info' )
+		);
 
-    	$import_file = sanitize_text_field( $_FILES['import_file']['tmp_name'] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotValidated
-    	if ( empty( $import_file ) ) {
-			wp_die( sprintf( '<strong>%s</strong>: %s',
+		$extension      = explode( '.', sanitize_text_field( $_FILES['import_file']['name'] ?? '' ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotValidated
+		$file_extension = strtolower( (string) end( $extension ) );
+		if ( 'json' !== $file_extension ) {
+			wp_die( $invalid_file ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		}
+
+		$import_file = sanitize_text_field( $_FILES['import_file']['tmp_name'] ?? '' ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotValidated
+		if ( empty( $import_file ) || ! is_uploaded_file( $import_file ) ) {
+			wp_die( sprintf( '<strong>%s</strong>: %s', // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 				esc_html__( 'Settings import failed', 'wp-last-modified-info' ),
 				esc_html__( 'Please upload a file to import.', 'wp-last-modified-info' )
 			) );
-    	}
+		}
 
-    	// Retrieve the settings from the file and convert the json object to an array.
-    	$settings = (array) json_decode( file_get_contents( $import_file ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+		// Retrieve the settings from the file as an associative array (nested
+		// objects must become arrays too, which a plain `(array)` cast does not do).
+		$settings = json_decode( (string) file_get_contents( $import_file ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+		if ( ! is_array( $settings ) || empty( $settings ) ) {
+			wp_die( $invalid_file ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		}
+
 		update_option( 'lmt_plugin_global_settings', $settings, false );
 
 		// set temporary transient for admin notice
@@ -120,6 +127,7 @@ class PluginTools
 	public function set_meta() {
 		// security check
 		$this->verify_nonce();
+		$this->check_capability();
 
 		if ( ! isset( $_POST['action_type'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing
 			$this->error();
@@ -153,6 +161,7 @@ class PluginTools
 	public function copy_data() {
 		// security check
 		$this->verify_nonce();
+		$this->check_capability();
 
 		$option = get_option( 'lmt_plugin_global_settings' );
 
@@ -177,7 +186,7 @@ class PluginTools
 		}
 
 		$data = wp_unslash( $_REQUEST['settings_data'] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-		$settings = (array) json_decode( $data );
+		$settings = json_decode( (string) $data, true );
 
 		if ( is_array( $settings ) && ! empty( $settings ) ) {
 			update_option( 'lmt_plugin_global_settings', $settings, false );
@@ -195,6 +204,7 @@ class PluginTools
 	public function remove_settings() {
     	// security check
 		$this->verify_nonce();
+		$this->check_capability();
 
 		// Remove options
 		delete_option( 'lmt_plugin_global_settings' );
@@ -208,6 +218,8 @@ class PluginTools
 		delete_post_meta_by_key( '_wplmi_last_modified' );
 		delete_post_meta_by_key( 'wp_last_modified_info' );
 		delete_post_meta_by_key( 'wplmi_shortcode' );
+		delete_post_meta_by_key( 'wplmi_temp_date' );
+		delete_post_meta_by_key( 'wplmi_bulk_update_datetime' );
 
 		$this->success( [
 			'reload' => true,
@@ -215,7 +227,16 @@ class PluginTools
 	}
 
 	/**
-     * Process reset plugin settings
+	 * Stop the request unless the current user can manage the plugin settings.
+	 */
+	private function check_capability() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			$this->error( __( 'Error: You are not allowed to perform this action.', 'wp-last-modified-info' ) );
+		}
+	}
+
+	/**
+     * Show the settings import notice.
      */
 	public function admin_notice() {
     	if ( get_transient( 'wplmi_import_db_done' ) !== false ) { ?>

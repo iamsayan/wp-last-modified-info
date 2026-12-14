@@ -143,6 +143,9 @@ trait HelperFunctions
 		}
 
 		$current_screen = \get_current_screen();
+		if ( ! $current_screen ) {
+			return false;
+		}
 
 		return $current_screen->base === 'post' && $current_screen->action !== 'add';
 	}
@@ -159,6 +162,9 @@ trait HelperFunctions
 		}
 
 		$current_screen = \get_current_screen();
+		if ( ! $current_screen ) {
+			return false;
+		}
 
 		return $current_screen->base === 'post' && $current_screen->action === 'add';
 	}
@@ -189,8 +195,12 @@ trait HelperFunctions
 	 * @return bool Whether we are currently editing a post with Block editor.
 	 */
 	protected function is_block_editor(): bool {
+		if ( ! \function_exists( 'get_current_screen' ) ) {
+			return false;
+		}
+
 		$screen = \get_current_screen();
-		if ( \method_exists( $screen, 'is_block_editor' ) && $screen->is_block_editor() ) {
+		if ( $screen instanceof \WP_Screen && \method_exists( $screen, 'is_block_editor' ) && $screen->is_block_editor() ) {
 			return true;
 		}
 

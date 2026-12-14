@@ -45,11 +45,6 @@ class Shortcode extends PostView
 			return '';
 		}
 
-		$author_id = $this->get_meta( $post->ID, '_edit_last' );
-		if ( $this->is_equal( 'show_author_cb', 'custom', 'default' ) ) {
-			$author_id = $this->get_data( 'lmt_show_author_list' );
-		}
-		
 		$default_format = get_option( 'date_format' );
 		$atts = shortcode_atts( [
 			'id'           => $post->ID,
@@ -57,7 +52,7 @@ class Shortcode extends PostView
 			'date_format'  => $this->get_data( 'lmt_date_time_format', $default_format ),
 			'date_type'    => $this->get_data( 'lmt_last_modified_format_post', 'default' ),
 			'schema'       => $this->get_data( 'lmt_enable_jsonld_markup_cb', 'disable' ),
-			'author_id'    => (int) $author_id,
+			'author_id'    => 0,
 			'hide_archive' => '',
 			'filter_ids'   => '',
 			'gap'          => (int) $this->get_data( 'lmt_gap_on_post', 0 ),
@@ -68,6 +63,16 @@ class Shortcode extends PostView
 			return '';
 		}
 
+		// Resolve the author from the post being displayed (which may differ from the
+		// current post when the `id` attribute is used).
+		$author_id = absint( $atts['author_id'] );
+		if ( ! $author_id ) {
+			$author_id = (int) $this->get_meta( $_post->ID, '_edit_last' );
+			if ( $this->is_equal( 'show_author_cb', 'custom' ) ) {
+				$author_id = (int) $this->get_data( 'lmt_show_author_list' );
+			}
+		}
+
 		if ( $atts['hide_archive'] !== '' ) {
 			foreach ( array_map( 'trim', explode( ',', $atts['hide_archive'] ) ) as $callback ) {
 				if ( in_array( $callback, $this->functions, true ) && is_callable( $callback ) && $callback() ) {
@@ -76,18 +81,22 @@ class Shortcode extends PostView
 			}
 		}
 
-		if ( $atts['filter_ids'] !== '' && is_singular( array_map( 'trim', explode( ',', $atts['filter_ids'] ) ) ) ) {
-			return '';
+		// Hide the output on the listed post IDs.
+		if ( $atts['filter_ids'] !== '' && is_singular() ) {
+			$filter_ids = array_filter( array_map( 'absint', explode( ',', $atts['filter_ids'] ) ) );
+			if ( in_array( (int) get_queried_object_id(), $filter_ids, true ) ) {
+				return '';
+			}
 		}
 
-		$template = $atts['template'];
+		$template = (string) $atts['template'];
 		if ( $template === '' ) {
 			return '';
 		}
 
 		$published = (int) get_post_time( 'U', false, $_post );
 		$modified  = (int) get_post_modified_time( 'U', false, $_post );
-		if ( ( $modified - $published ) < $atts['gap'] ) {
+		if ( ( $modified - $published ) < (int) $atts['gap'] ) {
 			return '';
 		}
 
@@ -98,7 +107,7 @@ class Shortcode extends PostView
 			: human_time_diff( $modified, current_time( 'U' ) );
 		$timestamp   = $this->do_filter( 'post_datetime_format', $timestamp, $_post->ID );
 
-		$output = $this->generate( $template, $_post->ID, $timestamp, $atts['author_id'] );
+		$output = $this->generate( $template, $_post->ID, $timestamp, $author_id );
 
 		return $this->wrapper( $output, $_post->ID, true, false, 'sc' );
 	}
@@ -136,8 +145,8 @@ class Shortcode extends PostView
 			'format' => $default_format,
 		], $atts, 'lmt-site-modified-info' );
 
-		$format = $this->validate_date_format( $atts['format'], $default_format );
-		
-		return date_i18n( $format, (int) $option );
+		$format = $this->validate_date_format( (string) $atts['format'], $default_format );
+
+		return esc_html( date_i18n( $format, (int) $option ) );
 	}
 }

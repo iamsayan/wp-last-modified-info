@@ -32,13 +32,11 @@ class WooCommerce
 		$this->action( 'woocommerce_update_product', 'update_product', 9 );
 		$this->action( 'woocommerce_update_product_variation', 'update_product', 9 );
 
-		// Use appropriate hook depending on HPOS availability.
-		if ( $this->is_hpos_enabled() ) {
-			$this->action( 'woocommerce_after_order_object_save', 'handle_hpos_order_save', 99, 2 );
-		} else {
-			$this->action( 'woocommerce_new_order', 'update_products', 99 );
-			$this->action( 'woocommerce_order_status_changed', 'update_products', 99 );
-		}
+		// These order hooks fire with both the legacy posts storage and HPOS. Checking
+		// HPOS here would run before WooCommerce is fully loaded and could pick the
+		// wrong hook, so both are always registered.
+		$this->action( 'woocommerce_new_order', 'update_products', 99 );
+		$this->action( 'woocommerce_order_status_changed', 'update_products', 99 );
 	}
 
 	/**
@@ -47,17 +45,21 @@ class WooCommerce
 	 * @param int $product_id Product or variation ID.
 	 */
 	public function update_product( $product_id ) {
+		if ( ! function_exists( 'wc_get_product' ) ) {
+			return;
+		}
+
 		$product = wc_get_product( $product_id );
 		if ( ! $product ) {
 			return;
 		}
 
-		if ( 'yes' === $this->get_meta( $product_id, '_lmt_disableupdate' ) ) {
-			return;
-		}
-
+		// A locked product must always get its saved date back; for unlocked ones skip
+		// posts that are not live yet. (1.9.3 had this check inverted, so locked
+		// products lost their date whenever an order changed their stock.)
+		$locked      = 'yes' === $this->get_meta( $product_id, '_lmt_disableupdate' );
 		$post_status = get_post_status( $product_id );
-		if ( in_array( $post_status, [ 'auto-draft', 'future' ], true ) ) {
+		if ( ! $locked && in_array( $post_status, [ 'auto-draft', 'future' ], true ) ) {
 			return;
 		}
 
@@ -86,28 +88,15 @@ class WooCommerce
 	}
 
 	/**
-	 * Handle order save event for HPOS.
-	 *
-	 * @param \WC_Order $order      Order object.
-	 * @param \WC_Data_Store $data_store Data store instance.
-	 */
-	public function handle_hpos_order_save( $order, $data_store ) {
-		if ( ! $order instanceof \WC_Order ) {
-			return;
-		}
-
-		// Only process if the order is newly created or status changed.
-		if ( $order->get_data_store()->get_stock_reduced( $order->get_id() ) ) {
-			$this->update_products( $order->get_id() );
-		}
-	}
-
-	/**
 	 * Restore last-modified dates for all products in an order.
 	 *
 	 * @param int $order_id WC_Order ID.
 	 */
 	public function update_products( $order_id ) {
+		if ( ! function_exists( 'wc_get_order' ) ) {
+			return;
+		}
+
 		$order = wc_get_order( $order_id );
 		if ( ! $order ) {
 			return;
@@ -118,20 +107,14 @@ class WooCommerce
 				continue;
 			}
 
-			$product_id = $item instanceof \WC_Order_Item_Product ? $item->get_product_id() : 0;
-			if ( $product_id ) {
+			if ( ! $item instanceof \WC_Order_Item_Product ) {
+				continue;
+			}
+
+			// Stock changes touch both the parent product and the variation.
+			foreach ( array_unique( array_filter( [ $item->get_product_id(), $item->get_variation_id() ] ) ) as $product_id ) {
 				$this->update_product( $product_id );
 			}
 		}
-	}
-
-	/**
-	 * Check if HPOS is enabled.
-	 *
-	 * @return bool
-	 */
-	private function is_hpos_enabled() {
-		return class_exists( '\Automattic\WooCommerce\Utilities\OrderUtil' )
-			&& \Automattic\WooCommerce\Utilities\OrderUtil::custom_orders_table_usage_is_enabled();
 	}
 }

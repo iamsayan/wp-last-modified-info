@@ -90,7 +90,8 @@ class Blocks extends BaseController
 			$classes[] = $attributes['className'];
 		}
 
-		$date_content = $this->get_modified_date( $attributes['format'] ?? '', $post_id );
+		// The format is free text from the block settings, so escape the result.
+		$date_content = esc_html( (string) $this->get_modified_date( (string) ( $attributes['format'] ?? '' ), $post_id ) );
 
 		if ( ! empty( $attributes['textBefore'] ) ) {
 			$date_content = '<span class="wplmi-site-modified-prefix">' . esc_html( $attributes['textBefore'] ) . '</span>' . $date_content;
@@ -142,11 +143,10 @@ class Blocks extends BaseController
 			$classes[] = $attributes['className'];
 		}
 
-		$shortcode = sprintf(
-			'[lmt-site-modified-info%1$s]',
-			! empty( $attributes['format'] ) ? ' format="' . esc_attr( $attributes['format'] ) . '"' : ''
-		);
-		$content = do_shortcode( $shortcode );
+		// Render directly instead of building a shortcode string from user input.
+		$content = ( new \Wplmi\Core\Frontend\Shortcode() )->render_global( [
+			'format' => ! empty( $attributes['format'] ) ? (string) $attributes['format'] : get_option( 'date_format' ) . ' @ ' . get_option( 'time_format' ),
+		] );
 
 		if ( ! empty( $attributes['textBefore'] ) ) {
 			$content = '<span class="wplmi-site-modified-prefix">' . esc_html( $attributes['textBefore'] ) . '</span>' . $content;
@@ -183,12 +183,13 @@ class Blocks extends BaseController
 
 		$rules = [];
 		foreach ( $args as $key => $value ) {
-			if ( is_string( $key ) && is_scalar( $value ) ) {
-				$rules[] = sanitize_key( $key ) . ': ' . esc_html( $value );
+			if ( is_string( $key ) && is_scalar( $value ) && '' !== (string) $value ) {
+				$rules[] = sanitize_key( $key ) . ': ' . $value;
 			}
 		}
 
-		return implode( '; ', $rules );
+		// Let core drop any unsafe or unknown CSS declarations.
+		return safecss_filter_attr( implode( '; ', $rules ) );
 	}
 
 	/**

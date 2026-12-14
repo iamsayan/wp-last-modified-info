@@ -100,7 +100,8 @@ Class ModifiedTime extends Tag {
     				$time_format = $format;
     				break;
     		}
-    		$value = get_post_modified_time( $time_format, false, null, true );
+    		// An empty format would print nothing; fall back to the site's time format.
+    		$value = get_post_modified_time( $time_format ? $time_format : get_option( 'time_format' ), false, null, true );
         }
     
         if ( 'yes' === $schema ) {

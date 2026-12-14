@@ -351,7 +351,7 @@ class ManagerCallbacks
 			'id'          => $args['label_for'],
 			'name'        => 'lmt_enable_noti_post_types',
 			'value'       => $this->get_data( 'lmt_enable_noti_post_types', [ 'post' ] ),
-			'description' => __( 'Select on which post types you want to enable JSON-LD Markup.', 'wp-last-modified-info' ),
+			'description' => __( 'Select on which post types you want to receive email notifications.', 'wp-last-modified-info' ),
 			'class'       => 'wplmi-post-types',
 			'options'     => $this->get_post_types(),
 			'show_if'     => 'wplmi_enable_notification',
@@ -459,7 +459,7 @@ class ManagerCallbacks
 			'type'        => 'textarea',
 			'id'          => $args['label_for'],
 			'name'        => 'lmt_custom_style_box',
-			'value'       => wp_unslash( wp_kses_post( $this->get_data( 'lmt_custom_style_box' ) ) ),
+			'value'       => wp_unslash( (string) $this->get_data( 'lmt_custom_style_box', '' ) ),
 			/* translators: %s: Tag */
 			'description' => sprintf( __( 'Do not add %s tag. This tag is not required, as it is already added.', 'wp-last-modified-info' ), '<code>&lt;style&gt;&lt;/style&gt;</code>' ),
 		] );

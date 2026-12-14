@@ -162,15 +162,26 @@ class PostView
 
 		$markup = $this->generate( $template, $post->ID, $timestamp, $author_id );
 
+		// Selectors are admin-controlled; encode them as a JS string literal so quotes
+		// or line breaks cannot break out of the script.
+		$selectors = wp_json_encode( str_replace( [ "\r", "\n" ], ' ', wp_strip_all_tags( $selectors ) ) );
+
 		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		echo '<div class="wplmi-frontend-template" style="display:none;">' . $markup . '</div>';
 		?>
 		<script>
 		( function() {
-			const tpl  = document.querySelector( '.wplmi-frontend-template' );
+			var tpl = document.querySelector( '.wplmi-frontend-template' );
 			if ( ! tpl ) { return; }
-			const nodes = document.querySelectorAll( '<?php echo wp_kses_post( str_replace( [ "\r", "\n" ], '', $selectors ) ); ?>' );
-			nodes.forEach( el => el.outerHTML = tpl.innerHTML );
+			var nodes;
+			try {
+				nodes = document.querySelectorAll( <?php echo $selectors; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> );
+			} catch ( e ) {
+				return;
+			}
+			Array.prototype.forEach.call( nodes, function( el ) {
+				el.outerHTML = tpl.innerHTML;
+			} );
 		} )();
 		</script>
 		<?php
@@ -198,7 +209,9 @@ class PostView
 			$format = $this->do_filter( 'post_datetime_format', $this->get_data( 'lmt_date_time_format', get_option( 'date_format' ) ), $post_id );
 			$date   = $this->get_modified_date( $format, $post_id );
 		} else {
-			$date = human_time_diff( $modified, current_time( 'U' ) ) . ' ' . __( 'ago', 'wp-last-modified-info' );
+			// Keep the same output as the shortcode and template tags: the word "ago"
+			// belongs to the HTML template (e.g. "Updated %post_modified% ago").
+			$date = human_time_diff( $modified, current_time( 'U' ) );
 		}
 
 		return $this->do_filter( 'post_formatted_date', $date, $post_id );
@@ -226,6 +239,10 @@ class PostView
 			);
 		}
 
+		// Original author of *this* post (not the global $authordata, which can point
+		// to another post when used in the footer or with the shortcode's id attribute).
+		$original_author = get_the_author_meta( 'display_name', (int) get_post_field( 'post_author', $post_id ) );
+
 		// Author data
 		$author_name   = get_the_author_meta( 'display_name', $author_id );
 		$author_url    = esc_url( get_the_author_meta( 'url', $author_id ) );
@@ -240,8 +257,8 @@ class PostView
 		$comments    = get_comments_number( $post_id );
 
 		$replacements = [
-			'%original_author_name%' => get_the_author(),
-			'%post_original_author%' => get_the_author(),
+			'%original_author_name%' => $original_author,
+			'%post_original_author%' => $original_author,
 			'%author_name%'          => $author_name,
 			'%post_author%'          => $author_name,
 			'%author_url%'           => $author_url,

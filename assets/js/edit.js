@@ -24,18 +24,22 @@
             let $disabled = $( '.column-lastmodified .wplmi-hidden-disabled', $post_row ).text();
             let $modified = $( '.column-lastmodified .wplmi-hidden-post-modified', $post_row ).text();
             let $status = $( '.column-lastmodified .wplmi-hidden-status', $post_row ).text();
-            let $month = $( '.column-lastmodified .wplmi-hidden-date-format', $post_row ).text().replace(/\d/g, '');
-            let $mmm = $month.substr( 0, 3 );
-            let $date = $( '.column-lastmodified .wplmi-hidden-date-format', $post_row ).text().replace(/[^0-9]/gi, '');
-            let $jjm = $date.substr( 0, 2 );
-            let $aam = $date.substr( 2, 4 );
-            let $hhm = $date.substr( 6, 2 );
-            let $mnm = $date.substr( 8, 2 );
-            let $ssm = $date.substr( 10, 2 );
-            let $wplmi_disable_update = !! $( '.column-lastmodified .wplmi-lock', $post_row ).size();
+
+            // Read the parts from the raw "Y-m-d H:i:s" value. The formatted date can
+            // not be used for the month, because the month names are translated.
+            let $parts = $modified.match( /^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2}):(\d{2})$/ ) || [];
+            let $aam = $parts[1] || '';
+            let $mmm = $parts[2] || '';
+            let $jjm = $parts[3] || '';
+            let $hhm = $parts[4] || '';
+            let $mnm = $parts[5] || '';
+            let $ssm = $parts[6] || '';
+            let $wplmi_disable_update = $( '.column-lastmodified .wplmi-lock', $post_row ).length > 0;
 
             // Populate the data.
-            $( ':input[name="mmm"]', $edit_row ).find( "[data-text='" + $mmm + "']" ).attr( 'selected', 'selected' );
+            if ( $mmm ) {
+                $( ':input[name="mmm"]', $edit_row ).val( $mmm );
+            }
             $( ':input[name="jjm"]', $edit_row ).val( $jjm );
             $( ':input[name="aam"]', $edit_row ).val( $aam );
             $( ':input[name="hhm"]', $edit_row ).val( $hhm );
@@ -44,6 +48,7 @@
             $( ':input[name="disableupdate"]', $edit_row ).prop( 'checked', $wplmi_disable_update );
             $( ':input[name="wplmi_disable"]', $edit_row ).val( $disabled );
             $( ':input[name="wplmi_modified"]', $edit_row ).val( $modified );
+            $( ':input[name="wplmi_change"]', $edit_row ).val( 'no' );
 
             let $statuses = [ 'future', 'auto-draft' ];
             if ( $statuses.includes( $status ) ) {
@@ -115,7 +120,9 @@
             security: wplmi_edit_L10n.security
         };
 
-        $.post( wplmi_edit_L10n.ajaxurl, wplmiBulkData, function( response ) {
+        // Always continue with the core bulk edit, even if our request fails,
+        // so the button never gets stuck.
+        $.post( wplmi_edit_L10n.ajaxurl, wplmiBulkData ).always( function() {
             $( 'body' ).find( '#bulk_edit' ).trigger( 'click' );
         } );
 	} );

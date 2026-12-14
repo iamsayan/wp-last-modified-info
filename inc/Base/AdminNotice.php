@@ -70,7 +70,7 @@ class AdminNotice extends BaseController
 			$no_thanks = wp_nonce_url( add_query_arg( 'wplmi_notice_action', 'no_thanks_rating' ), 'wplmi_notice_nonce' ); ?>
 
 			<div class="notice notice-success">
-				<p><?= wp_kses_post( 'Hey, I noticed you\'ve been using WP Last Modified Info for more than 1 week – that’s awesome! Could you please do me a BIG favor and give it a <strong>5-star</strong> rating on WordPress? Just to help us spread the word and boost my motivation.', 'wp-last-modified-info' ); ?></p>
+				<p><?= wp_kses_post( __( 'Hey, I noticed you\'ve been using WP Last Modified Info for more than 1 week – that’s awesome! Could you please do me a BIG favor and give it a <strong>5-star</strong> rating on WordPress? Just to help us spread the word and boost my motivation.', 'wp-last-modified-info' ) ); ?></p>
             	<p><a href="https://wordpress.org/support/plugin/wp-last-modified-info/reviews/?filter=5#new-post" target="_blank" class="button button-secondary" rel="noopener"><?php esc_html_e( 'Ok, you deserve it', 'wp-last-modified-info' ); ?></a>&nbsp;
 				<a href="<?= esc_url( $dismiss ); ?>" class="already-did"><strong><?php esc_html_e( 'I already did', 'wp-last-modified-info' ); ?></strong></a>&nbsp;<strong>|</strong>
 				<a href="<?= esc_url( $no_thanks ); ?>" class="later"><strong><?php esc_html_e( 'Nope&#44; maybe later', 'wp-last-modified-info' ); ?></strong></a>&nbsp;<strong>|</strong>
@@ -91,7 +91,7 @@ class AdminNotice extends BaseController
 			$no_thanks = wp_nonce_url( add_query_arg( 'wplmi_notice_action', 'no_thanks_donate' ), 'wplmi_notice_nonce' ); ?>
 
 			<div class="notice notice-success">
-				<p><?= wp_kses_post( 'Hey, I noticed you\'ve been using WP Last Modified Info for more than 2 week – that’s awesome! If you like WP Last Modified Info and you are satisfied with the plugin, isn’t that worth a coffee or two? Please consider donating. Donations help me to continue support and development of this free plugin! Thank you very much!', 'wp-last-modified-info' ); ?></p>
+				<p><?= wp_kses_post( __( 'Hey, I noticed you\'ve been using WP Last Modified Info for more than 2 week – that’s awesome! If you like WP Last Modified Info and you are satisfied with the plugin, isn’t that worth a coffee or two? Please consider donating. Donations help me to continue support and development of this free plugin! Thank you very much!', 'wp-last-modified-info' ) ); ?></p>
 				<p><a href="https://www.paypal.me/iamsayan" target="_blank" class="button button-secondary" rel="noopener"><?php esc_html_e( 'Donate Now', 'wp-last-modified-info' ); ?></a>&nbsp;
 				<a href="<?= esc_url( $dismiss ); ?>" class="already-did"><strong><?php esc_html_e( 'I already donated', 'wp-last-modified-info' ); ?></strong></a>&nbsp;<strong>|</strong>
 				<a href="<?= esc_url( $no_thanks ); ?>" class="later"><strong><?php esc_html_e( 'Nope&#44; maybe later', 'wp-last-modified-info' ); ?></strong></a>&nbsp;<strong>|</strong>
@@ -125,11 +125,20 @@ class AdminNotice extends BaseController
 
 		check_admin_referer( 'wplmi_notice_nonce' );
 
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+
 		$notice = sanitize_text_field( $_REQUEST['wplmi_notice_action'] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash
 		$notice = explode( '_', $notice );
 		$notice_type = end( $notice );
 		array_pop( $notice );
 		$notice_action = join( '_', $notice );
+
+		// Only our own two notices can be dismissed through this URL.
+		if ( ! in_array( $notice_type, [ 'rating', 'donate' ], true ) ) {
+			return;
+		}
 
 		if ( 'dismiss' === $notice_action ) {
 			update_option( 'wplmi_plugin_dismiss_' . $notice_type . '_notice', '1', false );

@@ -66,7 +66,7 @@ trait Fields {
 
 		if ( ! empty( $data['attributes'] ) && is_array( $data['attributes'] ) ) {
 			foreach ( $data['attributes'] as $key => $value ) {
-				$attr[] = $key . '="' . $value . '"';
+				$attr[] = sanitize_key( $key ) . '="' . esc_attr( $value ) . '"';
 			}
 		}
 
@@ -76,7 +76,7 @@ trait Fields {
 		}
 
 		if ( ! empty( $data['show_if'] ) ) {
-			$cattr = 'data-show-if="' . $data['show_if'] . '"';
+			$cattr = 'data-show-if="' . esc_attr( $data['show_if'] ) . '"';
 			$attr[] = $cattr;
 		}
 
@@ -112,7 +112,7 @@ trait Fields {
 			if ( in_array( $data['type'], [ 'text', 'email', 'password', 'date', 'number' ], true ) ) {
 				echo '<input type="' . esc_attr( $data['type'] ) . '" name="' . esc_attr( $this->option_name ) . '[' . esc_attr( $name ) . ']" id="' . esc_attr( $data['id'] ) . '" class="' . esc_attr( implode( ' ', array_unique( $class ) ) ) . '" autocomplete="off" value="' . esc_attr( $value ) . '" ' . wp_kses_post( implode( ' ', array_unique( $attr ) ) ) . ' />';
 			} elseif ( $data['type'] === 'textarea' ) {
-				echo '<textarea class="' . esc_attr( implode( ' ', array_unique( $class ) ) ) . '" id="' . esc_attr( $data['id'] ) . '" name="' . esc_attr( $this->option_name ) . '[' . esc_attr( $name ) . ']" ' . wp_kses_post( implode( ' ', array_unique( $attr ) ) ) . ' autocomplete="off">' . wp_kses_post( $value ) . '</textarea>';
+				echo '<textarea class="' . esc_attr( implode( ' ', array_unique( $class ) ) ) . '" id="' . esc_attr( $data['id'] ) . '" name="' . esc_attr( $this->option_name ) . '[' . esc_attr( $name ) . ']" ' . wp_kses_post( implode( ' ', array_unique( $attr ) ) ) . ' autocomplete="off">' . esc_textarea( (string) $value ) . '</textarea>';
 			} elseif ( $data['type'] === 'select' ) {
 				if ( isset( $data['options'] ) && is_array( $data['options'] ) ) {
 					echo '<select id="' . esc_attr( $data['id'] ) . '" class="' . esc_attr( implode( ' ', array_unique( $class ) ) ) . '" name="' . esc_attr( $this->option_name ) . '[' . esc_attr( $name ) . ']" ' . wp_kses_post( implode( ' ', array_unique( $attr ) ) ) . ' autocomplete="off">';
@@ -132,7 +132,7 @@ trait Fields {
 					echo '<select id="' . esc_attr( $data['id'] ) . '" class="' . esc_attr( implode( ' ', array_unique( $class ) ) ) . '" name="' . esc_attr( $this->option_name ) . '[' . esc_attr( $name ) . '][]" multiple="multiple" ' . wp_kses_post( implode( ' ', array_unique( $attr ) ) ) . ' style="width: 90%">';
 					if ( ! empty( $data['options'] ) ) {
 						foreach ( $data['options'] as $key => $option ) {
-							echo '<option value="' . esc_attr( $key ) . '" ' . selected( in_array( $key, $value ), true, false ) . '>' . esc_html( $option ) . '</option>';
+							echo '<option value="' . esc_attr( $key ) . '" ' . selected( in_array( $key, (array) $value ), true, false ) . '>' . esc_html( $option ) . '</option>';
 						}
 					}
 					echo '</select>';
@@ -145,7 +145,7 @@ trait Fields {
 							echo '<optgroup label="' . esc_attr( $option['label'] ) . '">';
 							if ( isset( $option['categories'] ) && ! empty( $option['categories'] ) && is_array( $option['categories'] ) ) {
 								foreach ( $option['categories'] as $cat_slug => $cat_name ) {
-									echo '<option value="' . esc_attr( $cat_slug ) . '" ' . selected( in_array( $cat_slug, $value ), true, false ) . '>' . esc_html( $cat_name ) . '</option>';
+									echo '<option value="' . esc_attr( $cat_slug ) . '" ' . selected( in_array( $cat_slug, (array) $value ), true, false ) . '>' . esc_html( $cat_name ) . '</option>';
 								}
 							}
 							echo '</optgroup>';

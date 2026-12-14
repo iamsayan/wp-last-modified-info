@@ -58,7 +58,7 @@ class Notification
 		}
 
 		// Skip if both sides are drafts and draft notifications are disabled.
-		if ( ! $this->is_enabled( 'lmt_enable_draft_noti_cb' )
+		if ( ! $this->is_enabled( 'enable_draft_noti_cb' )
 			&& in_array( $post_before->post_status, [ 'draft', 'auto-draft' ], true )
 			&& 'draft' === $post_after->post_status
 		) {
@@ -114,7 +114,7 @@ class Notification
 		}
 
 		// Collect recipients.
-		$recipients = array_filter( array_map( 'trim', explode( ',', $this->get_data( 'lmt_email_recipient', '' ) ) ) );
+		$recipients = array_filter( array_map( 'trim', explode( ',', (string) $this->get_data( 'lmt_email_recipient', get_bloginfo( 'admin_email' ) ) ) ) );
 		if ( $this->is_enabled( 'enable_author_noti_cb' ) ) {
 			$author_email = get_the_author_meta( 'email', $post_before->post_author );
 			if ( $author_email && ! in_array( $author_email, $recipients, true ) ) {
@@ -127,8 +127,8 @@ class Notification
 			return;
 		}
 
-		$subject = $this->generate_html( $this->get_data( 'lmt_email_subject' ), $post_id, $post_before );
-		$body    = $this->generate_html( $this->get_data( 'lmt_email_message' ), $post_id, $post_before, $text, 'body' );
+		$subject = $this->generate_html( (string) $this->get_data( 'lmt_email_subject', '' ), $post_id, $post_before );
+		$body    = $this->generate_html( (string) $this->get_data( 'lmt_email_message', '' ), $post_id, $post_before, $text, 'body' );
 		$headers = $this->do_filter( 'email_headers', [ 'Content-Type: text/html; charset=UTF-8' ] );
 
 		wp_mail( $recipients, $subject, $body, $headers );
@@ -158,7 +158,9 @@ class Notification
 	 * @return string
 	 */
 	private function author_name( $user_id ) {
-		return get_the_author_meta( 'display_name', $user_id ) ?? __( 'Unknown', 'wp-last-modified-info' );
+		$name = get_the_author_meta( 'display_name', $user_id );
+
+		return '' !== (string) $name ? $name : __( 'Unknown', 'wp-last-modified-info' );
 	}
 
 	/**
@@ -182,7 +184,13 @@ class Notification
 	 * @return string
 	 */
 	private function generate_html( $text, $post_id, $post, $diff_html = '', $type = 'subject' ) {
-		$text = stripslashes( $text );
+		$text = stripslashes( (string) $text );
+
+		// Decode the stored template *before* the placeholders are replaced, so that
+		// escaped values (like the content diff) are not turned back into live HTML.
+		if ( 'body' === $type ) {
+			$text = htmlspecialchars_decode( $text );
+		}
 
 		$replacements = [
 			'%author_name%'          => $this->author_name( $post->post_author ),
@@ -195,18 +203,21 @@ class Notification
 		];
 
 		if ( 'body' === $type ) {
-			$replacements += [
+			$replacements = array_merge( $replacements, [
 				'%post_link%'      => esc_url( get_permalink( $post_id ) ),
-				'%post_edit_link%' => esc_url( get_edit_post_link( $post_id ) ),
+				'%post_edit_link%' => esc_url( (string) get_edit_post_link( $post_id, 'raw' ) ),
 				'%admin_email%'    => sanitize_email( get_bloginfo( 'admin_email' ) ),
 				'%post_diff%'      => nl2br( $diff_html ),
-			];
+				'%post_title%'     => esc_html( $post->post_title ),
+				'%author_name%'    => esc_html( $this->author_name( $post->post_author ) ),
+				'%modified_author_name%' => esc_html( $this->author_name( $this->get_meta( $post_id, '_edit_last' ) ) ),
+			] );
 		}
 
 		$text = str_replace( array_keys( $replacements ), array_values( $replacements ), $text );
 
 		return 'subject' === $type
-			? wp_strip_all_tags( stripslashes( $text ) )
-			: stripslashes( htmlspecialchars_decode( $text ) );
+			? wp_strip_all_tags( $text )
+			: $text;
 	}
 }

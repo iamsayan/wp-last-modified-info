@@ -231,11 +231,20 @@ class Dashboard
      */
     public function sanitizeOutput( $input ) {
     	$output = [];
+		if ( ! is_array( $input ) ) {
+			return $this->do_filter( 'validate_input', $output, $input );
+		}
+
 		$fields = [ 'lmt_last_modified_info_template', 'lmt_last_modified_info_template_tt', 'lmt_email_subject', 'lmt_email_message' ];
+		$plain  = [ 'lmt_date_time_format', 'lmt_tt_set_format_box', 'lmt_css_selectors', 'lmt_email_recipient' ];
 
 		foreach ( $input as $key => $value ) {
-			if ( in_array( $key, $fields ) ) {
+			if ( in_array( $key, $fields, true ) ) {
 				$output[ $key ] = wp_kses_post( $value );
+			} elseif ( in_array( $key, $plain, true ) && is_string( $value ) ) {
+				$output[ $key ] = sanitize_text_field( $value );
+			} elseif ( 'lmt_custom_style_box' === $key && is_string( $value ) ) {
+				$output[ $key ] = wp_strip_all_tags( $value );
 			} else {
 				$output[ $key ] = $value;
 			}

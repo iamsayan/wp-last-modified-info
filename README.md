@@ -7,7 +7,8 @@
 [![WP compatibility](https://plugintests.com/plugins/wp-last-modified-info/wp-badge.svg)](https://plugintests.com/plugins/wp-last-modified-info/latest) 
 [![PHP compatibility](https://plugintests.com/plugins/wp-last-modified-info/php-badge.svg)](https://plugintests.com/plugins/wp-last-modified-info/latest)
 ![GitHub release (latest by date)](https://img.shields.io/github/v/release/iamsayan/wp-last-modified-info)
-![PHP](https://img.shields.io/badge/php-v5.6%2B-blue)
+![PHP](https://img.shields.io/badge/php-v7.0%2B-blue)
+![WordPress](https://img.shields.io/badge/WordPress-4.7%20to%207.2-blue)
 ![GitHub Release Date](https://img.shields.io/github/release-date/iamsayan/wp-last-modified-info?logo=github)
 ![GitHub last commit](https://img.shields.io/github/last-commit/iamsayan/wp-last-modified-info?logo=github)
 ![GitHub Repo stars](https://img.shields.io/github/stars/iamsayan/wp-last-modified-info?style=social)
@@ -49,7 +50,8 @@ This plugin automatically inserts last modified or updated info on your WordPres
 
 ### Compatibility ###
 
-* This plugin is fully compatible with WordPress Version 4.7 and beyond and also compatible with any WordPress theme.
+* This plugin is fully compatible with WordPress Version 4.7 and beyond (tested up to 7.2) and with any WordPress theme.
+* Requires PHP 7.0 or later.
 
 ### Support ###
 * Community support via the [support forums](https://wordpress.org/support/plugin/wp-last-modified-info) at wordpress.org.
@@ -151,9 +153,23 @@ Displays/echos the last modified info:
 
 Sometimes you may want to show last modified date only. For that reason, post published date and modified date would be the same and the last modified date will still appear on post/pages even if it’s the same as the published date. In that case, you can set a time difference(ex. 1 day i.e. 24 hours) between post published date and modified date via plugin settings gap option.
 
+#### Which shortcodes are available? ####
+
+* `[lmt-post-modified-info]` (or `[lmt-page-modified-info]`) shows the modified info of the current post. Attributes: `id` (another post ID), `template`, `date_format`, `date_type` (`default` or `human_readable`), `author_id`, `gap` (seconds), `hide_archive` (comma-separated conditional tags such as `is_home,is_archive`) and `filter_ids` (comma-separated post IDs where nothing is shown).
+* `[lmt-template-tags]` shows the Template Tags output. Attributes: `escape` and `only_date`.
+* `[lmt-site-modified-info]` shows when any post on the site was last updated. Attribute: `format`.
+
+#### How do I show "3 days ago"? ####
+
+Set the format to "Human Readable Format" and put the word in your HTML template, for example `Last updated %post_modified% ago`. The plugin does not add "ago" on its own, so the same template works for the shortcode, the template tags and the automatic output.
+
 #### The plugin isn't working or have a bug? ####
 
 Post detailed information about the issue in the [support forum](https://wordpress.org/support/plugin/wp-last-modified-info) and I will work to fix it.
+
+## Development ##
+
+See [AGENTS.md](AGENTS.md) for the project layout, build steps and coding rules.
 
 ## Changelog ##
 [View Changelog](CHANGELOG.md)

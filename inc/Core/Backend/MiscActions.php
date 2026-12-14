@@ -28,6 +28,9 @@ class MiscActions
 	 */
 	public function register() {
 		$this->action( 'admin_init', 'actions' );
+		// Registered globally (not on admin_init) so block editor saves, which go
+		// through the REST API, also update the custom field and site modified time.
+		$this->action( 'save_post', 'save_post', 10, 2 );
 		$this->action( 'wp_head', 'custom_css' );
 		$this->action( 'pre_get_posts', 'sorting_order' );
 		$this->action( 'pre_get_posts', 'frontend_sorting_order' );
@@ -41,7 +44,6 @@ class MiscActions
 	 */
 	public function actions() {
 		$this->filter( 'post_updated_messages', 'messages' );
-		$this->action( 'save_post', 'save_post', 10, 2 );
 	}
 
 	/**
@@ -64,17 +66,24 @@ class MiscActions
 			$wp_post = get_post( $post_id );
 		}
 
+		if ( ! $wp_post instanceof \WP_Post ) {
+			return $messages;
+		}
+
+		$post_types = get_post_type_object( $wp_post->post_type );
+		if ( ! $post_types ) {
+			return $messages;
+		}
+
 		// get WordPress date time format
 		$get_df = get_option( 'date_format' );
 		$get_tf = get_option( 'time_format' );
 
 		$m_orig = get_post_field( 'post_modified', $wp_post->ID, 'raw' );
-		$post_modified = '&nbsp;<strong>' . date_i18n( $this->do_filter( 'post_updated_datetime_format', $get_df . ' @ ' . $get_tf, $wp_post->ID ), strtotime( $m_orig ) ) . '</strong>.&nbsp;';
+		$post_modified = '&nbsp;<strong>' . esc_html( date_i18n( $this->do_filter( 'post_updated_datetime_format', $get_df . ' @ ' . $get_tf, $wp_post->ID ), strtotime( $m_orig ) ) ) . '</strong>.&nbsp;';
 
-		// get post types returns object
-		$post_types = get_post_type_object( $wp_post->post_type );
 		if ( is_post_type_viewable( $wp_post->post_type ) ) {
-			$post_modified .= sprintf( '<a href="%1$s" target="_blank">%2$s %3$s</a>', esc_url( get_permalink( $wp_post->ID ) ), esc_html__( 'View', 'wp-last-modified-info' ), $post_types->name );
+			$post_modified .= sprintf( '<a href="%1$s" target="_blank">%2$s %3$s</a>', esc_url( get_permalink( $wp_post->ID ) ), esc_html__( 'View', 'wp-last-modified-info' ), esc_html( strtolower( $post_types->labels->singular_name ) ) );
 		}
 
 		if ( isset( $messages[ $wp_post->post_type ] ) ) {
@@ -94,6 +103,10 @@ class MiscActions
 	 * @param WP_Post  $post     Post object
 	 */
 	public function save_post( $post_id, $post ) {
+		if ( ! $post instanceof \WP_Post || wp_is_post_revision( $post_id ) || wp_is_post_autosave( $post_id ) || 'auto-draft' === $post->post_status ) {
+			return;
+		}
+
 		// exclude post types from being updated
 		$exclude_post_types = $this->do_filter( 'exclude_post_types', [
 			'shop_order_placehold',
@@ -180,14 +193,20 @@ class MiscActions
 	 */
 	public function sorting_order( $query ) {
 		global $pagenow;
-		$order = $this->is_equal( 'admin_default_sort_order', 'published' ) ? 'asc' : 'desc';
 
-		if ( ! $this->is_equal( 'admin_default_sort_order', 'default' ) ) {
-			if ( is_admin() && 'edit.php' === $pagenow && ! isset( $_GET['orderby'], $_GET['order'] ) ) {
-				$query->set( 'orderby', 'modified' );
-				$query->set( 'order', $order );
-			}
+		// An unsaved setting means "default": do not change the order on new installs.
+		$setting = $this->get_data( 'lmt_admin_default_sort_order', 'default' );
+		if ( ! in_array( $setting, [ 'modified', 'published' ], true ) ) {
+			return;
 		}
+
+		// Only the main list query, and only when the user did not pick a column to sort by.
+		if ( ! is_admin() || 'edit.php' !== $pagenow || ! $query->is_main_query() || isset( $_GET['orderby'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			return;
+		}
+
+		$query->set( 'orderby', 'modified' );
+		$query->set( 'order', ( 'published' === $setting ) ? 'asc' : 'desc' );
 	}
 
 	/**
@@ -196,16 +215,19 @@ class MiscActions
 	 * @param object $query WP Query
 	 */
 	public function frontend_sorting_order( $query ) {
-		global $pagenow;
-		$order = $this->is_equal( 'default_sort_order', 'published' ) ? 'asc' : 'desc';
+		// An unsaved setting means "default": do not change the order on new installs.
+		$setting = $this->get_data( 'lmt_default_sort_order', 'default' );
+		if ( ! in_array( $setting, [ 'modified', 'published' ], true ) ) {
+			return;
+		}
 
-		if ( ! $this->is_equal( 'default_sort_order', 'default' ) ) {
-			if ( ! is_admin() && $query->is_main_query() ) {
-			    if ( $query->is_home() || $query->is_category() || $query->is_tag() ) {
-			    	$query->set( 'orderby', 'modified' );
-			    	$query->set( 'order', $order );
-				}
-			}
+		if ( is_admin() || ! $query->is_main_query() ) {
+			return;
+		}
+
+		if ( $query->is_home() || $query->is_category() || $query->is_tag() ) {
+			$query->set( 'orderby', 'modified' );
+			$query->set( 'order', ( 'published' === $setting ) ? 'asc' : 'desc' );
 		}
 	}
 
@@ -213,13 +235,15 @@ class MiscActions
 	 * Custom CSS Ouput.
 	 */
 	public function custom_css() {
-		$css = $this->get_data( 'lmt_custom_style_box' );
+		$css = (string) $this->get_data( 'lmt_custom_style_box', '' );
 		if ( function_exists( '_is_elementor_installed' ) && defined( 'ELEMENTOR_PRO_VERSION' ) ) {
 			$css .= ' span.wplmi-user-avatar { width: 16px;display: inline-block !important;flex-shrink: 0; } img.wplmi-elementor-avatar { border-radius: 100%;margin-right: 3px; }';
 		}
 
 		if ( ! empty( $css ) ) {
-			echo '<style id="wplmi-inline-css" type="text/css">'."\n". wp_kses_post( wp_unslash( $css ) ) ."\n".'</style>'."\n";
+			// Strip tags only: wp_kses_post() would turn the child combinator `>` into `&gt;` and break the CSS.
+			$css = wp_strip_all_tags( wp_unslash( $css ) );
+			echo '<style id="wplmi-inline-css">' . "\n" . $css . "\n" . '</style>' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		}
 	}
 }

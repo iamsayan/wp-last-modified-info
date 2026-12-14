@@ -1,6 +1,48 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+## 1.9.7
+Release Date: December 14, 2026
+
+**Security**
+
+* Fixed: The "Reset All Settings", "Check All / Un-Check All" and "Copy settings" AJAX actions only checked a nonce. They now also require the `manage_options` capability.
+* Fixed: The admin notice dismiss link now requires `manage_options` and accepts only the plugin's own notices.
+* Fixed: The Modified Date block printed the date unescaped, so a crafted date format could inject HTML. The output is now escaped, and block styles go through `safecss_filter_attr()`.
+* Fixed: The CSS selectors of the "Replace Published Date" method are now safely encoded inside the inline script.
+* Fixed: In the block editor, the "Hide on Frontend" and "Lock Modified Date" flags can now be changed only by users who can edit that post, and accept only `yes` or `no`.
+* Fixed: Notification e-mails turned the escaped content diff back into live HTML.
+* Fixed: A malformed modified date sent with a request is rejected instead of being written to the database.
+
+**Bug fixes**
+
+* Fixed: On a new install, before the settings were saved for the first time, posts in the admin list and on the home, category and tag pages were sorted by modified date instead of the default order.
+* Fixed: Saving in the block editor did not update the `wp_last_modified_info` custom field or the site-wide modified date used by `[lmt-site-modified-info]` and the Site Modified Date block.
+* Fixed: A modified date set in the block editor could be reused by a later, unrelated save of the same post. The temporary value now expires after one minute.
+* Fixed: Bulk edit set the year to 1970, and the day and time to defaults, when only some date fields were filled. Empty fields now keep each post's current value. Impossible dates (for example 31 February) and dates before the publish date are skipped.
+* Fixed: Quick edit selected the wrong month on sites that do not use English, and used the jQuery `.size()` method that jQuery 3 removed.
+* Fixed: The human-readable date of the template tags was off by the site's UTC offset.
+* Fixed: Since 1.9.3 the post content added the word "ago" to human-readable dates by itself, unlike the shortcode and template tags. Templates that already said "ago" showed "ago ago". Human-readable dates are again the same everywhere; add "ago" to your template if you want it.
+* Fixed: The "Last Updated" column on the Users screen printed a full RFC 2822 date instead of a line break, and sorting by it hid users who never updated their profile.
+* Fixed: The "Send Notification when Draft Changes?" option had no effect.
+* Fixed: E-mail notifications now fall back to the site admin e-mail when no recipient is saved.
+* Fixed: WooCommerce: since 1.9.3, locked products lost their modified date when an order changed their stock. Variations are now restored too, and the order hooks are registered reliably when HPOS is on.
+* Removed: Code added in 1.9.3 that wrote the post modified date into WooCommerce's `wc_orders` table and an extra `_date_updated` meta on every order save.
+* Fixed: The `filter_ids` shortcode attribute never matched, because the IDs were compared as post types.
+* Fixed: With the `id` attribute, the shortcode showed the last editor of the current post instead of the requested post. `%original_author_name%` now always uses the author of the post being displayed.
+* Fixed: Custom CSS that used the child selector (`>`) was broken on the frontend.
+* Fixed: Importing settings kept nested values as objects. Invalid or empty JSON files are now rejected.
+* Fixed: The Elementor "Last Modified Time" dynamic tag printed nothing with the "Default" format.
+* Fixed: The admin bar item also appeared on the blog posts page.
+* Fixed: The JSON-LD schema contained HTML entities such as `&amp;` in the headline and author fields.
+* Fixed: The "post updated" admin message showed the post type slug instead of its name.
+* Fixed: Possible PHP 8 fatal error when no admin screen is available.
+* Fixed: Deactivation left the weekly plugin-info event and its background queue scheduled. Uninstall now also removes the notice options, temporary post meta and scheduled events, and switches blogs correctly on multisite.
+* Fixed: "Hide Plugins Last Modified Info" now also stops the requests made on plugin activation and update.
+* Fixed: Settings text areas are escaped with `esc_textarea()`, and date formats, CSS selectors and the recipient list are sanitized on save.
+* Fixed: Some admin notice and block editor strings could not be translated, and two block font sizes shared one slug.
+* Tested with WordPress v7.2.
+
 ## 1.9.6
 Release Date: January 30, 2026
 

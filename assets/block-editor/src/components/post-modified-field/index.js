@@ -102,7 +102,7 @@ const PostModifiedField = () => {
         if ( isSameDay( date, now ) ) {
             return sprintf(
                 // translators: %s: Time of day the post is modified.
-                __( 'Today at %s' ),
+                __( 'Today at %s', 'wp-last-modified-info' ),
                 // translators: If using a space between 'g:i' and 'a', use a non-breaking space.
                 dateI18n( _x( 'g:i\xa0a', 'post modified time format', 'wp-last-modified-info' ), date )
             );

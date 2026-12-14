@@ -1,0 +1,79 @@
+# AGENTS.md
+
+Guide for AI coding agents (and humans) working on **WP Last Modified Info**, a WordPress plugin that shows, edits, locks and exposes the last modified date of posts.
+
+- Slug / text domain: `wp-last-modified-info`
+- PHP namespace: `Wplmi\` (PSR-4, mapped to `inc/`)
+- Hook prefix: `wplmi/` (see "Hooks" below)
+- Requirements: WordPress 4.7+, PHP 7.0+. Tested up to the version in `readme.txt`.
+- Released to wordpress.org by `.github/workflows/deploy.yml` when a GitHub release is published.
+
+## Project layout
+
+```
+wp-last-modified-info.php   Bootstrap: version, constants, requirement check, loads vendor/autoload.php
+functions.php               Public template tags: get_the_last_modified_info(), the_last_modified_info()
+uninstall.php               Deletes data only when "Delete Plugin Data upon Uninstallation" is on
+inc/
+  Loader.php                List of service classes; each gets ->register() called on load
+  Base/                     Activation, deactivation, assets, notices, settings import/export/reset (PluginTools)
+  Api/                      Settings API wrapper and the settings field callbacks
+  Pages/Dashboard.php       Settings page, sections, fields and the save sanitizer
+  Helpers/                  Traits: Hooker (hooks), SettingsData (options/meta), HelperFunctions, Ajax, Fields
+  Core/
+    Frontend/               PostView (auto insert), Shortcode, TemplateTags, Schema (JSON-LD and replacements)
+    Backend/                EditScreen (classic, quick and bulk edit, and the save logic), BlockEditor, AdminColumn,
+                            UserColumn, MetaBox, MiscActions, PostStatusFilters, DashboardWidget, PluginsData, WooCommerce
+    Elementor/              Dynamic tags (only when Elementor Pro is active)
+    Blocks.php, RestApi.php, AdminBar.php, Notification.php
+templates/admin.php         Settings page markup
+assets/js/*.js              Admin scripts (jQuery). Each has a committed *.min.js that is the file actually enqueued
+assets/css/*.sass           Admin styles, compiled to committed *.min.css
+assets/block-editor/src/    Block editor sidebar control (React); built to assets/block-editor/build/ (git-ignored)
+blocks/src/                 Three blocks (post-modified-date, post-template-tag, site-modified-date); built to blocks/build/ (git-ignored)
+vendor/                     Committed Composer autoloader and deliciousbrains/wp-background-processing
+```
+
+## Build and check
+
+```bash
+npm ci && npm run build      # builds assets/block-editor/build and blocks/build
+composer dump-autoload       # after adding or renaming a class under inc/
+for f in $(git ls-files '*.php' | grep -v '^vendor/'); do php -l "$f"; done
+```
+
+- `assets/js/*.min.js` are not built by npm. After editing `assets/js/edit.js`, `post.js` or `admin.js`, regenerate the matching `.min.js` (for example `npx terser assets/js/edit.js -c -m -o assets/js/edit.min.js`) and commit both.
+- The `build/` folders are git-ignored; CI builds them before deploying. `BlockEditor::assets()` skips enqueueing when the build is missing.
+- `phpcs.xml` holds the coding standard (WordPress rules with some exclusions). There is no automated test suite; check changes by hand on a local WordPress site, with both the classic and block editors.
+- `composer pot` regenerates `languages/wp-last-modified-info.pot` (needs WP-CLI).
+
+## How the plugin works
+
+- **Settings** are one option, `lmt_plugin_global_settings`, an array with keys starting `lmt_`. Read them with `$this->get_data( 'lmt_key', $default )`. `is_enabled( 'key' )` and `is_equal( 'key', $value )` add the `lmt_` prefix themselves, so pass the key **without** it.
+- **A setting that was never saved returns the default you pass to `get_data()`.** Always pass the same default the settings screen shows, and treat an unsaved value as "off" or "default".
+- **Post meta used by the plugin:**
+  - `_lmt_disableupdate` (`yes`/`no`): Lock Modified Date.
+  - `_lmt_disable` (`yes`/`no`): Hide on Frontend.
+  - `_wplmi_last_modified`: copy of `post_modified`, used to restore the date after WooCommerce stock changes.
+  - `wp_last_modified_info`: formatted date for themes.
+  - `wplmi_bulk_update_datetime`: one-shot flag for bulk edit.
+- **Saving the modified date:** everything goes through `EditScreen::update_data()` on `wp_insert_post_data`. It handles bulk edit, the block editor (REST fields `modified` and `meta._lmt_disableupdate`, mapped in `BlockEditor::modified_params()`) and the classic editor / quick edit (`wplmi_modified`, `wplmi_change`, `wplmi_disable`, `mmm`, `jjm`, `aam`, `hhm`, `mnm`, `ssm`). The date chosen in the block editor is kept in a one-minute transient (`wplmi_temp_date_{ID}`) so the follow-up meta-box request does not overwrite it.
+- **Time zones:** `post_modified` and `post_date` are site-local; the `_gmt` columns are UTC. `get_post_time( 'U', false )`, `get_post_modified_time( 'U', false )` and `current_time( 'U' )` all return site-local timestamps, so compare them only with each other. Never mix in a `true` (GMT) value.
+- **Templates:** `PostView::generate()` replaces the `%placeholders%` and runs the result through `wp_kses()`. Human-readable dates do not include "ago"; that word belongs in the user's template.
+
+## Rules for changes
+
+- **Security first.** Every AJAX handler needs both `$this->verify_nonce()` and a capability check (`manage_options` for settings, `edit_post` for a post). Escape at output (`esc_html`, `esc_attr`, `esc_url`, `esc_textarea`, `wp_kses_post`). Put admin-controlled strings inside `<script>` only through `wp_json_encode()`. Validate date formats with `validate_date_format()` and dates with `EditScreen::is_valid_datetime()` before saving.
+- **Back compatibility.** Option keys, meta keys, shortcode names and attributes, block names, CSS classes and `wplmi/*` hooks are public. Do not rename or remove them; add new ones instead.
+- **PHP 7.0 syntax only:** no typed properties, arrow functions, union types, `match`, nullsafe operator or named arguments. Make sure the code also runs on current PHP 8.x without deprecation notices.
+- **Hooks:** register them in a class's `register()` method using the `Hooker` trait (`$this->action()`, `$this->filter()`). Use `$this->do_filter( 'name', ... )` / `$this->do_action()` for plugin hooks; these add the `wplmi/` prefix. Hooks needed by REST or front-end requests must not be registered only on `admin_init`.
+- **New classes:** put them under `inc/` with the matching namespace, add them to `Loader::get_services()` if they need `register()`, then run `composer dump-autoload`.
+- **WooCommerce and other plugins:** guard calls with `function_exists()` / `class_exists()`. Never write to another plugin's tables.
+- **Translations:** every user-facing string uses the `wp-last-modified-info` text domain, with a `translators:` comment when it has placeholders.
+
+## Releasing
+
+1. Bump the version in `wp-last-modified-info.php` (header and `$version`), `readme.txt` (`Stable tag`), `package.json` and `package-lock.json`.
+2. Update `Tested up to` in `readme.txt` to the latest WordPress release.
+3. Add the entry to `CHANGELOG.md` and to `== Changelog ==` in `readme.txt` (newest first, with a release date). Older 1.8.x entries live in `changelog.txt`.
+4. Publish a GitHub release; the workflow builds the blocks and deploys to wordpress.org. Files listed in `.distignore` (including this file) are not shipped.

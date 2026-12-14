@@ -38,6 +38,11 @@ class AdminBar
 	 */
 	public function admin_bar( $wp_admin_bar ) {
 		// Ensure we are on a singular view and have a valid post.
+		// (The posts page also has a WP_Post queried object, but it is an archive.)
+		if ( is_admin() || ! is_singular() ) {
+			return;
+		}
+
 		$post = get_queried_object();
 		if ( ! $post instanceof \WP_Post ) {
 			return;

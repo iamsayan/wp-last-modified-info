@@ -13,7 +13,7 @@ const EditSiteModified = ( { attributes, setAttributes } ) => {
     const fontSizes = [
         {
             name: __( 'Tiny', 'wp-last-modified-info' ),
-            slug: 'small',
+            slug: 'tiny',
             size: 10,
         },
         {

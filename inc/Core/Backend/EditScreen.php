@@ -254,25 +254,21 @@ class EditScreen
 		$post_ids = ! empty( $_POST['post_ids'] ) ? wp_parse_id_list( array_map( 'intval', (array) wp_unslash( $_POST['post_ids'] ) ) ) : []; // sanitize & cast IDs
 
 		if ( $post_ids ) { // only proceed if we have posts to bulk-edit
-			// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotValidated
-			$mm = $this->clamp( sanitize_text_field( wp_unslash( $_POST['modified_month'] ?? '' ) ), 1, 12, 1 ); // month 1-12
-			// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotValidated
-			$jj = $this->clamp( sanitize_text_field( wp_unslash( $_POST['modified_day'] ?? '' ) ), 1, 31, 1 ); // day 1-31
-			// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotValidated
-			$aa = $this->clamp( sanitize_text_field( wp_unslash( $_POST['modified_year'] ?? '' ) ), 0, 9999, 1970 ); // year 0-9999
-			// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotValidated
-			$hh = $this->clamp( sanitize_text_field( wp_unslash( $_POST['modified_hour'] ?? '' ) ), 0, 23, 12 ); // hour 0-23
-			// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotValidated
-			$mn = $this->clamp( sanitize_text_field( wp_unslash( $_POST['modified_minute'] ?? '' ) ), 0, 59, 0 ); // minute 0-59
-			$ss = '00'; // seconds hard-coded for bulk
+			// Raw date parts; an empty part means "keep the post's current value".
+			$parts = [];
+			foreach ( [ 'month', 'day', 'year', 'hour', 'minute' ] as $part ) {
+				// phpcs:ignore WordPress.Security.NonceVerification.Missing
+				$parts[ $part ] = trim( sanitize_text_field( wp_unslash( $_POST[ 'modified_' . $part ] ?? '' ) ) );
+			}
 
-			$newdate   = sprintf( '%04d-%02d-%02d %02d:%02d:%02d', $aa, $mm, $jj, $hh, $mn, $ss ); // build MySQL datetime
-			// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotValidated
-			$disable   = sanitize_text_field( wp_unslash( $_POST['modified_disable'] ?? 'none' ) ); // lock status
+			// phpcs:ignore WordPress.Security.NonceVerification.Missing
+			$disable = sanitize_text_field( wp_unslash( $_POST['modified_disable'] ?? 'none' ) ); // lock status
+			if ( ! in_array( $disable, [ 'yes', 'no', 'none' ], true ) ) {
+				$disable = 'none';
+			}
 
 			// flags to decide which meta to update
-			// phpcs:ignore WordPress.Security.NonceVerification.Missing
-			$update_date   = 'none' !== ( sanitize_text_field( wp_unslash( $_POST['modified_month'] ?? 'none' ) ) ); // month selector != “No Change”
+			$update_date   = '' !== $parts['month'] && 'none' !== $parts['month']; // month selector != “No Change”
 			$update_status = 'none' !== $disable; // disable selector != “No Change”
 
 			foreach ( $post_ids as $post_id ) {
@@ -288,8 +284,11 @@ class EditScreen
 
 				// Update modified datetime
 				if ( $update_date ) {
-					$this->update_meta( $post_id, '_wplmi_last_modified', $newdate );
-					$this->update_meta( $post_id, 'wplmi_bulk_update_datetime', $newdate ); // flag for update_data()
+					$newdate = $this->build_bulk_datetime( $post_id, $parts );
+					if ( $newdate ) {
+						$this->update_meta( $post_id, '_wplmi_last_modified', $newdate );
+						$this->update_meta( $post_id, 'wplmi_bulk_update_datetime', $newdate ); // flag for update_data()
+					}
 				}
 
 				// Update lock/unlock preference
@@ -311,11 +310,15 @@ class EditScreen
 	 * @return array  $data
 	 */
 	public function update_data( $data, $postarr ) {
-		if ( ! isset( $postarr['ID'] ) || in_array( $postarr['post_status'], [ 'auto-draft', 'future' ] ) ) {
+		if ( empty( $postarr['ID'] ) || in_array( $postarr['post_status'] ?? '', [ 'auto-draft', 'future' ], true ) ) {
 			return $data;
 		}
 
 		$current_post_id = (int) $postarr['ID'];
+
+		// The stored modified date, used whenever the date must not change.
+		$stored_modified     = ! empty( $postarr['post_modified'] ) ? $postarr['post_modified'] : get_post_field( 'post_modified', $current_post_id, 'raw' );
+		$stored_modified_gmt = ! empty( $postarr['post_modified_gmt'] ) ? $postarr['post_modified_gmt'] : get_post_field( 'post_modified_gmt', $current_post_id, 'raw' );
 
 		if ( $this->do_filter( 'force_update_author_id', false ) ) {
 		    $this->update_meta( $current_post_id, '_edit_last', get_current_user_id() );
@@ -346,47 +349,62 @@ class EditScreen
 				$disabled = $postarr['wplmi_lockmodifiedupdate'];
 			}
 
-			if ( 'yes' === $disabled ) {
-				$data['post_modified']     = $postarr['post_modified'];
-				$data['post_modified_gmt'] = $postarr['post_modified_gmt'];
+			if ( 'yes' === $disabled && $this->is_valid_datetime( $stored_modified ) ) {
+				$data['post_modified']     = $stored_modified;
+				$data['post_modified_gmt'] = $this->is_valid_datetime( $stored_modified_gmt ) ? $stored_modified_gmt : get_gmt_from_date( $stored_modified );
 			} else {
 				$data['post_modified']     = current_time( 'mysql' );
 				$data['post_modified_gmt'] = current_time( 'mysql', 1 );
 			}
 
-			// Check the duplicate request.
-			$temp_date = $this->get_meta( $current_post_id, 'wplmi_temp_date' );
-			if ( ! empty( $postarr['wplmi_modified_rest'] ) ) {
+			// The block editor saves the post through the REST API and then, if any
+			// legacy meta box is present, sends a second request to post.php. Keep the
+			// chosen date for that follow-up request only, for a short time, so that a
+			// later unrelated save does not reuse an old date.
+			$temp_key  = 'wplmi_temp_date_' . $current_post_id;
+			$temp_date = get_transient( $temp_key );
+
+			// Clean up the post meta used by older versions for the same purpose.
+			if ( '' !== (string) $this->get_meta( $current_post_id, 'wplmi_temp_date' ) ) {
+				$this->delete_meta( $current_post_id, 'wplmi_temp_date' );
+			}
+
+			$modified_timestamp = ! empty( $postarr['wplmi_modified_rest'] ) ? strtotime( (string) $postarr['wplmi_modified_rest'] ) : false;
+			if ( false !== $modified_timestamp ) {
 				$published_timestamp = get_post_time( 'U', false, $current_post_id );
-				$modified_timestamp  = strtotime( $postarr['wplmi_modified_rest'] );
-				$modified_date       = date( 'Y-m-d H:i:s', $modified_timestamp );
+				$modified_date       = gmdate( 'Y-m-d H:i:s', $modified_timestamp );
 
 				if ( $modified_timestamp >= $published_timestamp ) {
 					$data['post_modified']     = $modified_date;
 					$data['post_modified_gmt'] = get_gmt_from_date( $modified_date );
 
-					$this->update_meta( $current_post_id, 'wplmi_temp_date', $modified_date );
+					set_transient( $temp_key, $modified_date, $this->do_filter( 'temp_date_expiration', MINUTE_IN_SECONDS, $current_post_id ) );
 				}
-			}
-			elseif ( ! empty( $temp_date ) ) {
+			} elseif ( ! empty( $temp_date ) && $this->is_valid_datetime( $temp_date ) ) {
 				$data['post_modified']     = $temp_date;
 				$data['post_modified_gmt'] = get_gmt_from_date( $temp_date );
 
-				$this->delete_meta( $current_post_id, 'wplmi_temp_date' );
+				delete_transient( $temp_key );
 			}
 		} else {
 			/**
 			 * Handle Classic editor save
 			 */
-			$modified = ! empty( $postarr['wplmi_modified'] ) ? sanitize_text_field( $postarr['wplmi_modified'] ) : $postarr['post_modified'];
+			$modified = ! empty( $postarr['wplmi_modified'] ) ? sanitize_text_field( $postarr['wplmi_modified'] ) : '';
+			if ( ! $this->is_valid_datetime( $modified ) ) {
+				$modified = $stored_modified; // never trust a malformed date from the request
+			}
 			$change   = ! empty( $postarr['wplmi_change'] ) ? sanitize_text_field( $postarr['wplmi_change'] ) : 'no';
 			$disabled = ! empty( $postarr['wplmi_disable'] ) ? sanitize_text_field( $postarr['wplmi_disable'] ) : $disabled;
+			if ( ! in_array( $disabled, [ 'yes', 'no' ], true ) ) {
+				$disabled = 'no';
+			}
 
 			// Update meta
 			$this->update_meta( $current_post_id, '_lmt_disableupdate', $disabled );
 
 			// Check if disable is set to 'yes'
-			if ( 'yes' === $disabled ) {
+			if ( 'yes' === $disabled && $this->is_valid_datetime( $modified ) ) {
 				$data['post_modified']     = $modified;
 				$data['post_modified_gmt'] = get_gmt_from_date( $modified );
 			} else {
@@ -399,7 +417,7 @@ class EditScreen
 				$newdate             = $this->build_datetime( $postarr );
 				$published_timestamp = get_post_time( 'U', false, $current_post_id );
 
-				if ( strtotime( $newdate ) >= $published_timestamp ) {
+				if ( $this->is_valid_datetime( $newdate ) && strtotime( $newdate ) >= $published_timestamp ) {
 					$data['post_modified']     = $newdate;
 					$data['post_modified_gmt'] = get_gmt_from_date( $newdate );
 				}
@@ -409,24 +427,41 @@ class EditScreen
 		// Update post meta for future reference
 		$this->update_meta( $current_post_id, '_wplmi_last_modified', $data['post_modified'] );
 
-		// WooCommerce compatibility: mirror the date to WC lookup tables
-		if ( function_exists( 'wc_get_order' ) && 'shop_order' === get_post_type( $current_post_id ) ) {
-			// Update the post_modified column in wc_orders (HPOS) if present
-			if ( class_exists( '\Automattic\WooCommerce\Internal\DataStores\Orders\OrdersTableDataStore' ) ) {
-				global $wpdb;
-				$wpdb->update(
-					$wpdb->prefix . 'wc_orders',
-					[ 'date_updated_gmt' => $data['post_modified_gmt'] ],
-					[ 'id' => $current_post_id ],
-					[ '%s' ],
-					[ '%d' ]
-				);
-			}
-			// Legacy post meta used by some WC extensions
-			update_post_meta( $current_post_id, '_date_updated', $data['post_modified'] );
+		return $data;
+	}
+
+	/**
+	 * Build the bulk-edit date for one post.
+	 *
+	 * Empty fields keep the post's current value (previously they fell back to
+	 * 1 January 1970). Returns an empty string for an impossible date or a date
+	 * earlier than the publish date.
+	 *
+	 * @param int   $post_id Post ID.
+	 * @param array $parts   Submitted month, day, year, hour and minute.
+	 * @return string
+	 */
+	private function build_bulk_datetime( int $post_id, array $parts ): string {
+		$current = (string) get_post_field( 'post_modified', $post_id, 'raw' );
+		$base    = $this->is_valid_datetime( $current ) ? strtotime( $current ) : current_time( 'timestamp' ); // phpcs:ignore WordPress.DateTime.CurrentTimeTimestamp.Requested
+
+		$mm = $this->clamp( $parts['month'], 1, 12, (int) gmdate( 'n', $base ) );
+		$jj = $this->clamp( $parts['day'], 1, 31, (int) gmdate( 'j', $base ) );
+		$aa = $this->clamp( $parts['year'], 1000, 9999, (int) gmdate( 'Y', $base ) );
+		$hh = $this->clamp( $parts['hour'], 0, 23, (int) gmdate( 'G', $base ) );
+		$mn = $this->clamp( $parts['minute'], 0, 59, (int) gmdate( 'i', $base ) );
+
+		$newdate = sprintf( '%04d-%02d-%02d %02d:%02d:00', $aa, $mm, $jj, $hh, $mn );
+
+		if ( ! wp_checkdate( $mm, $jj, $aa, $newdate ) ) {
+			return '';
 		}
 
-		return $data;
+		if ( strtotime( $newdate ) < (int) get_post_time( 'U', false, $post_id ) ) {
+			return '';
+		}
+
+		return $newdate;
 	}
 
 	/**
@@ -444,6 +479,20 @@ class EditScreen
 		$ss = $this->clamp( sanitize_text_field( $postarr['ssm'] ?? '' ), 0, 59, 0 );
 
 		return sprintf( '%04d-%02d-%02d %02d:%02d:%02d', $aa, $mm, $jj, $hh, $mn, $ss );
+	}
+
+	/**
+	 * Check that a value is a real `Y-m-d H:i:s` date.
+	 *
+	 * @param mixed $value Value to check.
+	 * @return bool
+	 */
+	private function is_valid_datetime( $value ): bool {
+		if ( ! is_string( $value ) || ! preg_match( '/^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2}):(\d{2})$/', $value, $m ) ) {
+			return false;
+		}
+
+		return checkdate( (int) $m[2], (int) $m[3], (int) $m[1] ) && (int) $m[4] < 24 && (int) $m[5] < 60 && (int) $m[6] < 60;
 	}
 
 	/**

@@ -123,6 +123,10 @@ class PluginsData extends WP_Background_Process
 	 */
 	private function save_data( $data ) {
 		$saved_data = get_option( 'wplmi_plugin_api_data', [] );
+		if ( ! is_array( $saved_data ) ) {
+			$saved_data = [];
+		}
+
 		if ( empty( $data->slug ) ) {
 		    return false;
 		}
@@ -260,19 +264,27 @@ class PluginsData extends WP_Background_Process
 
 	/**
 	 * Hook on Plugin Activation.
+	 *
+	 * @param string $plugin Plugin basename.
 	 */
 	public function activate_plugin( $plugin ) {
+		if ( $this->is_enabled( 'disable_plugin_info' ) ) {
+			return;
+		}
+
 		$this->call_api( $this->get_path( $plugin ) );
 	}
 
 	/**
 	 * Hook on Plugin Deactivation.
+	 *
+	 * @param string $plugin Plugin basename.
 	 */
 	public function deactivate_plugin( $plugin ) {
 		$saved_data = get_option( 'wplmi_plugin_api_data', [] );
-		$plugin = $this->get_path( $plugin );
+		$plugin     = $this->get_path( $plugin );
 
-		if ( isset( $saved_data[ $plugin ] ) ) {
+		if ( is_array( $saved_data ) && isset( $saved_data[ $plugin ] ) ) {
 			unset( $saved_data[ $plugin ] );
 			update_option( 'wplmi_plugin_api_data', $saved_data, false );
 		}
@@ -280,14 +292,22 @@ class PluginsData extends WP_Background_Process
 
 	/**
 	 * Run process after plugin update.
+	 *
+	 * @param \WP_Upgrader $upgrader_object Upgrader instance.
+	 * @param array        $options         Update details.
 	 */
 	public function update_action( $upgrader_object, $options ) {
-		// If an update has taken place and the updated type is plugins and the plugins element exists
-		if ( $options['action'] == 'update' && $options['type'] == 'plugin' && isset( $options['plugins'] ) ) {
-	        // Iterate through the plugins being updated
-		    foreach ( $options['plugins'] as $plugin ) {
-		        $this->call_api( $this->get_path( $plugin ) );
-		    }
+		if ( $this->is_enabled( 'disable_plugin_info' ) ) {
+			return;
+		}
+
+		// Only plugin updates that list the updated plugins.
+		if ( 'update' !== ( $options['action'] ?? '' ) || 'plugin' !== ( $options['type'] ?? '' ) || empty( $options['plugins'] ) || ! is_array( $options['plugins'] ) ) {
+			return;
+		}
+
+		foreach ( $options['plugins'] as $plugin ) {
+			$this->call_api( $this->get_path( $plugin ) );
 		}
 	}
 

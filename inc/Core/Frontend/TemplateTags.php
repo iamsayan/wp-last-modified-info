@@ -74,9 +74,10 @@ class TemplateTags extends PostView
 		if ( $date_type === 'default' ) {
 			$format = (string) $this->get_data( 'lmt_tt_set_format_box', get_option( 'date_format' ) );
 			$format = $this->do_filter( 'template_tags_datetime_format', $format, $post->ID );
-			$timestamp = $this->get_modified_date( $format );
+			$timestamp = $this->get_modified_date( $format, $post );
 		} else {
-			$timestamp = human_time_diff( get_post_modified_time( 'U', true, $post ), current_time( 'U' ) );
+			// Both values must be in the site's local time, otherwise the difference is off by the UTC offset.
+			$timestamp = human_time_diff( (int) get_post_modified_time( 'U', false, $post ), current_time( 'U' ) );
 		}
 
 		$final_timestamp = $timestamp;
@@ -90,7 +91,7 @@ class TemplateTags extends PostView
 		}
 
 		if ( ! empty( $this->params['only_date'] ) ) {
-			$output = $final_timestamp;
+			$output = esc_html( $final_timestamp );
 		}
 
 		return (string) $output;
