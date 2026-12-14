@@ -83,15 +83,48 @@ for f in $(git ls-files '*.php' | grep -v '^vendor/'); do php -l "$f"; done
 - **Translations:** every user-facing string uses the `wp-last-modified-info` text domain, with a `translators:` comment when it has placeholders. Date formats shown to users (`'M j, Y'`, `'g:i a'`) are translatable too.
 - **No copies:** before adding code, look for an existing helper (see above). Markup repeated across forms (for example the month list in `EditScreen::month_options()`) belongs in one method.
 
-## Documentation
+## Keep everything in sync (required for every change)
 
-- `docs/` holds the user docs as plain GitHub Markdown (no build). Read `docs/WRITING.md` before editing a page; `docs/README.md` is the index.
-- A change users can see (a setting, label, default, shortcode attribute, block option or hook) updates the matching page in the same change. Settings pages are under `docs/settings/`, hooks in `docs/developers/hooks.md`.
-- `docs/` is in `.distignore`, so it is not shipped to wordpress.org.
+A change is not done until every place that describes it says the same thing. Do this in the **same change** as the code, without being asked; never leave it for "later" or for the release. If a step does not apply, skip it, but check each one.
+
+### What to update
+
+| When you change… | Also update |
+| --- | --- |
+| Anything users or developers can notice (behavior, a setting, label, default, notice, shortcode, block, widget, hook, REST field, meta key) | The changelog in **three places**: `CHANGELOG.md`, `== Changelog ==` in `readme.txt`, and `docs/help/changelog.md`, all under the unreleased (top) version |
+| A settings field: its label, choices, default or help text (`ManagerCallbacks.php`, `Dashboard.php`) | `docs/settings/<tab>-tab.md`, the feature page that explains it, and `docs/developers/data-reference.md` if the option key or default changed |
+| Frontend output: templates, placeholders, CSS classes, wrappers (`PostView`, `Shortcode`, `TemplateTags`, `Schema`, `RecentlyUpdated`) | The pages in `docs/show-the-date/` (and `docs/seo/schema.md` for schema), plus the placeholder list under the template boxes if a placeholder was added |
+| A shortcode or its attributes | `docs/show-the-date/shortcodes.md` (or `recently-updated-posts.md`), the shortcode list in `README.md` and the "Which shortcodes are available?" FAQ in `readme.txt` |
+| A block (`blocks/src/`) or the block editor sidebar (`assets/block-editor/src/`) | `docs/show-the-date/blocks.md` (or the matching `docs/editor/` page), then rebuild with `npm run build` |
+| Editor, list screen, bulk/quick edit, locking, admin bar, dashboard widget (`inc/Core/Backend/`, `assets/js/`) | The matching `docs/editor/` page; regenerate the `.min.js` you changed |
+| Notifications, WooCommerce, Elementor, the `wp_last_modified_info` custom field, the Plugins screen, REST | The matching `docs/more-features/` page; REST also `docs/developers/rest-api.md` |
+| A hook (added, removed, new parameter, new default) | `docs/developers/hooks.md` (name, when it runs, parameters, example) |
+| An option, post meta, user meta, transient, cron event, or what uninstall/reset deletes | `docs/developers/data-reference.md` |
+| A main feature added or removed | The feature lists in `README.md` and `readme.txt` (Description), `docs/getting-started/introduction.md` and `docs/README.md` |
+| Requirements (WordPress or PHP version) | `$wordpress_version`, `$php_version` and the header Description in `wp-last-modified-info.php`, `readme.txt` header, `README.md` (badges and Requirements), `docs/getting-started/installation.md`, `docs/WRITING.md`, this file |
+| A docs page renamed, moved or a heading renamed | Every link to it: other docs pages, `README.md`, and the links the plugin opens (`grep -rn "blob/master/docs" inc templates`) |
+| A file, class or folder layout | "Project layout" and "How the plugin works" in this file |
+| A user-facing string | Use the text domain and a `translators:` comment; the `.pot` is regenerated at release (`composer pot`) |
+| Something behaves differently after an update (a migration, a removed option, a changed default) | `== Upgrade Notice ==` in `readme.txt` for the unreleased version |
+
+### How to write the entries
+
+- **Changelog:** one line per change, under **New**, **Improvements**, **Bug fixes** or **Security** (the headings already used for that version). Start with `Added:`, `Improved:`, `Fixed:` or `Security:`, and say what the user sees, not the code (name the setting, screen or shortcode in **bold** or `code`). Keep the three changelogs in the same order and meaning; `docs/help/changelog.md` may group lines by area and uses plain sentences without the prefix.
+- **Docs:** follow `docs/WRITING.md` (exact UI labels from the code, defaults from the code, plain language, relative `.md` links). Describe only what the code does now; remove text that describes old behavior.
+- **README.md and readme.txt** describe the plugin as it is now; they are not changelogs. `readme.txt` must stay valid for wordpress.org: keep the header fields, a short description under 150 characters and at most 5 tags.
+
+### Before you call it done
+
+1. `php -l` every PHP file you changed (see "Build and check").
+2. `python3 .github/scripts/check-docs-links.py` reports 0 problems.
+3. Search the docs for the old behavior or label you changed (`grep -rn "old label" docs README.md readme.txt`) and fix what is left.
+4. In your summary, list the docs and changelog files you updated.
+
+`docs/` holds the user docs as plain GitHub Markdown (no build). `docs/README.md` is the index. `docs/` and `.github/` are in `.distignore`, so they are not shipped to wordpress.org.
 
 ## Releasing
 
 1. Bump the version in `wp-last-modified-info.php` (header and `$version`), `readme.txt` (`Stable tag`), `package.json` and `package-lock.json`.
 2. Update `Tested up to` in `readme.txt` to the latest WordPress release.
-3. Add the entry to `CHANGELOG.md` and to `== Changelog ==` in `readme.txt` (newest first, with a release date). Older 1.8.x entries live in `changelog.txt`. Add it to `docs/help/changelog.md` too, and update the version in `docs/README.md` and `docs/WRITING.md`.
+3. Add the entry to `CHANGELOG.md` and to `== Changelog ==` in `readme.txt` (newest first, with a release date). Older 1.8.x entries live in `changelog.txt`. The entries should already be there from each change (see "Keep everything in sync"); add the release date, and update the version in `docs/README.md` and `docs/WRITING.md`.
 4. Publish a GitHub release; the workflow builds the blocks and deploys to wordpress.org. Files listed in `.distignore` (including this file) are not shipped.
