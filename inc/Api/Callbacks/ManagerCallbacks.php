@@ -73,9 +73,8 @@ class ManagerCallbacks
 			'id'          => $args['label_for'],
 			'name'        => 'lmt_date_time_format',
 			'value'       => $this->get_data( 'lmt_date_time_format', get_option( 'date_format' ) ),
-			/* translators: %s: Link */
 			/* translators: %s: Link to the date format documentation. */
-			'description' => sprintf( __( 'Set post last modified date time format from here. %s', 'wp-last-modified-info' ), '<a href="https://wordpress.org/documentation/article/customize-date-and-time-format/" target="_blank" rel="noopener">' . __( 'Learn more', 'wp-last-modified-info' ) . '</a>' ),
+			'description' => sprintf( __( 'Date format of the info added to the post content and of the [lmt-post-modified-info] shortcode. The Template Tag tab has its own format. %s', 'wp-last-modified-info' ), '<a href="https://wordpress.org/documentation/article/customize-date-and-time-format/" target="_blank" rel="noopener">' . __( 'Learn more', 'wp-last-modified-info' ) . '</a>' ),
 			'condition'   => [ 'wplmi_date_type', '=', 'default' ],
 			'show_if'     => 'wplmi_enable_plugin',
 		] );
@@ -212,7 +211,7 @@ class ManagerCallbacks
 			'id'          => $args['label_for'],
 			'name'        => 'lmt_tt_set_format_box',
 			'value'       => $this->get_data( 'lmt_tt_set_format_box', get_option( 'date_format' ) ),
-			'description' => sprintf( '%s <a href="https://wordpress.org/documentation/article/customize-date-and-time-format/" target="_blank" rel="noopener">%s</a>', __( 'Set post last modified date time format from here.', 'wp-last-modified-info' ), __( 'Learn More', 'wp-last-modified-info' ) ),
+			'description' => sprintf( '%s <a href="https://wordpress.org/documentation/article/customize-date-and-time-format/" target="_blank" rel="noopener">%s</a>', __( 'Date format of the template tags only: the_last_modified_info(), [lmt-template-tags] and the Template Tag block. The info added to the post content uses the format on the Posts tab.', 'wp-last-modified-info' ), __( 'Learn More', 'wp-last-modified-info' ) ),
 			'condition'   => [ 'wplmi_template_date_type', '=', 'default' ],
 		] );
 	}

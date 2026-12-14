@@ -34,6 +34,7 @@ final class Loader
 			Core\Frontend\PostView::class,
 			Core\Frontend\Schema::class,
 			Core\Frontend\Shortcode::class,
+			Core\Frontend\RecentlyUpdated::class,
 			Core\Backend\AdminColumn::class,
 			Core\Backend\UserColumn::class,
 			Core\Backend\MiscActions::class,

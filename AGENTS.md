@@ -21,7 +21,8 @@ inc/
   Pages/Dashboard.php       Settings page, sections, fields and the save sanitizer
   Helpers/                  Traits: Hooker (hooks), SettingsData (options/meta), HelperFunctions, Ajax, Fields
   Core/
-    Frontend/               PostView (auto insert), Shortcode, TemplateTags, Schema (JSON-LD and replacements)
+    Frontend/               PostView (auto insert), Shortcode, TemplateTags, Schema (JSON-LD and replacements),
+                            RecentlyUpdated (list renderer + [lmt-recently-updated-posts]) and RecentlyUpdatedWidget
     Backend/                EditScreen (classic, quick and bulk edit, and the save logic), BlockEditor, AdminColumn,
                             UserColumn, MetaBox, MiscActions, PostStatusFilters, DashboardWidget, PluginsData, WooCommerce
     Elementor/              Dynamic tags (only when Elementor Pro is active); date/time tags share Modules/DateTagTrait
@@ -64,6 +65,7 @@ for f in $(git ls-files '*.php' | grep -v '^vendor/'); do php -l "$f"; done
 - **Time zones:** `post_modified` and `post_date` are site-local; the `_gmt` columns are UTC. `get_post_time( 'U', false )`, `get_post_modified_time( 'U', false )` and `current_time( 'U' )` all return site-local timestamps, so compare them only with each other. Never mix in a `true` (GMT) value.
 - **Templates:** `PostView::generate()` replaces the `%placeholders%` and runs the result through `wp_kses()`. Human-readable dates do not include "ago"; that word belongs in the user's template.
 - **Shared frontend helpers** live in `PostView` (extended by `Shortcode` and `TemplateTags`): `format_modified()` (date or time since the change), `is_past_gap()` (published/modified gap) and `get_author_id()` (last editor, custom author or post author). Use them instead of repeating the logic. Filters: `wplmi/post_datetime_format` receives a date **format**; `wplmi/post_formatted_date` receives the formatted date.
+- **Recently updated list:** `RecentlyUpdated::render()` builds the list for both the widget and the shortcode; add options there and in `defaults()`. Its query sets `wplmi_updated_only`, which the `posts_where` filter turns into `post_modified > post_date`. `RecentlyUpdatedWidget` extends `WP_Widget`, so it is only referenced from `widgets_init`.
 - **Admin scripts:** `assets/js/admin.js` uses `showAlert()` / `showProgress()` for its dialogs; every AJAX call needs `.fail()` handling so a dialog never stays open. `edit.js` depends on core's `inline-edit-post` script.
 
 ## Rules for changes

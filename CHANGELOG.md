@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 ## 1.9.7
 Release Date: December 14, 2026
 
+**New**
+
+* Added: A "Recently Updated Posts" widget and the `[lmt-recently-updated-posts]` shortcode, to show visitors your recently updated posts in a sidebar, footer or anywhere else. Choose the number of posts (up to 50), the post type, and whether and how to show the modified date. Posts that were never edited after publishing are not listed.
+
 **Security**
 
 * Fixed: The "Reset All Settings", "Check All / Un-Check All" and "Copy settings" AJAX actions only checked a nonce. They now also require the `manage_options` capability.
@@ -59,6 +63,7 @@ Release Date: December 14, 2026
 * Fixed: The dashboard widget said "Tomorrow" instead of "Yesterday", its "Edit" label was used for view-only links, and its post count was not limited to the allowed 3 to 100.
 * Fixed: The admin column date, the classic editor "Updated on" date and the dashboard widget dates could not be translated. The admin column was registered twice.
 * Fixed: In the block editor, the calendar dots marked posts published in the month instead of posts modified in it.
+* Changed: The two date format fields now say where each one applies (Posts tab: post content and shortcode; Template Tag tab: template tags only).
 * Fixed: Typos and invalid HTML on the settings page (nested paragraphs, a heading inside a list, a stray closing tag), untranslated block option labels and an outdated date format documentation link.
 * Tested with WordPress v7.2.
 

@@ -58,6 +58,8 @@ class ComposerStaticInit864e9b664caffe9d69b14c441bfd3b88
         'Wplmi\\Core\\Elementor\\Modules\\ModifiedDate' => __DIR__ . '/../..' . '/inc/Core/Elementor/Modules/ModifiedDate.php',
         'Wplmi\\Core\\Elementor\\Modules\\ModifiedTime' => __DIR__ . '/../..' . '/inc/Core/Elementor/Modules/ModifiedTime.php',
         'Wplmi\\Core\\Frontend\\PostView' => __DIR__ . '/../..' . '/inc/Core/Frontend/PostView.php',
+        'Wplmi\\Core\\Frontend\\RecentlyUpdated' => __DIR__ . '/../..' . '/inc/Core/Frontend/RecentlyUpdated.php',
+        'Wplmi\\Core\\Frontend\\RecentlyUpdatedWidget' => __DIR__ . '/../..' . '/inc/Core/Frontend/RecentlyUpdatedWidget.php',
         'Wplmi\\Core\\Frontend\\Schema' => __DIR__ . '/../..' . '/inc/Core/Frontend/Schema.php',
         'Wplmi\\Core\\Frontend\\Shortcode' => __DIR__ . '/../..' . '/inc/Core/Frontend/Shortcode.php',
         'Wplmi\\Core\\Frontend\\TemplateTags' => __DIR__ . '/../..' . '/inc/Core/Frontend/TemplateTags.php',

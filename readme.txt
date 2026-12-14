@@ -37,6 +37,7 @@ This plugin automatically inserts last modified or updated info on your WordPres
 * Allows you to **replace post published date with post modified info**.
 * Allows you to **display last modified info** on your post as **human-readable format**, i.e. Days/weeks/months/years ago.
 * Allows you to display last modified info of all posts in the WordPress admin bar.
+* Shows your **recently updated posts to visitors** in a sidebar or footer with the **Recently Updated Posts widget** or the `[lmt-recently-updated-posts]` shortcode.
 * Allows you to **display last modified author info in posts, pages**.
 * Allows you to **add last modified timestamp in post/page's custom field**.
 * **Allows you to edit last modified date and time from the post edit screen and quick edit screen as well**.
@@ -148,6 +149,7 @@ Sometimes you may want to show last modified date only. For that reason, post pu
 * `[lmt-post-modified-info]` (or `[lmt-page-modified-info]`) shows the modified info of the current post. Attributes: `id` (another post ID), `template`, `date_format`, `date_type` (`default` or `human_readable`), `schema` (`inline` wraps the date in a `<time itemprop="dateModified">` element), `author_id`, `gap` (seconds), `hide_archive` (comma-separated conditional tags such as `is_home,is_archive`) and `filter_ids` (comma-separated post IDs where nothing is shown).
 * `[lmt-template-tags]` shows the Template Tags output. Attributes: `escape` and `only_date` (`true` or `false`).
 * `[lmt-site-modified-info]` shows when any post on the site was last updated. Attribute: `format`.
+* `[lmt-recently-updated-posts]` lists the posts that were most recently updated after they were published (the post being read is left out). Attributes: `number` (1 to 50, default 5), `post_type` (default `post`), `show_date` (`true` or `false`), `date_type` (`default` or `human_readable`) and `date_format`. The same list is available as the "Recently Updated Posts" widget under Appearance → Widgets.
 
 = How do I show "3 days ago"? =
 
@@ -176,6 +178,10 @@ If you like WP Last Modified Info, please take a moment to [give a 5-star rating
 
 = 1.9.7 =
 Release Date: December 14, 2026
+
+**New**
+
+* Added: A "Recently Updated Posts" widget and the `[lmt-recently-updated-posts]` shortcode, to show visitors your recently updated posts in a sidebar, footer or anywhere else. Choose the number of posts (up to 50), the post type, and whether and how to show the modified date. Posts that were never edited after publishing are not listed.
 
 **Security**
 
@@ -232,6 +238,7 @@ Release Date: December 14, 2026
 * Fixed: The dashboard widget said "Tomorrow" instead of "Yesterday", its "Edit" label was used for view-only links, and its post count was not limited to the allowed 3 to 100.
 * Fixed: The admin column date, the classic editor "Updated on" date and the dashboard widget dates could not be translated. The admin column was registered twice.
 * Fixed: In the block editor, the calendar dots marked posts published in the month instead of posts modified in it.
+* Changed: The two date format fields now say where each one applies (Posts tab: post content and shortcode; Template Tag tab: template tags only).
 * Fixed: Typos and invalid HTML on the settings page (nested paragraphs, a heading inside a list, a stray closing tag), untranslated block option labels and an outdated date format documentation link.
 * Tested with WordPress v7.2.
 
@@ -306,4 +313,4 @@ Release Date: March 17, 2024
 == Upgrade Notice ==
 
 = 1.9.7 =
-Security and bug-fix release. Human-readable dates no longer add the word "ago" automatically; add it to your HTML template if you need it. Developers: the shortcode now passes its formatted date to `wplmi/post_formatted_date` instead of `wplmi/post_datetime_format`.
+Security and bug-fix release with a new Recently Updated Posts widget. Human-readable dates no longer add the word "ago" automatically; add it to your HTML template if you need it. Developers: the shortcode now passes its formatted date to `wplmi/post_formatted_date` instead of `wplmi/post_datetime_format`.

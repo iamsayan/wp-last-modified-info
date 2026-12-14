@@ -39,6 +39,8 @@ return array(
     'Wplmi\\Core\\Elementor\\Modules\\ModifiedDate' => $baseDir . '/inc/Core/Elementor/Modules/ModifiedDate.php',
     'Wplmi\\Core\\Elementor\\Modules\\ModifiedTime' => $baseDir . '/inc/Core/Elementor/Modules/ModifiedTime.php',
     'Wplmi\\Core\\Frontend\\PostView' => $baseDir . '/inc/Core/Frontend/PostView.php',
+    'Wplmi\\Core\\Frontend\\RecentlyUpdated' => $baseDir . '/inc/Core/Frontend/RecentlyUpdated.php',
+    'Wplmi\\Core\\Frontend\\RecentlyUpdatedWidget' => $baseDir . '/inc/Core/Frontend/RecentlyUpdatedWidget.php',
     'Wplmi\\Core\\Frontend\\Schema' => $baseDir . '/inc/Core/Frontend/Schema.php',
     'Wplmi\\Core\\Frontend\\Shortcode' => $baseDir . '/inc/Core/Frontend/Shortcode.php',
     'Wplmi\\Core\\Frontend\\TemplateTags' => $baseDir . '/inc/Core/Frontend/TemplateTags.php',
