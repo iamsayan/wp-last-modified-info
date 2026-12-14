@@ -167,6 +167,11 @@
                                 /* translators: %s: shortcodes */
                                 esc_html__( 'You can insert the last modified info by simply using the shortcode. Shortcode for posts/pages/custom post types is %1$s. To enter the shortcode directly into templates using PHP, use %2$s for any post types. You can use %3$s to display global site modified info on website frontend.', 'wp-last-modified-info' ), '<code>[lmt-post-modified-info]</code>', '<code>echo do_shortcode( &#39;[lmt-post-modified-info]&#39; );</code>', '<code>[lmt-site-modified-info]</code>' ); ?></p>
                             </li>
+                            <li><?php esc_html_e( 'How do I show only the date, without the time?', 'wp-last-modified-info' ); ?>
+                                <p><?php printf(
+                                /* translators: 1: Example shortcode, 2: Name of the "Modified Info Date Time Format" setting. */
+                                esc_html__( 'Add a format to the site shortcode, for example %1$s. For the info of a post or page, set the date format in %2$s on the Posts tab, or use the date_format attribute of the post shortcode.', 'wp-last-modified-info' ), '<code>[lmt-site-modified-info format="F j, Y"]</code>', '<strong>' . esc_html__( 'Modified Info Date Time Format', 'wp-last-modified-info' ) . '</strong>' ); ?></p>
+                            </li>
                             <li><?php esc_html_e( 'Is it possible to show last modified info to Search Engines and keep it hidden from visitors?', 'wp-last-modified-info' ); ?>
                                 <p><?php esc_html_e( 'Yes, it is possible. Just Enable JSON-LD Markup type from Schema Tab and save settings.', 'wp-last-modified-info' ); ?></p>
                             </li>

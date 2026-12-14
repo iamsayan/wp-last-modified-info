@@ -158,7 +158,7 @@ Sometimes you may want to show last modified date only. For that reason, post pu
 
 * `[lmt-post-modified-info]` (or `[lmt-page-modified-info]`) shows the modified info of the current post. Attributes: `id` (another post ID), `template`, `date_format`, `date_type` (`default` or `human_readable`), `schema` (`inline` wraps the date in a `<time itemprop="dateModified">` element), `author_id`, `gap` (seconds), `hide_archive` (comma-separated conditional tags such as `is_home,is_archive`) and `filter_ids` (comma-separated post IDs where nothing is shown).
 * `[lmt-template-tags]` shows the Template Tags output. Attributes: `escape` and `only_date` (`true` or `false`).
-* `[lmt-site-modified-info]` shows when any post on the site was last updated. Attribute: `format`.
+* `[lmt-site-modified-info]` shows when any post on the site was last updated (the whole site, not the current page). Attribute: `format`, a [PHP date format](https://wordpress.org/documentation/article/customize-date-and-time-format/). The default is the site's date and time; use `[lmt-site-modified-info format="F j, Y"]` for the date only.
 * `[lmt-recently-updated-posts]` lists the posts that were most recently updated after they were published (the post being read is left out). Attributes: `number` (1 to 50, default 5), `post_type` (default `post`), `show_date` (`true` or `false`), `date_type` (`default` or `human_readable`) and `date_format`. The same list is available as the "Recently Updated Posts" widget under Appearance → Widgets.
 
 #### How do I show "3 days ago"? ####
