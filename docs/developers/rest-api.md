@@ -86,9 +86,12 @@ Rules:
 - Only for updates of an existing post (`POST`, `PUT` or `PATCH` to
   `/wp/v2/<rest_base>/<id>`, for example `/wp/v2/pages/45`). It is ignored
   when creating a post.
-- The value is read with PHP's `strtotime()` and stored as the site-local
-  `post_modified`; `post_modified_gmt` is calculated from it. Send the date
-  in your site's time zone, without an offset, like the block editor does.
+- The value is parsed with WordPress's `rest_get_date_with_gmt()`, like
+  core's `date` field. A value with a time zone offset (`Z`, `+02:00`) is
+  converted to site time; a value without an offset is read as site time
+  (the block editor sends it this way). Both `post_modified` and
+  `post_modified_gmt` are set from the result. A value that is not a valid
+  RFC 3339 date is ignored.
 - A date earlier than the post's published date is ignored. The request does
   not fail; the post then gets the date the normal rules give it.
 - Posts with the status `auto-draft` or `future` are not changed by the

@@ -88,9 +88,10 @@ See [The HTML template](html-template.md) for every placeholder and example.
 
 Click **Save Settings** after you change any of these options.
 
-> [!IMPORTANT]
-> Save the settings at least once before you use a template tag. Until you
-> do, the template tag template is empty and the functions print nothing.
+You don't have to save the settings before you use a template tag. Until you
+do, the template tags use the default template and options shown on the
+**Template Tag** tab. If you save **HTML Template for Template Tags** empty,
+the default template is used again.
 
 ## What the template tags ignore
 
@@ -232,10 +233,8 @@ Keep a backup of your site before you edit theme files.
 <details>
 <summary>The template tag prints nothing.</summary>
 
-Check that you saved the plugin settings at least once and that
-**HTML Template for Template Tags** is not empty. Also check that the code
-runs on a post (inside the loop or on a single post or page). The
-**Show Info on Frontend** switch does not matter here.
+Check that the code runs on a post (inside the loop or on a single post or
+page). The **Show Info on Frontend** switch does not matter here.
 
 </details>
 

@@ -38,6 +38,15 @@
     } );
 
     $( '#post' ).on( 'submit', function( e ) {
+        // Like core's published date: fields edited without clicking "OK" are
+        // still saved. They differ from the hidden copies of the saved values.
+        var edited = [ 'mmm', 'jjm', 'aam', 'hhm', 'mnm' ].some( function( key ) {
+            return $( '#' + key ).length && String( $( '#' + key ).val() ) !== String( $( '#hidden_' + key ).val() );
+        } );
+        if ( edited ) {
+            $( '#wplmi-change-modified' ).val( 'yes' );
+        }
+
         if ( ! updateTextModified() ) {
             e.preventDefault();
             $tsmdiv.show();

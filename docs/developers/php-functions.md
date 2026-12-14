@@ -30,11 +30,10 @@ Returns the modified info of the current post (`get_post()`), built from the
 | `$escape` | `false` | `true` strips all HTML tags from the result (`wp_strip_all_tags()`). |
 | `$only_date` | `false` | `true` returns only the date (or time since the change), HTML-escaped, without the template. |
 
-**Returns** an empty string when:
+**Returns** an empty string when there is no current post.
 
-- there is no current post, or
-- **HTML Template for Template Tags** is empty, which is the case until the
-  settings are saved once (unless `$only_date` is `true`).
+When **HTML Template for Template Tags** was never saved, or was saved empty,
+the default template (`default_info_template()`) is used.
 
 **Uses:** **Last Modified Info Format for Posts**, **Last Modified Info Date
 Time Format**, **Display Last Modified Author Name**, **Custom Post Author

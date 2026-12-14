@@ -397,14 +397,18 @@ class EditScreen
 				$this->delete_meta( $current_post_id, 'wplmi_temp_date' );
 			}
 
-			$modified_timestamp = ! empty( $postarr['wplmi_modified_rest'] ) ? strtotime( (string) $postarr['wplmi_modified_rest'] ) : false;
+			// Parse like core's REST `date` field: a value with a time zone offset
+			// (`Z`, `+02:00`) is converted to site time; one without is site time.
+			// strtotime() + gmdate() used to keep the clock time and drop the offset.
+			$dates = ! empty( $postarr['wplmi_modified_rest'] ) ? rest_get_date_with_gmt( (string) $postarr['wplmi_modified_rest'] ) : null;
+			$modified_timestamp = ! empty( $dates[0] ) ? strtotime( $dates[0] ) : false;
 			if ( false !== $modified_timestamp ) {
 				$published_timestamp = get_post_time( 'U', false, $current_post_id );
 				$modified_date       = gmdate( 'Y-m-d H:i:s', $modified_timestamp );
 
 				if ( $modified_timestamp >= $published_timestamp ) {
 					$data['post_modified']     = $modified_date;
-					$data['post_modified_gmt'] = get_gmt_from_date( $modified_date );
+					$data['post_modified_gmt'] = $dates[1];
 
 					set_transient( $temp_key, $modified_date, $this->do_filter( 'temp_date_expiration', MINUTE_IN_SECONDS, $current_post_id ) );
 				}

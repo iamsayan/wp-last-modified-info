@@ -207,6 +207,15 @@ Release Date: December 14, 2026
 
 **Bug fixes**
 
+* Fixed: The template tags, `[lmt-template-tags]` and the Modified Date Template block showed nothing until the settings were saved once, although the settings screen showed a default template. An empty template, or one never saved, now uses that default everywhere, including the notification subject and body.
+* Fixed: **Reset All Settings** also deleted every post's "Lock Modified Date" and "Hide on Frontend" choices and the site modified date, which the warning did not mention and which could not be undone. It now resets the settings only.
+* Fixed: Notification e-mails showed the old post title (and author) after a change. Placeholders now use the post as it is after the change. `%modified_author_name%` (subject) and `%post_link%` (body) are now listed under the boxes; they already worked.
+* Fixed: A modified date sent through the REST API with a time zone (for example `Z` or `+02:00`) was saved at the wrong time. It is now converted like WordPress's own `date` field.
+* Fixed: The Elementor "Last Modified Date" tag went blank when **Post Date Time Change or Removal** was set to **Hide from Search Engines**.
+* Fixed: **All Post Type Archives** under **Disable Output on Archive(s)** only matched custom taxonomy archives. It now also matches post type archives, as its label says.
+* Fixed: In the classic editor, a modified date changed without clicking **OK** was silently dropped on **Update**. It is now saved, like WordPress's published date.
+* Fixed: The Modified Date block's date format is now checked like the other formats.
+* Fixed: The admin bar date and the notification date formats are now translatable. The donate notice now waits the two weeks it mentions. Removed an unreachable PHP 5.6 notice.
 * Fixed: The `wplmi/default_checkbox_check` filter, which starts new posts with "Hide on Frontend" checked, did nothing: its script ran on the "Add New" screen, where that box is not shown, and never in the block editor. The value is now set when the post is created, so it works in both editors. The filter also receives the post.
 * Fixed: On pages built with Elementor the automatic modified info was missing, because Elementor replaces the post content after the plugin added it. The info is now added after Elementor renders the page (not inside the Elementor editor).
 * Fixed: The Elementor "Author URL" dynamic tag with the "Author Website" option returned an empty link for users without a website. It now falls back to the author's archive.

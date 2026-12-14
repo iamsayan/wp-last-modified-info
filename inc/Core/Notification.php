@@ -123,8 +123,10 @@ class Notification
 			return;
 		}
 
-		$subject = $this->generate_html( (string) $this->get_data( 'lmt_email_subject', '' ), $post_id, $post_before );
-		$body    = $this->generate_html( (string) $this->get_data( 'lmt_email_message', '' ), $post_id, $post_before, $text, 'body' );
+		// Placeholders describe the post as it is now (its new title and author);
+		// the diff above already shows the old values.
+		$subject = $this->generate_html( (string) $this->get_data( 'lmt_email_subject', $this->default_email_subject() ), $post_id, $post_after );
+		$body    = $this->generate_html( (string) $this->get_data( 'lmt_email_message', $this->default_email_message() ), $post_id, $post_after, $text, 'body' );
 		$headers = $this->do_filter( 'email_headers', [ 'Content-Type: text/html; charset=UTF-8' ] );
 
 		wp_mail( $recipients, $subject, $body, $headers );
@@ -200,7 +202,7 @@ class Notification
 			'%modified_author_name%' => $this->author_name( $modifier_id ),
 			'%post_title%'           => $post->post_title,
 			'%post_type%'            => get_post_type( $post_id ),
-			'%current_time%'         => date_i18n( $this->do_filter( 'notification_datetime_format', 'j F, Y @ g:i a', $post_id ), current_time( 'timestamp', 0 ) ),
+			'%current_time%'         => date_i18n( $this->do_filter( 'notification_datetime_format', /* translators: Date and time of the change in notification e-mails. See https://www.php.net/manual/datetime.format.php */ __( 'j F, Y @ g:i a', 'wp-last-modified-info' ), $post_id ), current_time( 'timestamp', 0 ) ),
 			'%site_name%'            => wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ),
 			'%site_url%'             => esc_url( home_url() ),
 		];

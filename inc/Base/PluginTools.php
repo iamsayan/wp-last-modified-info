@@ -219,17 +219,16 @@ class PluginTools
 		$this->verify_nonce();
 		$this->check_capability();
 
-		// Remove options
+		// Reset the settings only. Each post's "Lock Modified Date" and "Hide on
+		// Frontend" choices are content decisions, not settings: they used to be
+		// deleted here too, which the warning on the Tools tab did not say and
+		// which could not be undone. Uninstall still removes them when the
+		// "Delete Plugin Data upon Uninstallation" setting is on.
 		delete_option( 'lmt_plugin_global_settings' );
-		delete_option( 'wplmi_site_global_update_info' );
 		delete_option( 'lmt_dashboard_widget_options' );
-		delete_option( 'wplmi_plugin_api_data' );
+		delete_option( 'wplmi_plugin_api_data' ); // cached wordpress.org data, fetched again
 
-		// Remove post metas
-		delete_post_meta_by_key( '_lmt_disable' );
-		delete_post_meta_by_key( '_lmt_disableupdate' );
-		delete_post_meta_by_key( '_wplmi_last_modified' );
-		delete_post_meta_by_key( 'wp_last_modified_info' );
+		// Leftovers of older versions and the one-shot bulk edit flag.
 		delete_post_meta_by_key( 'wplmi_shortcode' );
 		delete_post_meta_by_key( 'wplmi_temp_date' );
 		delete_post_meta_by_key( 'wplmi_bulk_update_datetime' );

@@ -101,13 +101,12 @@ valid plugin settings."
 
 ## Reset Settings
 
-Puts the plugin back to how it was when you installed it.
+Puts the plugin settings back to their defaults. The choices you made on
+each post are kept.
 
 > [!CAUTION]
-> Reset deletes more than the settings. It also removes the
-> **Lock Modified Date** and **Hide on Frontend** choices of all your posts,
-> and the `wp_last_modified_info` custom field. This cannot be undone.
-> Export your settings first if you may need them again.
+> Reset deletes all your settings and cannot be undone. Export your
+> settings first if you may need them again.
 
 1. Click **Reset All Settings**.
 2. Read the message: "It will delete all the data relating to this plugin
@@ -120,14 +119,19 @@ Puts the plugin back to how it was when you installed it.
 ### What reset deletes
 
 - All settings on this screen.
-- The date of the last change on your site, used by
-  `[lmt-site-modified-info]` and the **Site Modified Date** block. They show
-  nothing until you save a post again.
 - The number of posts you set for the **Last Updated** dashboard widget.
-- The saved WordPress.org details shown on the **Plugins** screen.
-- The lock and hide choices of every post, and the plugin's other post data.
+- The saved WordPress.org details shown on the **Plugins** screen. The
+  plugin fetches them again later.
+- A few leftovers from older versions of the plugin, and unfinished bulk edit
+  data.
 
-Your posts' modified dates are not changed. The full list of stored data is
+### What reset keeps
+
+- The **Lock Modified Date** and **Hide on Frontend** choices of every post.
+- The `wp_last_modified_info` custom field of your posts.
+- The date of the last change on your site, used by
+  `[lmt-site-modified-info]` and the **Site Modified Date** block.
+- Your posts' modified dates. The full list of stored data is
 in the [data reference](../developers/data-reference.md).
 
 ## Common questions

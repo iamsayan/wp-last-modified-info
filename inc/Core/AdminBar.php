@@ -107,7 +107,8 @@ class AdminBar
 			return sprintf(
 				/* translators: 1: date, 2: time */
 				__( 'Updated on %1$s at %2$s', 'wp-last-modified-info' ),
-				$this->get_modified_date( 'M j', $post->ID ),
+				/* translators: Short modified date in the admin bar. See https://www.php.net/manual/datetime.format.php */
+				$this->get_modified_date( __( 'M j', 'wp-last-modified-info' ), $post->ID ),
 				$this->get_modified_date( get_option( 'time_format' ), $post->ID )
 			);
 		}

@@ -34,7 +34,7 @@ until the first save; after that, a missing key means "nothing selected".
 | `lmt_show_author_list` | **Set Custom Post Author** | user ID | none |
 | `lmt_archives` | **Disable Output on Archive(s)** | array of `is_home`, `is_front_page`, `is_author`, `is_category`, `is_tag`, `is_search`, `is_archive`, `is_tax` | `is_home`, `is_author`, `is_category`, `is_tag`, `is_search` |
 | `lmt_css_selectors` | **Enter the Post Date CSS Selector(s)** | CSS selector | `ul li.meta-date` |
-| `lmt_last_modified_info_template` | **HTML Template to Display** | HTML | empty until saved; the screen shows the default template |
+| `lmt_last_modified_info_template` | **HTML Template to Display** | HTML | the default template shown on the screen (`default_info_template()`); also used when saved empty |
 | `lmt_custom_post_types_list` | **Enable for Post Type(s)** | array of post type names | `post` |
 
 ### Template Tag tab
@@ -45,7 +45,7 @@ until the first save; after that, a missing key means "nothing selected".
 | `lmt_tt_set_format_box` | **Last Modified Info Date Time Format** | date format | site date format |
 | `lmt_show_author_tt_cb` | **Display Last Modified Author Name** | `default`, `custom` | `default` |
 | `lmt_show_author_list_tt` | **Custom Post Author for All Posts** | user ID | none |
-| `lmt_last_modified_info_template_tt` | **HTML Template for Template Tags** | HTML | empty until saved; the screen shows the default template |
+| `lmt_last_modified_info_template_tt` | **HTML Template for Template Tags** | HTML | the default template shown on the screen (`default_info_template()`); also used when saved empty |
 
 ### Schema tab
 
@@ -64,8 +64,8 @@ until the first save; after that, a missing key means "nothing selected".
 | `lmt_enable_draft_noti_cb` | **Send Notification when Draft Changes?** | `1` | off |
 | `lmt_email_recipient` | **Send Email to these Email Recipient(s)** | comma-separated e-mail addresses | site admin e-mail |
 | `lmt_enable_noti_post_types` | **Select Post Types for Diff Detection** | array of post type names | `post` |
-| `lmt_email_subject` | **Enter Email Notification Subject** | text | empty until saved; the screen shows the default subject |
-| `lmt_email_message` | **Enter Email Notification Message Body** | HTML | empty until saved; the screen shows the default body |
+| `lmt_email_subject` | **Enter Email Notification Subject** | text | the default subject shown on the screen (`default_email_subject()`); also used when saved empty |
+| `lmt_email_message` | **Enter Email Notification Message Body** | HTML | the default body shown on the screen (`default_email_message()`); also used when saved empty |
 
 ### Misc. tab
 
@@ -128,7 +128,7 @@ process lock).
 | `wp_last_modified_info` | Formatted date | Custom field for themes and page builders. Stored on `save_post`, but `get_post_meta()` returns it freshly formatted with **Custom Field Date Time Format**. |
 | `wplmi_bulk_update_datetime` | `Y-m-d H:i:s` | One-shot flag from bulk edit; read and deleted on the next save of that post. |
 | `wplmi_temp_date` | — | Used by older versions. Deleted on the next save; no longer written. |
-| `wplmi_shortcode` | — | Not used by this version. Only deleted by reset and uninstall. |
+| `wplmi_shortcode` | — | Not used by this version. Only deleted by **Reset All Settings** and uninstall. |
 
 The plugin also writes the core meta `_edit_last` (last editor) after REST
 saves. See [REST API](rest-api.md#how-_edit_last-is-kept-up-to-date).
@@ -183,14 +183,16 @@ All require a logged-in user and a nonce.
 The **Reset All Settings** button on the [Tools tab](../settings/tools-tab.md)
 deletes, on the current site:
 
-- Options: `lmt_plugin_global_settings`, `wplmi_site_global_update_info`,
-  `lmt_dashboard_widget_options`, `wplmi_plugin_api_data`.
-- Post meta of all posts: `_lmt_disable`, `_lmt_disableupdate`,
-  `_wplmi_last_modified`, `wp_last_modified_info`, `wplmi_shortcode`,
-  `wplmi_temp_date`, `wplmi_bulk_update_datetime`.
+- Options: `lmt_plugin_global_settings`, `lmt_dashboard_widget_options`,
+  `wplmi_plugin_api_data` (cached wordpress.org data; fetched again later).
+- Post meta of all posts: `wplmi_shortcode` and `wplmi_temp_date` (left over
+  from older versions) and the bulk edit flag `wplmi_bulk_update_datetime`.
 
-It keeps user meta, the notice options, transients and scheduled events.
-`post_modified` itself is not changed.
+It keeps each post's `_lmt_disableupdate` and `_lmt_disable` choices,
+`_wplmi_last_modified`, `wp_last_modified_info`, the site modified date
+(`wplmi_site_global_update_info`), user meta, the notice options, transients
+and scheduled events. `post_modified` itself is not changed. Uninstall still
+removes the post meta when **Delete Plugin Data upon Uninstallation** is on.
 
 ## What deactivation deletes
 

@@ -90,7 +90,11 @@ class Blocks extends BaseController
 		$attributes   = $this->do_filter( 'post_modified_block_attributes', $attributes, $post_id );
 
 		// The format is free text from the block settings, so escape the result.
-		$date_content = esc_html( (string) $this->get_modified_date( (string) ( $attributes['format'] ?? '' ), $post_id ) );
+		$format = (string) ( $attributes['format'] ?? '' );
+		if ( '' !== $format ) {
+			$format = $this->validate_date_format( $format, get_option( 'date_format' ) );
+		}
+		$date_content = esc_html( (string) $this->get_modified_date( $format, $post_id ) );
 
 		return $this->render_date_block( 'wplmi-post-modified', $date_content, $attributes );
 	}

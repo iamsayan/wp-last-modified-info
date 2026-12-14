@@ -157,17 +157,12 @@ shows with **Before Content** or **After Content**.
 | **Post Tag Archive** | Tag pages. |
 | **Search Page** | Search results. |
 | **All Post Archives** | Every [archive](../getting-started/glossary.md#archive) page. |
-| **All Post Type Archives** | Archive pages of custom taxonomies (for example product categories). |
+| **All Post Type Archives** | Archive pages of post types (for example the main page of a custom post type, such as a shop or portfolio) and of custom taxonomies (for example product categories). |
 
 **Default:** before you first save the settings, **Home Page**,
 **Author Archive**, **Post Category Archive**, **Post Tag Archive** and
 **Search Page** are selected. After that, the plugin uses exactly what you
 selected. An empty list means the info can appear on all of these pages.
-
-> [!NOTE]
-> Despite its name, **All Post Type Archives** checks custom taxonomy pages,
-> not post type archives. Use **All Post Archives** to cover post type
-> archives too.
 
 ### Enter the Post Date CSS Selector(s)
 
@@ -199,7 +194,7 @@ The default template is:
 <p class="post-modified-info">Last Updated on %post_modified% by <a href="%author_url%" target="_blank" class="last-modified-author">%author_name%</a></p>
 ```
 
-If this box is empty, no info is shown. Every placeholder, with examples,
+If you save this box empty, the default template is used again. Every placeholder, with examples,
 is explained in [The HTML template](../show-the-date/html-template.md).
 
 ### Enable for Post Type(s)

@@ -123,9 +123,9 @@ placeholders under each box; click one to copy it.
 
 | Placeholder | Replaced with | Subject | Body |
 |---|---|---|---|
-| `%post_title%` | The post title, as it was **before** this change. | Yes | Yes |
+| `%post_title%` | The post title, as it is **after** this change. | Yes | Yes |
 | `%post_type%` | The post type name, for example `post`, `page` or `product`. | Yes | Yes |
-| `%author_name%` | The display name of the post's author. | Yes | Yes |
+| `%author_name%` | The display name of the post's author, after this change. | Yes | Yes |
 | `%modified_author_name%` | The display name of the person who saved the change. | Yes | Yes |
 | `%post_link%` | The address of the post on your site. | No | Yes |
 | `%post_edit_link%` | The link to edit the post in the admin area. | No | Yes |
@@ -135,10 +135,7 @@ placeholders under each box; click one to copy it.
 | `%admin_email%` | The site's admin e-mail address. | No | Yes |
 | `%current_time%` | The date and time the e-mail was sent, for example "3 March, 2026 @ 10:15 am". | Yes | Yes |
 
-Two placeholders work in more places than the screen lists:
-`%modified_author_name%` also works in the subject, and `%post_link%` works in
-the body. If a name is not known, the plugin writes
-"Unknown".
+If a name is not known, the plugin writes "Unknown".
 
 ### Example message
 
@@ -215,11 +212,11 @@ status or ping status changes.
 </details>
 
 <details>
-<summary>Why does %post_title% show the old title?</summary>
+<summary>Does %post_title% show the old or the new title?</summary>
 
-The plugin fills in `%post_title%` from the post as it was before the change.
-If the title itself changed, the new title appears in the **Title** part of
-`%post_diff%`.
+The new title. All placeholders describe the post as it is after the change,
+in both the subject and the body. If the title itself changed, the
+**Title** part of `%post_diff%` shows the old and the new title.
 
 </details>
 
@@ -256,7 +253,7 @@ the `wplmi/email_headers` filter. See [Hooks](../developers/hooks.md).
   `wp_mail()` and the header `Content-Type: text/html; charset=UTF-8`.
 - Filters: `wplmi/notification_content` (the diff text),
   `wplmi/email_headers` and `wplmi/notification_datetime_format` (format of
-  `%current_time%`, default `j F, Y @ g:i a`). See
+  `%current_time%`, default `j F, Y @ g:i a`, translatable). See
   [Hooks](../developers/hooks.md).
 
 ---

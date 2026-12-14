@@ -38,16 +38,6 @@ class AdminNotice extends BaseController
 			return;
 		}
 
-		// Show a warning to sites running PHP < 5.6
-		if ( version_compare( PHP_VERSION, '5.6', '<' ) ) {
-			deactivate_plugins( $this->plugin );
-			if ( isset( $_GET['activate'] ) ) { // phpcs:ignore
-				unset( $_GET['activate'] ); // phpcs:ignore
-			}
-			echo '<div class="error"><p>' . esc_html__( 'Your version of PHP is below the minimum version of PHP required by WP Last Modified Info plugin. Please contact your host and request that your version be upgraded to 5.6 or later.', 'wp-last-modified-info' ) . '</p></div>';
-			return;
-		}
-
 		// Check transient, if available display notice
 		// Not on the settings page itself, where "click here to configure" points to.
 		if ( isset( $_GET['page'] ) && 'wp-last-modified-info' === $_GET['page'] ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
@@ -85,7 +75,7 @@ class AdminNotice extends BaseController
 		}
 
 		$show_donate = true;
-		if ( $this->calculate_time() > strtotime( '-240 hours' )
+		if ( $this->calculate_time() > strtotime( '-14 days' ) // "more than 2 weeks"
 			|| '1' === get_option( 'wplmi_plugin_dismiss_donate_notice' )
 			|| apply_filters( 'wplmi/hide_sticky_donate_notice', false ) ) {
 			$show_donate = false;
@@ -96,7 +86,7 @@ class AdminNotice extends BaseController
 			$no_thanks = wp_nonce_url( add_query_arg( 'wplmi_notice_action', 'no_thanks_donate' ), 'wplmi_notice_nonce' ); ?>
 
 			<div class="notice notice-success">
-				<p><?= wp_kses_post( __( 'Hey, I noticed you\'ve been using WP Last Modified Info for more than 2 week – that’s awesome! If you like WP Last Modified Info and you are satisfied with the plugin, isn’t that worth a coffee or two? Please consider donating. Donations help me to continue support and development of this free plugin! Thank you very much!', 'wp-last-modified-info' ) ); ?></p>
+				<p><?= wp_kses_post( __( 'Hey, I noticed you\'ve been using WP Last Modified Info for more than 2 weeks – that’s awesome! If you like WP Last Modified Info and you are satisfied with the plugin, isn’t that worth a coffee or two? Please consider donating. Donations help me to continue support and development of this free plugin! Thank you very much!', 'wp-last-modified-info' ) ); ?></p>
 				<p><a href="https://www.paypal.me/iamsayan" target="_blank" class="button button-secondary" rel="noopener"><?php esc_html_e( 'Donate Now', 'wp-last-modified-info' ); ?></a>&nbsp;
 				<a href="<?= esc_url( $dismiss ); ?>" class="already-did"><strong><?php esc_html_e( 'I already donated', 'wp-last-modified-info' ); ?></strong></a>&nbsp;<strong>|</strong>
 				<a href="<?= esc_url( $no_thanks ); ?>" class="later"><strong><?php esc_html_e( 'Nope&#44; maybe later', 'wp-last-modified-info' ); ?></strong></a>&nbsp;<strong>|</strong>

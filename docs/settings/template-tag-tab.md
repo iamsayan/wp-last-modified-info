@@ -17,10 +17,11 @@ For how to add it to a theme, read
 2. Open the **Template Tag** tab.
 3. Change the fields you need, then click **Save Settings**.
 
-> [!IMPORTANT]
-> Click **Save Settings** at least once. Until the settings are saved, the
+> [!NOTE]
+> You don't have to save the settings first. Until you save them, the
 > template tag, the `[lmt-template-tags]` shortcode and the
-> **Modified Date Template** block print nothing.
+> **Modified Date Template** block use the default template and options shown
+> on this tab.
 
 ## All fields at a glance
 
@@ -88,7 +89,7 @@ The default template is the same as on the **Posts** tab:
 <p class="post-modified-info">Last Updated on %post_modified% by <a href="%author_url%" target="_blank" class="last-modified-author">%author_name%</a></p>
 ```
 
-If this box is empty, the template tag prints nothing.
+If you save this box empty, the template tag uses the default template again.
 
 ## How it differs from the Posts tab
 

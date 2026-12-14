@@ -63,7 +63,10 @@ Prints the post's modified date.
 | **Date Format** | **Default**, four ready-made formats (each shown as today's date in that format), or **Custom** | **Default** |
 | **Custom Format** | Your own date format, for example `j M Y`. Shown only when **Date Format** is **Custom**. A link to the WordPress date format documentation is shown below it. | Empty |
 
-- **Default** uses the **Date Format** from **Settings → General**.
+- **Default** uses the **Date Format** from **Settings → General**. So does
+  **Custom** with an empty **Custom Format**.
+- The tag keeps working when **Post Date Time Change or Removal** on the
+  **Misc.** tab is set to **Hide from Search Engines**.
 - The four ready-made formats are `F j, Y`, `Y-m-d`, `m/d/Y` and `d/m/Y`.
   For March 14, 2026 they print "March 14, 2026", "2026-03-14",
   "03/14/2026" and "14/03/2026".
@@ -156,16 +159,6 @@ tag).
 On Elementor pages, the automatic display can only go before or after the
 whole layout. Use **Manual (use shortcode)** with a **Shortcode** widget, or a
 dynamic tag, to place it exactly.
-
-</details>
-
-<details>
-<summary>The Last Modified Date tag shows nothing. Why?</summary>
-
-Check **Post Date Time Change or Removal** on the **Misc.** tab. With **Hide
-from Search Engines**, the date function this tag uses returns nothing. Use
-the **Last Modified Time** tag with a **Custom** format such as `F j, Y`
-instead. See [Replace or remove the published date](../show-the-date/replace-published-date.md).
 
 </details>
 

@@ -53,7 +53,8 @@ class TemplateTags extends PostView
 			return '';
 		}
 
-		$template = (string) $this->get_data( 'lmt_last_modified_info_template_tt' );
+		// Same default as the settings screen, so the tag works before the settings are saved.
+		$template = (string) $this->get_data( 'lmt_last_modified_info_template_tt', $this->default_info_template() );
 		if ( $template === '' ) {
 			return '';
 		}

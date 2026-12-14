@@ -109,7 +109,7 @@ single quotes:
 [lmt-post-modified-info template='<strong>Updated:</strong> %post_modified%']
 ```
 
-If the template ends up empty, the shortcode shows nothing.
+If you pass an empty `template` attribute, the shortcode shows nothing.
 
 #### `date_format`
 
@@ -162,7 +162,7 @@ commas:
 | `is_home` | The page that lists your latest posts |
 | `is_front_page` | The front page of the site |
 | `is_archive` | Any archive (category, tag, author, date and others) |
-| `is_tax` | Archives of custom taxonomies |
+| `is_tax` | Post type archives (for example a custom post type's archive page) and archives of custom taxonomies |
 | `is_category` | Category archives |
 | `is_tag` | Tag archives |
 | `is_author` | Author archives |
@@ -245,8 +245,8 @@ Use `true` or `false` as values; `escape="false"` counts as off.
 > [!NOTE]
 > `[lmt-template-tags]` does not depend on **Show Info on Frontend**,
 > **Hide on Frontend**, **Enable for Post Type(s)** or the time gap. It shows
-> the info on any post. Save the settings at least once first: until then the
-> template tag template is empty and nothing is shown.
+> the info on any post. Until you save the settings, it uses the default
+> template and options shown on the **Template Tag** tab.
 
 ## `[lmt-site-modified-info]`
 
@@ -272,8 +272,7 @@ Good to know:
 - It shows nothing until some content has been saved after you installed the
   plugin.
 - It does not depend on **Show Info on Frontend**.
-- **Reset Settings** on the **Tools** tab clears the stored date. It comes
-  back the next time you save content.
+- **Reset All Settings** on the **Tools** tab keeps the stored date.
 
 A common use is in a footer widget: "Site last updated:
 `[lmt-site-modified-info format="F j, Y"]`".
@@ -301,7 +300,7 @@ another option.
 <summary>The shortcode shows nothing.</summary>
 
 For `[lmt-post-modified-info]`, check that **Show Info on Frontend** is on,
-that the template is not empty, and that the post was updated after the
+that the `template` attribute (if you use one) is not empty, and that the post was updated after the
 **Published & Modified Time Gap** (or add `gap="0"`). With `id`, check that
 the other post is published. For `[lmt-site-modified-info]`, save any post
 once. More on [Troubleshooting](../help/troubleshooting.md).

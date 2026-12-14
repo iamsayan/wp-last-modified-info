@@ -95,6 +95,13 @@ Release date: December 14, 2026. Tested with WordPress 7.2.
 - Custom CSS that used the `>` child selector was broken on the site.
 - The **Modified Date** and **Site Modified Date** blocks no longer print an
   empty style attribute, and print nothing when there is no date.
+- The template tags, `[lmt-template-tags]` and the **Modified Date Template**
+  block showed nothing until the settings were saved once. A template that
+  was never saved, or saved empty, now uses the default template shown on the
+  settings screen.
+- **All Post Type Archives** under **Disable Output on Archive(s)** (and
+  `hide_archive="is_tax"`) only matched custom taxonomy archives. It now also
+  matches post type archives.
 
 **Editing and locking**
 
@@ -107,6 +114,11 @@ Release date: December 14, 2026. Tested with WordPress 7.2.
   or the site modified date.
 - A date set in the block editor could be reused by a later save. It now
   expires after one minute.
+- In the classic editor, a modified date changed without clicking **OK** was
+  dropped on **Update**. It is now saved, like WordPress's published date.
+- A modified date sent through the REST API with a time zone (for example
+  `Z` or `+02:00`) was saved at the wrong time. It is now converted like
+  WordPress's own `date` field.
 - Bulk edit set the year to 1970 when only some date fields were filled.
   Empty fields now keep each post's value. Impossible dates and dates before
   the publish date are skipped.
@@ -148,6 +160,10 @@ Release date: December 14, 2026. Tested with WordPress 7.2.
 - E-mails were never sent for post types without revisions, and
   `%modified_author_name%` could name the previous editor.
 - E-mails now go to the site admin e-mail when no recipient is saved.
+- Placeholders such as `%post_title%` showed the post as it was before the
+  change. They now use the post as it is after the change.
+  `%modified_author_name%` (subject) and `%post_link%` (body) are now listed
+  under the boxes.
 
 **WooCommerce and Elementor**
 
@@ -159,9 +175,14 @@ Release date: December 14, 2026. Tested with WordPress 7.2.
   an empty link for users without a website.
 - The Elementor **Last Modified Time** tag printed nothing with the
   **Default** format.
+- The Elementor **Last Modified Date** tag printed nothing when **Post Date
+  Time Change or Removal** was set to **Hide from Search Engines**.
 
 **Settings and tools**
 
+- **Reset All Settings** also deleted every post's **Lock Modified Date** and
+  **Hide on Frontend** choices and the site modified date. It now resets the
+  settings only.
 - An empty list of post types or archives could not be saved. The defaults
   now apply only until the settings are first saved.
 - Importing settings kept nested values as objects. Invalid or empty files are
@@ -178,7 +199,9 @@ Release date: December 14, 2026. Tested with WordPress 7.2.
   leftover data and works correctly on multisite.
 - The default templates and the default e-mail subject and body are now
   translatable as whole sentences. More admin and block editor strings are
-  translatable.
+  translatable, including the admin bar date and the `%current_time%` date
+  of notification e-mails.
+- The donation notice now waits the two weeks it mentions.
 - The two date format fields now say where each one applies.
 - The "Media" post type no longer shows in post type lists on non-English
   sites.

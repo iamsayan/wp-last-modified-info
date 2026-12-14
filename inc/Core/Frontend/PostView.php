@@ -135,7 +135,7 @@ class PostView
 
 		// Skip on archive-like pages when configured
 		foreach ( $this->get_list( 'lmt_archives', self::DEFAULT_ARCHIVES ) as $archive ) {
-			if ( in_array( $archive, $this->functions, true ) && is_callable( $archive ) && $archive() ) {
+			if ( $this->is_archive_page( $archive ) ) {
 				return $content;
 			}
 		}
@@ -238,7 +238,7 @@ class PostView
 	 * @return string
 	 */
 	private function build_markup( $post_id ) {
-		$template = trim( (string) $this->get_data( 'lmt_last_modified_info_template' ) );
+		$template = trim( (string) $this->get_data( 'lmt_last_modified_info_template', $this->default_info_template() ) );
 		if ( '' === $template || ! $this->is_past_gap( $post_id, (int) $this->get_data( 'lmt_gap_on_post', 0 ) ) ) {
 			return '';
 		}
@@ -421,6 +421,28 @@ class PostView
 		}
 
 		return $content;
+	}
+
+	/**
+	 * Check one of the archive choices (a conditional tag name) on this request.
+	 *
+	 * "All Post Type Archives" is stored as `is_tax`, which only matches custom
+	 * taxonomy archives; it now also matches post type archives, as its label says.
+	 *
+	 * @since 1.9.7
+	 * @param string $archive Conditional tag name from $functions.
+	 * @return bool
+	 */
+	protected function is_archive_page( $archive ) {
+		if ( ! in_array( $archive, $this->functions, true ) || ! is_callable( $archive ) ) {
+			return false;
+		}
+
+		if ( 'is_tax' === $archive && is_post_type_archive() ) {
+			return true;
+		}
+
+		return (bool) $archive();
 	}
 
 	/**

@@ -193,11 +193,11 @@ See [Styling](styling.md) for more.
 ## Common questions
 
 <details>
-<summary>I emptied the template and now nothing shows.</summary>
+<summary>What happens if I empty the template?</summary>
 
-That is expected: an empty template shows nothing. The settings screen shows
-the default template again in the box. Click **Save Settings** to save it, or
-write your own template.
+If you save an HTML template box empty, the plugin uses the default template
+again. The settings screen shows the default template in the box. To show
+less, write a shorter template instead.
 
 </details>
 

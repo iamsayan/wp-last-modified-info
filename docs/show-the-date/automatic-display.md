@@ -177,8 +177,9 @@ What the choices mean:
   the info on that page too.
 - **All Post Archives**: every archive, including category, tag, author and
   date archives.
-- **All Post Type Archives**: archives of custom taxonomies (for example
-  product categories).
+- **All Post Type Archives**: archives of post types (for example the main
+  page of a custom post type, such as a portfolio) and archives of custom
+  taxonomies (for example product categories).
 
 > [!NOTE]
 > The info is added to the post content. If your theme shows only excerpts on
@@ -264,8 +265,7 @@ only when all of these are true:
 3. **Hide on Frontend** is not checked on that post.
 4. The post was modified at least the **Published & Modified Time Gap** after
    it was published.
-5. **HTML Template to Display** is not empty.
-6. The content is being shown as part of the page's main list of posts (the
+5. The content is being shown as part of the page's main list of posts (the
    WordPress "loop"). Content shown elsewhere, for example by some widgets,
    does not get the info.
 7. The current page is not one of the pages chosen in

@@ -32,9 +32,7 @@ these in order.
 5. **The time gap is not reached.** With a **Published & Modified Time Gap**
    such as **7 days (168 hours)**, a post shows the info only if it was
    modified at least seven days after it was published.
-6. **The template is empty.** **HTML Template to Display** must contain
-   something. If you cleared it, the plugin prints nothing.
-7. **The post hides the info.** Open the post in the editor:
+6. **The post hides the info.** Open the post in the editor:
    - Classic editor: in the **Modified Info** box, uncheck **Hide Modified
      Info on Frontend**.
    - Block editor: click the date in the **Modified** row and uncheck
@@ -64,7 +62,7 @@ when:
 
 - **Show Info on Frontend** on the **Posts** tab is off. The shortcode needs
   it on, even with **Manual (use shortcode)**.
-- The template is empty, or the `template` attribute is empty.
+- The `template` attribute is empty.
 - The post is inside the time gap (the `gap` attribute, or **Published &
   Modified Time Gap**).
 - The page matches the `hide_archive` or `filter_ids` attribute.
@@ -76,16 +74,17 @@ The **Hide on Frontend** option of a post does not affect the shortcode. See
 
 ## The template tags or the Modified Date Template block show nothing
 
-These use **HTML Template for Template Tags** on the **Template Tag** tab. The
-template is stored when you first click **Save Settings**. After a fresh
-install or a **Reset All Settings**, open the settings and click **Save
-Settings** once. See [Template tags](../show-the-date/template-tags.md).
+These use **HTML Template for Template Tags** on the **Template Tag** tab. If
+that template was never saved, or was saved empty, the default template is
+used. Check that the code or block runs on a post: inside the loop, on a
+single post or page, or inside a **Query Loop**. See
+[Template tags](../show-the-date/template-tags.md).
 
 ## The site modified date shows nothing
 
 `[lmt-site-modified-info]` and the **Site Modified Date** block show the last
-time anything was saved on the site. Right after install, or after **Reset All
-Settings**, no save has been recorded yet. Save any post or page once.
+time anything was saved on the site. Right after install, no save has been
+recorded yet. Save any post or page once.
 
 ## The date is wrong
 
@@ -209,8 +208,8 @@ See [Schema](../seo/schema.md) and [SEO plugins](../seo/seo-plugins.md).
   background. WooCommerce stock and review changes are handled for locked
   products; other plugins may not be. See
   [WooCommerce](../more-features/woocommerce.md).
-- **The lock was reset.** **Un-Check All** on the **Tools** tab unlocks every
-  post. **Reset All Settings** removes every lock.
+- **The lock was removed.** **Un-Check All** on the **Tools** tab unlocks
+  every post. (**Reset All Settings** keeps the locks.)
 - **Something else changed.** The lock keeps the date only. The last editor
   name, e-mail notifications and the site modified date still update.
 

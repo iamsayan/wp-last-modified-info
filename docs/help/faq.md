@@ -294,10 +294,11 @@ dates of your posts stay; they belong to WordPress.
 <details>
 <summary>What does Reset All Settings remove?</summary>
 
-More than the settings. It also removes the lock and **Hide on Frontend**
-choices of every post, the site modified date, the dashboard widget setting
-and the stored plugin info. Export your settings first if you may want them
-back. See [Tools tab](../settings/tools-tab.md).
+All plugin settings, the dashboard widget setting and the stored plugin
+info. It keeps the **Lock Modified Date** and **Hide on Frontend** choices of
+every post, the site modified date and your posts' modified dates. Export
+your settings first if you may want them back. See
+[Tools tab](../settings/tools-tab.md#reset-settings).
 
 </details>
 

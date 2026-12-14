@@ -68,9 +68,12 @@ A tool that is allowed to edit a post can set its modified date by sending a
 Rules:
 
 - It works only when updating an existing post, not when creating a new one.
-- Write the date in your **site's time zone**, in the same form as the
-  `modified` field the API returns (`YYYY-MM-DDTHH:MM:SS`), without a time
-  zone offset.
+- Write the date in the same form as the `modified` field the API returns
+  (`YYYY-MM-DDTHH:MM:SS`). A date without a time zone offset is read as your
+  **site's time zone**.
+- A date with a time zone offset, such as `2026-03-03T08:15:00Z` or
+  `2026-03-03T10:15:00+02:00`, is converted to your site's time zone. This
+  works the same way as WordPress's own `date` field.
 - The date must not be earlier than the post's published date. If it is, the
   plugin ignores it.
 - If the tool sends no `modified` value, the usual rules apply: the date
@@ -138,8 +141,10 @@ Also check that the user the tool logs in as can edit that post.
 <details>
 <summary>The date I sent is a few hours off. Why?</summary>
 
-Send the date in your site's time zone and without an offset such as `Z` or
-`+02:00`. The plugin stores the value as your site's local time.
+A date without an offset is read as your site's local time. If your tool
+sends the time in another time zone, add the offset, for example `Z` for UTC
+or `+02:00`. The plugin then converts it to your site's time zone. Also check
+the time zone under **Settings → General**.
 
 </details>
 

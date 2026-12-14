@@ -49,7 +49,7 @@ class Shortcode extends PostView
 		$default_format = get_option( 'date_format' );
 		$atts = shortcode_atts( [
 			'id'           => $post->ID,
-			'template'     => $this->get_data( 'lmt_last_modified_info_template' ),
+			'template'     => $this->get_data( 'lmt_last_modified_info_template', $this->default_info_template() ),
 			'date_format'  => $this->get_data( 'lmt_date_time_format', $default_format ),
 			'date_type'    => $this->get_data( 'lmt_last_modified_format_post', 'default' ),
 			'schema'       => $this->get_data( 'lmt_enable_jsonld_markup_cb', 'disable' ),
@@ -79,7 +79,7 @@ class Shortcode extends PostView
 
 		if ( $atts['hide_archive'] !== '' ) {
 			foreach ( array_map( 'trim', explode( ',', $atts['hide_archive'] ) ) as $callback ) {
-				if ( in_array( $callback, $this->functions, true ) && is_callable( $callback ) && $callback() ) {
+				if ( $this->is_archive_page( $callback ) ) {
 					return '';
 				}
 			}

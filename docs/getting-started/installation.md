@@ -112,11 +112,10 @@ Some features work right away. Others wait until you turn them on.
 | Sort by modified date | **Default Admin Post Sorting Order** and **Default Frontend Post Sorting Order** (default **Default Order**) | **Misc.** |
 | Replace or remove the published date | **Post Date Time Change or Removal** (default **Disable**) | **Misc.** |
 
-> [!IMPORTANT]
+> [!NOTE]
 > The template tags and the **Modified Date Template** block use the HTML
-> template from the **Template Tag** tab. That template is stored the first
-> time you click **Save Settings**. Save the settings once, even if you change
-> nothing, before you use them.
+> template from the **Template Tag** tab. They work before you save the
+> settings: until then, they use the default template shown on that tab.
 
 ## Links on the Plugins screen
 
@@ -127,7 +126,8 @@ On the **Plugins** screen the plugin adds:
   opens the plugin's support forum on WordPress.org.
 
 After about ten days of use, the plugin may show a notice that asks for a
-rating, and another that asks for a donation. Each has links to hide it.
+rating. After two weeks, it may show another that asks for a donation. Each
+has links to hide it.
 
 ## Deactivate or delete the plugin
 

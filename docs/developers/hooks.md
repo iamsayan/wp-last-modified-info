@@ -853,7 +853,7 @@ The format of `%current_time%`.
 
 | | |
 |---|---|
-| **Parameters** | `string $format` — default `'j F, Y @ g:i a'`; `int $post_id`. |
+| **Parameters** | `string $format` — default `'j F, Y @ g:i a'` (translatable); `int $post_id`. |
 | **Return** | `string` |
 
 ---

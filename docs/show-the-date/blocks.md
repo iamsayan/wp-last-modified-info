@@ -88,6 +88,9 @@ start closed; click a panel title to open it.
 Add a space at the end of **Text Before** (or the start of **Text After**) if
 you want a gap between the words and the date.
 
+If the **Format** contains characters that are not allowed in a date format,
+the block uses your site's date format instead.
+
 **Typography panel**
 
 | Option | What it does | Default |
@@ -143,10 +146,8 @@ The block then shows your template, for example "Last Updated on March 3,
 2026 by Jane Doe". See [Template tags](template-tags.md) for every option and
 [HTML template](html-template.md) for the placeholders.
 
-> [!IMPORTANT]
-> If you have never saved the plugin settings, the template is empty and the
-> block shows nothing. Open the **Template Tag** tab and click
-> **Save Settings** once.
+If you have never saved the plugin settings, the block uses the default
+template and options shown on the **Template Tag** tab.
 
 The **Hide on Frontend** option of a post does not hide this block. It only
 stops the automatic display. See [Hide on frontend](../editor/hide-on-frontend.md).
@@ -237,9 +238,13 @@ post template, or inside a **Query Loop**.
 <details>
 <summary>The Modified Date Template block is empty. Why?</summary>
 
+The block prints nothing when it has no post to read, for example in a
+template part that is not tied to a post. Place it in a post, in a single
+post template, or inside a **Query Loop**.
+
 The block uses the **HTML Template for Template Tags** from the **Template
-Tag** tab. That template is empty until you save the plugin settings once.
-Open the tab, check the template and click **Save Settings**.
+Tag** tab. If you never saved that template, or saved it empty, the block
+uses the default template.
 
 </details>
 

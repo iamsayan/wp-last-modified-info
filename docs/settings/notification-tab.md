@@ -77,14 +77,13 @@ The subject line. You can use these placeholders, listed under the box:
 
 | Placeholder | Prints |
 |---|---|
-| `%post_title%` | The post's title. |
+| `%post_title%` | The post's title, after the change. |
 | `%post_type%` | The post type's name, such as `post` or `page`. |
-| `%author_name%` | The name of the post's author. |
+| `%author_name%` | The name of the post's author, after the change. |
+| `%modified_author_name%` | The name of the user who made the change. |
 | `%site_name%` | Your site's title. |
 | `%site_url%` | Your site's address. |
 | `%current_time%` | The date and time of the change, such as "4 March, 2026 @ 9:30 am". |
-
-`%modified_author_name%` (see below) also works in the subject.
 
 **Default:**
 
@@ -99,18 +98,17 @@ such as `<p>` and `<strong>`. Placeholders listed under the box:
 
 | Placeholder | Prints |
 |---|---|
-| `%post_title%` | The post's title. |
+| `%post_title%` | The post's title, after the change. |
 | `%post_type%` | The post type's name, such as `post` or `page`. |
-| `%author_name%` | The name of the post's author. |
+| `%author_name%` | The name of the post's author, after the change. |
 | `%modified_author_name%` | The name of the user who made the change. |
+| `%post_link%` | The address of the post on your site. |
 | `%post_edit_link%` | The address of the post's edit screen. |
 | `%post_diff%` | The list of changes (see below). |
 | `%site_name%` | Your site's title. |
 | `%site_url%` | Your site's address. |
 | `%admin_email%` | Your site's administration e-mail address. |
 | `%current_time%` | The date and time of the change. |
-
-`%post_link%`, the address of the post on your site, also works in the body.
 
 **Default:**
 

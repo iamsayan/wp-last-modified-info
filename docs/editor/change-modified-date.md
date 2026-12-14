@@ -79,11 +79,12 @@ Small icons next to the **Modified** label show the post's state:
 5. Click **OK**. The **Updated on:** line now shows your new date.
 6. Click **Update** to save the post.
 
-> [!IMPORTANT]
-> Click **OK** before you save. If you change the fields and click **Update**
-> without clicking **OK**, the plugin does not use your new date.
+Clicking **OK** is optional. If you change the fields and click **Update**
+right away, the plugin still saves your new date, the same way WordPress
+handles the published date.
 
-Click **Cancel** instead of **OK** to undo your changes to the fields.
+Click **Cancel** instead of **OK** to undo your changes to the fields. The
+modified date then follows the normal rules when you save.
 
 If the date is not a real date (for example 31 February), the fields turn red
 and the post is not saved until you correct it.
@@ -173,7 +174,8 @@ odd to visitors, so use one only if you have a reason.
 
 Check these points:
 
-- In the classic editor, did you click **OK** before **Update**?
+- In the classic editor, did you click **Cancel** after changing the fields?
+  **Cancel** undoes your changes.
 - Is your date earlier than the published date? The plugin ignores it.
 - Is the date valid? An impossible date is ignored.
 

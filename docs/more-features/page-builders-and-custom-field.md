@@ -150,8 +150,9 @@ Elementor **Last Modified Time** tag with **Human Readable**.
   the format with the `wplmi/custom_field_date_time_format` filter and the
   left-out post types with `wplmi/exclude_post_types`. See
   [Hooks](../developers/hooks.md).
-- **Reset All Settings** on the **Tools** tab deletes the stored values.
-  Reading the field still works, because it is formatted on read.
+- **Reset All Settings** on the **Tools** tab keeps the stored values.
+  Uninstalling with **Delete Plugin Data upon Uninstallation** checked
+  deletes them.
 
 ---
 

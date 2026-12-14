@@ -50,12 +50,12 @@ reload.
 If saving fails, an **Error!** box says "We could not process your request.
 Please reload the page and try again."
 
-> [!IMPORTANT]
-> Save the settings at least once after you install the plugin. Until then,
-> the HTML templates shown on the **Posts** and **Template Tag** tabs are
-> only shown as examples, not stored. For example, the
-> [template tag](../show-the-date/template-tags.md) prints nothing before the
-> first save.
+> [!NOTE]
+> Until you first save the settings, the plugin uses the defaults shown on
+> the screen. For example, the
+> [template tag](../show-the-date/template-tags.md) uses the default HTML
+> template from the **Template Tag** tab. If you save an HTML template box
+> empty, the plugin uses the default template again.
 
 ## Fields that appear and disappear
 

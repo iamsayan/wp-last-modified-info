@@ -94,9 +94,8 @@ What is not removed:
 
 > [!NOTE]
 > With **Hide from Search Engines** on, the Elementor **Last Modified Date**
-> dynamic tag also prints nothing, because it uses one of the WordPress
-> functions this option turns off. The **Last Modified Time** tag is not
-> affected. See [Elementor](../more-features/elementor.md).
+> and **Last Modified Time** dynamic tags still show the date. See
+> [Elementor](../more-features/elementor.md).
 
 ### About schema
 
