@@ -138,7 +138,7 @@ class BlockEditor extends BaseController
 		wp_enqueue_style( 'wplmi-block-editor', $this->plugin_url . 'assets/block-editor/build/style-index.css', [], $asset_file['version'] );
 		wp_enqueue_script( 'wplmi-block-editor', $this->plugin_url . 'assets/block-editor/build/index.js', $asset_file['dependencies'], $asset_file['version'], true );
 		wp_localize_script( 'wplmi-block-editor', 'wplmiBlockEditor', [
-			'postTypes' => $this->get_data( 'lmt_custom_post_types_list', [] ),
+			'postTypes' => $this->get_list( 'lmt_custom_post_types_list', [ 'post' ] ),
 			'isEnabled' => $this->is_enabled( 'enable_last_modified_cb' ),
 		] );
 	}

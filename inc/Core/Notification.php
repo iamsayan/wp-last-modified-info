@@ -52,26 +52,22 @@ class Notification
 			return;
 		}
 
-		// Skip auto-draft → publish transitions.
-		if ( 'auto-draft' === $post_before->post_status && 'publish' === $post_after->post_status ) {
+		// Skip the first save of a brand-new post (auto-draft → draft or publish).
+		// This used to be detected by looking for revisions, which never exist for
+		// post types without revision support, so those never sent any email.
+		if ( 'auto-draft' === $post_before->post_status ) {
 			return;
 		}
 
 		// Skip if both sides are drafts and draft notifications are disabled.
 		if ( ! $this->is_enabled( 'enable_draft_noti_cb' )
-			&& in_array( $post_before->post_status, [ 'draft', 'auto-draft' ], true )
+			&& 'draft' === $post_before->post_status
 			&& 'draft' === $post_after->post_status
 		) {
 			return;
 		}
 
-		$post_types = (array) $this->get_data( 'lmt_enable_noti_post_types', [ 'post' ] );
-		if ( ! in_array( $post_before->post_type, $post_types, true ) ) {
-			return;
-		}
-
-		// Skip if no revision exists (brand-new post).
-		if ( ! wp_get_post_revisions( $post_id, [ 'numberposts' => 1 ] ) ) {
+		if ( ! in_array( $post_before->post_type, $this->get_list( 'lmt_enable_noti_post_types', [ 'post' ] ), true ) ) {
 			return;
 		}
 
@@ -192,9 +188,16 @@ class Notification
 			$text = htmlspecialchars_decode( $text );
 		}
 
+		// The user saving the post is the one who modified it; `_edit_last` is not
+		// updated yet when `post_updated` runs, and not at all for REST saves.
+		$modifier_id = get_current_user_id();
+		if ( ! $modifier_id ) {
+			$modifier_id = (int) $this->get_meta( $post_id, '_edit_last' );
+		}
+
 		$replacements = [
 			'%author_name%'          => $this->author_name( $post->post_author ),
-			'%modified_author_name%' => $this->author_name( $this->get_meta( $post_id, '_edit_last' ) ),
+			'%modified_author_name%' => $this->author_name( $modifier_id ),
 			'%post_title%'           => $post->post_title,
 			'%post_type%'            => get_post_type( $post_id ),
 			'%current_time%'         => date_i18n( $this->do_filter( 'notification_datetime_format', 'j F, Y @ g:i a', $post_id ), current_time( 'timestamp', 0 ) ),
@@ -210,7 +213,7 @@ class Notification
 				'%post_diff%'      => nl2br( $diff_html ),
 				'%post_title%'     => esc_html( $post->post_title ),
 				'%author_name%'    => esc_html( $this->author_name( $post->post_author ) ),
-				'%modified_author_name%' => esc_html( $this->author_name( $this->get_meta( $post_id, '_edit_last' ) ) ),
+				'%modified_author_name%' => esc_html( $this->author_name( $modifier_id ) ),
 			] );
 		}
 

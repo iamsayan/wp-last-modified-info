@@ -63,7 +63,7 @@ class PluginTools
 		ignore_user_abort( true );
 		nocache_headers();
 		header( 'Content-Type: application/json; charset=utf-8' );
-		header( 'Content-Disposition: attachment; filename=' . str_replace( '/', '-', $output ) . '-wplmi-export-' . date( 'm-d-Y' ) . '.json' );
+		header( 'Content-Disposition: attachment; filename=' . sanitize_file_name( str_replace( '/', '-', $output ) . '-wplmi-export-' . current_time( 'm-d-Y' ) . '.json' ) );
 		header( "Expires: 0" );
 
 		echo wp_json_encode( $settings );
@@ -107,15 +107,9 @@ class PluginTools
 
 		// Retrieve the settings from the file as an associative array (nested
 		// objects must become arrays too, which a plain `(array)` cast does not do).
-		$settings = json_decode( (string) file_get_contents( $import_file ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
-		if ( ! is_array( $settings ) || empty( $settings ) ) {
+		if ( ! $this->save_imported_settings( (string) file_get_contents( $import_file ) ) ) { // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
 			wp_die( $invalid_file ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		}
-
-		update_option( 'lmt_plugin_global_settings', $settings, false );
-
-		// set temporary transient for admin notice
-		set_transient( 'wplmi_import_db_done', true );
 
 		wp_safe_redirect( add_query_arg( 'page', 'wp-last-modified-info', admin_url( 'options-general.php' ) ) );
 		exit;
@@ -139,7 +133,7 @@ class PluginTools
 		$args = [
 			'numberposts' => -1,
 			'post_type'   => array_keys( $this->get_post_types() ),
-			'post_status' => [ 'publish', 'draft', 'pending', 'future' ],
+			'post_status' => [ 'publish', 'draft', 'pending', 'future', 'private' ],
 			'fields'      => 'ids',
 		];
 
@@ -176,26 +170,45 @@ class PluginTools
 	public function import_data() {
 		// security check
 		$this->verify_nonce();
+		$this->check_capability();
 
-		if ( ! current_user_can( 'manage_options' ) ) {
-    		$this->error();
-		}
+		$data = isset( $_REQUEST['settings_data'] ) ? wp_unslash( $_REQUEST['settings_data'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 
-		if ( ! isset( $_REQUEST['settings_data'] ) ) {
-			$this->error();
-		}
-
-		$data = wp_unslash( $_REQUEST['settings_data'] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-		$settings = json_decode( (string) $data, true );
-
-		if ( is_array( $settings ) && ! empty( $settings ) ) {
-			update_option( 'lmt_plugin_global_settings', $settings, false );
-
-			// set temporary transient for admin notice
-		    set_transient( 'wplmi_import_db_done', true );
+		// Report invalid data instead of answering "success" without importing anything.
+		if ( ! is_string( $data ) || ! $this->save_imported_settings( $data ) ) {
+			$this->error( __( 'Settings import failed: the data is not valid plugin settings.', 'wp-last-modified-info' ) );
 		}
 
 		$this->success();
+	}
+
+	/**
+	 * Decode, sanitize and save imported settings (shared by the file upload and
+	 * the paste box). Imported values go through the same sanitizer as the
+	 * settings form, which the file import used to skip because it runs on
+	 * `admin_init` before the setting is registered.
+	 *
+	 * @since 1.9.7
+	 * @param string $json Settings exported by this plugin.
+	 * @return bool Whether the settings were saved.
+	 */
+	private function save_imported_settings( $json ) {
+		$settings = json_decode( $json, true );
+		if ( ! is_array( $settings ) || empty( $settings ) ) {
+			return false;
+		}
+
+		$settings = ( new \Wplmi\Pages\Dashboard() )->sanitizeOutput( $settings );
+		if ( empty( $settings ) ) {
+			return false;
+		}
+
+		update_option( 'lmt_plugin_global_settings', $settings, false );
+
+		// set temporary transient for admin notice
+		set_transient( 'wplmi_import_db_done', true );
+
+		return true;
 	}
 
 	/**

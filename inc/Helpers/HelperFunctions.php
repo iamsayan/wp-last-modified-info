@@ -39,8 +39,9 @@ trait HelperFunctions
 				$label = $post_type->name;
 			}
 
-			if ( $label == 'Media' || $label == 'media' || $post_type->name == 'elementor_library' ) {
-				continue; // skip media
+			// Skip media by its name: the label is translated (e.g. "Medien").
+			if ( in_array( $post_type->name, [ 'attachment', 'elementor_library' ], true ) ) {
+				continue;
 			}
 
 			$data[ $post_type->name ] = $label;

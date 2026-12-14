@@ -155,8 +155,8 @@ Sometimes you may want to show last modified date only. For that reason, post pu
 
 #### Which shortcodes are available? ####
 
-* `[lmt-post-modified-info]` (or `[lmt-page-modified-info]`) shows the modified info of the current post. Attributes: `id` (another post ID), `template`, `date_format`, `date_type` (`default` or `human_readable`), `author_id`, `gap` (seconds), `hide_archive` (comma-separated conditional tags such as `is_home,is_archive`) and `filter_ids` (comma-separated post IDs where nothing is shown).
-* `[lmt-template-tags]` shows the Template Tags output. Attributes: `escape` and `only_date`.
+* `[lmt-post-modified-info]` (or `[lmt-page-modified-info]`) shows the modified info of the current post. Attributes: `id` (another post ID), `template`, `date_format`, `date_type` (`default` or `human_readable`), `schema` (`inline` wraps the date in a `<time itemprop="dateModified">` element), `author_id`, `gap` (seconds), `hide_archive` (comma-separated conditional tags such as `is_home,is_archive`) and `filter_ids` (comma-separated post IDs where nothing is shown).
+* `[lmt-template-tags]` shows the Template Tags output. Attributes: `escape` and `only_date` (`true` or `false`).
 * `[lmt-site-modified-info]` shows when any post on the site was last updated. Attribute: `format`.
 
 #### How do I show "3 days ago"? ####

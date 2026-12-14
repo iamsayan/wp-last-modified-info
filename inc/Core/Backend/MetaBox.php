@@ -39,8 +39,10 @@ class MetaBox
 	 * @param WP_Post $post      Post object.
 	 */
 	public function meta_box( $post_type, $post ) {
-		// Early bail: feature disabled and user lacks capability.
-		if ( ! $this->is_enabled( 'enable_last_modified_cb' ) && ! current_user_can( 'publish_posts' ) ) {
+		// Early bail: the frontend output is off, so there is nothing to hide. (This
+		// was combined with a capability check using `&&`, which showed the box to
+		// most users even when the output was off.) Saving checks `edit_post`.
+		if ( ! $this->is_enabled( 'enable_last_modified_cb' ) ) {
 			return;
 		}
 
@@ -55,11 +57,8 @@ class MetaBox
 			return;
 		}
 
-		$post_types = $this->get_data( 'lmt_custom_post_types_list' );
-		// Ensure we have an array of strings.
-		if ( ! is_array( $post_types ) ) {
-			$post_types = array_filter( (array) $post_types );
-		}
+		// Same default as the settings screen and the frontend output.
+		$post_types = $this->get_list( 'lmt_custom_post_types_list', [ 'post' ] );
 
 		if ( ! empty( $post_types ) ) {
 			add_meta_box(

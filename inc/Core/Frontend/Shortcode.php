@@ -67,10 +67,7 @@ class Shortcode extends PostView
 		// current post when the `id` attribute is used).
 		$author_id = absint( $atts['author_id'] );
 		if ( ! $author_id ) {
-			$author_id = (int) $this->get_meta( $_post->ID, '_edit_last' );
-			if ( $this->is_equal( 'show_author_cb', 'custom' ) ) {
-				$author_id = (int) $this->get_data( 'lmt_show_author_list' );
-			}
+			$author_id = $this->get_author_id( $_post->ID, 'show_author_cb', 'lmt_show_author_list' );
 		}
 
 		if ( $atts['hide_archive'] !== '' ) {
@@ -94,20 +91,21 @@ class Shortcode extends PostView
 			return '';
 		}
 
-		$published = (int) get_post_time( 'U', false, $_post );
-		$modified  = (int) get_post_modified_time( 'U', false, $_post );
-		if ( ( $modified - $published ) < (int) $atts['gap'] ) {
+		if ( ! $this->is_past_gap( $_post, (int) $atts['gap'] ) ) {
 			return '';
 		}
 
 		$date_type = $this->do_filter( 'post_datetime_type', $atts['date_type'], $_post->ID );
 
-		$timestamp = ( $date_type === 'default' )
-			? $this->get_modified_date( $this->validate_date_format( $atts['date_format'], $default_format ), $_post )
-			: human_time_diff( $modified, current_time( 'U' ) );
-		$timestamp   = $this->do_filter( 'post_datetime_format', $timestamp, $_post->ID );
+		$format = '';
+		if ( 'default' === $date_type ) {
+			$format = $this->do_filter( 'post_datetime_format', $this->validate_date_format( (string) $atts['date_format'], $default_format ), $_post->ID );
+		}
 
-		$output = $this->generate( $template, $_post->ID, $timestamp, $author_id );
+		$timestamp = $this->do_filter( 'post_formatted_date', $this->format_modified( $_post, $date_type, $format ), $_post->ID );
+
+		$schema = in_array( $atts['schema'], [ 'enable', 'inline', 'comp_mode', 'disable' ], true ) ? $atts['schema'] : null;
+		$output = $this->generate( $template, $_post->ID, $timestamp, $author_id, $schema );
 
 		return $this->wrapper( $output, $_post->ID, true, false, 'sc' );
 	}
@@ -125,7 +123,8 @@ class Shortcode extends PostView
 			'only_date' => false,
 		], $atts, 'lmt-template-tags' );
 
-		return (string) get_the_last_modified_info( $atts['escape'], $atts['only_date'] );
+		// Shortcode attributes are strings, so escape="false" must not count as true.
+		return (string) get_the_last_modified_info( wp_validate_boolean( $atts['escape'] ), wp_validate_boolean( $atts['only_date'] ) );
 	}
 
 	/**

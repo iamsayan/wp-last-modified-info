@@ -35,6 +35,7 @@ return array(
     'Wplmi\\Core\\Elementor\\Loader' => $baseDir . '/inc/Core/Elementor/Loader.php',
     'Wplmi\\Core\\Elementor\\Modules\\AuthorName' => $baseDir . '/inc/Core/Elementor/Modules/AuthorName.php',
     'Wplmi\\Core\\Elementor\\Modules\\AuthorUrl' => $baseDir . '/inc/Core/Elementor/Modules/AuthorUrl.php',
+    'Wplmi\\Core\\Elementor\\Modules\\DateTagTrait' => $baseDir . '/inc/Core/Elementor/Modules/DateTagTrait.php',
     'Wplmi\\Core\\Elementor\\Modules\\ModifiedDate' => $baseDir . '/inc/Core/Elementor/Modules/ModifiedDate.php',
     'Wplmi\\Core\\Elementor\\Modules\\ModifiedTime' => $baseDir . '/inc/Core/Elementor/Modules/ModifiedTime.php',
     'Wplmi\\Core\\Frontend\\PostView' => $baseDir . '/inc/Core/Frontend/PostView.php',

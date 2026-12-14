@@ -52,8 +52,7 @@ class Schema extends BaseController
 			return;
 		}
 
-		$post_types = (array) $this->get_data( 'lmt_enable_jsonld_markup_post_types', [ 'post' ] );
-		if ( empty( $post_types ) || ! in_array( get_post_type( $post->ID ), $post_types, true ) ) {
+		if ( ! in_array( get_post_type( $post->ID ), $this->get_list( 'lmt_enable_jsonld_markup_post_types', [ 'post' ] ), true ) ) {
 			return;
 		}
 
@@ -159,9 +158,13 @@ class Schema extends BaseController
 	 * Runs output buffering for replacement.
 	 */
 	public function run_replace() {
-		if ( ! is_admin() ) {
-			ob_start( [ $this, 'replace' ] );
+		// Buffer the page only when a replacement can happen: the callback does
+		// nothing outside single views or when schema markup is disabled.
+		if ( is_admin() || ! is_singular() || $this->is_equal( 'enable_jsonld_markup_cb', 'disable' ) || ! $this->get_data( 'lmt_enable_jsonld_markup_cb' ) ) {
+			return;
 		}
+
+		ob_start( [ $this, 'replace' ] );
 	}
 
 	/**

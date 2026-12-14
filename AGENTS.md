@@ -24,13 +24,14 @@ inc/
     Frontend/               PostView (auto insert), Shortcode, TemplateTags, Schema (JSON-LD and replacements)
     Backend/                EditScreen (classic, quick and bulk edit, and the save logic), BlockEditor, AdminColumn,
                             UserColumn, MetaBox, MiscActions, PostStatusFilters, DashboardWidget, PluginsData, WooCommerce
-    Elementor/              Dynamic tags (only when Elementor Pro is active)
+    Elementor/              Dynamic tags (only when Elementor Pro is active); date/time tags share Modules/DateTagTrait
     Blocks.php, RestApi.php, AdminBar.php, Notification.php
 templates/admin.php         Settings page markup
 assets/js/*.js              Admin scripts (jQuery). Each has a committed *.min.js that is the file actually enqueued
 assets/css/*.sass           Admin styles, compiled to committed *.min.css
 assets/block-editor/src/    Block editor sidebar control (React); built to assets/block-editor/build/ (git-ignored)
-blocks/src/                 Three blocks (post-modified-date, post-template-tag, site-modified-date); built to blocks/build/ (git-ignored)
+blocks/src/                 Three blocks (post-modified-date, post-template-tag, site-modified-date); built to blocks/build/ (git-ignored).
+                            The two date blocks share blocks/src/shared/date-block-edit.js
 vendor/                     Committed Composer autoloader and deliciousbrains/wp-background-processing
 ```
 
@@ -51,6 +52,8 @@ for f in $(git ls-files '*.php' | grep -v '^vendor/'); do php -l "$f"; done
 
 - **Settings** are one option, `lmt_plugin_global_settings`, an array with keys starting `lmt_`. Read them with `$this->get_data( 'lmt_key', $default )`. `is_enabled( 'key' )` and `is_equal( 'key', $value )` add the `lmt_` prefix themselves, so pass the key **without** it.
 - **A setting that was never saved returns the default you pass to `get_data()`.** Always pass the same default the settings screen shows, and treat an unsaved value as "off" or "default".
+- **Multi-selects** (post type lists, archives) are not sent when empty, so `get_data()` would bring the default back. Read them with `get_list( 'lmt_key', $default )`: the default applies only until the settings are first saved. Use the same default in `ManagerCallbacks` and in the code that reads it.
+- **Saving settings:** the form, the file import and the paste import all go through `Dashboard::sanitizeOutput()`, which keeps only `lmt_*` keys. Add a key there when it needs more than `sanitize_text_field()`.
 - **Post meta used by the plugin:**
   - `_lmt_disableupdate` (`yes`/`no`): Lock Modified Date.
   - `_lmt_disable` (`yes`/`no`): Hide on Frontend.
@@ -60,6 +63,8 @@ for f in $(git ls-files '*.php' | grep -v '^vendor/'); do php -l "$f"; done
 - **Saving the modified date:** everything goes through `EditScreen::update_data()` on `wp_insert_post_data`. It handles bulk edit, the block editor (REST fields `modified` and `meta._lmt_disableupdate`, mapped in `BlockEditor::modified_params()`) and the classic editor / quick edit (`wplmi_modified`, `wplmi_change`, `wplmi_disable`, `mmm`, `jjm`, `aam`, `hhm`, `mnm`, `ssm`). The date chosen in the block editor is kept in a one-minute transient (`wplmi_temp_date_{ID}`) so the follow-up meta-box request does not overwrite it.
 - **Time zones:** `post_modified` and `post_date` are site-local; the `_gmt` columns are UTC. `get_post_time( 'U', false )`, `get_post_modified_time( 'U', false )` and `current_time( 'U' )` all return site-local timestamps, so compare them only with each other. Never mix in a `true` (GMT) value.
 - **Templates:** `PostView::generate()` replaces the `%placeholders%` and runs the result through `wp_kses()`. Human-readable dates do not include "ago"; that word belongs in the user's template.
+- **Shared frontend helpers** live in `PostView` (extended by `Shortcode` and `TemplateTags`): `format_modified()` (date or time since the change), `is_past_gap()` (published/modified gap) and `get_author_id()` (last editor, custom author or post author). Use them instead of repeating the logic. Filters: `wplmi/post_datetime_format` receives a date **format**; `wplmi/post_formatted_date` receives the formatted date.
+- **Admin scripts:** `assets/js/admin.js` uses `showAlert()` / `showProgress()` for its dialogs; every AJAX call needs `.fail()` handling so a dialog never stays open. `edit.js` depends on core's `inline-edit-post` script.
 
 ## Rules for changes
 
@@ -69,7 +74,8 @@ for f in $(git ls-files '*.php' | grep -v '^vendor/'); do php -l "$f"; done
 - **Hooks:** register them in a class's `register()` method using the `Hooker` trait (`$this->action()`, `$this->filter()`). Use `$this->do_filter( 'name', ... )` / `$this->do_action()` for plugin hooks; these add the `wplmi/` prefix. Hooks needed by REST or front-end requests must not be registered only on `admin_init`.
 - **New classes:** put them under `inc/` with the matching namespace, add them to `Loader::get_services()` if they need `register()`, then run `composer dump-autoload`.
 - **WooCommerce and other plugins:** guard calls with `function_exists()` / `class_exists()`. Never write to another plugin's tables.
-- **Translations:** every user-facing string uses the `wp-last-modified-info` text domain, with a `translators:` comment when it has placeholders.
+- **Translations:** every user-facing string uses the `wp-last-modified-info` text domain, with a `translators:` comment when it has placeholders. Date formats shown to users (`'M j, Y'`, `'g:i a'`) are translatable too.
+- **No copies:** before adding code, look for an existing helper (see above). Markup repeated across forms (for example the month list in `EditScreen::month_options()`) belongs in one method.
 
 ## Releasing
 

@@ -149,8 +149,10 @@ const PostModifiedField = () => {
 		( select ) =>
 			select( coreStore ).getEntityRecords( 'postType', postType, {
 				status: 'publish',
-				after: startOfMonth( previewedMonth ).toISOString(),
-				before: endOfMonth( previewedMonth ).toISOString(),
+				// Dots mark other posts modified in this month, so filter by the
+				// modified date (`after`/`before` filter by the publish date).
+				modified_after: startOfMonth( previewedMonth ).toISOString(),
+				modified_before: endOfMonth( previewedMonth ).toISOString(),
 				exclude: [ postId ],
 				per_page: 100,
 				_fields: 'id,modified',
@@ -218,6 +220,7 @@ const PostModifiedField = () => {
 								tooltipPosition="middle left"
 								onClick={ onToggle }
 								aria-label={ sprintf(
+									// translators: %s: Current modified date.
 									__( 'Change modified date: %s', 'wp-last-modified-info' ),
 									shortLabel
 								) }

@@ -74,7 +74,8 @@ class ManagerCallbacks
 			'name'        => 'lmt_date_time_format',
 			'value'       => $this->get_data( 'lmt_date_time_format', get_option( 'date_format' ) ),
 			/* translators: %s: Link */
-			'description' => sprintf( __( 'Set post last modified date time format from here. %s', 'wp-last-modified-info' ), '<a href="https://wordpress.org/support/article/formatting-date-and-time/" target="_blank" rel="nopender">' . __( 'Learn more', 'wp-last-modified-info' ) . '</a>' ),
+			/* translators: %s: Link to the date format documentation. */
+			'description' => sprintf( __( 'Set post last modified date time format from here. %s', 'wp-last-modified-info' ), '<a href="https://wordpress.org/documentation/article/customize-date-and-time-format/" target="_blank" rel="noopener">' . __( 'Learn more', 'wp-last-modified-info' ) . '</a>' ),
 			'condition'   => [ 'wplmi_date_type', '=', 'default' ],
 			'show_if'     => 'wplmi_enable_plugin',
 		] );
@@ -134,7 +135,7 @@ class ManagerCallbacks
 			'type'        => 'multiple',
 			'id'          => $args['label_for'],
 			'name'        => 'lmt_archives',
-			'value'       => $this->get_data( 'lmt_archives', [ 'is_home', 'is_author', 'is_category', 'is_tag', 'is_search' ] ),
+			'value'       => $this->get_list( 'lmt_archives', \Wplmi\Core\Frontend\PostView::DEFAULT_ARCHIVES ),
 			'description' => __( 'Select the archives where you don\'t want to show last modified info.', 'wp-last-modified-info' ),
 			'options'     => [
 				'is_home'       => __( 'Home Page', 'wp-last-modified-info' ),
@@ -179,7 +180,7 @@ class ManagerCallbacks
 			'type'        => 'multiple',
 			'id'          => $args['label_for'],
 			'name'        => 'lmt_custom_post_types_list',
-			'value'       => $this->get_data( 'lmt_custom_post_types_list', [ 'post' ] ),
+			'value'       => $this->get_list( 'lmt_custom_post_types_list', [ 'post' ] ),
 			'description' => __( 'Select post types on which you want to show last modified info.', 'wp-last-modified-info' ),
 			'class'       => 'wplmi-post-types',
 			'options'     => $this->get_post_types(),
@@ -211,7 +212,7 @@ class ManagerCallbacks
 			'id'          => $args['label_for'],
 			'name'        => 'lmt_tt_set_format_box',
 			'value'       => $this->get_data( 'lmt_tt_set_format_box', get_option( 'date_format' ) ),
-			'description' => sprintf( '%s <a href="https://wordpress.org/support/article/formatting-date-and-time/" target="_blank">%s</a>', __( 'Set post last modified date time format from here.', 'wp-last-modified-info' ), __( 'Learn More', 'wp-last-modified-info' ) ),
+			'description' => sprintf( '%s <a href="https://wordpress.org/documentation/article/customize-date-and-time-format/" target="_blank" rel="noopener">%s</a>', __( 'Set post last modified date time format from here.', 'wp-last-modified-info' ), __( 'Learn More', 'wp-last-modified-info' ) ),
 			'condition'   => [ 'wplmi_template_date_type', '=', 'default' ],
 		] );
 	}
@@ -267,7 +268,7 @@ class ManagerCallbacks
 			'options'     => [
 				'enable'    => __( 'Default Mode (CreativeWork)', 'wp-last-modified-info' ),
 				'inline'    => __( 'Inline Mode (MicroData)', 'wp-last-modified-info' ),
-				'comp_mode' => __( 'Compatibilty Mode (Advanced)', 'wp-last-modified-info' ),
+				'comp_mode' => __( 'Compatibility Mode (Advanced)', 'wp-last-modified-info' ),
 				'disable'   => __( 'Disable Schema Markup', 'wp-last-modified-info' ),
 			],
 		] );
@@ -278,7 +279,7 @@ class ManagerCallbacks
 			'type'        => 'multiple',
 			'id'          => $args['label_for'],
 			'name'        => 'lmt_enable_jsonld_markup_post_types',
-			'value'       => $this->get_data( 'lmt_enable_jsonld_markup_post_types', [ 'post' ] ),
+			'value'       => $this->get_list( 'lmt_enable_jsonld_markup_post_types', [ 'post' ] ),
 			'description' => __( 'Select on which post types you want to enable JSON-LD Markup.', 'wp-last-modified-info' ),
 			'class'       => 'wplmi-post-types',
 			'options'     => $this->get_post_types(),
@@ -350,7 +351,7 @@ class ManagerCallbacks
 			'type'        => 'multiple',
 			'id'          => $args['label_for'],
 			'name'        => 'lmt_enable_noti_post_types',
-			'value'       => $this->get_data( 'lmt_enable_noti_post_types', [ 'post' ] ),
+			'value'       => $this->get_list( 'lmt_enable_noti_post_types', [ 'post' ] ),
 			'description' => __( 'Select on which post types you want to receive email notifications.', 'wp-last-modified-info' ),
 			'class'       => 'wplmi-post-types',
 			'options'     => $this->get_post_types(),

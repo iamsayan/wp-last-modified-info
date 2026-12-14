@@ -42,8 +42,6 @@ class EditScreen
 	 * @param WP_Post $post WP Post
 	 */
 	public function submitbox_edit( $post ) {
-		global $wp_locale;
-
 		if ( in_array( $post->post_status, [ 'auto-draft', 'future' ] ) ) {
 			return;
 		}
@@ -57,15 +55,13 @@ class EditScreen
 		$mn = mysql2date( 'i', $datemodified, false );
 		$ss = mysql2date( 's', $datemodified, false );
 
-		$stop_update = $this->get_meta( $post->ID, '_lmt_disableupdate' );
-		$post_types = get_post_type_object( $post->post_type );
-
-		// get modified time with a particular format
-		$orig_time = get_post_time( 'U', false, $post );
-		$mod_time = get_post_modified_time( 'U', false, $post ); ?>
+		$stop_update = $this->get_meta( $post->ID, '_lmt_disableupdate' ); ?>
 
 		<div class="misc-pub-section curtime misc-pub-last-updated">
-			<span id="wplmi-timestamp"> <?php esc_html_e( 'Updated on:', 'wp-last-modified-info' ) ?> <strong><?= esc_html( get_the_modified_time( 'M j, Y \a\t H:i' ) ); ?></strong></span>
+			<span id="wplmi-timestamp"> <?php esc_html_e( 'Updated on:', 'wp-last-modified-info' ) ?> <strong><?php
+				/* translators: Post modified date and time format. See https://www.php.net/manual/datetime.format.php */
+				echo esc_html( get_the_modified_time( __( 'M j, Y \a\t H:i', 'wp-last-modified-info' ), $post ) );
+			?></strong></span>
 			<a href="#edit_timestampmodified" class="edit-timestampmodified hide-if-no-js" role="button"><span aria-hidden="true"><?php esc_html_e( 'Edit', 'wp-last-modified-info' ); ?></span> <span class="screen-reader-text"><?php esc_html_e( 'Edit modified date and time', 'wp-last-modified-info' ); ?></span></a>
 			<fieldset id="timestampmodifieddiv" class="hide-if-js" data-prefix="<?php esc_attr_e( 'Updated on:', 'wp-last-modified-info' ); ?>" data-separator="<?php esc_attr_e( 'at', 'wp-last-modified-info' ); ?>" style="padding-top: 5px;line-height: 1.76923076;">
 				<legend class="screen-reader-text"><?php esc_html_e( 'Last modified date and time', 'wp-last-modified-info' ); ?></legend>
@@ -73,13 +69,7 @@ class EditScreen
 					<label>
 						<span class="screen-reader-text"><?php esc_html_e( 'Month', 'wp-last-modified-info' ); ?></span>
 						<select id="mmm" name="mmm" class="time-modified">
-							<?php
-							for ( $i = 1; $i < 13; $i++ ) {
-								$monthnum = zeroise( $i, 2 );
-								$monthtext = $wp_locale->get_month_abbrev( $wp_locale->get_month( $i ) );
-								echo '<option value="' . esc_attr( $monthnum ) . '" data-text="' . esc_attr( $monthtext ) . '" ' . selected( $monthnum, $mm, false ).'>' . sprintf( '%1$s-%2$s', esc_html( $monthnum ), esc_html( $monthtext ) ) . '</option>';
-							}
-							?>
+							<?php $this->month_options( $mm ); ?>
 						</select>
 					</label>
 					<label>
@@ -141,8 +131,6 @@ class EditScreen
 	 * @param string  $post_type    Post type
 	 */
 	public function quick_edit( $column_name, $post_type ) {
-		global $wp_locale;
-
 		if ( 'lastmodified' !== $column_name ) {
 			return;
 		} ?>
@@ -153,13 +141,7 @@ class EditScreen
 					<label class="inline-edit-group">
 						<span class="screen-reader-text"><?php esc_html_e( 'Month', 'wp-last-modified-info' ); ?></span>
 						<select id="mmm" class="time-modified" name="mmm">
-							<?php
-							for ( $i = 1; $i < 13; $i++ ) {
-								$monthnum = zeroise( $i, 2 );
-								$monthtext = $wp_locale->get_month_abbrev( $wp_locale->get_month( $i ) );
-								echo '<option value="' . esc_attr( $monthnum ) . '" data-text="' . esc_attr( $monthtext ) . '">' . sprintf( '%1$s-%2$s', esc_html( $monthnum ), esc_html( $monthtext ) ) . '</option>';
-							}
-							?>
+							<?php $this->month_options(); ?>
 						</select>
 					</label>
 					<label class="inline-edit-group">
@@ -188,14 +170,12 @@ class EditScreen
 	}
 
 	/**
-	 * Quick ecit HTML output.
+	 * Bulk edit HTML output.
 	 *
 	 * @param string  $column_name  Current column name
 	 * @param string  $post_type    Post type
 	 */
 	public function bulk_edit( $column_name, $post_type ) {
-		global $wp_locale;
-
 		if ( 'lastmodified' !== $column_name ) {
 			return;
 		} ?>
@@ -208,13 +188,7 @@ class EditScreen
 		    			<span class="screen-reader-text"><?php esc_html_e( 'Month', 'wp-last-modified-info' ); ?></span>
 		    			<select id="mmm" class="time-modified" name="mmm">
 		    			<option value="none">— <?php esc_html_e( 'No Change', 'wp-last-modified-info' ); ?> —</option>
-		    				<?php
-		    				for ( $i = 1; $i < 13; $i++ ) {
-		    					$monthnum = zeroise( $i, 2 );
-		    					$monthtext = $wp_locale->get_month_abbrev( $wp_locale->get_month( $i ) );
-		    					echo '<option value="' . esc_attr( $monthnum ) . '" data-text="' . esc_attr( $monthtext ) . '">' . sprintf( '%1$s-%2$s', esc_html( $monthnum ), esc_html( $monthtext ) ) . '</option>';
-		    				}
-		    				?>
+		    				<?php $this->month_options(); ?>
 		    			</select>
 		    		</label>
 		    		<label class="inline-edit-group">
@@ -229,7 +203,7 @@ class EditScreen
 		    		</label>:<label>
 		    			<span class="screen-reader-text"><?php esc_html_e( 'Minute', 'wp-last-modified-info' ); ?></span>
 		    			<input type="text" id="mnm" class="time-modified tm-mnm" name="mnm" value="" size="2" maxlength="2" placeholder="<?php esc_attr_e( 'Min', 'wp-last-modified-info' ); ?>" autocomplete="off" />
-		    		</label>&nbsp;&nbsp;<label for="wplmi_disable">
+		    		</label>&nbsp;&nbsp;<label for="wplmi-disable-update">
 						<span class="select-title"><?php esc_html_e( 'Update Status', 'wp-last-modified-info' ); ?></span>
 						<select id="wplmi-disable-update" class="disable-update" name="disable_update">
 		    			    <option value="none">— <?php esc_html_e( 'No Change', 'wp-last-modified-info' ); ?> —</option>
@@ -241,6 +215,29 @@ class EditScreen
 		    </fieldset>
 	    </div>
 		<?php
+	}
+
+	/**
+	 * Print the month options used by the classic, quick and bulk edit forms.
+	 *
+	 * @since 1.9.7
+	 * @param string $selected Selected month number ("01" to "12"), if any.
+	 */
+	private function month_options( $selected = '' ) {
+		global $wp_locale;
+
+		for ( $i = 1; $i < 13; $i++ ) {
+			$monthnum  = zeroise( $i, 2 );
+			$monthtext = $wp_locale->get_month_abbrev( $wp_locale->get_month( $i ) );
+			printf(
+				'<option value="%1$s" data-text="%2$s"%3$s>%4$s-%5$s</option>',
+				esc_attr( $monthnum ),
+				esc_attr( $monthtext ),
+				selected( $monthnum, $selected, false ),
+				esc_html( $monthnum ),
+				esc_html( $monthtext )
+			);
+		}
 	}
 
 	/**

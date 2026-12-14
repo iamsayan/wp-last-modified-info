@@ -6,7 +6,7 @@
 	/**
 	 * Partially borrowed from wp-admin/js/post.js
 	 */
-	$tsmdiv.siblings( 'a.edit-timestampmodified' ).click( function( e ) {
+	$tsmdiv.siblings( 'a.edit-timestampmodified' ).on( 'click', function( e ) {
         if ( $tsmdiv.is( ':hidden' ) ) {
 			$tsmdiv.slideDown( 'fast', function() {
 				$( 'input, select', $tsmdiv.find( '.timestamp-wrap' ) ).first().focus();
@@ -16,7 +16,7 @@
         e.preventDefault();
     } );
     
-	$tsmdiv.find( '.cancel-timestamp' ).click( function( e ) {
+	$tsmdiv.find( '.cancel-timestamp' ).on( 'click', function( e ) {
         $tsmdiv.slideUp( 'fast' ).siblings( 'a.edit-timestampmodified' ).show().focus();
 		$( '#mmm' ).val( $( '#hidden_mmm' ).val() );
 		$( '#jjm' ).val( $( '#hidden_jjm' ).val() );
@@ -24,11 +24,11 @@
 		$( '#hhm' ).val( $( '#hidden_hhm' ).val() );
         $( '#mnm' ).val( $( '#hidden_mnm' ).val() );
         updateTextModified();
-        $( '#wplmi-change-modified ').val( 'no' );
+        $( '#wplmi-change-modified' ).val( 'no' );
         e.preventDefault();
     } );
     
-	$tsmdiv.find( '.save-timestamp' ).click( function( e ) {
+	$tsmdiv.find( '.save-timestamp' ).on( 'click', function( e ) {
         $( '#wplmi-change-modified' ).val( 'yes' );
         if ( updateTextModified() ) {
             $tsmdiv.slideUp( 'fast' );
@@ -67,38 +67,21 @@
             $tsmdiv.find( '.timestamp-wrap' ).removeClass( 'form-invalid' );
         }
 
-		$( '#wplmi-timestamp' ).html(
-			'\n ' + textModifiedOn + ' <b>' +
-			dateFormat
-				.replace( '%1$s', $( 'option[value="' + mmm + '"]', '#mmm' ).attr( 'data-text' ) )
-				.replace( '%2$s', parseInt( jjm, 10 ) )
-				.replace( '%3$s', aam )
-				.replace( '%4$s', ( '00' + hhm ).slice( -2 ) )
-				.replace( '%5$s', ( '00' + mnm ).slice( -2 ) ) +
-				'</b> '
-        );
-        
-        $('#wplmi-timestamp-be').html(
-            '\n ' + ' <b>' +
-            dateFormat
-                .replace( '%1$s', $( 'option[value="' + mmm + '"]', '#mmm' ).attr( 'data-text' ) )
-                .replace( '%2$s', parseInt( jjm, 10 ) )
-                .replace( '%3$s', aam )
-                .replace( '%4$s', ( '00' + hhm ).slice( -2 ) )
-                .replace( '%5$s', ( '00' + mnm ).slice( -2 ) ) +
-                '</b> '
-        );
+		// Build the label once, as text (the prefix comes from a translation).
+		var label = dateFormat
+			.replace( '%1$s', $( 'option[value="' + mmm + '"]', '#mmm' ).attr( 'data-text' ) )
+			.replace( '%2$s', parseInt( jjm, 10 ) )
+			.replace( '%3$s', aam )
+			.replace( '%4$s', ( '00' + hhm ).slice( -2 ) )
+			.replace( '%5$s', ( '00' + mnm ).slice( -2 ) );
+
+		$( '#wplmi-timestamp' ).empty().append( ' ' + textModifiedOn + ' ', $( '<b>' ).text( label ), ' ' );
 
 		return true;
     }
 
-    $( '#wplmi_disable' ).change( function() {
-		if ( $( this ).is( ':checked' ) ) {
-			$( '#wplmi-disable-hidden' ).val( 'yes' );
-		}
-		if ( ! $( this ).is( ':checked' ) ) {
-			$( '#wplmi-disable-hidden' ).val( 'no' );
-		}
-    } ).change();
+    $( '#wplmi_disable' ).on( 'change', function() {
+		$( '#wplmi-disable-hidden' ).val( $( this ).is( ':checked' ) ? 'yes' : 'no' );
+    } ).trigger( 'change' );
 
 } )( jQuery );

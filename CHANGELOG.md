@@ -13,6 +13,7 @@ Release Date: December 14, 2026
 * Fixed: In the block editor, the "Hide on Frontend" and "Lock Modified Date" flags can now be changed only by users who can edit that post, and accept only `yes` or `no`.
 * Fixed: Notification e-mails turned the escaped content diff back into live HTML.
 * Fixed: A malformed modified date sent with a request is rejected instead of being written to the database.
+* Fixed: Settings imported from a file or pasted on the Tools tab skipped the settings sanitizer, so they could store unfiltered HTML in the templates. Imports now go through the same sanitizer as the settings form and keep only the plugin's own settings.
 
 **Bug fixes**
 
@@ -41,7 +42,30 @@ Release Date: December 14, 2026
 * Fixed: "Hide Plugins Last Modified Info" now also stops the requests made on plugin activation and update.
 * Fixed: Settings text areas are escaped with `esc_textarea()`, and date formats, CSS selectors and the recipient list are sanitized on save.
 * Fixed: Some admin notice and block editor strings could not be translated, and two block font sizes shared one slug.
+* Fixed: An empty list of post types or archives could not be saved: the settings page showed the defaults again and the frontend kept using them. The defaults now apply only until the settings are first saved.
+* Fixed: The meta box and the block editor's "Hide on Frontend" option used no post types until the settings were saved, while the frontend used "post".
+* Fixed: The "Modified Info" meta box appeared even when "Show Info on Frontend" was off.
+* Fixed: The `[lmt-post-modified-info]` shortcode ignored its `schema` attribute, and passed the formatted date through the `wplmi/post_datetime_format` filter, which receives a date format everywhere else. It now uses `wplmi/post_formatted_date`, like the post content.
+* Fixed: `[lmt-template-tags escape="false"]` and `only_date="false"` were treated as true.
+* Fixed: When a post had no recorded last editor, author placeholders showed the author of another post. They now fall back to the post's own author.
+* Fixed: Email notifications were never sent for post types without revisions, and `%modified_author_name%` could name the previous editor instead of the user who saved the post.
+* Fixed: Compatibility Mode and the itemprop replacement buffered every frontend page even when schema markup was disabled, and replaced `datePublished` before the schema setting was ever saved.
+* Fixed: The "Media" post type showed in the post type lists on sites that do not use English.
+* Fixed: Quick edit could fail with "inlineEditPost is not defined" because the script did not declare its dependency on WordPress's inline edit script.
+* Fixed: The settings page broke when syntax highlighting was turned off by a filter, the Save button stayed disabled after an error, and failed Reset, Copy and Paste requests left a "Processing" dialog open forever. "Copied!" is shown only when the text reached the clipboard, and pasting invalid data now shows an error.
+* Fixed: Settings page: the last-used tab could not be restored when no tab was saved yet, tab clicks changed other `is-active` links in wp-admin, and clicking a template tag on a tab without a code editor threw an error.
+* Fixed: The "Check All / Un-Check All" confirmation described the frontend output instead of the "Lock Modified Date" option, and skipped private posts.
+* Fixed: The "Lock Modified" view on the post list counted only some post statuses and loaded the ID of every locked post to count them.
+* Fixed: The dashboard widget said "Tomorrow" instead of "Yesterday", its "Edit" label was used for view-only links, and its post count was not limited to the allowed 3 to 100.
+* Fixed: The admin column date, the classic editor "Updated on" date and the dashboard widget dates could not be translated. The admin column was registered twice.
+* Fixed: In the block editor, the calendar dots marked posts published in the month instead of posts modified in it.
+* Fixed: Typos and invalid HTML on the settings page (nested paragraphs, a heading inside a list, a stray closing tag), untranslated block option labels and an outdated date format documentation link.
 * Tested with WordPress v7.2.
+
+**Improvements**
+
+* Shared code instead of copies: the post content, shortcode and template tags use the same date, gap and author helpers; the two date blocks share one renderer and one editor component; the Elementor date and time tags share a trait; the edit screens share one month list; settings imports share one save path; and the settings page script uses one helper for its dialogs.
+* The "Modified Date" and "Site Modified Date" blocks no longer print an empty `style` attribute, and print nothing when there is no date.
 
 ## 1.9.6
 Release Date: January 30, 2026

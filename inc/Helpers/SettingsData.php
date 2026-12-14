@@ -70,7 +70,7 @@ trait SettingsData
 	}
 
 	/**
-	 * retreive plugin data.
+	 * Retrieve plugin data.
 	 *
 	 * @param string $key             Option key.
 	 * @param mixed  $default_value   Default value
@@ -84,7 +84,29 @@ trait SettingsData
 	}
 
 	/**
-	 * retreive plugin data.
+	 * Retrieve a multi-select setting (a list of post types or archives).
+	 *
+	 * An empty multi-select is not sent with the form, so `get_data()` would
+	 * return the default again and the user could never clear the list. The
+	 * default is used only while the settings have never been saved.
+	 *
+	 * @since 1.9.7
+	 * @param string $key           Option key.
+	 * @param array  $default_value Value used before the settings are first saved.
+	 *
+	 * @return array
+	 */
+	protected function get_list( $key, array $default_value = [] ): array {
+		$settings = get_option( 'lmt_plugin_global_settings' );
+		if ( ! is_array( $settings ) ) {
+			return $default_value;
+		}
+
+		return ! empty( $settings[ $key ] ) ? array_values( array_filter( (array) $settings[ $key ], 'is_string' ) ) : [];
+	}
+
+	/**
+	 * Retrieve plugin data.
 	 *
 	 * @param string $key         Option key.
 	 * @param mixed  $value       Default value

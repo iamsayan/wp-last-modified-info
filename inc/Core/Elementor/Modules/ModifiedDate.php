@@ -21,6 +21,8 @@ defined( 'ABSPATH' ) || exit;
  */
 Class ModifiedDate extends Tag {
 
+    use DateTagTrait;
+
     public function get_name() {
         return 'wplmi-modified-date';
     }
@@ -73,7 +75,7 @@ Class ModifiedDate extends Tag {
             [
                 'label'       => __( 'Custom Format', 'wp-last-modified-info' ),
                 'default'     => '',
-                'description' => sprintf( '<a href="https://wordpress.org/support/article/formatting-date-and-time/" target="_blank">%s</a>', __( 'Documentation on date and time formatting', 'wp-last-modified-info' ) ),
+                'description' => $this->format_help(),
                 'condition'   => [
                     'format' => 'custom',
                 ],
@@ -82,32 +84,6 @@ Class ModifiedDate extends Tag {
     }
     
     public function render() {
-        $schema = $this->get_settings( 'schema' );
-    	$format = $this->get_settings( 'format' );
-    
-        switch ( $format ) {
-    		case 'default':
-    			$date_format = '';
-    			break;
-    		case 'custom':
-    			$date_format = $this->get_settings( 'custom_format' );
-    			break;
-    		default:
-    			$date_format = $format;
-    			break;
-        }
-        
-        $value = get_the_modified_date( $date_format );
-    
-        if ( 'yes' === $schema ) {
-            $start_tag = '<time itemprop="dateModified" datetime="'. get_post_modified_time( 'Y-m-d\TH:i:sP', true ) .'">';
-            $end_tag   = '</time>';
-
-            $output = $start_tag . $value . $end_tag;
-        } else {
-            $output = $value;
-        }
-    
-        echo wp_kses_post( $output );
+        $this->print_value( (string) get_the_modified_date( $this->get_selected_format() ) );
     }
 }

@@ -85,33 +85,10 @@ class Blocks extends BaseController
 		$attributes   = $this->normalize_attributes( $attributes );
 		$attributes   = $this->do_filter( 'post_modified_block_attributes', $attributes, $post_id );
 
-		$classes = [ 'wp-block', 'wplmi-post-modified' ];
-		if ( ! empty( $attributes['className'] ) ) {
-			$classes[] = $attributes['className'];
-		}
-
 		// The format is free text from the block settings, so escape the result.
 		$date_content = esc_html( (string) $this->get_modified_date( (string) ( $attributes['format'] ?? '' ), $post_id ) );
 
-		if ( ! empty( $attributes['textBefore'] ) ) {
-			$date_content = '<span class="wplmi-site-modified-prefix">' . esc_html( $attributes['textBefore'] ) . '</span>' . $date_content;
-		}
-
-		if ( ! empty( $attributes['textAfter'] ) ) {
-			$date_content .= '<span class="wplmi-site-modified-suffix">' . esc_html( $attributes['textAfter'] ) . '</span>';
-		}
-
-		$styles = $this->convert_styles( $attributes['styles'] ?? [] );
-
-		$tag = ( ! empty( $attributes['display'] ) && $attributes['display'] === 'block' ) ? 'div' : 'span';
-
-		return sprintf(
-			'<%1$s class="%2$s" style="%3$s">%4$s</%1$s>',
-			$tag,
-			esc_attr( implode( ' ', $classes ) ),
-			esc_attr( $styles ),
-			$date_content
-		);
+		return $this->render_date_block( 'wplmi-post-modified', $date_content, $attributes );
 	}
 
 	/**
@@ -138,16 +115,35 @@ class Blocks extends BaseController
 		$attributes = $this->normalize_attributes( $attributes );
 		$attributes = $this->do_filter( 'site_modified_block_attributes', $attributes );
 
-		$classes = [ 'wp-block', 'wplmi-site-modified' ];
-		if ( ! empty( $attributes['className'] ) ) {
-			$classes[] = $attributes['className'];
-		}
-
 		// Render directly instead of building a shortcode string from user input.
 		$content = ( new \Wplmi\Core\Frontend\Shortcode() )->render_global( [
 			'format' => ! empty( $attributes['format'] ) ? (string) $attributes['format'] : get_option( 'date_format' ) . ' @ ' . get_option( 'time_format' ),
 		] );
 
+		return $this->render_date_block( 'wplmi-site-modified', $content, $attributes );
+	}
+
+	/**
+	 * Wrap the escaped date of a block with its prefix, suffix, classes and styles.
+	 *
+	 * @since 1.9.7
+	 * @param string $class_name Block class name.
+	 * @param string $content    Escaped date markup.
+	 * @param array  $attributes Normalized block attributes.
+	 *
+	 * @return string
+	 */
+	private function render_date_block( $class_name, $content, $attributes ) {
+		if ( '' === $content ) {
+			return '';
+		}
+
+		$classes = [ 'wp-block', $class_name ];
+		if ( ! empty( $attributes['className'] ) ) {
+			$classes[] = $attributes['className'];
+		}
+
+		// The prefix/suffix classes are shared by both blocks (kept for back compat).
 		if ( ! empty( $attributes['textBefore'] ) ) {
 			$content = '<span class="wplmi-site-modified-prefix">' . esc_html( $attributes['textBefore'] ) . '</span>' . $content;
 		}
@@ -157,14 +153,13 @@ class Blocks extends BaseController
 		}
 
 		$styles = $this->convert_styles( $attributes['styles'] ?? [] );
-
-		$tag = ( ! empty( $attributes['display'] ) && $attributes['display'] === 'block' ) ? 'div' : 'span';
+		$tag    = ( ! empty( $attributes['display'] ) && $attributes['display'] === 'block' ) ? 'div' : 'span';
 
 		return sprintf(
-			'<%1$s class="%2$s" style="%3$s">%4$s</%1$s>',
+			'<%1$s class="%2$s"%3$s>%4$s</%1$s>',
 			$tag,
 			esc_attr( implode( ' ', $classes ) ),
-			esc_attr( $styles ),
+			'' !== $styles ? ' style="' . esc_attr( $styles ) . '"' : '',
 			$content
 		);
 	}
