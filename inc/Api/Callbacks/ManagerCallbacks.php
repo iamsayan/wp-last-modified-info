@@ -163,7 +163,7 @@ class ManagerCallbacks
 	}
 
 	public function display_info( $args ) {
-		$default = '<p class="post-modified-info">Last Updated on %post_modified% by <a href="%author_url%" target="_blank" class="last-modified-author">%author_name%</a></p>';
+		$default = $this->default_info_template();
 		$this->do_field( [
 			'type'        => 'textarea',
 			'id'          => $args['label_for'],
@@ -243,7 +243,7 @@ class ManagerCallbacks
 	}
 
 	public function template_display_info( $args ) {
-		$default = '<p class="post-modified-info">Last Updated on %post_modified% by <a href="%author_url%" target="_blank" class="last-modified-author">%author_name%</a></p>';
+		$default = $this->default_info_template();
 		$this->do_field( [
 			'type'        => 'textarea',
 			'id'          => $args['label_for'],
@@ -363,7 +363,7 @@ class ManagerCallbacks
 			'type'        => 'textarea',
 			'id'          => $args['label_for'],
 			'name'        => 'lmt_email_subject',
-			'value'       => $this->get_data( 'lmt_email_subject', '[%site_name%] A %post_type% of %author_name% has been modified on your blog.' ),
+			'value'       => $this->get_data( 'lmt_email_subject', $this->default_email_subject() ),
 			'description' => $this->generate_template_tags( [ 'post_title', 'post_type', 'author_name', 'site_name', 'site_url', 'current_time' ] ),
 			'attributes'  => [
 				'rows' => 2,
@@ -374,7 +374,7 @@ class ManagerCallbacks
 	}
 
 	public function email_notification_message( $args ) {
-		$default = 'The following changes are made on a %post_type% of your blog by %modified_author_name%' . "\n\n" . '<p><strong>Post: %post_title%</strong></p><p>%post_diff%</p>';
+		$default = $this->default_email_message();
 		$this->do_field( [
 			'type'        => 'wp_editor',
 			'id'          => $args['label_for'],
@@ -474,6 +474,59 @@ class ManagerCallbacks
 			'description' => __( 'Enable this if you want to delete plugin data at the time of uninstallation.', 'wp-last-modified-info' ),
 		] );
     }
+
+	/**
+	 * Default HTML template of the post content and the template tags.
+	 *
+	 * The sentence is translatable as a whole, with the dynamic tags passed in
+	 * as placeholders, so translators can change the word order.
+	 *
+	 * @since 1.9.7
+	 * @return string
+	 */
+	private function default_info_template() {
+		return '<p class="post-modified-info">' . sprintf(
+			/* translators: 1: The %post_modified% tag (modified date), 2: Link to the author with the %author_name% tag. */
+			__( 'Last Updated on %1$s by %2$s', 'wp-last-modified-info' ),
+			'%post_modified%',
+			'<a href="%author_url%" target="_blank" class="last-modified-author">%author_name%</a>'
+		) . '</p>';
+	}
+
+	/**
+	 * Default notification e-mail subject.
+	 *
+	 * @since 1.9.7
+	 * @return string
+	 */
+	private function default_email_subject() {
+		return sprintf(
+			/* translators: 1: The %site_name% tag, 2: The %post_type% tag, 3: The %author_name% tag. */
+			__( '[%1$s] A %2$s of %3$s has been modified on your blog.', 'wp-last-modified-info' ),
+			'%site_name%',
+			'%post_type%',
+			'%author_name%'
+		);
+	}
+
+	/**
+	 * Default notification e-mail body.
+	 *
+	 * @since 1.9.7
+	 * @return string
+	 */
+	private function default_email_message() {
+		return sprintf(
+			/* translators: 1: The %post_type% tag, 2: The %modified_author_name% tag. */
+			__( 'The following changes are made on a %1$s of your blog by %2$s', 'wp-last-modified-info' ),
+			'%post_type%',
+			'%modified_author_name%'
+		) . "\n\n" . '<p><strong>' . sprintf(
+			/* translators: %s: The %post_title% tag. */
+			__( 'Post: %s', 'wp-last-modified-info' ),
+			'%post_title%'
+		) . '</strong></p><p>%post_diff%</p>';
+	}
 
 	/**
 	 * Generate template tags output.

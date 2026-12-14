@@ -63,6 +63,7 @@ Release Date: December 14, 2026
 * Fixed: The dashboard widget said "Tomorrow" instead of "Yesterday", its "Edit" label was used for view-only links, and its post count was not limited to the allowed 3 to 100.
 * Fixed: The admin column date, the classic editor "Updated on" date and the dashboard widget dates could not be translated. The admin column was registered twice.
 * Fixed: In the block editor, the calendar dots marked posts published in the month instead of posts modified in it.
+* Fixed: The default HTML templates and the default notification e-mail subject and body could not be translated. They are now translatable as whole sentences, so translators can change the word order.
 * Changed: The two date format fields now say where each one applies (Posts tab: post content and shortcode; Template Tag tab: template tags only).
 * Fixed: Typos and invalid HTML on the settings page (nested paragraphs, a heading inside a list, a stray closing tag), untranslated block option labels and an outdated date format documentation link.
 * Tested with WordPress v7.2.
