@@ -89,6 +89,7 @@ Release Date: December 14, 2026
 
 **Improvements**
 
+* Improved: New step-by-step documentation for every feature and setting, in the `docs/` folder on GitHub. The "Use these tags" and "Available Dynamic Tags" links on the settings screen now open it instead of the old wiki.
 * Shared code instead of copies: the post content, shortcode and template tags use the same date, gap and author helpers; the two date blocks share one renderer and one editor component; the Elementor date and time tags share a trait; the edit screens share one month list; settings imports share one save path; and the settings page script uses one helper for its dialogs.
 * The "Modified Date" and "Site Modified Date" blocks no longer print an empty `style` attribute, and print nothing when there is no date.
 

@@ -1,0 +1,283 @@
+# Changelog
+
+> [!TIP]
+> **In short:** What changed in each version of WP Last Modified Info. The
+> 1.9.x versions are listed in detail; older versions are summarized. Read the
+> notes for 1.9.7 before you update if you use human-readable dates or custom
+> code.
+
+The full history is in [`changelog.txt`](../../changelog.txt) (1.8.9 and
+earlier) and in the `CHANGELOG.md` file of the plugin.
+
+## 1.9.7
+
+Release date: December 14, 2026. Tested with WordPress 7.2.
+
+> [!IMPORTANT]
+> **Before you update:**
+>
+> - Human-readable dates no longer add the word "ago" on their own. If you use
+>   **Human Readable Format**, write "ago" in your HTML template, for example
+>   `Updated %post_modified% ago`. Templates that already said "ago" no longer
+>   show "ago ago".
+> - Developers: the `[lmt-post-modified-info]` shortcode now passes its
+>   formatted date to the `wplmi/post_formatted_date` filter instead of
+>   `wplmi/post_datetime_format`. See [Hooks](../developers/hooks.md).
+
+### New
+
+- **Lock Modified Date of New Posts** (Misc. tab). New posts, pages and custom
+  posts start with **Lock Modified Date** checked, so small changes after
+  publishing do not change the date. You can uncheck it on each post. See
+  [Lock the modified date](../editor/lock-modified-date.md).
+- **Custom Field Date Time Format** (Misc. tab). Sets the format of the
+  `wp_last_modified_info` custom field that page builders such as Divi show.
+  It used to be fixed to "date @ time". A change now applies to every post at
+  once. See
+  [Page builders and custom field](../more-features/page-builders-and-custom-field.md).
+- **Recently Updated Posts** block, widget and `[lmt-recently-updated-posts]`
+  shortcode. They list your most recently updated posts (up to 50), with the
+  post type, date style and date format you choose. The block also has color,
+  spacing, alignment and font size options. See
+  [Recently updated posts](../show-the-date/recently-updated-posts.md).
+- These docs: step-by-step pages for every feature and setting. The "Use
+  these tags" and "Available Dynamic Tags" links on the settings screen now
+  open them.
+
+### Security
+
+- The `[lmt-post-modified-info]` shortcode could reveal private posts, other
+  users' drafts and other users' e-mail addresses through its `id`,
+  `template` and `author_id` attributes. It now shows only posts the visitor
+  can read. `%author_email%` in a shortcode template works only in posts
+  written by users who can list users.
+- Author names in templates are now escaped, so a display name cannot add
+  HTML attributes.
+- Date formats can no longer print `<`, `>`, quotes or `&`. Such a format
+  falls back to the default. All date formats are now checked the same way.
+- **Reset All Settings**, **Check All / Un-Check All** and **Copy** now
+  require an administrator, not only a valid form token.
+- The admin notice dismiss link now requires an administrator and only hides
+  the plugin's own notices.
+- The **Modified Date** block now escapes the date, and its styles are
+  filtered.
+- The CSS selectors of **Replace Published Date** are now safely written into
+  the page script.
+- In the block editor, the **Hide on Frontend** and **Lock Modified Date**
+  choices can be changed only by users who can edit that post.
+- Notification e-mails no longer turn the content diff back into live HTML.
+- A malformed modified date sent with a request is rejected.
+- Imported and pasted settings now go through the same checks as the settings
+  form, and only the plugin's own settings are kept.
+
+### Bug fixes
+
+**Showing the date**
+
+- On Elementor pages the automatic info was missing. It is now added after
+  Elementor renders the page (not inside the Elementor editor).
+- **Replace Published Date** replaced every matching element, so related post
+  lists all showed the same date. Only the first match is replaced now.
+- `%author_url%` gave an empty link for users without a website. It now links
+  to the author's archive page.
+- The post content added "ago" to human-readable dates by itself since 1.9.3,
+  unlike the shortcode and template tags. All outputs now behave the same.
+- The human-readable date of the template tags was off by the site's time
+  zone offset.
+- The `filter_ids` shortcode attribute never matched.
+- With the `id` attribute, the shortcode showed the last editor of the wrong
+  post. `%original_author_name%` now always uses the displayed post's author.
+- The shortcode ignored its `schema` attribute.
+- `[lmt-template-tags escape="false"]` and `only_date="false"` were treated as
+  true.
+- Posts without a recorded last editor showed the author of another post.
+  They now show their own author.
+- Custom CSS that used the `>` child selector was broken on the site.
+- The **Modified Date** and **Site Modified Date** blocks no longer print an
+  empty style attribute, and print nothing when there is no date.
+
+**Editing and locking**
+
+- The `wplmi/default_checkbox_check` filter, which starts new posts with
+  **Hide on Frontend** checked, did nothing. It now works in both editors.
+- A post locked while still a draft was published with its creation time as
+  the modified date. It now gets the publish date.
+- The "modified by" author was not updated on block editor saves. It is now.
+- Block editor saves did not update the `wp_last_modified_info` custom field
+  or the site modified date.
+- A date set in the block editor could be reused by a later save. It now
+  expires after one minute.
+- Bulk edit set the year to 1970 when only some date fields were filled.
+  Empty fields now keep each post's value. Impossible dates and dates before
+  the publish date are skipped.
+- Quick edit picked the wrong month on non-English sites, and could fail with
+  "inlineEditPost is not defined".
+- The block editor calendar dots now mark posts modified in the month, not
+  posts published in it.
+- The **Modified Info** box appeared even when **Show Info on Frontend** was
+  off.
+- The **Modified Info** box and the block editor's **Hide on Frontend**
+  option used no post types until the settings were saved.
+
+**Admin screens**
+
+- Until the settings were first saved (for example on network-activated
+  multisite sites), post lists and the home, category and tag pages were
+  sorted by modified date. Only an explicit choice changes the order now.
+- The **Last Updated** column on the **Users** screen showed a long date
+  instead of a line break, and sorting by it hid users who never updated their
+  profile.
+- The **Last Modified** column took 14% of the table and squeezed the title.
+  It now takes 10% and its text can wrap.
+- The **Lock Modified** view counted only some post statuses.
+- The dashboard widget said "Tomorrow" instead of "Yesterday", and its post
+  count is now limited to 3 to 100.
+- The admin bar item also appeared on the blog posts page.
+- The "post updated" message showed the post type slug instead of its name.
+- The "Thanks for installing" notice appeared on the settings page itself.
+
+**Schema and SEO**
+
+- The JSON-LD schema contained HTML entities such as `&amp;`.
+- **Compatibility Mode** and the `datePublished` replacement ran on every
+  page even with schema disabled, and before the schema setting was saved.
+
+**Notifications**
+
+- **Send Notification when Draft Changes?** had no effect.
+- E-mails were never sent for post types without revisions, and
+  `%modified_author_name%` could name the previous editor.
+- E-mails now go to the site admin e-mail when no recipient is saved.
+
+**WooCommerce and Elementor**
+
+- **Lock Modified Date** did not work for products changed by WooCommerce
+  itself, such as stock changes from orders or new reviews. Variations are now
+  restored too, and it works with HPOS.
+- Removed code from 1.9.3 that wrote to WooCommerce's order tables.
+- The Elementor **Last Modified Author URL** tag with **Author Website** gave
+  an empty link for users without a website.
+- The Elementor **Last Modified Time** tag printed nothing with the
+  **Default** format.
+
+**Settings and tools**
+
+- An empty list of post types or archives could not be saved. The defaults
+  now apply only until the settings are first saved.
+- Importing settings kept nested values as objects. Invalid or empty files are
+  now rejected.
+- The exported file name lost the colon of a site address with a port.
+- The settings page broke when syntax highlighting was off, the **Save
+  Settings** button stayed disabled after an error, and failed **Reset**,
+  **Copy** and **Paste** requests left a dialog open.
+- The **Check All / Un-Check All** confirmation described the wrong option and
+  skipped private posts.
+- **Hide Plugins Last Modified Info** now also stops the requests made when a
+  plugin is activated or updated.
+- Deactivation now stops the weekly plugin info check. Uninstall removes more
+  leftover data and works correctly on multisite.
+- The default templates and the default e-mail subject and body are now
+  translatable as whole sentences. More admin and block editor strings are
+  translatable.
+- The two date format fields now say where each one applies.
+- The "Media" post type no longer shows in post type lists on non-English
+  sites.
+
+## 1.9.6
+
+Release date: January 30, 2026. Tested with WordPress 6.9.
+
+- **Security:** Added a missing permission check to bulk edit.
+
+## 1.9.5
+
+Release date: November 11, 2025.
+
+- **Security:** The shortcode's `hide_archive` attribute accepted any
+  function name. Only WordPress's own conditional functions are allowed now.
+- **Fixed:** Changing the modified date and checking **Lock Modified Date** at
+  the same time reverted the date to the current time.
+
+## 1.9.4
+
+Release date: November 9, 2025.
+
+- **Improved:** Date formats in shortcodes are validated.
+- **Fixed:** An error while publishing posts.
+
+## 1.9.3
+
+Release date: November 6, 2025.
+
+- **Improved:** WooCommerce integration supports High-Performance Order
+  Storage (HPOS).
+- **Improved:** Template tags, the admin column, the schema markup and the
+  `[lmt-post-modified-info]` shortcode were reworked.
+- **Fixed:** Warnings when post data was read too early, a time zone edge case
+  around daylight saving time changes, and console warnings in the Site
+  Editor.
+
+## 1.9.2
+
+Release date: April 28, 2025. Tested with WordPress 6.8.
+
+- **Improved:** The Last Modified control in the block editor.
+- **Improved:** The admin column date now matches WordPress's own date column.
+- **Added:** Compatibility with Rank Math's lock modified date.
+- **Fixed:** Block editor console warnings and several PHP errors.
+
+## 1.9.1
+
+Release date: August 9, 2024. Tested with WordPress 6.6.
+
+- Code updated to the WordPress coding standards.
+
+## 1.9.0
+
+Release date: March 17, 2024. Tested with WordPress 6.5.
+
+- Fewer options loaded on every page, and updated libraries.
+
+## Older versions
+
+A short summary of the main milestones. See
+[`changelog.txt`](../../changelog.txt) for every change.
+
+### 1.8.x (May 2022 to February 2024)
+
+- **1.8.9:** The lock works in the block editor for custom post types that
+  use the REST API. PHP 7.0 became the minimum.
+- **1.8.8:** Integration with All in One SEO's modified date option.
+- **1.8.5 to 1.8.7:** Fixes for locking, bulk editing, the "Lock Modified"
+  view and WooCommerce products.
+- **1.8.4:** Sorting for the Users screen column.
+- **1.8.0:** A new settings screen, block editor controls and three blocks for
+  WordPress 5.8 and newer.
+
+### 1.7.x (August 2020 to June 2021)
+
+- **1.7.6:** Bulk editing of the modified date, and a view of locked posts.
+- **1.7.4:** Plugin info on the **Plugins** screen.
+- **1.7.3:** Option to hide post dates from search engines; `datePublished`
+  microdata is replaced with `dateModified`.
+- **1.7.2:** The `[lmt-template-tags]` shortcode.
+- **1.7.1:** Copy and paste for exporting and importing settings.
+- **1.7.0:** The plugin was rewritten, with HTML templates, the "replace
+  published date" method, archive options and a CSS editor.
+
+### 1.6.x and earlier (April 2018 to April 2020)
+
+- **1.6.6:** The `[lmt-site-modified-info]` shortcode and sorting by modified
+  date on the site.
+- **1.5.5:** Sorting by modified date in the admin.
+- **1.5.0:** E-mail notifications when a post changes.
+- **1.4.8:** The published and modified time gap.
+- **1.4.4:** JSON-LD schema markup.
+- **1.4.0:** Elementor dynamic tags.
+- **1.3.1:** Editing the modified date by hand.
+- **1.0.0:** First release, April 25, 2018.
+
+---
+
+**Related:** [FAQ](faq.md) · [Troubleshooting](troubleshooting.md) ·
+[Installation](../getting-started/installation.md)

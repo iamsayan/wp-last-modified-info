@@ -364,7 +364,7 @@ class ManagerCallbacks
 			'id'          => $args['label_for'],
 			'name'        => 'lmt_email_subject',
 			'value'       => $this->get_data( 'lmt_email_subject', $this->default_email_subject() ),
-			'description' => $this->generate_template_tags( [ 'post_title', 'post_type', 'author_name', 'site_name', 'site_url', 'current_time' ] ),
+			'description' => $this->generate_template_tags( [ 'post_title', 'post_type', 'author_name', 'site_name', 'site_url', 'current_time' ], 'more-features/email-notifications.md', 'placeholders' ),
 			'attributes'  => [
 				'rows' => 2,
 				'cols' => 100,
@@ -380,7 +380,7 @@ class ManagerCallbacks
 			'id'          => $args['label_for'],
 			'name'        => 'lmt_email_message',
 			'value'       => $this->get_data( 'lmt_email_message', $default ),
-			'description' => $this->generate_template_tags( [ 'post_title', 'post_type', 'author_name', 'modified_author_name', 'post_edit_link', 'post_diff', 'site_name', 'site_url', 'admin_email', 'current_time' ] ),
+			'description' => $this->generate_template_tags( [ 'post_title', 'post_type', 'author_name', 'modified_author_name', 'post_edit_link', 'post_diff', 'site_name', 'site_url', 'admin_email', 'current_time' ], 'more-features/email-notifications.md', 'placeholders' ),
 			'show_if'     => 'wplmi_enable_notification',
 		] );
 	}
@@ -557,13 +557,19 @@ class ManagerCallbacks
 	 * Generate template tags output.
 	 *
 	 * @since 1.8.0
+	 * @param array  $tags         Placeholder names, without the % signs.
+	 * @param string $doc_page     Docs page, relative to the docs/ folder.
+	 * @param string $use_anchor   Section of that page the "Use these tags" link opens.
+	 * @return string
 	 */
-	private function generate_template_tags( $tags ) {
+	private function generate_template_tags( $tags, $doc_page = 'show-the-date/html-template.md', $use_anchor = 'examples' ) {
+		// The docs live in the plugin's GitHub repository (docs/ folder).
+		$doc_url = 'https://github.com/iamsayan/wp-last-modified-info/blob/master/docs/' . $doc_page;
 		ob_start() ?>
 		<div class="dynamic-tags">
 			<div class="dynamic-tags-label">
-				<a href="https://github.com/iamsayan/wp-last-modified-info/wiki/Temaplate-Use-Cases" target="_blank" rel="noopener"><?php esc_html_e( 'Use these tags', 'wp-last-modified-info' ); ?></a>.
-				<a href="https://github.com/iamsayan/wp-last-modified-info/wiki/Template-Tags" target="_blank" rel="noopener"><?php esc_html_e( 'Available Dynamic Tags', 'wp-last-modified-info' ); ?></a>:
+				<a href="<?php echo esc_url( $doc_url . '#' . $use_anchor ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Use these tags', 'wp-last-modified-info' ); ?></a>.
+				<a href="<?php echo esc_url( $doc_url . '#placeholders' ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Available Dynamic Tags', 'wp-last-modified-info' ); ?></a>:
 			</div>
 			<div class="dynamic-tags-content"><?= $this->get_available_tags( $tags ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
 		</div>

@@ -33,6 +33,7 @@ assets/css/*.sass           Admin styles, compiled to committed *.min.css
 assets/block-editor/src/    Block editor sidebar control (React); built to assets/block-editor/build/ (git-ignored)
 blocks/src/                 Four blocks (post-modified-date, post-template-tag, site-modified-date, recently-updated-posts); built to blocks/build/ (git-ignored).
                             The two date blocks share blocks/src/shared/date-block-edit.js
+docs/                       User documentation (GitHub Markdown); not shipped to wordpress.org
 vendor/                     Committed Composer autoloader and deliciousbrains/wp-background-processing
 ```
 
@@ -82,9 +83,15 @@ for f in $(git ls-files '*.php' | grep -v '^vendor/'); do php -l "$f"; done
 - **Translations:** every user-facing string uses the `wp-last-modified-info` text domain, with a `translators:` comment when it has placeholders. Date formats shown to users (`'M j, Y'`, `'g:i a'`) are translatable too.
 - **No copies:** before adding code, look for an existing helper (see above). Markup repeated across forms (for example the month list in `EditScreen::month_options()`) belongs in one method.
 
+## Documentation
+
+- `docs/` holds the user docs as plain GitHub Markdown (no build). Read `docs/WRITING.md` before editing a page; `docs/README.md` is the index.
+- A change users can see (a setting, label, default, shortcode attribute, block option or hook) updates the matching page in the same change. Settings pages are under `docs/settings/`, hooks in `docs/developers/hooks.md`.
+- `docs/` is in `.distignore`, so it is not shipped to wordpress.org.
+
 ## Releasing
 
 1. Bump the version in `wp-last-modified-info.php` (header and `$version`), `readme.txt` (`Stable tag`), `package.json` and `package-lock.json`.
 2. Update `Tested up to` in `readme.txt` to the latest WordPress release.
-3. Add the entry to `CHANGELOG.md` and to `== Changelog ==` in `readme.txt` (newest first, with a release date). Older 1.8.x entries live in `changelog.txt`.
+3. Add the entry to `CHANGELOG.md` and to `== Changelog ==` in `readme.txt` (newest first, with a release date). Older 1.8.x entries live in `changelog.txt`. Add it to `docs/help/changelog.md` too, and update the version in `docs/README.md` and `docs/WRITING.md`.
 4. Publish a GitHub release; the workflow builds the blocks and deploys to wordpress.org. Files listed in `.distignore` (including this file) are not shipped.

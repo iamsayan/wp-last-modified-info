@@ -24,6 +24,8 @@ Many popular blogs and websites don't show any date on their articles. This is a
 
 So now it is possible to add last modified / updated info on your wordpress posts and pages. Just install and activate this and configuaration is very easy.
 
+📖 **Documentation:** every feature and setting is explained step by step in the [docs](docs/README.md).
+
 Like WP Last Modified Info plugin? Consider leaving a [5 star review](https://wordpress.org/support/plugin/wp-last-modified-info/reviews/?rate=5#new-post).
 
 #### What does this plugin do?
