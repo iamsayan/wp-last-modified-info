@@ -3,7 +3,7 @@ Contributors: infosatech
 Tags: last modified, timestamp, modified time, post modified, sort by modified
 Requires at least: 4.7
 Tested up to: 7.2
-Stable tag: 1.9.7
+Stable tag: 1.9.8
 Requires PHP: 7.0
 Donate link: https://www.paypal.me/iamsayan/
 License: GPLv3
@@ -167,7 +167,7 @@ Please post the details in the [support forum](https://wordpress.org/support/plu
 If you like WP Last Modified Info, please take a moment to [give a 5-star rating](https://wordpress.org/support/plugin/wp-last-modified-info/reviews/?rate=5#new-post). It helps to keep development and support going strong. Thank you!
 
 = 1.9.8 =
-Release Date: Unreleased
+Release Date: December 15, 2026
 
 **Security**
 

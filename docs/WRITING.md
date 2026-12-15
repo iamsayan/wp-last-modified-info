@@ -1,7 +1,7 @@
 # Writing guide for the WP Last Modified Info docs
 
 Read this before you write or edit a page in `docs/`. The docs describe
-WP Last Modified Info **1.9.7**.
+WP Last Modified Info **1.9.8**.
 
 The docs are plain GitHub Markdown. GitHub renders them as they are when you
 browse the `docs/` folder; there is no build step.

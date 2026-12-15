@@ -2,7 +2,7 @@
 All notable changes to this project will be documented in this file.
 
 ## 1.9.8
-Release Date: Unreleased
+Release Date: December 15, 2026
 
 **Security**
 

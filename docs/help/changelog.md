@@ -3,15 +3,16 @@
 > [!TIP]
 > **In short:** What changed in each version of WP Last Modified Info. The
 > 1.9.x versions are listed in detail; older versions are summarized. Read the
-> notes for 1.9.7 before you update if you use human-readable dates or custom
-> code.
+> notes for 1.9.8 if you show the info in feeds or read the schema `author`,
+> and for 1.9.7 if you use human-readable dates or custom code. In 1.9.8 the
+> settings moved to new tabs; see the [settings overview](../settings/overview.md).
 
 The full history is in [`changelog.txt`](https://github.com/iamsayan/wp-last-modified-info/blob/master/changelog.txt) (1.8.9 and
 earlier) and in the `CHANGELOG.md` file of the plugin.
 
 ## 1.9.8
 
-Not released yet.
+Release date: December 15, 2026. Tested with WordPress 7.2.
 
 ### Security
 
