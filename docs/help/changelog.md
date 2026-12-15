@@ -50,8 +50,8 @@ Not released yet.
   under **Date** and looks like it. See
   [Change the modified date](../editor/change-modified-date.md).
 - Settings screen: a new design that matches WordPress, with titled sections,
-  shorter labels and help texts, keyboard-friendly switches and a sidebar of
-  documentation links. No setting was removed and saved settings are kept.
+  shorter labels and help texts, keyboard-friendly switches and template tags,
+  and a sidebar of documentation links. No setting was removed and saved settings are kept.
 - Settings are grouped by what they affect: **Posts** is now **Display** (with
   the theme date, frontend post order, custom field format and custom CSS that
   were on **Misc.**), **Misc.** is now **Editor & Admin**, and **Template Tag**

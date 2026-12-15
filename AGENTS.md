@@ -32,7 +32,7 @@ inc/
 templates/admin.php         Settings page markup: header, tabs, preview, save bar, Tools, Help and sidebar
 assets/js/*.js              Admin scripts (jQuery). Each has a committed *.min.js that is the file actually enqueued.
                             react-jsx-runtime.js is the stand-in for WordPress 5.8–6.5 (see "How the plugin works")
-assets/css/*.sass           Admin styles, compiled to committed *.min.css (`npx sass --no-source-map --style=compressed assets/css/admin.sass assets/css/admin.min.css`)
+assets/css/*.sass           Admin styles, compiled to committed *.min.css with `npm run build:css` (or `npm run watch:css` while editing)
 assets/block-editor/src/    Block editor sidebar control (React); built to assets/block-editor/build/ (git-ignored)
 assets/block-editor/entity-fields.js  Hand-written script module of the `modified` post summary field (WordPress 7.2+); not built
 blocks/src/                 Four blocks (post-modified-date, post-template-tag, site-modified-date, recently-updated-posts); built to blocks/build/ (git-ignored).
@@ -44,7 +44,7 @@ vendor/                     Committed Composer autoloader and deliciousbrains/wp
 ## Build and check
 
 ```bash
-npm ci && npm run build      # builds assets/block-editor/build and blocks/build
+npm ci && npm run build      # builds assets/block-editor/build, blocks/build and assets/css/*.min.css
 composer dump-autoload       # after adding or renaming a class under inc/
 for f in $(git ls-files '*.php' | grep -v '^vendor/'); do php -l "$f"; done
 ```

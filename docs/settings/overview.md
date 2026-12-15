@@ -32,7 +32,7 @@ The same check protects every button on the **Tools** tab.
 - **The sidebar** on the right has a **Documentation** box with links to
   **Quick start**, **Documentation**, **FAQ** and **Troubleshooting**, a
   **Buy me a coffee!** box, and a **Spread the word** box with
-  **Rate 5 stars**, **Tweet** and **Share** buttons.
+  **Rate 5 stars** and buttons to share the plugin on X and Facebook.
 - **The save bar** stays at the bottom of the window on the settings tabs.
   See [Save your changes](#save-your-changes).
 
@@ -151,7 +151,9 @@ turn them on or off with the **Space** key, like any checkbox.
 
 Below each template box, the screen lists the
 [placeholders](../getting-started/glossary.md#placeholder) you can use, such
-as `%post_modified%`. Click one to insert it into that box at the cursor.
+as `%post_modified%`. Click one, or press Enter on it, to insert it into that
+box at the cursor. **What each tag shows** and **Examples** open the matching
+parts of the documentation.
 
 ## Common questions
 

@@ -1,5 +1,5 @@
 // Settings screen of WP Last Modified Info.
-// Built to admin.min.css: npx sass --no-source-map --style=compressed assets/css/admin.sass assets/css/admin.min.css
+// Built to admin.min.css with `npm run build:css` (`npm run watch:css` rebuilds on save).
 //
 // It follows wp-admin: the admin font, its greys and the user's admin color
 // scheme (--wp-admin-theme-color), so it looks at home next to core screens.
@@ -309,7 +309,8 @@ select.wplmi-form-control
   code
     font-size: 12px
 
-  div
+  // Extra notes under a help text; not the parts of the tag panel.
+  > div:not(.dynamic-tags)
     margin-top: 8px
 
     &.red
@@ -425,22 +426,46 @@ select.wplmi-form-control
 // Template tags that are inserted with a click.
 
 .dynamic-tags
+  margin-top: 0
+  padding: 8px 12px 12px
+  background: #f6f7f7
+  border: 1px solid $line-soft
+  border-radius: $radius
+
+.dynamic-tags-label
   display: flex
   flex-wrap: wrap
-  align-items: center
+  align-items: baseline
+  justify-content: space-between
+  gap: 4px 16px
+  margin: 0 0 8px
+
+.dynamic-tags-title
+  color: $muted
+
+.dynamic-tags-links
+  display: flex
+  gap: 12px
+
+  a
+    text-decoration: none
+
+    &:hover
+      text-decoration: underline
+
+.dynamic-tags-content
+  display: flex
+  flex-wrap: wrap
   gap: 6px
 
-  .dynamic-tags-label
-    flex-basis: 100%
-    margin: 0 0 2px
-
-code.click-to-copy
-  display: inline-block
+.click-to-copy
+  display: inline-flex
+  align-items: center
   margin: 0
   padding: 3px 8px
+  font-family: Menlo, Consolas, Monaco, monospace
   font-size: 12px
-  font-style: normal
-  line-height: 1.5
+  line-height: 18px
   color: $ink
   background: $surface
   border: 1px solid $line
@@ -448,10 +473,20 @@ code.click-to-copy
   cursor: pointer
   user-select: none
   -webkit-user-select: none
+  transition: border-color .1s ease, color .1s ease
 
   &:hover
-    border-color: $accent
     color: $accent
+    border-color: $accent
+
+  &:focus
+    outline: none
+
+  &:focus-visible
+    +focus-ring
+
+  &:active
+    background: $line-soft
 
 // Code editors.
 
@@ -659,17 +694,47 @@ code.click-to-copy
       border-top: 0
 
   summary
+    display: flex
+    align-items: center
+    gap: 8px
     padding: 12px 0
     font-weight: 600
     color: $ink
     cursor: pointer
+    list-style: none
+
+    &::-webkit-details-marker
+      display: none
+
+    // A chevron that turns when the answer is open.
+    &::before
+      content: "\f345"
+      flex: none
+      font-family: dashicons
+      font-size: 16px
+      font-weight: 400
+      color: #8c8f94
+      transition: transform .15s ease
 
     &:hover
       color: $accent
 
     &:focus
-      outline: 2px solid transparent
-      box-shadow: inset 0 0 0 2px $accent
+      outline: none
+
+    &:focus-visible
+      outline: 2px solid $accent
+      outline-offset: 2px
+      border-radius: 2px
+
+    code
+      font-weight: 400
+
+  details[open] > summary::before
+    transform: rotate(90deg)
+
+  details > p
+    padding-left: 24px
 
   p
     max-width: 72ch
@@ -740,17 +805,44 @@ code.click-to-copy
 .wplmi-share
   display: flex
   flex-wrap: wrap
-  gap: 8px
+  gap: 6px
 
   .button
     display: inline-flex
     align-items: center
+    justify-content: center
     gap: 4px
+    min-height: 30px
+    padding: 0 10px
+    line-height: 1
 
-  .dashicons
-    font-size: 16px
+  // Icon-only buttons (X, Facebook): square, the icon in the text color.
+  .wplmi-share__icon-btn.button
+    width: 30px
+    padding: 0
+    color: $muted
+    border-color: $line
+
+    &:hover,
+    &:focus
+      color: $accent
+      border-color: $accent
+
+  .wplmi-share__icon
+    display: block
+    width: 15px
+    height: 15px
+
+  // WordPress gives icons in buttons a taller line height, which drops the
+  // star below the text.
+  .button .dashicons,
+  .button .dashicons::before
+    flex: none
     width: 16px
     height: 16px
+    font-size: 16px
+    line-height: 16px
+    vertical-align: 0
     color: #dba617
 
 .wplmi-credits
@@ -783,5 +875,7 @@ code.click-to-copy
 @media (prefers-reduced-motion: reduce)
   .wplmi-toggle__track,
   .wplmi-toggle__track::before,
-  .wplmi-preview__stage
+  .wplmi-preview__stage,
+  .wplmi-faq summary::before,
+  .click-to-copy
     transition: none

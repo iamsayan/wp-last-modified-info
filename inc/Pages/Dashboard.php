@@ -219,7 +219,7 @@ class Dashboard
 					],
 					'template'  => [
 						'title'       => __( 'HTML Template', 'wp-last-modified-info' ),
-						'description' => __( 'The markup added to your posts. Click a tag to insert it at the cursor.', 'wp-last-modified-info' ),
+						'description' => __( 'The markup added to your posts.', 'wp-last-modified-info' ),
 						'fields'      => [
 							'display_info' => __( 'HTML Template', 'wp-last-modified-info' ),
 						],
@@ -258,7 +258,7 @@ class Dashboard
 					],
 					'template' => [
 						'title'       => __( 'HTML Template', 'wp-last-modified-info' ),
-						'description' => __( 'The markup the template tags print. Click a tag to insert it at the cursor.', 'wp-last-modified-info' ),
+						'description' => __( 'The markup the template tags print.', 'wp-last-modified-info' ),
 						'fields'      => [
 							'template_display_info' => __( 'HTML Template', 'wp-last-modified-info' ),
 						],
@@ -297,7 +297,7 @@ class Dashboard
 					],
 					'content' => [
 						'title'       => __( 'Email Content', 'wp-last-modified-info' ),
-						'description' => __( 'The subject and message of the e-mail. Click a tag to insert it.', 'wp-last-modified-info' ),
+						'description' => __( 'The subject and message of the e-mail.', 'wp-last-modified-info' ),
 						'fields'      => [
 							'email_notification_subject' => __( 'Email Subject', 'wp-last-modified-info' ),
 							'email_notification_message' => __( 'Email Message', 'wp-last-modified-info' ),

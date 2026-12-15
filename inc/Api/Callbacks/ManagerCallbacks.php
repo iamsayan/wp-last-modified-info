@@ -515,8 +515,11 @@ class ManagerCallbacks
 		ob_start() ?>
 		<div class="dynamic-tags">
 			<div class="dynamic-tags-label">
-				<a href="<?php echo esc_url( $this->docs_url( $doc_page, $use_anchor ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Use these tags', 'wp-last-modified-info' ); ?></a>.
-				<a href="<?php echo esc_url( $this->docs_url( $doc_page, 'placeholders' ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Available Dynamic Tags', 'wp-last-modified-info' ); ?></a>:
+				<span class="dynamic-tags-title"><?php esc_html_e( 'Click a tag to insert it at the cursor.', 'wp-last-modified-info' ); ?></span>
+				<span class="dynamic-tags-links">
+					<a href="<?php echo esc_url( $this->docs_url( $doc_page, 'placeholders' ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'What each tag shows', 'wp-last-modified-info' ); ?></a>
+					<a href="<?php echo esc_url( $this->docs_url( $doc_page, $use_anchor ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Examples', 'wp-last-modified-info' ); ?></a>
+				</span>
 			</div>
 			<div class="dynamic-tags-content"><?= $this->get_available_tags( $tags ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
 		</div>
@@ -534,7 +537,13 @@ class ManagerCallbacks
 	private function get_available_tags( $tags ): string {
 		$content = [];
 		foreach ( $tags as $tag ) {
-			$content[] = '<code class="click-to-copy">%' . esc_html( $tag ) . '%</code>';
+			// A button, so the tags can be inserted with the keyboard too.
+			$content[] = sprintf(
+				'<button type="button" class="click-to-copy" title="%1$s">%%%2$s%%</button>',
+				/* translators: %s: Template tag, such as %post_title%. */
+				esc_attr( sprintf( __( 'Insert %s', 'wp-last-modified-info' ), '%' . $tag . '%' ) ),
+				esc_html( $tag )
+			);
 		}
 
 		return join( ' ', $content );
