@@ -46,6 +46,9 @@ Not released yet.
   date as you pick it; the **Modified** row is translated. The **Post Modified
   Date** block previews each Query Loop post's own date.
 - Tools tab: the **Import Settings** file field has a screen reader label.
+- Block editor on WordPress 7.2 and newer: the **Modified** row sits right
+  under **Date** and looks like it. See
+  [Change the modified date](../editor/change-modified-date.md).
 
 ### Bug fixes
 

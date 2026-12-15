@@ -6,7 +6,10 @@ import { registerPlugin } from '@wordpress/plugins';
 /**
  * Internal dependencies
  */
-import PostModifiedDateChange from './components/post-modified-field';
+import PostModifiedDateChange, { entityFieldParts } from './components/post-modified-field';
+
+// Read by the script module of the `modified` post summary field (WordPress 7.2+).
+window.wplmiEntityFields = { modified: entityFieldParts };
 
 const WPLastModifiedInfo = () => {
     return (

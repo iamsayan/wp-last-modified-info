@@ -630,6 +630,26 @@ The post type arguments after the plugin's change. Only runs when
 | **Parameters** | `array $args`; `string $post_type`. |
 | **Return** | `array` |
 
+### `wplmi/post_summary_field` (filter)
+
+Whether the post summary in the block editor shows **Modified** as a field
+under **Date** (WordPress 7.2 and newer). The plugin registers a `modified`
+field with the Entity Fields API and places it after `date` in the form. When
+this returns `false`, or on older WordPress versions, the row is added through
+`PluginPostStatusInfo` at the end of the post details instead.
+
+| | |
+|---|---|
+| **Runs** | On `init` and `wp_entity_fields_api_init`, for each post type the plugin manages (not media or the design post types). |
+| **Parameters** | `bool $show` — default `true`; `string $post_type`. |
+| **Return** | `bool` |
+
+```php
+add_filter( 'wplmi/post_summary_field', function ( $show, $post_type ) {
+	return 'page' === $post_type ? false : $show;
+}, 10, 2 );
+```
+
 ### `wplmi/manages_post_type` (filter)
 
 Whether the plugin handles the modified date of a post type: locking, the date

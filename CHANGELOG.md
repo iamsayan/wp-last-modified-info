@@ -24,6 +24,7 @@ Release Date: Unreleased
 * Improved: The **Post Modified Date** block shows the date of each post inside a **Query Loop** in the editor preview, and a short note in Site Editor templates, instead of the date of the page being edited.
 * Improved: The **Import Settings** file field on the **Tools** tab has a label for screen readers.
 
+* Improved: On WordPress 7.2 and newer, the **Modified** row of the block editor's **Post** sidebar sits right under **Date** and looks like it. It used to be the last row, styled differently. The new `wplmi/post_summary_field` filter brings the old row back.
 **Bug fixes**
 
 * Fixed: The last modified info appeared at the start of automatic excerpts (archive pages, search results, embeds). It is no longer added to excerpts.
