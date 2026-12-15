@@ -8,6 +8,8 @@ Release Date: Unreleased
 
 * Fixed: The JSON-LD schema of a password-protected post included the start of its protected text as `description`. The description is now left out for such posts.
 * Fixed: The Elementor **Last Modified Author URL** tag with **Author Email** could put any editor's e-mail address on a post written by an author. It now gives the e-mail link only on posts by users who can list users, and the author archive link otherwise.
+* Security: The author link in the HTML template (`%author_url%`) and in the JSON-LD schema pointed to the author archive of the last editor even when that user had never published anything, which revealed their login name (it is part of the archive address). Users without published posts now get their website, or no archive link (the template links to the post instead, the schema leaves `url` out).
+* Security: `[lmt-post-modified-info author_id="…"]` could show the name and archive link of any user. It now accepts only users who have published posts, unless the post's author can list users.
 
 **Improvements**
 
@@ -15,6 +17,12 @@ Release Date: Unreleased
 * Improved: Activating or updating plugins no longer waits while the **Plugins** screen info is fetched from WordPress.org for each plugin; the fetch runs in the background.
 * Improved: Deactivating the plugin with WP-CLI, or network-deactivating it, now stops the weekly plugin-info check on every site. Uninstalling always removes the plugin's scheduled events, temporary dates and background queue, even when **Delete Plugin Data upon Uninstallation** is off.
 * Improved: **Check All** and **Un-Check All** on the **Tools** tab work in chunks, so they finish on large sites instead of timing out halfway.
+* Improved: The JSON-LD schema now names the post's author as `author` and the last editor as a separate `editor`. Before, `author` was whoever edited the post last.
+* Improved: The last modified info is no longer added to RSS and Atom feed items; feed readers show their own dates. The new `wplmi/show_info_in_feed` filter brings it back.
+* Improved: The site modified date (`[lmt-site-modified-info]`, **Site Modified Date** block) changes only when a published post is saved and its date is not locked. Saving drafts, pending and private posts no longer changes it. The new `wplmi/update_site_modified_time` filter can change this.
+* Improved: In the block editor, a modified date earlier than the publish date becomes the publish date as you pick it, and the block editor's **Modified** row is translated.
+* Improved: The **Post Modified Date** block shows the date of each post inside a **Query Loop** in the editor preview, and a short note in Site Editor templates, instead of the date of the page being edited.
+* Improved: The **Import Settings** file field on the **Tools** tab has a label for screen readers.
 
 **Bug fixes**
 
@@ -33,6 +41,18 @@ Release Date: Unreleased
 * Fixed: On WordPress 5.8 to 6.5 the blocks did not appear in the editor and the **Modified** row was missing from the block editor sidebar, because they needed a script that WordPress has only from 6.6. The plugin now provides it, and the **Modified** row works from WordPress 5.8.
 * Fixed: On WordPress 4.7 and 4.8 the background check for the **Plugins** screen info stopped with a fatal error, so the info never appeared.
 * Fixed: Before WordPress 6.9 the admin bar tooltip could name the editor of a different post when a theme or widget left another post active on the page.
+* Fixed: Custom post types without the "custom-fields" feature lost their other features (such as title, editor and excerpt support) in the block editor, because the plugin replaced their whole feature list.
+* Fixed: **Lock Modified Date** and the modified date picker did nothing on post types that have an admin screen but are not public (for example private custom post types), and the **Modified** row did not appear for them. WooCommerce variations are handled too.
+* Fixed: WooCommerce product variations kept an old modified date after their price or stock changed, and products saved by WooCommerce itself (not in the editor) kept their old date even when unlocked. Only products with **Lock Modified Date** keep their date now.
+* Fixed: A locked product's date could still change when WooCommerce saved it, because WooCommerce passes the current time with the save.
+* Fixed: With **Default Mode** schema, the plugin renamed the theme's `datePublished` labels to `dateModified` on every page, so search engines read the published date as the modified date. Labels are now renamed only in **Compatibility Mode** or when **Replace Post Published Date** is set to convert, and only on the post types chosen for the schema.
+* Fixed: **Replace Post Published Date** and the schema label change could use the wrong post when a theme or widget loop left another post active at the end of the page.
+* Fixed: Publishing a draft, or moving the publish date forward, could leave a modified date earlier than the publish date (bulk edit, block editor and classic editor). A picked date earlier than the publish date was also silently replaced with the current time in the block editor; it now becomes the publish date.
+* Fixed: A modified date picked in the block editor was reused by any other save of that post in the next minute, for example a second save or another user's save.
+* Fixed: A bulk edit that WordPress skipped for a post (someone else was editing it) still stored the new date, which WooCommerce could restore later.
+* Fixed: Activating several plugins at once queued the first plugins again in every batch of the background **Plugins** screen check. On multisite, sites no longer share one queue.
+* Fixed: Publishing a draft sent an "updated" notification e-mail even when draft notifications were off.
+* Fixed: When a post was given to another author, the author notification e-mail went to the previous author.
 
 ## 1.9.7
 Release Date: December 14, 2026

@@ -51,7 +51,8 @@ this if you want to send notification to the post author."
 
 - **Default:** off.
 - The author is the post's author as set in the post (the **Author** field),
-  not the person who made the change.
+  not the person who made the change. When the change gives the post to
+  another author, the new author gets the e-mail.
 - If the author's address is already in the recipient list, they get one
   e-mail, not two.
 
@@ -64,9 +65,9 @@ option on, Jane gets an e-mail showing the change.
 any draft post."
 
 - **Default:** off.
-- While it is off, saving a draft that stays a draft sends no e-mail.
-- Publishing a draft can still send an e-mail, if something in the list of
-  [watched changes](#what-counts-as-a-change) changed at the same time.
+- While it is off, saving a draft sends no e-mail, and neither does
+  publishing a draft for the first time (that is not an update of a
+  published post).
 - Only the **Draft** status counts. Posts that are **Pending Review**,
   **Scheduled** or **Private** are treated like published posts.
 
@@ -182,8 +183,8 @@ No e-mail is sent when:
 - A brand-new post is saved for the first time.
 - A post is moved to the trash or restored from it.
 - WordPress autosaves the post while you type.
-- A draft is saved as a draft and **Send Notification when Draft Changes?**
-  is off.
+- A draft is saved or published and **Send Notification when Draft
+  Changes?** is off.
 - No valid recipient address is left.
 
 E-mails are sent for changes made by anyone, including you, and for changes

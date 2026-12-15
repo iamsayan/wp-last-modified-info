@@ -40,11 +40,28 @@ class WooCommerce
 	}
 
 	/**
-	 * Restore the last-modified date for a product after WooCommerce update.
+	 * Restore the date of a locked product after WooCommerce saves it.
+	 *
+	 * WooCommerce sets the modified date to now when it saves only product data
+	 * (price, stock) through its own API, without the post editor. A locked
+	 * product gets its date back. An unlocked one keeps the new date: restoring
+	 * it too meant that price or stock changes made with the REST API or a sync
+	 * tool never updated it, and variations got back a date stored long before.
 	 *
 	 * @param int $product_id Product or variation ID.
 	 */
 	public function update_product( $product_id ) {
+		$this->restore_date( $product_id, true );
+	}
+
+	/**
+	 * Put back the saved modified date of a product.
+	 *
+	 * @since 1.9.8
+	 * @param int  $product_id  Product or variation ID.
+	 * @param bool $locked_only Restore only when the date is locked.
+	 */
+	private function restore_date( $product_id, $locked_only ) {
 		if ( ! function_exists( 'wc_get_product' ) ) {
 			return;
 		}
@@ -58,6 +75,10 @@ class WooCommerce
 		// posts that are not live yet. (1.9.3 had this check inverted, so locked
 		// products lost their date whenever an order changed their stock.)
 		$locked      = 'yes' === $this->get_meta( $product_id, '_lmt_disableupdate' );
+		if ( $locked_only && ! $locked ) {
+			return;
+		}
+
 		$post_status = get_post_status( $product_id );
 		if ( ! $locked && in_array( $post_status, [ 'auto-draft', 'future' ], true ) ) {
 			return;
@@ -113,7 +134,8 @@ class WooCommerce
 
 			// Stock changes touch both the parent product and the variation.
 			foreach ( array_unique( array_filter( [ $item->get_product_id(), $item->get_variation_id() ] ) ) as $product_id ) {
-				$this->update_product( $product_id );
+				// An order's stock change is not an edit: every product keeps its date.
+				$this->restore_date( $product_id, false );
 			}
 		}
 	}

@@ -52,7 +52,9 @@ date and time zone are shown instead.
 
 The calendar helps you in two ways:
 
-- Days before the published date are greyed out. You cannot pick them.
+- Days before the published date are greyed out. You cannot pick them. If you
+  pick a time on the publish day that is earlier than the publish time, the
+  publish time is used.
 - Small dots mark the days on which other published posts of the same type were
   modified.
 
@@ -65,6 +67,12 @@ The calendar helps you in two ways:
 The same panel also has the **Lock Modified Date** checkbox (see
 [Lock the modified date](lock-modified-date.md)) and, on some post types, the
 **Hide on Frontend** checkbox (see [Hide on frontend](hide-on-frontend.md)).
+Both checkboxes are left out for post types that do not support custom fields
+(the `custom-fields` feature), where WordPress cannot save them from the block
+editor; the date picker still works there.
+
+The **Modified** row appears for every post type with an admin screen,
+including custom post types that are not public.
 
 Small icons next to the **Modified** label show the post's state:
 
@@ -114,7 +122,9 @@ The plugin checks every date before it saves it:
 
 - **The date must be a real date and time.** An impossible date is ignored.
 - **The modified date cannot be earlier than the published date.** If you pick
-  a date and time before the post was published, the plugin ignores it.
+  a date and time before the post was published, the published date is used.
+  This is checked against the published date being saved, so publishing a
+  draft or moving the published date later in the same save is covered too.
 - **What happens when your date is ignored:** if the post is not locked, it gets
   the current date and time, as WordPress does on every save. If it is locked,
   it keeps its saved modified date.

@@ -3,8 +3,8 @@
 > [!TIP]
 > **In short:** WooCommerce products are posts too, so the plugin shows and
 > manages their modified date like any other content. It also stops
-> WooCommerce's own background changes (stock changes from orders, new
-> reviews) from changing a product's modified date. You only need WooCommerce
+> orders (stock changes) from changing a product's modified date, and keeps
+> the date of locked products when WooCommerce saves them. You only need WooCommerce
 > installed; there is nothing extra to turn on.
 
 ## Why it matters
@@ -72,14 +72,18 @@ its own, the plugin puts that remembered date back.
 
 This happens:
 
-- after WooCommerce saves a product or a product variation, for example when
-  a review changes the product's rating or the stock changes;
 - when a new order is created, for every product and variation in the order;
 - when an order's status changes (for example from **Processing** to
-  **Completed** or **Refunded**), for every product and variation in it.
+  **Completed** or **Refunded**), for every product and variation in it;
+- after WooCommerce saves a product or a product variation in any other way
+  (for example a review changes the rating, an import or a price change from
+  the product's variation panel), but only for products and variations with
+  **Lock Modified Date** checked.
 
-The result: stock and rating changes made by WooCommerce do not move the
-modified date.
+The result: stock changes from orders never move the modified date. Other
+changes WooCommerce saves, such as a new price, give an unlocked product a
+new modified date, because they are real updates; lock a product to keep its
+date through them.
 
 > [!IMPORTANT]
 > The plugin needs a remembered date for the product. It saves one each time
@@ -133,9 +137,10 @@ the editor since you installed the plugin. Open the product and click
 <details>
 <summary>Do I have to lock products for orders not to change their date?</summary>
 
-No. The plugin restores the remembered date after WooCommerce's own changes
-for every product, locked or not. Locking also keeps the date when **you**
-save the product.
+No. The plugin restores the remembered date after orders for every product,
+locked or not. Locking also keeps the date when **you** save the product and
+when WooCommerce saves it for other reasons (reviews, imports, price or stock
+changes made outside the editor).
 
 </details>
 
@@ -154,7 +159,8 @@ that update keeps their current date.
 <summary>Does the plugin work with variable products?</summary>
 
 Yes. After an order, both the parent product and the ordered variation get
-their remembered dates back.
+their remembered dates back. A variation whose price or stock you change gets
+a new modified date unless it is locked.
 
 </details>
 

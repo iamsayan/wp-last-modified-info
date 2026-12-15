@@ -124,8 +124,13 @@ class MiscActions
 		$this->update_meta( $post_id, 'wp_last_modified_info', $this->format_custom_field( $post_id ) );
 		$this->filter( 'get_post_metadata', 'custom_field_value', 10, 4 );
 
-		// update global site update time
-		update_option( 'wplmi_site_global_update_info', current_time( 'timestamp', 0 ) );
+		// Site modified time: only changes visitors can see. Drafts, pending and
+		// private posts used to count, which also told visitors when private work
+		// happened; a post whose date is locked counts as unchanged too.
+		$counts = 'publish' === $post->post_status && 'yes' !== $this->get_meta( $post_id, '_lmt_disableupdate' );
+		if ( $this->do_filter( 'update_site_modified_time', $counts, $post ) ) {
+			update_option( 'wplmi_site_global_update_info', current_time( 'timestamp', 0 ) );
+		}
 	}
 
 	/**

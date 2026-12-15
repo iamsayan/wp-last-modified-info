@@ -64,7 +64,7 @@ thing.
 |---|---|---|
 | `%post_modified%` | `%modified_date%` | The modified date, in the format you chose. With the human readable format, the time since the change, such as "3 days". |
 | `%author_name%` | `%post_author%` | The display name of the author chosen by the "author" setting (by default the user who last edited the post). |
-| `%author_url%` | | The website address from that author's profile. If the profile has no website, the address of the author's post archive. |
+| `%author_url%` | | The website address from that author's profile. If the profile has no website, the address of the author's post archive when they have published posts, otherwise the link of the post itself. |
 | `%author_website%` | | The website address from that author's profile. Empty if there is none. |
 | `%author_email%` | | That author's e-mail address. |
 | `%author_archive%` | `%author_posts_url%` | The address of the page that lists that author's posts. |
@@ -223,7 +223,10 @@ See [Shortcodes](shortcodes.md#what-the-output-looks-like).
 
 `%author_url%` uses the website from the author's profile. When the profile
 has no website, it uses the author archive instead, so the link is never
-empty. Use `%author_website%` if you want only the website.
+empty. A user who has never published a post (for example an editor who only
+fixes other people's posts) has no public archive, and its address would show
+their login name, so the link goes to the post itself. Use `%author_website%`
+if you want only the website.
 
 </details>
 

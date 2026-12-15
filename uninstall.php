@@ -51,8 +51,12 @@ wplmi_remove_queue();
 function wplmi_remove_temporary_data() {
 	global $wpdb;
 
+	// The plugin-info queue: each site of a network has its own (main site: no suffix).
+	$queue = 'wp_wplmi_fetch_plugin_data' . ( ( is_multisite() && get_current_blog_id() > 1 ) ? '_' . get_current_blog_id() : '' );
 	wp_clear_scheduled_hook( 'wplmi/fetch_plugin_data' );
-	wp_clear_scheduled_hook( 'wp_wplmi_fetch_plugin_data_cron' );
+	wp_clear_scheduled_hook( $queue . '_cron' );
+	delete_site_option( $queue . '_status' );
+	delete_site_transient( $queue . '_process_lock' );
 
 	// One-minute dates chosen in the block editor (wplmi_temp_date_{post ID}).
 	$wpdb->query(
@@ -72,17 +76,14 @@ function wplmi_remove_temporary_data() {
 function wplmi_remove_queue() {
 	global $wpdb;
 
-	$prefix = 'wp_wplmi_fetch_plugin_data';
-	$like   = $wpdb->esc_like( $prefix . '_batch_' ) . '%';
+	// Batches of every site's queue: wp_wplmi_fetch_plugin_data[_{site ID}]_batch_….
+	$like = $wpdb->esc_like( 'wp_wplmi_fetch_plugin_data' ) . '%' . $wpdb->esc_like( '_batch_' ) . '%';
 
 	if ( is_multisite() ) {
 		$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->sitemeta} WHERE meta_key LIKE %s", $like ) );
 	} else {
 		$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name LIKE %s", $like ) );
 	}
-
-	delete_site_option( $prefix . '_status' );
-	delete_site_transient( $prefix . '_process_lock' );
 }
 
 /**

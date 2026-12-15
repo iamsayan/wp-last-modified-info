@@ -214,9 +214,13 @@ const PostModifiedField = () => {
 	// ------------------------------------------------------------------
 	// UI flags
 	// ------------------------------------------------------------------
+	// The two checkboxes are post meta, which the REST API saves only for post
+	// types with custom-fields support (see the enable_custom_fields_support filter).
+	const metaSupported = typeof wplmiBlockEditor === 'undefined' || false !== wplmiBlockEditor.metaSupported;
 	const frontHidden = postMeta?._lmt_disable === 'yes';
-	const updateDisabled = postMeta?._lmt_disableupdate === 'yes';
+	const updateDisabled = metaSupported && postMeta?._lmt_disableupdate === 'yes';
 	const showHideFrontend =
+		metaSupported &&
 		typeof wplmiBlockEditor !== 'undefined' &&
 		Array.isArray( wplmiBlockEditor.postTypes ) &&
 		wplmiBlockEditor.postTypes.includes( postType ) &&
@@ -280,7 +284,7 @@ const PostModifiedField = () => {
 									/>
 								) }
 
-								<CheckboxControl
+								{ metaSupported && <CheckboxControl
 									label={ __( 'Lock Modified Date', 'wp-last-modified-info' ) }
 									checked={ updateDisabled }
 									onChange={ () =>
@@ -288,12 +292,18 @@ const PostModifiedField = () => {
 									}
 									help={ __( 'Prevents post modified date changes.', 'wp-last-modified-info' ) }
 									__nextHasNoMarginBottom
-								/>
+								/> }
 
 								{ ! updateDisabled && (
 									<DateTimePicker
 										currentDate={ modifiedDate }
-										onChange={ ( modified ) => editPost( { modified } ) }
+										onChange={ ( modified ) => {
+											// Not earlier than the publish date (the calendar can only
+											// block whole days): the server would move it there anyway.
+											const chosen = new Date( modified );
+											const publish = new Date( date );
+											editPost( { modified: ! isNaN( publish ) && chosen < publish ? date : modified } );
+										} }
 										is12Hour={ is12HourTime }
 										events={ events }
 										isInvalidDate={ ( currentDate ) => {

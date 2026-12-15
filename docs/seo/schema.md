@@ -54,12 +54,20 @@ selected post types. It contains:
 | `headline` | The post title |
 | `description` | The excerpt, or the first 60 words of the content when there is no excerpt (shortcodes and HTML removed) |
 | `mainEntityOfPage` | The post's address (not included for pages) |
-| `author` | Name, author archive address and biography of the user who last modified the post (or the post author, if that is unknown) |
+| `author` | Name, link and biography of the post's author |
+| `editor` | Name, link and biography of the user who last modified the post, only when that is someone other than the author |
 
 It does not contain the published date.
 
-This mode also does what **Inline Mode** does (see below): it changes
-`datePublished` labels in your theme's HTML to `dateModified`.
+The link (`url`) is the user's website, or their author archive if they have
+published posts. It is left out for a user with neither, because the archive
+address contains the user's login name.
+
+Your theme's `datePublished` labels are left alone in this mode, because the
+date next to them is still the published date. They are changed to
+`dateModified` only when **Post Date Time Change or Removal** on the
+**Misc.** tab converts the published date to the modified date, and only on
+the post types selected for this mode.
 
 The date is written in UTC (`+00:00`), which search engines read correctly
 whatever your site's time zone. For a
@@ -83,6 +91,12 @@ Example of what the plugin adds:
     "@type": "Person",
     "name": "Jane Doe",
     "url": "https://example.com/author/jane/",
+    "description": ""
+  },
+  "editor": {
+    "@type": "Person",
+    "name": "Sam Lee",
+    "url": "https://example.com/author/sam/",
     "description": ""
   }
 }
@@ -221,7 +235,8 @@ In **Default Mode (CreativeWork)**, pages (the **Pages** post type) get the type
 <details>
 <summary>Which author appears in the schema?</summary>
 
-The user who last modified the post. If that is unknown, the post's author.
+The post's author, as `author`. When someone else edited the post last, they
+appear as `editor`.
 
 </details>
 

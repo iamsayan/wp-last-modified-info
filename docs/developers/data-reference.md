@@ -105,7 +105,7 @@ escaped `<`, `>`, `"`, `'` or `&`) falls back to a default.
 
 | Option | Contents | Written when |
 |---|---|---|
-| `wplmi_site_global_update_info` | Timestamp (site-local) of the last saved post, used by `[lmt-site-modified-info]` and the **Site Modified Date** block. | On `save_post` of a post type visitors can view, except revisions, autosaves, auto-drafts and excluded order types. Menus, Customizer changes and the oEmbed cache do not count. |
+| `wplmi_site_global_update_info` | Timestamp (site-local) of the last saved post, used by `[lmt-site-modified-info]` and the **Site Modified Date** block. | On `save_post` of a **published** post of a type visitors can view, unless its modified date is locked (filter `wplmi/update_site_modified_time`). Drafts, pending and private posts, revisions, autosaves, excluded order types, menus, Customizer changes and the oEmbed cache do not count. |
 | `lmt_dashboard_widget_options` | `[ 'number' => int ]`, the number of posts in the **Last Updated** dashboard widget (3 to 100). | When the widget's **Configure** form is saved. |
 | `wplmi_plugin_api_data` | WordPress.org details per plugin slug (`version`, `requires`, `tested`, `last_updated`, `rating`, `num_ratings`, `active_installs`, `svn_exists`). | By the weekly fetch, and when a plugin is activated or updated. A plugin's entry is removed when it is deactivated. |
 | `wplmi_plugin_installed_time` | Time the plugin first showed an admin notice; used to time the notices. | First admin page view by an administrator. |
@@ -116,7 +116,9 @@ escaped `<`, `>`, `"`, `'` or `&`) falls back to a default.
 The weekly fetch uses the bundled `deliciousbrains/wp-background-processing`
 library. While it runs, it keeps temporary site options and site transients
 whose names start with `wp_wplmi_fetch_plugin_data` (queue batches, status,
-process lock).
+process lock). On multisite, sites other than the main site use their own
+queue, `wp_wplmi_fetch_plugin_data_{site ID}`, because site options are shared
+by the whole network.
 
 ## Post meta
 
@@ -143,7 +145,7 @@ saves. See [REST API](rest-api.md#how-_edit_last-is-kept-up-to-date).
 
 | Transient | Lifetime | Purpose |
 |---|---|---|
-| `wplmi_temp_date_{post ID}` | 60 seconds (filter `wplmi/temp_date_expiration`) | The modified date chosen in the block editor, kept for its follow-up meta box request. |
+| `wplmi_temp_date_{post ID}` | 60 seconds (filter `wplmi/temp_date_expiration`) | The modified date chosen in the block editor, kept for its follow-up meta box request. Only that request uses it. |
 | `wplmi-show-notice-on-activation` | Until shown | Shows the "Thanks for installing" notice once after activation. |
 | `wplmi_import_db_done` | Until shown | Shows the import success notice once. |
 
@@ -152,7 +154,7 @@ saves. See [REST API](rest-api.md#how-_edit_last-is-kept-up-to-date).
 | Hook | Schedule | Purpose |
 |---|---|---|
 | `wplmi/fetch_plugin_data` | Weekly; scheduled on `init` when missing | Starts the WordPress.org details fetch for active plugins, unless **Hide Plugins Last Modified Info** is on. |
-| `wp_wplmi_fetch_plugin_data_cron` | Set by the background processing library while a fetch is queued | Health check that continues the queue. |
+| `wp_wplmi_fetch_plugin_data_cron` (`wp_wplmi_fetch_plugin_data_{site ID}_cron` on multisite sites other than the main one) | Set by the background processing library while a fetch is queued | Health check that continues the queue. |
 
 Both are cleared on deactivation (also with WP-CLI, and on every site when the
 plugin is network-deactivated) and on uninstall, whatever the

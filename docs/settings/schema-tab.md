@@ -33,7 +33,7 @@ Choose how the modified date reaches search engines.
 
 | Mode | What it does |
 |---|---|
-| **Default Mode (CreativeWork)** | Adds a JSON-LD block to the head of single posts of the selected post types. It holds the modified date, title, a short description, the link and the last editor. Pages get the type `WebPage`, other posts `CreativeWork`. |
+| **Default Mode (CreativeWork)** | Adds a JSON-LD block to the head of single posts of the selected post types. It holds the modified date, title, a short description, the link, the post's author and the last editor. Pages get the type `WebPage`, other posts `CreativeWork`. |
 | **Inline Mode (MicroData)** | Marks the date inside the plugin's own info (from the **Posts** tab, the shortcode and the template tag) as `dateModified`. No separate JSON-LD block is added. |
 | **Compatibility Mode (Advanced)** | Adds no markup of its own. Instead, on single posts and pages it replaces the published date that your SEO plugin or theme prints with the modified date. |
 | **Disable Schema Markup** | The plugin adds and changes no structured data. |
@@ -44,11 +44,14 @@ The screen says the compatibility mode was "Tested with Yoast SEO, Rank Math,
 All in One SEO Pack, SEOPress, Schema and many other plugins". The change is
 made when the page is shown; your stored content is not changed.
 
-In every mode except **Disable Schema Markup**, the plugin also changes
+In **Inline Mode** and **Compatibility Mode**, the plugin also changes
 `itemprop="datePublished"` to `itemprop="dateModified"` in the HTML of single
-posts and pages. If **Post Date Time Change or Removal** on the
-[Misc. tab](misc-tab.md) is set to **Hide from Search Engines**, that
-attribute is removed instead.
+posts and pages. In **Default Mode** it does so only on the selected post
+types, and only when **Post Date Time Change or Removal** on the
+[Misc. tab](misc-tab.md) converts the published date to the modified date (so
+the date your theme prints there really is the modified date). If that
+setting is **Hide from Search Engines**, the attribute is removed instead, in
+every mode.
 
 **Which mode should I use?**
 

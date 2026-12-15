@@ -108,7 +108,7 @@
                             <span><?php esc_html_e( 'Import Settings', 'wp-last-modified-info' ); ?></span>
                             <p><?php esc_html_e( 'Import the plugin settings from a .json file. This file can be obtained by exporting the settings on another site using the form above.', 'wp-last-modified-info' ); ?></p>
                             <form method="post" enctype="multipart/form-data">
-                                <p><input type="file" name="import_file" accept=".json"/></p>
+                                <p><label for="wplmi-import-file" class="screen-reader-text"><?php esc_html_e( 'Settings file (.json)', 'wp-last-modified-info' ); ?></label><input type="file" id="wplmi-import-file" name="import_file" accept=".json"/></p>
                                 <p>
                                     <input type="hidden" name="wplmi_import_action" value="wplmi_import_settings" />
                                     <?php wp_nonce_field( 'wplmi_import_nonce', 'wplmi_import_nonce' ); ?>

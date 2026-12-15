@@ -141,6 +141,21 @@ loop (for example in a related-posts widget).
 add_filter( 'wplmi/disable_post_loop', '__return_false' );
 ```
 
+### `wplmi/show_info_in_feed` (filter)
+
+Whether to add the automatic info to RSS and Atom feed items. Feed readers show
+their own dates, so it is left out by default.
+
+| | |
+|---|---|
+| **Runs** | Each time the info would be added to a post's content in a feed. |
+| **Parameters** | `bool $show` — default `false`; `int $post_id`. |
+| **Return** | `bool` — `true` to add the info to feed items. |
+
+```php
+add_filter( 'wplmi/show_info_in_feed', '__return_true' );
+```
+
 ### `wplmi/post_content_output` (filter)
 
 The post content after the info was added.
@@ -446,7 +461,7 @@ The whole JSON-LD array before it is printed.
 
 | | |
 |---|---|
-| **Parameters** | `array $json` — keys `@context`, `@type`, `dateModified`, `headline`, `description`, `mainEntityOfPage` (not on pages), `author`; `int $post_id`. |
+| **Parameters** | `array $json` — keys `@context`, `@type`, `dateModified`, `headline`, `description`, `mainEntityOfPage` (not on pages), `author` (the post's author), and `editor` (the last editor, only when it is another user); `int $post_id`. |
 | **Return** | `array` — return an empty array to print nothing. |
 
 ```php
@@ -458,9 +473,12 @@ add_filter( 'wplmi/schema_items', function ( $json, $post_id ) {
 
 ### `wplmi/published_schema_replace` (filter)
 
-Whether to change `itemprop="datePublished"` into `itemprop="dateModified"`
-in the page HTML. This runs in every schema mode except
-**Disable Schema Markup**, on single views.
+Whether to change `itemprop="datePublished"` in the page HTML, on single
+views, in every schema mode except **Disable Schema Markup**. It becomes
+`itemprop="dateModified"` in **Inline Mode** and **Compatibility Mode**; in
+**Default Mode** only on the post types chosen for the schema and when
+**Post Date Time Change or Removal** converts the published date. When that
+setting hides the date from search engines, the attribute is removed.
 
 | | |
 |---|---|
@@ -584,6 +602,7 @@ save through the REST API (the block editor).
 
 How long (in seconds) the date chosen in the block editor is kept for the
 editor's follow-up meta box request, in the transient `wplmi_temp_date_{ID}`.
+Only that request (the one with `meta-box-loader` set) uses it.
 
 | | |
 |---|---|
@@ -610,6 +629,25 @@ The post type arguments after the plugin's change. Only runs when
 |---|---|
 | **Parameters** | `array $args`; `string $post_type`. |
 | **Return** | `array` |
+
+### `wplmi/manages_post_type` (filter)
+
+Whether the plugin handles the modified date of a post type: locking, the date
+picker, bulk and quick edit, and the block editor's **Modified** row. By
+default these are post types with an admin screen (`show_ui`) and WooCommerce
+product variations; revisions and WooCommerce orders never are.
+
+| | |
+|---|---|
+| **Runs** | When a post is saved, and when the block editor opens. |
+| **Parameters** | `bool $managed`; `string $post_type`. |
+| **Return** | `bool` |
+
+```php
+add_filter( 'wplmi/manages_post_type', function ( $managed, $post_type ) {
+	return 'my_internal_type' === $post_type ? false : $managed;
+}, 10, 2 );
+```
 
 ---
 
@@ -817,6 +855,25 @@ add_filter( 'wplmi/exclude_post_types', function ( $types ) {
 	$types[] = 'my_log_entry';
 	return $types;
 } );
+```
+
+### `wplmi/update_site_modified_time` (filter)
+
+Whether saving a post changes the site's last-modified date
+(`wplmi_site_global_update_info`). By default only a published post whose
+modified date is not locked does.
+
+| | |
+|---|---|
+| **Runs** | On `save_post`, after the excluded and non-viewable post types are skipped. |
+| **Parameters** | `bool $update`; `WP_Post $post`. |
+| **Return** | `bool` |
+
+```php
+// Count private posts too.
+add_filter( 'wplmi/update_site_modified_time', function ( $update, $post ) {
+	return $update || 'private' === $post->post_status;
+}, 10, 2 );
 ```
 
 ---

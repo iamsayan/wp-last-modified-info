@@ -251,7 +251,8 @@ Use `true` or `false` as values; `escape="false"` counts as off.
 ## `[lmt-site-modified-info]`
 
 Shows when your site was last updated: the last time a post, page, product or
-other content item was saved. Saving a draft counts too. WooCommerce orders,
+other published content item was saved (posts with a locked modified date
+do not count). Saving drafts, pending or private posts does not count. WooCommerce orders,
 refunds and subscriptions do not count.
 
 | Attribute | What it does | Default |

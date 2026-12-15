@@ -70,6 +70,9 @@ The **date** is also skipped for a post when:
 - the result is not a real date (for example 31 April);
 - the result is earlier than the post's published date.
 
+If the same bulk edit publishes a draft, its new publish date (now) is used
+when the chosen date is earlier.
+
 In these cases the other selected posts are still updated. A post whose date was
 skipped can still get its new **Update Status**.
 

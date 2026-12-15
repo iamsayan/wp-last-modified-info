@@ -41,7 +41,10 @@ its own page.
    top right) to change its options.
 6. Save or update the post or template.
 
-The editor shows a live preview of the block, rendered by your site.
+The editor shows a live preview of the block, rendered by your site. Inside a
+**Query Loop**, the **Modified Date** block previews the date of each post in
+the loop. In a Site Editor template, where there is no post yet, it shows a
+short note instead; the real date appears on the site.
 
 > [!NOTE]
 > **Modified Date** and **Modified Date Template** are not offered on the
@@ -160,8 +163,9 @@ up to date. A common place is the site footer.
 
 ### What date it shows
 
-The plugin records the time whenever a post, page or other content item that
-visitors can view is saved, including drafts. WooCommerce orders and refunds,
+The plugin records the time whenever a published post, page or other content
+item that visitors can view is saved, unless its modified date is locked.
+Saving drafts, pending and private posts does not count. WooCommerce orders and refunds,
 menus, Customizer changes and WordPress's own cache of embeds do not count. The
 block shows that recorded time.
 

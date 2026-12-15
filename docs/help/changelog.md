@@ -19,6 +19,10 @@ Not released yet.
   protected text. See [Schema markup](../seo/schema.md).
 - The Elementor **Last Modified Author URL** tag gives the **Author Email** link only
   on posts by users who can list users. See [Elementor](../more-features/elementor.md).
+- The author link (`%author_url%` and the schema `url`) no longer points to the
+  archive of a user who never published anything, which showed their login
+  name. `[lmt-post-modified-info author_id="…"]` accepts only users who have
+  published posts, unless the post's author can list users.
 
 ### Improvements
 
@@ -32,6 +36,16 @@ Not released yet.
   every site, and uninstalling always removes scheduled events, temporary
   dates and the background queue. See [Data reference](../developers/data-reference.md).
 - **Check All** and **Un-Check All** on the **Tools** tab finish on large sites.
+- Schema: the JSON-LD `author` is the post's author and the last editor is a
+  separate `editor`. See [Schema markup](../seo/schema.md).
+- Feeds: the info is no longer added to RSS and Atom items. The
+  `wplmi/show_info_in_feed` filter brings it back. See [Hooks](../developers/hooks.md).
+- Site modified date: only saving a published, unlocked post changes it;
+  drafts, pending and private posts do not.
+- Block editor: a modified date before the publish date becomes the publish
+  date as you pick it; the **Modified** row is translated. The **Post Modified
+  Date** block previews each Query Loop post's own date.
+- Tools tab: the **Import Settings** file field has a screen reader label.
 
 ### Bug fixes
 
@@ -51,6 +65,23 @@ Not released yet.
 - Older WordPress: the blocks and the **Modified** row in the block editor work
   again on WordPress 5.8 to 6.5; the **Plugins** screen info works on 4.7 and
   4.8; before 6.9 the admin bar names the right editor.
+- Custom post types: those without "custom-fields" support keep their other
+  features in the block editor; locking and the date picker work on private
+  post types with an admin screen.
+- WooCommerce: variations get a new date when their price or stock changes;
+  only locked products keep their date when WooCommerce saves them. See
+  [WooCommerce](../more-features/woocommerce.md).
+- Schema: with **Default Mode**, the theme's `datePublished` labels are no
+  longer renamed to `dateModified` (only in **Compatibility Mode** or when
+  **Replace Post Published Date** converts the date).
+- Dates: the modified date is never earlier than the publish date after
+  publishing a draft or a bulk edit; a date picked in the block editor is no
+  longer reused by other saves in the next minute; a skipped bulk edit stores
+  no date.
+- Plugins screen: activating many plugins no longer queues the same plugins
+  again; multisite sites have their own queue.
+- Notifications: publishing a draft sends no "updated" e-mail when draft
+  notifications are off; the author e-mail goes to the new author.
 
 ## 1.9.7
 

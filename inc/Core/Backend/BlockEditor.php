@@ -53,10 +53,26 @@ class BlockEditor extends BaseController
 			return $args;
 		}
 
-		if ( ! empty( $args['show_in_rest'] ) && ! post_type_supports( $post_type, 'custom-fields' ) ) {
-			$args['supports'] = (array) ( $args['supports'] ?? [] );
-			$args['supports'][] = 'custom-fields';
+		// `supports => false` means no features at all: leave it.
+		if ( empty( $args['show_in_rest'] ) || ( isset( $args['supports'] ) && false === $args['supports'] ) ) {
+			return $this->do_filter( 'post_type_args', $args, $post_type );
 		}
+
+		$supports = isset( $args['supports'] ) ? (array) $args['supports'] : [];
+
+		// WordPress adds its default features (title, editor) only when `supports`
+		// is empty. Adding custom-fields to an empty list removed them, so the post
+		// type lost its title, its content box and the block editor.
+		if ( empty( $supports ) ) {
+			$supports = [ 'title', 'editor' ];
+		}
+
+		// Features can be listed as values or as keys with arguments.
+		if ( ! in_array( 'custom-fields', $supports, true ) && ! array_key_exists( 'custom-fields', $supports ) ) {
+			$supports[] = 'custom-fields';
+		}
+
+		$args['supports'] = $supports;
 
 		return $this->do_filter( 'post_type_args', $args, $post_type );
 	}
@@ -163,6 +179,11 @@ class BlockEditor extends BaseController
 			return; // load assets only in post edit screen.
 		}
 
+		// Only where the date is saved (not on orders, for example).
+		if ( ! $this->manages_post_type( $post->post_type ) ) {
+			return;
+		}
+
 		$asset_path = $this->plugin_path . 'assets/block-editor/build/index.asset.php';
 		if ( ! file_exists( $asset_path ) ) {
 			return; // assets are not built (e.g. a development checkout).
@@ -179,9 +200,17 @@ class BlockEditor extends BaseController
 
 		wp_enqueue_script( 'wplmi-block-editor', $this->plugin_url . 'assets/block-editor/build/index.js', $dependencies, $asset_file['version'], true );
 		wp_localize_script( 'wplmi-block-editor', 'wplmiBlockEditor', [
-			'postTypes' => $this->get_list( 'lmt_custom_post_types_list', [ 'post' ] ),
-			'isEnabled' => $this->is_enabled( 'enable_last_modified_cb' ),
+			'postTypes'     => $this->get_list( 'lmt_custom_post_types_list', [ 'post' ] ),
+			'isEnabled'     => $this->is_enabled( 'enable_last_modified_cb' ),
+			// The lock and hide checkboxes are post meta, saved through the REST API
+			// only when the post type supports custom fields.
+			'metaSupported' => post_type_supports( $post->post_type, 'custom-fields' ),
 		] );
+
+		// The blocks get their translations from block.json; this script needs it done here.
+		if ( function_exists( 'wp_set_script_translations' ) ) {
+			wp_set_script_translations( 'wplmi-block-editor', 'wp-last-modified-info' );
+		}
 	}
 
 	/**

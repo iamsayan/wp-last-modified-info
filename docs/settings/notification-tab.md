@@ -49,8 +49,8 @@ addition to the recipients below.
 
 ### Send Notification when Draft Changes?
 
-Also send an e-mail when someone edits a draft and it stays a draft. When
-off, changes to drafts are skipped.
+Also send an e-mail when someone edits a draft, including when the draft is
+published. When off, changes to drafts and publishing a draft are skipped.
 
 **Default:** off.
 

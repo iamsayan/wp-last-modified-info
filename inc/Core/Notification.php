@@ -65,11 +65,10 @@ class Notification
 			return;
 		}
 
-		// Skip if both sides are drafts and draft notifications are disabled.
-		if ( ! $this->is_enabled( 'enable_draft_noti_cb' )
-			&& 'draft' === $post_before->post_status
-			&& 'draft' === $post_after->post_status
-		) {
+		// Draft changes, including publishing a draft for the first time (that is
+		// not an update of a published post), are sent only when draft
+		// notifications are on.
+		if ( ! $this->is_enabled( 'enable_draft_noti_cb' ) && 'draft' === $post_before->post_status ) {
 			return;
 		}
 
@@ -118,7 +117,9 @@ class Notification
 		// Collect recipients.
 		$recipients = array_filter( array_map( 'trim', explode( ',', (string) $this->get_data( 'lmt_email_recipient', get_bloginfo( 'admin_email' ) ) ) ) );
 		if ( $this->is_enabled( 'enable_author_noti_cb' ) ) {
-			$author_email = get_the_author_meta( 'email', $post_before->post_author );
+			// The author after the change: when a post is given to someone else, the
+			// previous author must not receive its new content.
+			$author_email = get_the_author_meta( 'email', $post_after->post_author );
 			if ( $author_email && ! in_array( $author_email, $recipients, true ) ) {
 				$recipients[] = $author_email;
 			}
