@@ -1,6 +1,13 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+## 1.9.8
+Release Date: Unreleased
+
+**Improvements**
+
+* Improved: Three schema filters have correctly spelled names: `wplmi/schema_datetime_format`, `wplmi/html_output` and `wplmi/schema_description`. The old names (`wplmi/schema_datetime_fotmat`, `wplmi/html_ouput`, `wplmi/wplmi_schema_description`) still work but are deprecated and show a notice in debug mode.
+
 ## 1.9.7
 Release Date: December 14, 2026
 

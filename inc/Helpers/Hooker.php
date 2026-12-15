@@ -102,4 +102,23 @@ trait Hooker {
 
 		return \apply_filters_ref_array( $action, \array_merge( [], $args ) );
 	}
+
+	/**
+	 * Apply a renamed plugin filter: the old name still runs (WordPress shows a
+	 * deprecation notice in debug mode when it has callbacks), then the new name.
+	 *
+	 * Both names get the 'wplmi/' prefix.
+	 *
+	 * @since 1.9.8
+	 * @param string $old_name Old filter name.
+	 * @param string $new_name New filter name.
+	 * @param string $version  Version in which the old name was deprecated.
+	 * @param mixed  ...$args  The value to filter, then any extra arguments.
+	 * @return mixed
+	 */
+	protected function do_filter_renamed( $old_name, $new_name, $version, ...$args ) {
+		$args[0] = \apply_filters_deprecated( 'wplmi/' . $old_name, $args, $version, 'wplmi/' . $new_name );
+
+		return $this->do_filter( $new_name, ...$args );
+	}
 }

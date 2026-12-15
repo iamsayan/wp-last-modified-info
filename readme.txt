@@ -166,6 +166,13 @@ Please post the details in the [support forum](https://wordpress.org/support/plu
 
 If you like WP Last Modified Info, please take a moment to [give a 5-star rating](https://wordpress.org/support/plugin/wp-last-modified-info/reviews/?rate=5#new-post). It helps to keep development and support going strong. Thank you!
 
+= 1.9.8 =
+Release Date: Unreleased
+
+**Improvements**
+
+* Improved: Three schema filters have correctly spelled names: `wplmi/schema_datetime_format`, `wplmi/html_output` and `wplmi/schema_description`. The old names (`wplmi/schema_datetime_fotmat`, `wplmi/html_ouput`, `wplmi/wplmi_schema_description`) still work but are deprecated and show a notice in debug mode.
+
 = 1.9.7 =
 Release Date: December 14, 2026
 

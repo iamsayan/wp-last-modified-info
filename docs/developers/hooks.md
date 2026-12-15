@@ -16,12 +16,18 @@ All plugin hooks start with `wplmi/`. Inside the plugin, `$this->do_filter(
 `do_filter( 'schema_items', … )` is the filter `wplmi/schema_items`.
 
 > [!IMPORTANT]
-> Some names are misspelled or doubled. They are public and keep their
-> spelling:
+> Three schema filters were renamed in 1.9.8 because their old names were
+> misspelled or had a doubled prefix. Use the new names:
 >
-> - `wplmi/schema_datetime_fotmat` (not `format`)
-> - `wplmi/html_ouput` (not `output`)
-> - `wplmi/wplmi_schema_description` (the prefix appears twice)
+> | Old name (deprecated) | New name |
+> | --- | --- |
+> | `wplmi/schema_datetime_fotmat` | `wplmi/schema_datetime_format` |
+> | `wplmi/html_ouput` | `wplmi/html_output` |
+> | `wplmi/wplmi_schema_description` | `wplmi/schema_description` |
+>
+> The old names still work: they run first, then the new name gets their
+> result. With `WP_DEBUG` on, WordPress shows a deprecation notice when a
+> callback is added to an old name.
 
 ### When to add your callback
 
@@ -424,9 +430,10 @@ How many words of the content are used for the description.
 | **Parameters** | `int $count` — default `60`. |
 | **Return** | `int` |
 
-### `wplmi/wplmi_schema_description` (filter)
+### `wplmi/schema_description` (filter)
 
-The JSON-LD `description`. Note the doubled prefix.
+The JSON-LD `description`. Before 1.9.8 it was called
+`wplmi/wplmi_schema_description`; that name still works but is deprecated.
 
 | | |
 |---|---|
@@ -464,10 +471,10 @@ in the page HTML. This runs in every schema mode except
 add_filter( 'wplmi/published_schema_replace', '__return_false' );
 ```
 
-### `wplmi/schema_datetime_fotmat` (filter)
+### `wplmi/schema_datetime_format` (filter)
 
-Misspelled name, kept for compatibility. With
-**Compatibility Mode (Advanced)**, the list of published-date strings that
+Before 1.9.8 it was called `wplmi/schema_datetime_fotmat`; that name still
+works but is deprecated. With **Compatibility Mode (Advanced)**, the list of published-date strings that
 are replaced with the modified date in the page HTML.
 
 | | |
@@ -475,10 +482,10 @@ are replaced with the modified date in the page HTML.
 | **Parameters** | `array $formats` — three strings: the published date as `Y-m-d\TH:i:sP` (site time), as `DATE_W3C`, and the modified GMT date as `DATE_W3C`. |
 | **Return** | `array` of strings to search for. |
 
-### `wplmi/html_ouput` (filter)
+### `wplmi/html_output` (filter)
 
-Misspelled name, kept for compatibility. The full page HTML after the schema
-replacements.
+Before 1.9.8 it was called `wplmi/html_ouput`; that name still works but is
+deprecated. The full page HTML after the schema replacements.
 
 | | |
 |---|---|

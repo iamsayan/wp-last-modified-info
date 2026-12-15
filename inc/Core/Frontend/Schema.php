@@ -81,7 +81,7 @@ class Schema extends BaseController
 			'@type'            => 'CreativeWork',
 			'dateModified'     => get_post_modified_time( 'Y-m-d\TH:i:sP', false, $post ),
 			'headline'         => $this->plain_text( get_the_title( $post ) ),
-			'description'      => $this->plain_text( wptexturize( $this->do_filter( 'wplmi_schema_description', $short_content, $post->ID ) ) ),
+			'description'      => $this->plain_text( wptexturize( $this->do_filter_renamed( 'wplmi_schema_description', 'schema_description', '1.9.8', $short_content, $post->ID ) ) ),
 			'mainEntityOfPage' => [
 				'@type' => 'WebPage',
 				'@id'   => esc_url_raw( get_permalink( $post ) ),
@@ -211,7 +211,7 @@ class Schema extends BaseController
 			}
 
 			// Rank Math, All in One SEO Pack SEO & Newspaper theme Compatibility.
-			$formats = (array) $this->do_filter( 'schema_datetime_fotmat', [
+			$formats = (array) $this->do_filter_renamed( 'schema_datetime_fotmat', 'schema_datetime_format', '1.9.8', [
 				get_post_time( 'Y-m-d\TH:i:sP', false, $post ),
 				gmdate( DATE_W3C, get_post_time( 'U', false, $post ) ),
 				mysql2date( DATE_W3C, $post->post_modified_gmt, false ),
@@ -223,6 +223,6 @@ class Schema extends BaseController
 			}
 		}
 
-		return $this->do_filter( 'html_ouput', $html );
+		return $this->do_filter_renamed( 'html_ouput', 'html_output', '1.9.8', $html );
 	}
 }

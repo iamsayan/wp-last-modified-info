@@ -9,6 +9,17 @@
 The full history is in [`changelog.txt`](https://github.com/iamsayan/wp-last-modified-info/blob/master/changelog.txt) (1.8.9 and
 earlier) and in the `CHANGELOG.md` file of the plugin.
 
+## 1.9.8
+
+Not released yet.
+
+### Improvements
+
+- Developers: correctly spelled names for three schema filters:
+  `wplmi/schema_datetime_format`, `wplmi/html_output` and
+  `wplmi/schema_description`. The old names still work but are deprecated.
+  See [Hooks](../developers/hooks.md).
+
 ## 1.9.7
 
 Release date: December 14, 2026. Tested with WordPress 7.2.

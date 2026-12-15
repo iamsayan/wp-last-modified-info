@@ -242,9 +242,11 @@ See also [Troubleshooting](../help/troubleshooting.md).
   output buffer started on `template_redirect`.
 - Filters: `wplmi/schema_items` (the whole JSON-LD array; return an empty value
   to print nothing), `wplmi/schema_content`, `wplmi/schema_description_word_count`
-  (default 60), `wplmi/wplmi_schema_description`, `wplmi/published_schema_replace`
-  (return `false` to stop the `itemprop` change), `wplmi/schema_datetime_fotmat`
-  and `wplmi/html_ouput`. The last two keep their original spelling.
+  (default 60), `wplmi/schema_description`, `wplmi/published_schema_replace`
+  (return `false` to stop the `itemprop` change), `wplmi/schema_datetime_format`
+  and `wplmi/html_output`. Before 1.9.8 three of them had misspelled names
+  (`wplmi/wplmi_schema_description`, `wplmi/schema_datetime_fotmat`,
+  `wplmi/html_ouput`); those still work but are deprecated.
 
 See [Hooks](../developers/hooks.md).
 
