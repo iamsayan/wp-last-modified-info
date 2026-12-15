@@ -313,8 +313,11 @@ class EditScreen
 				if ( $update_date ) {
 					$newdate = $this->build_bulk_datetime( $post_id, $parts );
 					if ( $newdate ) {
-						$this->update_meta( $post_id, '_wplmi_last_modified', $newdate );
-						$this->update_meta( $post_id, 'wplmi_bulk_update_datetime', $newdate ); // flag for update_data()
+						// Only a flag: update_data() applies it and stores _wplmi_last_modified
+						// when WordPress runs the bulk edit. Writing that meta here kept a date
+						// that was never applied when WordPress skipped the post (someone else
+						// was editing it), and WooCommerce then restored it.
+						$this->update_meta( $post_id, 'wplmi_bulk_update_datetime', $newdate );
 					}
 				}
 
@@ -343,17 +346,20 @@ class EditScreen
 
 		// Revisions (autosaves, previews) and post types the plugin does not manage
 		// (menus, orders, oEmbed cache…). An autosave revision would otherwise write
-		// its own time into the parent post's _wplmi_last_modified meta.
-		$post_type = $data['post_type'] ?? '';
-		if ( 'revision' === $post_type || ! array_key_exists( $post_type, $this->get_post_types() ) ) {
+		// its own time into the parent post's _wplmi_last_modified meta. Private post
+		// types with an admin screen and WooCommerce variations are managed: they
+		// show the lock and their saved date is restored after stock changes.
+		if ( ! $this->manages_post_type( $data['post_type'] ?? '' ) ) {
 			return $data;
 		}
 
 		$current_post_id = (int) $postarr['ID'];
 
-		// The stored modified date, used whenever the date must not change.
-		$stored_modified     = ! empty( $postarr['post_modified'] ) ? $postarr['post_modified'] : get_post_field( 'post_modified', $current_post_id, 'raw' );
-		$stored_modified_gmt = ! empty( $postarr['post_modified_gmt'] ) ? $postarr['post_modified_gmt'] : get_post_field( 'post_modified_gmt', $current_post_id, 'raw' );
+		// The stored modified date, used whenever the date must not change. Read
+		// from the database: callers may pass their own post_modified (WooCommerce
+		// passes the current time when it saves a product), which a lock must not keep.
+		$stored_modified     = (string) get_post_field( 'post_modified', $current_post_id, 'raw' );
+		$stored_modified_gmt = (string) get_post_field( 'post_modified_gmt', $current_post_id, 'raw' );
 
 		if ( $this->do_filter( 'force_update_author_id', false ) ) {
 		    $this->update_meta( $current_post_id, '_edit_last', get_current_user_id() );
@@ -370,8 +376,11 @@ class EditScreen
 		if ( ! empty( $bulk_datetime ) ) {
 			$data['post_modified']     = $bulk_datetime;
 			$data['post_modified_gmt'] = get_gmt_from_date( $bulk_datetime );
+			// Bulk publishing a draft sets its publish date to now.
+			$data = $this->not_before_published( $data );
 
 			$this->delete_meta( $current_post_id, 'wplmi_bulk_update_datetime' );
+			$this->update_meta( $current_post_id, '_wplmi_last_modified', $data['post_modified'] );
 
 		    return $data;
 		}
@@ -417,16 +426,18 @@ class EditScreen
 			$dates = ! empty( $postarr['wplmi_modified_rest'] ) ? rest_get_date_with_gmt( (string) $postarr['wplmi_modified_rest'] ) : null;
 			$modified_timestamp = ! empty( $dates[0] ) ? strtotime( $dates[0] ) : false;
 			if ( false !== $modified_timestamp ) {
-				$published_timestamp = get_post_time( 'U', false, $current_post_id );
-				$modified_date       = gmdate( 'Y-m-d H:i:s', $modified_timestamp );
+				// A date before the publish date becomes the publish date (checked
+				// below against the date being saved, not the stored one); it used
+				// to be dropped silently and replaced with the current time.
+				$data['post_modified']     = gmdate( 'Y-m-d H:i:s', $modified_timestamp );
+				$data['post_modified_gmt'] = $dates[1];
+				$data                      = $this->not_before_published( $data );
 
-				if ( $modified_timestamp >= $published_timestamp ) {
-					$data['post_modified']     = $modified_date;
-					$data['post_modified_gmt'] = $dates[1];
-
-					set_transient( $temp_key, $modified_date, $this->do_filter( 'temp_date_expiration', MINUTE_IN_SECONDS, $current_post_id ) );
-				}
-			} elseif ( ! empty( $temp_date ) && $this->is_valid_datetime( $temp_date ) ) {
+				set_transient( $temp_key, $data['post_modified'], $this->do_filter( 'temp_date_expiration', MINUTE_IN_SECONDS, $current_post_id ) );
+			} elseif ( ! empty( $temp_date ) && $this->is_valid_datetime( $temp_date ) && isset( $_REQUEST['meta-box-loader'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+				// Only the editor's follow-up request that saves the meta boxes may
+				// reuse the date. Any other save in the next minute (a second save to
+				// fix a typo, another user, a plugin) used to get it back too.
 				$data['post_modified']     = $temp_date;
 				$data['post_modified_gmt'] = get_gmt_from_date( $temp_date );
 
@@ -461,15 +472,18 @@ class EditScreen
 
 			// the date was changed in the form
 			if ( 'yes' === $change ) {
-				$newdate             = $this->build_datetime( $postarr );
-				$published_timestamp = get_post_time( 'U', false, $current_post_id );
+				$newdate = $this->build_datetime( $postarr );
 
-				if ( $this->is_valid_datetime( $newdate ) && strtotime( $newdate ) >= $published_timestamp ) {
+				if ( $this->is_valid_datetime( $newdate ) ) {
 					$data['post_modified']     = $newdate;
 					$data['post_modified_gmt'] = get_gmt_from_date( $newdate );
 				}
 			}
 		}
+
+		// Never earlier than the publish date being saved (publishing a draft or
+		// moving the publish date forward changes it in this same save).
+		$data = $this->not_before_published( $data );
 
 		// Update post meta for future reference
 		$this->update_meta( $current_post_id, '_wplmi_last_modified', $data['post_modified'] );
@@ -490,6 +504,12 @@ class EditScreen
 	private function not_before_published( array $data ): array {
 		$published = $data['post_date'] ?? '';
 		if ( ! $this->is_valid_datetime( $published ) || $data['post_modified'] >= $published ) {
+			return $data;
+		}
+
+		// Never move the modified date into the future (a draft can carry a future
+		// publish date).
+		if ( $published > current_time( 'mysql' ) ) {
 			return $data;
 		}
 

@@ -110,9 +110,9 @@ to your site until you turn it on. See
 ## Quick start
 
 1. Go to **Settings → WP Last Modified Info**.
-2. On the **Posts** tab, turn on **Show Info on Frontend**.
-3. Check **Enable for Post Type(s)** (it lists **Posts** by default) and click
-   **Save Settings**.
+2. On the **Display** tab, turn on **Show Info on Frontend**.
+3. Check **Post Types** (it lists **Posts** by default) and click
+   **Save Changes**.
 4. Open a post on your site. The "Last Updated on …" line is above the
    content.
 
@@ -125,8 +125,8 @@ Next: [change the wording](docs/show-the-date/html-template.md),
 
 | Shortcode | Shows |
 | --- | --- |
-| `[lmt-post-modified-info]` | The modified info of the current post, from the **Posts** tab settings. `[lmt-page-modified-info]` does the same. |
-| `[lmt-template-tags]` | The modified info from the **Template Tag** tab settings. |
+| `[lmt-post-modified-info]` | The modified info of the current post, from the **Display** tab settings. `[lmt-page-modified-info]` does the same. |
+| `[lmt-template-tags]` | The modified info from the **Template Tags** tab settings. |
 | `[lmt-site-modified-info]` | The last time any content on the site was saved. |
 | `[lmt-recently-updated-posts]` | A list of recently updated posts. |
 
@@ -156,7 +156,7 @@ if ( function_exists( 'the_last_modified_info' ) ) {
 $info = function_exists( 'get_the_last_modified_info' ) ? get_the_last_modified_info() : '';
 ```
 
-The output uses the **Template Tag** tab settings. See
+The output uses the **Template Tags** tab settings. See
 [Template tags](docs/show-the-date/template-tags.md) and
 [PHP functions](docs/developers/php-functions.md).
 

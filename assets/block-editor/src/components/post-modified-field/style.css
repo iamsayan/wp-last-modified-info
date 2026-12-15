@@ -11,3 +11,21 @@
 	font-size: 13px;
 	font-weight: 600;
 }
+
+/* The Modified row of the post summary (WordPress 7.2+). */
+.wplmi-modified-summary {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+}
+
+.wplmi-modified-summary .wplmi-modified-icon {
+	flex-shrink: 0;
+	fill: currentColor;
+}
+
+.wplmi-modified-editor {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}

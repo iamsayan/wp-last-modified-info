@@ -53,4 +53,5 @@ return array(
     'Wplmi\\Helpers\\SettingsData' => $baseDir . '/inc/Helpers/SettingsData.php',
     'Wplmi\\Loader' => $baseDir . '/inc/Loader.php',
     'Wplmi\\Pages\\Dashboard' => $baseDir . '/inc/Pages/Dashboard.php',
+    'Wplmi\\Pages\\Preview' => $baseDir . '/inc/Pages/Preview.php',
 );

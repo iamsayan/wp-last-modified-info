@@ -1,741 +1,881 @@
-#wpcontent .wplmi-admin-toolbar
+// Settings screen of WP Last Modified Info.
+// Built to admin.min.css with `npm run build:css` (`npm run watch:css` rebuilds on save).
+//
+// It follows wp-admin: the admin font, its greys and the user's admin color
+// scheme (--wp-admin-theme-color), so it looks at home next to core screens.
+
+$accent: var(--wp-admin-theme-color, #2271b1)
+$accent-dark: var(--wp-admin-theme-color-darker-10, #135e96)
+$ink: #1d2327
+$muted: #50575e
+$subtle: #646970
+$line: #dcdcde
+$line-soft: #f0f0f1
+$canvas: #f0f0f1
+$surface: #fff
+$danger: #b32d2e
+$success: #00a32a
+$radius: 4px
+$label-width: 220px
+$bp-medium: 1100px
+$bp-small: 782px
+
+=focus-ring
+  outline: 2px solid transparent
+  box-shadow: 0 0 0 2px $surface, 0 0 0 4px $accent
+
+// Header: name, links and the tabs, kept in view while scrolling.
+
+#wpcontent .wplmi-header
   margin-left: -20px
-  padding-left: 20px
 
-.wplmi-admin-toolbar
-  background: #fff
-  border-bottom: 1px solid #ccd0d4
-  padding-top: 10px
-  position: -webkit-sticky
+  @media screen and (max-width: $bp-small)
+    margin-left: -10px
+
+.wplmi-header
   position: sticky
-  z-index: 99
   top: 32px
+  z-index: 99
+  background: $surface
+  border-bottom: 1px solid $line
 
-  @media screen and (max-width: 782px)
-    text-align: center
+  @media screen and (max-width: $bp-small)
+    position: static
 
-  h2
-    font-size: 20px
-    display: inline-block
-    padding: 5px 0
-    margin: 0
-    letter-spacing: -.02rem
-    text-transform: uppercase
+.wplmi-header__bar
+  display: flex
+  align-items: center
+  justify-content: space-between
+  gap: 16px
+  padding: 14px 24px 6px
 
-    @media screen and (max-width: 782px)
-      display: block
+  @media screen and (max-width: $bp-small)
+    padding: 12px 16px 4px
 
-  .title-count
-    top: -2px
-    font-size: 11px
-    margin-left: 12px
-    letter-spacing: 0
-    text-transform: uppercase
-    padding: 6px 12px !important
-    border-radius: 5px
-    background-color: #615be7
+.wplmi-brand
+  display: flex
+  align-items: center
+  gap: 10px
+  min-width: 0
 
-    &.premium
-      background: #2ca562
+.wplmi-brand__icon
+  width: 28px
+  height: 28px
+  font-size: 20px
+  line-height: 28px
+  text-align: center
+  color: $surface
+  background: $accent
+  border-radius: 6px
 
-  .wplmi-tab
-    display: inline-block
-    font-size: .75rem
-    color: #707070
-    text-transform: uppercase
-    line-height: 2.5714285714
-    padding: 5px
-    margin: 0 5px
-    text-decoration: none
-    border-bottom: #fff solid 3px
-    font-weight: 500
+.wplmi-brand__name
+  font-size: 16px
+  font-weight: 600
+  color: $ink
+  white-space: nowrap
+  overflow: hidden
+  text-overflow: ellipsis
 
-    &.is-active
-      border-bottom: #005ae0 solid 3px // #0071a4
-      padding-bottom: 10px
-      color: #000
-
-    &:hover
-      color: #005ae0 //#0073dc
-
-    &:focus
-      box-shadow: none
-
-  .wplmi-upgrade .dashicons
-    vertical-align: middle
-    margin-top: -2px
-    margin-right: 1px
-    font-size: 18px
-
-  .btn-upgrade
-    display: inline-flex
-    background: #dee3ff
-    border: 1px solid #c6d3f8
-    box-sizing: border-box
-    border-radius: 0.25rem
-    padding: 0 0.7rem
-    vertical-align: middle
-    margin-top: -6px
-    margin-left: 10px
-    text-decoration: none
-
-  a.btn-upgrade
-    cursor: pointer
-
-  .btn-upgrade
-    .dashicons
-      margin-top: 7px
-      color: #425fdd
-
-    p
-      font-family: system-ui
-      font-weight: 600
-      letter-spacing: 0.2
-      line-height: 1
-      font-size: 0.695rem
-      text-transform: uppercase
-      color: #425fdd
-      margin-left: 0.4rem
-    
-.wplmi-form-control
-  &.wplmi-form-el.selectize-control
-    padding: 0 !important
-
-  &:not(.wplmi-editor)
-    width: 40%
-    padding: 6px 12px !important
-    border-color: #ccc
-
-    @media screen and (max-width: 782px)
-      width: 95% !important
-
-  &.selectize-dropdown
-    padding: 0 !important
-
-  &:focus, &:hover
-    border-color: #ccc !important
-
-.selectize-control
-  width: 95% !important
-
-input.wplmi-form-control:read-only
-  cursor: pointer
-
-textarea.wplmi-form-control:not(.selectize-control):not(.selectize-dropdown)
-  width: 96% !important
-
-.wplmi-form-control.expand:not(.selectize-control)
-  width: 60% !important
-
-.selectize-input
-  padding: 8px 8px 5px !important
-  box-shadow: none !important
-  border-color: #ccc
-
-  &:not(.has-items)
-    padding: 13px 15px !important
-
-select.wplmi-form-control
-  background-position: right 13px top 55% !important
-
-.selectize-control.multi .selectize-input > .item
-  padding: 5px 2px 5px 12px !important
+.wplmi-brand__version
+  font-size: 11px
+  line-height: 1
+  padding: 4px 6px
+  color: $muted
+  background: $line-soft
   border-radius: 3px
 
-div.description
-  font-size: .79rem !important
-  margin: 7px 0 0 !important
-  font-style: italic
-  color: #696969
-  line-height: 1.5
+.wplmi-header__links
+  display: flex
+  gap: 4px
 
-  div
-    margin-top: 10px
-
-    &.red
-      color: #bd4444
-
-.dynamic-tags
-  .dynamic-tags-label
-    margin: 6px 0
-
-code
-  line-height: 1
-
-  &.click-to-copy
-    line-height: 3.1
-    cursor: pointer
-    background: #f7f8fb
-    border: 2px solid #e3eaf3
-    border-radius: 2px
-    padding: 8px 12px
-    font-style: normal
-    color: #828f9a
-    font-weight: 600
-    text-transform: uppercase
-    -webkit-touch-callout: none
-    -webkit-user-select: none
-    -khtml-user-select: none
-    -moz-user-select: none
-    -ms-user-select: none
-    user-select: none
-
-h1.title .title-count
-  font-size: 10px
-  padding: 2px 8px
-  opacity: 0.7
-
-.top-sharebar
-  position: absolute
-  right: 20px
-  top: 15px
-  // padding-right: 20px
-
-  @media screen and (max-width: 1300px)
-    display: none
-
-  > *
-    vertical-align: middle
-    margin-left: 10px
-    float: right
-
-.share-text
-  font-size: 10px
-  text-align: right
-  line-height: 1.5
-  margin-right: 5px
-  color: #838383
-
-.share-btn
-  background: #333
-  color: #fff
+.wplmi-header__link
+  display: inline-flex
+  align-items: center
+  gap: 4px
+  padding: 4px 8px
+  color: $muted
   text-decoration: none
-  padding: 2px 10px 2px 8px
-  border-radius: 5px
-  font-size: 12px
-  line-height: 2em
-
-  &:hover
-    opacity: 0.5
-    color: #fff
-
-  &:active, &:focus
-    color: #fff
+  border-radius: 3px
 
   .dashicons
-    font-size: 14px
-    margin: 5px 2px 0 0
-    height: 14px
+    font-size: 16px
+    width: 16px
+    height: 16px
 
-  &.twitter
-    background-color: #2196F3
+  &:hover
+    color: $accent
+    background: $line-soft
 
-  &.donate
-    background-color: #009794
+  &:focus
+    +focus-ring
 
-  &.facebook
-    background-color: #3b5998
+  @media screen and (max-width: 600px)
+    font-size: 0
+    gap: 0
 
-  &.rate-btn .dashicons
-    color: #FF9800
+    .dashicons
+      font-size: 18px
+      width: 18px
+      height: 18px
 
-@media (min-width: 320px) and (max-width: 640px)
-  .coffee-box, .top-sharebar
+.wplmi-tabs
+  display: flex
+  gap: 4px
+  padding: 0 16px
+  overflow-x: auto
+  scrollbar-width: none
+
+  &::-webkit-scrollbar
     display: none
 
-input, select, textarea
-  border-radius: 3px
+  @media screen and (max-width: $bp-small)
+    padding: 0 8px
 
-input, select
-  vertical-align: middle
+.wplmi-tab
+  display: inline-flex
+  align-items: center
+  gap: 6px
+  flex: none
+  padding: 12px 10px 11px
+  font-size: 13px
+  font-weight: 500
+  color: $muted
+  text-decoration: none
+  border-bottom: 3px solid transparent
+  margin-bottom: -1px
 
-#wplmi-settings-form
-  .inside
-    margin: 8px 8px 0 8px
+  .dashicons
+    font-size: 17px
+    width: 17px
+    height: 17px
+    color: #8c8f94
 
-  .postbox p:not(.desc):not(.wplmi-metabox-description):not(#wplmi-post-age-help)
-    margin: 0
-    padding: 20px
-    background-color: #f8f9fa
-    //border-radius: 0 0 6px 6px
-    border-top: 1px solid #ccd0d4
-    
-  tr.d-none
-    display: none
+  &:hover
+    color: $ink
 
-  th
-    width: 25%
+    .dashicons
+      color: $ink
 
-    @media screen and (max-width: 782px)
-      width: 90%
+  &:focus
+    box-shadow: none
+    outline: none
 
-  td
-    width: 75%
+  &:focus-visible
+    outline: 2px solid transparent
+    box-shadow: inset 0 0 0 2px $accent
+    border-radius: 2px
 
-    @media screen and (max-width: 782px)
-      display: table-cell
-
-  tbody tr
-    padding: 5px 0
-    border-top: 1px solid #dadfe4
-
-  tr:first-child
-    border-top: 0
-
-  th, td
-    padding: 25px 0
-
-  th
-    padding-right: 20px
-
-/* #wplmi-query, #wplmi-post-types, #wplmi-single, #wplmi-tools, #wplmi-twitter, #wplmi-email {
- *    display: none;
- *}
-
-.wplmi-clear
-  margin: 8px 0px !important
-
-.wplmi-clear-area
-  margin: 5px 0px !important
-    
-.postbox
-  //border-radius: 6px
-  margin-bottom: 25px
-
-  h3.hndle
-    padding: 10px 16px !important
-    border-bottom: 1px solid #ccd0d4
-
-.help-faq
-  margin: 1.5em .8rem 1rem 1.6rem
-
-  li
+  &.is-active
+    color: $ink
     font-weight: 600
-    font-style: italic
-    font-size: 14px
+    border-bottom-color: $accent
 
-    p
-      text-align: justify
-      font-weight: 400
-      font-style: normal
+    .dashicons
+      color: $accent
 
-.my-plugins
-  margin: 1.5em .8rem 1rem 1rem
-
-  h2
-    padding: 0 15px 0 0 !important
-    font-weight: 600 !important
-
-  li
-    //font-weight: 600
-    //font-style: italic
-    font-size: 13px
-    //list-style: disc
-
-    a
-      font-weight: 600
-    
-hr
-  margin: 0 !important
-
-.wp-core-ui .wplmi-wrap .postbox .button:not(.default):not(.button-small)
-  font-size: 14px
-  line-height: 38px
-  height: auto
-  min-height: 30px
-  padding: 0 20px
-  -webkit-transition: .25s all linear
-  transition: .25s all linear
-  border-radius: 3px
-  background: #f8f9fa
-  -webkit-box-shadow: none
-  box-shadow: none
-  color: #fff
-  border-color: #005ae0
-  background: #005ae0
-
-.button.wplmi-add-social-account
-  float: right
+// Page layout: settings on the left, help on the right.
 
 .wplmi-wrap
-  margin-top: 25px
-  max-width: 1200px
+  margin: 24px 20px 0 0
+  max-width: 1240px
 
-  #poststuff
-    padding-top: 0
+  @media screen and (max-width: $bp-small)
+    margin: 16px 10px 0 0
 
-  // div[class*="notice"]:not(.notice-alt)
-  //   //border-radius: 6px
-  //   width: 996px
-  //   padding-right: 12px !important
+.wplmi-layout
+  display: grid
+  grid-template-columns: minmax(0, 1fr) 280px
+  gap: 24px
+  align-items: start
 
-  //   &:not(.fs-notice-body):not(.components-notice__content)
-  //     margin-bottom: 25px
-    
-#wplmi-settings-form, .metabox-holder
-  max-width: 100%
+  @media screen and (max-width: $bp-medium)
+    grid-template-columns: minmax(0, 1fr)
 
-.wplmi-metabox-holder
-  text-align: center
-  border-bottom: 1px solid #ccd0d4
-  background-color: #f8f9fa
-  padding: 10px
-  border-radius: 6px 6px 0 0
-
-  .wplmi-metabox-title
-    font-size: 22px
-    margin-bottom: 0
-
-  .wplmi-metabox-description
-    font-size: 13px
-    font-style: normal
-    color: #7f868d
-
-.postbox.d-none
+.wplmi-panel.d-none,
+.wplmi-savebar.d-none,
+.wplmi-section--empty
   display: none
 
-.jconfirm-box
-  text-align: center
+// Sections: one titled group of related settings.
 
-.jconfirm-buttons
-  text-align: center !important
+.wplmi-section
+  background: $surface
+  border: 1px solid $line
+  border-radius: $radius
+  margin-bottom: 20px
 
-// .settings_page_wp-last-modified-info #wpfooter
-//   padding: 15px 20px
-//   border-top: 1px solid #b5bfc9
-//   background: #fff
+.wplmi-section__header
+  padding: 16px 24px 14px
+  border-bottom: 1px solid $line-soft
 
-.wplmi-footer
-  font-style: italic
+  @media screen and (max-width: $bp-small)
+    padding: 14px 16px 12px
+
+.wplmi-section__title,
+.wplmi-preview__title,
+.wplmi-card__title
+  margin: 0
+  padding: 0
+  font-size: 14px
+  font-weight: 600
+  line-height: 1.4
+  color: $ink
+
+.wplmi-section__description
+  margin: 4px 0 0
+  max-width: 68ch
+  color: $subtle
+
+.wplmi-section__body
+  padding: 0 24px
+
+  @media screen and (max-width: $bp-small)
+    padding: 0 16px
+
+.wplmi-section--danger
+  border-color: #e6b8b8
+
+  .wplmi-section__title
+    color: $danger
+
+// A row: label on the left, field and help below it on the right.
+
+.wplmi-field
+  display: grid
+  grid-template-columns: $label-width minmax(0, 1fr)
+  gap: 8px 24px
+  padding: 20px 0
+  border-top: 1px solid $line-soft
+
+  &:first-child
+    border-top: 0
+
+  @media screen and (max-width: $bp-small)
+    grid-template-columns: minmax(0, 1fr)
+    padding: 16px 0
+
+.wplmi-field__label
+  padding-top: 6px
+
+  label
+    font-weight: 600
+    color: $ink
+
+.wplmi-field__control
+  min-width: 0
+
+  > .wplmi-form-control:not(.wplmi-editor):not(textarea),
+  > .selectize-control
+    width: 100%
+    max-width: 420px
+
+  > textarea.wplmi-form-control
+    width: 100%
+    max-width: none
+    min-height: 90px
+
+  > .CodeMirror
+    width: 100%
+
+.wplmi-form-control:not(.wplmi-editor):not(.selectize-control):not(.selectize-dropdown)
+  min-height: 36px
+  padding: 0 10px
+  border: 1px solid #8c8f94
+  border-radius: $radius
+  color: $ink
+  box-shadow: none
+
+  &:focus
+    border-color: $accent
+    box-shadow: 0 0 0 1px $accent
+
+textarea.wplmi-form-control:not(.selectize-control)
+  padding: 8px 10px !important
+  line-height: 1.5
+
+select.wplmi-form-control
+  padding-right: 28px !important
+
+// Help text under a field.
+
+.wplmi-field__control div.description
+  margin: 8px 0 0
+  max-width: 68ch
+  font-size: 13px
+  font-style: normal
+  line-height: 1.5
+  color: $subtle
+
+  code
+    font-size: 12px
+
+  // Extra notes under a help text; not the parts of the tag panel.
+  > div:not(.dynamic-tags)
+    margin-top: 8px
+
+    &.red
+      color: $danger
+
+// Toggle switch (a styled checkbox; the input stays focusable).
+
+.wplmi-toggle
+  position: relative
+  display: inline-flex
+  align-items: center
+  width: 36px
+  height: 20px
+  margin-top: 4px
+  vertical-align: middle
+  cursor: pointer
+
+.wplmi-toggle__input[type="checkbox"]
+  position: absolute
+  top: 0
+  left: 0
+  width: 100%
+  height: 100%
+  margin: 0
+  opacity: 0
+  cursor: pointer
+  z-index: 1
+
+.wplmi-toggle__track
+  position: relative
+  display: block
+  width: 36px
+  height: 20px
+  box-sizing: border-box
+  background: $surface
+  border: 1px solid $ink
+  border-radius: 10px
+  transition: background-color .15s ease, border-color .15s ease
+
+  &::before
+    content: ""
+    position: absolute
+    top: 3px
+    left: 3px
+    width: 12px
+    height: 12px
+    background: $ink
+    border-radius: 50%
+    transition: transform .15s ease, background-color .15s ease
+
+.wplmi-toggle__input:checked + .wplmi-toggle__track
+  background: $accent
+  border-color: $accent
+
+  &::before
+    background: $surface
+    transform: translateX(16px)
+
+.wplmi-toggle__input:focus-visible + .wplmi-toggle__track
+  +focus-ring
+
+// Multi-selects (selectize).
+
+.wplmi-field__control .selectize-control
+  display: block
+
+  .selectize-input
+    min-height: 36px
+    padding: 4px 8px
+    border: 1px solid #8c8f94
+    border-radius: $radius
+    box-shadow: none
+    font-size: 13px
+    line-height: 26px
+
+    &.focus
+      border-color: $accent
+      box-shadow: 0 0 0 1px $accent
+
+    > input
+      font-size: 13px
+      line-height: 26px !important
+
+  &.multi .selectize-input > .item,
+  &.multi .selectize-input.has-items > .item
+    margin: 2px 4px 2px 0
+    padding: 0 4px 0 8px !important
+    line-height: 24px
+    color: $ink
+    background: $line-soft
+    border: 1px solid $line
+    border-radius: 3px
+    text-shadow: none
+    box-shadow: none
+
+    .remove
+      border-left-color: $line
+      color: $subtle
+
+      &:hover
+        color: $danger
+        background: transparent
+
+.selectize-dropdown
+  border-color: $line
+  border-radius: 0 0 $radius $radius
+  box-shadow: 0 4px 12px rgba(30, 35, 39, .12)
+
+  .active
+    color: $surface
+    background: $accent
+
+// Template tags that are inserted with a click.
+
+.dynamic-tags
+  margin-top: 0
+  padding: 8px 12px 12px
+  background: #f6f7f7
+  border: 1px solid $line-soft
+  border-radius: $radius
+
+.dynamic-tags-label
+  display: flex
+  flex-wrap: wrap
+  align-items: baseline
+  justify-content: space-between
+  gap: 4px 16px
+  margin: 0 0 8px
+
+.dynamic-tags-title
+  color: $muted
+
+.dynamic-tags-links
+  display: flex
+  gap: 12px
 
   a
     text-decoration: none
-    
-.wplmi-tools-box
-  border-bottom: 1px solid #ccd0d4
-  margin-bottom: 15px
-  padding: 0 0 10px
-  color: #646970
 
-  &:last-child
-    margin-bottom: 0
-    padding-bottom: 0
-    border: 0
+    &:hover
+      text-decoration: underline
 
-  span
-    font-size: 17px
-    font-weight: 600
-    color: #242628
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-#wplmi-form-area
-  background-color: #FFFFFF
-  border-top: solid 1px #ffffff
-  border-bottom: solid 1px #ccc
-  border-left: solid 1px #ccc
-  border-right: solid 1px #ccc
+.dynamic-tags-content
+  display: flex
+  flex-wrap: wrap
+  gap: 6px
 
-#wplmi-form
-  margin-left: 22px
-  margin-right: 22px
-
-td
-  width: 75%
-
-
-
-
-// new 
-input, select
-  vertical-align: middle
-
-.switch
-  position: relative
-  display: inline-block
-  width: 50px
-  height: 24px
-
-  input
-    display: none
-
-.slider
-  position: absolute
-  cursor: pointer
-  top: 0
-  left: 0
-  right: 0
-  bottom: 0
-  background-color: #EA6262
-  border-radius: 34px
-  -webkit-transition: .4s
-  transition: .4s
-  border: 2px solid #EA6262
-
-  &:before
-    position: absolute
-    content: ""
-    height: 14px
-    width: 14px
-    left: 4px
-    bottom: 3px
-    background-color: white
-    border-radius: 50%
-    -webkit-transition: .1s
-    transition: .1s
-
-input
-  &:checked + .slider
-    background-color: #3CB371
-    border-color: #3CB371
-
-  &:focus + .slider
-    box-shadow: 0 0 1px #3CB371
-
-  &:checked + .slider:before
-    -webkit-transform: translateX(24px)
-    -ms-transform: translateX(24px)
-    transform: translateX(24px)
-
-.toggle-on, .toggle-off
-  position: absolute
-  top: 6px
-  left: 10px
-  -webkit-box-sizing: border-box
-  box-sizing: border-box
-
-.toggle-on
-  display: none
-  outline: 1px solid transparent
-  outline-offset: -1px
-  background: #fff
-  fill: #fff
-  border: 1px solid #fff
-  border-radius: 2px
-
-.toggle-off
-  color: #fff
-  fill: currentColor
-  right: 6px
-  left: auto
-
-input:checked + .slider
-  .toggle-on
-    display: block
-
-  .toggle-off
-    display: none
-
-.selectize-control
-  display: inline-block
-  vertical-align: middle
-
-
-
-
-
-
-
-
-
-
-.active
-  color: #444
-  margin-bottom: -1px
-  box-shadow: none
-  background: #fff none repeat scroll 0 0
-  border-bottom: 1px solid #fff
-
-.donate
-  background-color: #ffa000
-  color: #fff
-
-.progressModal, .successModal
-  display: block
-  position: fixed
-  top: 50%
-  left: 50%
-  height: auto
-  padding-top: 5px
-  padding-right: 30px
-  padding-bottom: 5px
-  padding-left: 30px
-  border: 1px solid #3CB371
-  background-color: #fff
-  z-index: 1000
-  overflow: auto
-  transform: translate(-50%, -50%)
-  border-radius: 15px
-  -moz-border-radius: 15px
-  -webkit-border-radius: 15px
-  box-shadow: 5px 5px 10px #cfcfcf
-  -moz-box-shadow: 5px 5px 10px #cfcfcf
-  -webkit-box-shadow: 5px 5px 10px #cfcfcf
-
-.selectize-control
-  display: inline-block
-  vertical-align: middle
-
-.coffee-box
-  padding: 15px 5px 15px 15px
-  border: 1px solid #4CAF50
-  padding-left: 148px
-  background: url(../images/coffee.svg) no-repeat
-  border-radius: 3px
-  background-position: 30px center
-  margin: 30px 0 15px 0
-  background-size: 84px
-
-  .coffee-amt
-    width: 120px
-    padding: 5px
-    height: auto
-    font-size: 1.5em
-
-.coffee-amt-wrap
-  float: right
-  margin: 0 30px
-
-.coffee-heading
-  color: #23282d
-  font-size: 1.3em
-  margin: 1em 0
-  display: block
-  font-weight: 600
-
-h1.title .title-count
-  font-size: 10px
-  padding: 2px 8px
-  opacity: 0.7
-
-.share-text
-  font-size: 10px
-  text-align: right
-  line-height: 1.5
-  margin-right: 5px
-  color: #838383
-
-.share-btn
-  background: #333
-  color: #fff
-  text-decoration: none
-  padding: 2px 10px 2px 8px
-  border-radius: 5px
+.click-to-copy
+  display: inline-flex
+  align-items: center
+  margin: 0
+  padding: 3px 8px
+  font-family: Menlo, Consolas, Monaco, monospace
   font-size: 12px
-  line-height: 2em
+  line-height: 18px
+  color: $ink
+  background: $surface
+  border: 1px solid $line
+  border-radius: 3px
+  cursor: pointer
+  user-select: none
+  -webkit-user-select: none
+  transition: border-color .1s ease, color .1s ease
 
   &:hover
-    opacity: 0.5
-    color: #fff
+    color: $accent
+    border-color: $accent
 
-  &:active, &:focus
-    color: #fff
+  &:focus
+    outline: none
 
-  .dashicons
-    font-size: 14px
-    margin: 5px 2px 0 0
-    height: 14px
+  &:focus-visible
+    +focus-ring
 
-  &.twitter
-    background-color: #2196F3
+  &:active
+    background: $line-soft
 
-  &.facebook
-    background-color: #3b5998
-
-  &.rate-btn .dashicons
-    color: #FF9800
-
-@media (min-width: 320px) and (max-width: 480px)
-  .coffee-box, .top-sharebar
-    display: none
-
-input, select, textarea
-  border-radius: 3px
-
-input, select, span.dashicon
-  vertical-align: middle
-
-// .wplmi-metabox h2
-//   padding-bottom: 15px
-//   border-bottom: 1px solid #ccc
-//   margin: 15px 0 10px
-
-.wplmi_css_date_format, .wplmi_css_author_list, .wplmi_css_author_link, .wplmi_css_author_link_target
-  display: none
+// Code editors.
 
 #wplmi-settings-form
   .CodeMirror
     height: 200px
-    width: 95%
+    border: 1px solid #8c8f94
+    border-radius: $radius
 
     &.large
       height: 300px
 
+    &.disabled
+      background-color: $line-soft
+      opacity: .7
+
   .CodeMirror-scroll
-    border: 1px solid #ddd
     height: 100%
 
-    /* Fallback for browsers that don't support calc()
-    height: calc( 100% - 2px )
-    padding-bottom: 0
-    margin-right: 0
+  .wplmi-editor
+    max-width: 100%
 
-    .CodeMirror-sizer
-      border-right-width: 0 !important
-
-  .CodeMirror.disabled .CodeMirror-scroll
-    background-color: #eeeeee
-
-/* jQuery UI resizable styles, for the resizable CodeMirror instance
+    .wp-editor-container
+      border-color: #8c8f94
+      border-radius: $radius
+      overflow: hidden
 
 .ui-resizable
   position: relative
 
 .ui-resizable-handle
   position: absolute
-  font-size: 0.1px
   display: block
   touch-action: none
 
 .ui-resizable-s
-  cursor: s-resize
-  height: 10px
-  width: 100%
   bottom: -5px
   left: 0
+  width: 100%
+  height: 10px
+  cursor: s-resize
 
-label.wplmi-invalid
+// Preview of the output, at the top of the Display and Template Tags tabs.
+
+.wplmi-preview
+  margin-bottom: 20px
+  border: 1px solid $line
+  border-radius: $radius
+  background: $surface
+  overflow: hidden
+
+.wplmi-preview__header
+  display: flex
+  flex-wrap: wrap
+  align-items: baseline
+  gap: 4px 12px
+  padding: 14px 24px 0
+
+  @media screen and (max-width: $bp-small)
+    padding: 12px 16px 0
+
+.wplmi-preview__source
+  margin: 0
+  color: $subtle
+
+.wplmi-preview__stage
+  position: relative
+  margin: 12px 24px 20px
+  padding: 20px 24px 20px 28px
+  font-family: Georgia, "Times New Roman", serif
+  font-size: 16px
+  line-height: 1.6
+  color: $ink
+  background: #fafafa
+  border-radius: 2px
+  transition: opacity .2s ease
+
+  // The left rule marks where the info sits in a post.
+  &::before
+    content: ""
+    position: absolute
+    top: 12px
+    bottom: 12px
+    left: 12px
+    width: 3px
+    background: $accent
+    border-radius: 2px
+
+  &.is-loading
+    opacity: .45
+
+  @media screen and (max-width: $bp-small)
+    margin: 10px 16px 16px
+
+.wplmi-preview__output
+  overflow-wrap: anywhere
+
+  p
+    margin: 0
+    font-size: inherit
+
+  a
+    color: $accent
+
+.wplmi-preview__empty
+  margin: 0
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif
+  font-size: 13px
+  color: $subtle
+
+// Save bar: stays at the bottom of the window while the form is in view.
+
+.wplmi-savebar
+  position: sticky
+  bottom: 0
+  z-index: 10
+  display: flex
+  align-items: center
+  justify-content: flex-end
+  gap: 16px
+  margin: 0 0 24px
+  padding: 12px 24px
+  background: rgba(255, 255, 255, .96)
+  border: 1px solid $line
+  border-radius: $radius
+  box-shadow: 0 -2px 8px rgba(30, 35, 39, .06)
+
+  @media screen and (max-width: $bp-small)
+    padding: 10px 16px
+    flex-wrap: wrap
+
+  .button.wplmi-save
+    min-height: 36px
+    padding: 0 18px
+    font-size: 13px
+
+.wplmi-savebar__status
+  margin: 0 auto 0 0
+  color: $subtle
+
+  &.is-saved
+    color: $success
+
+    &::before
+      content: "\f147"
+      font-family: dashicons
+      font-size: 20px
+      vertical-align: -5px
+      margin-right: 2px
+
+  &.is-error
+    color: $danger
+
+#wplmi-settings-form.is-dirty .wplmi-savebar__status
+  color: $ink
+  font-weight: 500
+
+.wplmi-savebar__hint
+  color: #8c8f94
   font-size: 12px
-  font-style: italic
-  color: #ff0000
 
-.schema-text, .remove-info-text
+  @media screen and (max-width: $bp-small)
+    display: none
+
+// Tools.
+
+.wplmi-actions
+  display: flex
+  flex-wrap: wrap
+  align-items: center
+  gap: 8px
+  padding-top: 20px
+  padding-bottom: 20px
+
+  .button
+    min-height: 32px
+
+  input[type="file"]
+    max-width: 100%
+
+.wplmi-copied
+  display: none
+  color: $success
+
+.wplmi-button-danger.button
+  color: $danger
+  border-color: $danger
+
+  &:hover,
+  &:focus
+    color: $surface
+    background: $danger
+    border-color: $danger
+
+// Help.
+
+.wplmi-faq
+  padding-top: 8px
+  padding-bottom: 8px
+
+  details
+    border-top: 1px solid $line-soft
+
+    &:first-child
+      border-top: 0
+
+  summary
+    display: flex
+    align-items: center
+    gap: 8px
+    padding: 12px 0
+    font-weight: 600
+    color: $ink
+    cursor: pointer
+    list-style: none
+
+    &::-webkit-details-marker
+      display: none
+
+    // A chevron that turns when the answer is open.
+    &::before
+      content: "\f345"
+      flex: none
+      font-family: dashicons
+      font-size: 16px
+      font-weight: 400
+      color: #8c8f94
+      transition: transform .15s ease
+
+    &:hover
+      color: $accent
+
+    &:focus
+      outline: none
+
+    &:focus-visible
+      outline: 2px solid $accent
+      outline-offset: 2px
+      border-radius: 2px
+
+    code
+      font-weight: 400
+
+  details[open] > summary::before
+    transform: rotate(90deg)
+
+  details > p
+    padding-left: 24px
+
+  p
+    max-width: 72ch
+    margin: 0 0 12px
+    color: $muted
+
+  code
+    font-size: 12px
+    overflow-wrap: anywhere
+
+.wplmi-plugin-list
+  margin: 0
+  padding-top: 12px
+  padding-bottom: 12px
+
+  li
+    margin: 0
+    padding: 8px 0
+    color: $muted
+
+  a
+    display: block
+    font-weight: 600
+    text-decoration: none
+
+// Sidebar.
+
+.wplmi-sidebar
+  position: sticky
+  top: 140px
+
+  @media screen and (max-width: $bp-medium)
+    position: static
+    display: grid
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr))
+    gap: 0 20px
+
+.wplmi-card
+  margin-bottom: 20px
+  padding: 16px 20px
+  background: $surface
+  border: 1px solid $line
+  border-radius: $radius
+
+  p
+    margin: 6px 0 12px
+    color: $subtle
+
+.wplmi-card__links
+  margin: 0
+
+  li
+    margin: 0
+
+  a
+    display: block
+    padding: 5px 0
+    text-decoration: none
+
+.wplmi-coffee
+  display: flex
+  gap: 8px
+
+  .coffee-amt
+    min-height: 32px
+    width: 84px
+
+.wplmi-share
+  display: flex
+  flex-wrap: wrap
+  gap: 6px
+
+  .button
+    display: inline-flex
+    align-items: center
+    justify-content: center
+    gap: 4px
+    min-height: 30px
+    padding: 0 10px
+    line-height: 1
+
+  // Icon-only buttons (X, Facebook): square, the icon in the text color.
+  .wplmi-share__icon-btn.button
+    width: 30px
+    padding: 0
+    color: $muted
+    border-color: $line
+
+    &:hover,
+    &:focus
+      color: $accent
+      border-color: $accent
+
+  .wplmi-share__icon
+    display: block
+    width: 15px
+    height: 15px
+
+  // WordPress gives icons in buttons a taller line height, which drops the
+  // star below the text.
+  .button .dashicons,
+  .button .dashicons::before
+    flex: none
+    width: 16px
+    height: 16px
+    font-size: 16px
+    line-height: 16px
+    vertical-align: 0
+    color: #dba617
+
+.wplmi-credits
+  margin: 0 0 20px
   font-size: 12px
-  margin-top: 6px
-  font-style: italic
-  line-height: 1.45
+  color: $subtle
 
-small
-  line-height: 2
+  a
+    color: $subtle
 
-  span.help-text
-    font-style: italic
+    &:hover
+      color: $accent
 
-code
-  font-style: normal
+.wplmi-credits__heart
+  color: $danger
 
-.help-container
-  padding-bottom: 5px
+// Dialogs (jquery-confirm).
 
-div.help-container:last-child
-  padding-bottom: 15px
+.jconfirm .jconfirm-box
+  border-radius: $radius
+  text-align: left
+
+  @media screen and (max-width: $bp-small)
+    width: 90% !important
+
+.jconfirm .jconfirm-box .jconfirm-buttons
+  float: none
+  text-align: right
+
+@media (prefers-reduced-motion: reduce)
+  .wplmi-toggle__track,
+  .wplmi-toggle__track::before,
+  .wplmi-preview__stage,
+  .wplmi-faq summary::before,
+  .click-to-copy
+    transition: none

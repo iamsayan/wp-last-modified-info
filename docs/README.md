@@ -4,7 +4,7 @@ WP Last Modified Info shows visitors and search engines when a post was last
 updated. It can also change, lock or hide that date, list recently updated
 posts, add the date to structured data and e-mail you when a post changes.
 
-These docs describe version **1.9.7**. Start with
+These docs describe version **1.9.8**. Start with
 [Introduction](getting-started/introduction.md) if you are new to the plugin,
 or jump to a topic below.
 
@@ -57,11 +57,11 @@ or jump to a topic below.
 ## Settings reference
 
 - [Settings overview](settings/overview.md)
-- [Posts tab](settings/posts-tab.md)
-- [Template Tag tab](settings/template-tag-tab.md)
+- [Display tab](settings/display-tab.md)
+- [Template Tags tab](settings/template-tags-tab.md)
 - [Schema tab](settings/schema-tab.md)
-- [Notification tab](settings/notification-tab.md)
-- [Misc. tab](settings/misc-tab.md)
+- [Notifications tab](settings/notifications-tab.md)
+- [Editor & Admin tab](settings/editor-admin-tab.md)
 - [Tools tab](settings/tools-tab.md)
 
 ## Help

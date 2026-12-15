@@ -33,6 +33,11 @@ class BlockEditor extends BaseController
 		$this->action( 'rest_api_init', 'init_rest_api' );
 		$this->action( 'enqueue_block_editor_assets', 'assets' );
 
+		// WordPress 7.2+: the Modified row of the post summary, under the publish date.
+		$this->action( 'init', 'register_entity_field_module' );
+		$this->action( 'init', 'add_view_config_filters', 9999 );
+		$this->action( 'wp_entity_fields_api_init', 'register_entity_field' );
+
 		// AIOSEO Integration
 		$this->action( 'init', 'filter_aioseo' );
 
@@ -53,10 +58,26 @@ class BlockEditor extends BaseController
 			return $args;
 		}
 
-		if ( ! empty( $args['show_in_rest'] ) && ! post_type_supports( $post_type, 'custom-fields' ) ) {
-			$args['supports'] = (array) ( $args['supports'] ?? [] );
-			$args['supports'][] = 'custom-fields';
+		// `supports => false` means no features at all: leave it.
+		if ( empty( $args['show_in_rest'] ) || ( isset( $args['supports'] ) && false === $args['supports'] ) ) {
+			return $this->do_filter( 'post_type_args', $args, $post_type );
 		}
+
+		$supports = isset( $args['supports'] ) ? (array) $args['supports'] : [];
+
+		// WordPress adds its default features (title, editor) only when `supports`
+		// is empty. Adding custom-fields to an empty list removed them, so the post
+		// type lost its title, its content box and the block editor.
+		if ( empty( $supports ) ) {
+			$supports = [ 'title', 'editor' ];
+		}
+
+		// Features can be listed as values or as keys with arguments.
+		if ( ! in_array( 'custom-fields', $supports, true ) && ! array_key_exists( 'custom-fields', $supports ) ) {
+			$supports[] = 'custom-fields';
+		}
+
+		$args['supports'] = $supports;
 
 		return $this->do_filter( 'post_type_args', $args, $post_type );
 	}
@@ -163,6 +184,11 @@ class BlockEditor extends BaseController
 			return; // load assets only in post edit screen.
 		}
 
+		// Only where the date is saved (not on orders, for example).
+		if ( ! $this->manages_post_type( $post->post_type ) ) {
+			return;
+		}
+
 		$asset_path = $this->plugin_path . 'assets/block-editor/build/index.asset.php';
 		if ( ! file_exists( $asset_path ) ) {
 			return; // assets are not built (e.g. a development checkout).
@@ -179,9 +205,188 @@ class BlockEditor extends BaseController
 
 		wp_enqueue_script( 'wplmi-block-editor', $this->plugin_url . 'assets/block-editor/build/index.js', $dependencies, $asset_file['version'], true );
 		wp_localize_script( 'wplmi-block-editor', 'wplmiBlockEditor', [
-			'postTypes' => $this->get_list( 'lmt_custom_post_types_list', [ 'post' ] ),
-			'isEnabled' => $this->is_enabled( 'enable_last_modified_cb' ),
+			'postTypes'     => $this->get_list( 'lmt_custom_post_types_list', [ 'post' ] ),
+			'isEnabled'     => $this->is_enabled( 'enable_last_modified_cb' ),
+			// The lock and hide checkboxes are post meta, saved through the REST API
+			// only when the post type supports custom fields.
+			'metaSupported' => post_type_supports( $post->post_type, 'custom-fields' ),
+			// The post summary shows the `modified` field (WordPress 7.2+), so the
+			// script does not add its own row at the end of the panel.
+			'entityField'   => $this->shows_entity_field( $post->post_type ),
 		] );
+
+		// The blocks get their translations from block.json; this script needs it done here.
+		if ( function_exists( 'wp_set_script_translations' ) ) {
+			wp_set_script_translations( 'wplmi-block-editor', 'wp-last-modified-info' );
+		}
+	}
+
+	/**
+	 * Post types that get the `modified` field in the post summary.
+	 *
+	 * The Entity Fields API of WordPress 7.2 lets plugins add rows to the post
+	 * summary, drawn like the core ones. Earlier versions get the row added
+	 * through PluginPostStatusInfo, at the end of the panel.
+	 *
+	 * @since 1.9.8
+	 * @return string[]
+	 */
+	private function entity_field_post_types() {
+		if ( ! function_exists( 'wp_register_entity_fields' ) ) {
+			return [];
+		}
+
+		// Media and the design post types have forms of their own.
+		$skip = [ 'attachment', 'wp_block', 'wp_template', 'wp_template_part', 'wp_navigation', 'wp_global_styles', 'wp_font_family', 'wp_font_face' ];
+
+		$post_types = [];
+		foreach ( get_post_types( [ 'show_in_rest' => true ] ) as $post_type ) {
+			if ( in_array( $post_type, $skip, true ) || ! $this->manages_post_type( $post_type ) ) {
+				continue;
+			}
+			if ( $this->do_filter( 'post_summary_field', true, $post_type ) ) {
+				$post_types[] = $post_type;
+			}
+		}
+
+		return $post_types;
+	}
+
+	/**
+	 * Register the script module with the JavaScript parts of the field.
+	 *
+	 * @since 1.9.8
+	 */
+	public function register_entity_field_module() {
+		if ( ! function_exists( 'wp_register_entity_fields' ) || ! function_exists( 'wp_register_script_module' ) ) {
+			return;
+		}
+
+		wp_register_script_module( '@wplmi/entity-fields', $this->plugin_url . 'assets/block-editor/entity-fields.js', [], $this->version );
+	}
+
+	/**
+	 * Register the `modified` field for the post types the plugin manages.
+	 *
+	 * Runs on `wp_entity_fields_api_init` (WordPress 7.2+). The field edits the
+	 * post's `modified` value, which the REST API passes to update_data().
+	 *
+	 * @since 1.9.8
+	 */
+	public function register_entity_field() {
+		$field = [
+			'id'            => 'modified',
+			'type'          => 'datetime',
+			'label'         => __( 'Modified', 'wp-last-modified-info' ),
+			'enableSorting' => false,
+			'filterBy'      => false,
+		];
+
+		foreach ( $this->entity_field_post_types() as $post_type ) {
+			wp_register_entity_fields( 'wp-last-modified-info', 'postType', $post_type, [ $field ], '@wplmi/entity-fields' );
+		}
+	}
+
+	/**
+	 * Hook the form layout of each post type that gets the field.
+	 *
+	 * @since 1.9.8
+	 */
+	public function add_view_config_filters() {
+		if ( ! function_exists( 'wp_get_entity_view_config_hook_name' ) ) {
+			return;
+		}
+
+		foreach ( $this->entity_field_post_types() as $post_type ) {
+			// Priority 1: before core (5) and other plugins (10), which then
+			// change the layout this callback gives them.
+			add_filter( wp_get_entity_view_config_hook_name( 'postType', $post_type ), [ $this, 'view_config' ], 1 );
+		}
+	}
+
+	/**
+	 * Put the `modified` field right after the publish date in the post summary.
+	 *
+	 * The view configuration can only append a new row to the end of the form,
+	 * so the default list of rows is given again with the field after `date`.
+	 * This runs first, while the configuration still is the default one.
+	 *
+	 * @since 1.9.8
+	 * @param \WP_View_Config_Data $data The view configuration of the post type.
+	 * @return \WP_View_Config_Data
+	 */
+	public function view_config( $data ) {
+		if ( ! $data instanceof \WP_View_Config_Data || ! function_exists( '_wp_get_default_posttype_form' ) ) {
+			return $data;
+		}
+
+		$form = _wp_get_default_posttype_form();
+		if ( empty( $form['fields'] ) || ! is_array( $form['fields'] ) ) {
+			return $data;
+		}
+
+		$row    = [
+			'id'     => 'modified',
+			'layout' => [ 'type' => 'panel' ],
+		];
+		$fields = [];
+		$added  = false;
+		foreach ( $form['fields'] as $field ) {
+			$fields[] = $field;
+			$id       = is_array( $field ) ? ( $field['id'] ?? '' ) : $field;
+			if ( ! $added && 'date' === $id ) {
+				$fields[] = $row;
+				$added    = true;
+			}
+		}
+		if ( ! $added ) {
+			$fields[] = $row;
+		}
+
+		return $data->replace( [ 'form' => [ 'fields' => $fields ] ], 1 );
+	}
+
+	/**
+	 * Whether the post summary of a post type shows the `modified` field: it is
+	 * registered and still in the form after every plugin changed it.
+	 *
+	 * @since 1.9.8
+	 * @param string $post_type Post type.
+	 * @return bool
+	 */
+	private function shows_entity_field( $post_type ) {
+		if ( ! function_exists( 'wp_get_registered_entity_fields' ) || ! function_exists( 'wp_get_entity_view_config' ) ) {
+			return false;
+		}
+
+		if ( ! in_array( 'modified', wp_list_pluck( wp_get_registered_entity_fields( 'postType', $post_type ), 'id' ), true ) ) {
+			return false;
+		}
+
+		$config = wp_get_entity_view_config( 'postType', $post_type );
+
+		return $this->form_has_field( $config['form']['fields'] ?? [], 'modified' );
+	}
+
+	/**
+	 * Whether a form layout lists a field, at any depth.
+	 *
+	 * @since 1.9.8
+	 * @param array  $fields Form fields: ids or arrays with `id` and `children`.
+	 * @param string $id     Field id.
+	 * @return bool
+	 */
+	private function form_has_field( $fields, $id ) {
+		foreach ( (array) $fields as $field ) {
+			if ( $field === $id ) {
+				return true;
+			}
+			if ( is_array( $field ) && ( ( $field['id'] ?? '' ) === $id || $this->form_has_field( $field['children'] ?? [], $id ) ) ) {
+				return true;
+			}
+		}
+
+		return false;
 	}
 
 	/**

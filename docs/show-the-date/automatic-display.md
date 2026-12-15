@@ -8,7 +8,7 @@
 
 The [modified date](../getting-started/glossary.md#modified-date) is the date
 a post was last changed. WordPress stores it for every post, but most themes
-only show the published date. This page explains the **Posts** tab, which
+only show the published date. This page explains the **Display** tab, which
 controls the automatic display.
 
 If you would rather place the date yourself, see
@@ -18,11 +18,12 @@ If you would rather place the date yourself, see
 ## Turn it on
 
 1. In your WordPress dashboard, go to **Settings → WP Last Modified Info**.
-2. Stay on the **Posts** tab.
-3. Check **Show Info on Frontend**.
-4. The other options on the tab appear. Check them, then click
-   **Save Settings** at the bottom of the screen.
-5. Open a post on your site to see the result.
+2. Stay on the **Display** tab.
+3. Turn on **Show Info on Frontend**.
+4. The other options appear. Check them, then click **Save Changes** in the
+   save bar at the bottom of the window.
+5. Look at the **Preview** box at the top of the tab, or open a post on your
+   site to see the result.
 
 > [!NOTE]
 > **Show Info on Frontend** is off after you install the plugin. Nothing is
@@ -30,22 +31,28 @@ If you would rather place the date yourself, see
 > `[lmt-post-modified-info]` [shortcode](shortcodes.md) also needs this switch
 > to be on.
 
-## The options on the Posts tab
+## The options on the Display tab
 
-The options are listed in the order they appear on the screen. Some of them
-only appear after you pick a certain choice in another option; this is noted
-for each one.
+The options are listed in the order they appear on the screen, section by
+section. Some of them only appear after you pick a certain choice in another
+option; this is noted for each one. The **Display** tab also has a
+**Theme and Page Builders** section and a **Custom CSS** section; see
+[the Display tab](../settings/display-tab.md).
+
+The **Automatic Display** section comes first.
 
 ### Show Info on Frontend
 
-The main switch. The screen describes it as: "Enable this Global Switch if you
-want to show last modified info on your posts."
+The main switch for the info on your posts and for the
+`[lmt-post-modified-info]` shortcode.
 
 - **Default:** off.
-- While it is off, the other options on the **Posts** tab are hidden, and the
-  per-post **Hide Modified Info on Frontend** box is not shown in the editor.
+- While it is off, the other options of the **Automatic Display** section
+  are hidden, and so are the **Date and Author** and **HTML Template**
+  sections. The per-post **Hide Modified Info on Frontend** box is not shown
+  in the editor.
 
-### Modified Info Display Method
+### Display Method
 
 Where the info goes on a single post.
 
@@ -53,7 +60,7 @@ Where the info goes on a single post.
 |---|---|
 | **Before Content** | Adds the info above the post text. This is the default. |
 | **After Content** | Adds the info below the post text. |
-| **Replace Published Date** | Swaps the published date that your theme shows for the modified info. You tell the plugin where that date is with a CSS selector (see [Enter the Post Date CSS Selector(s)](#enter-the-post-date-css-selectors)). |
+| **Replace Published Date** | Swaps the published date that your theme shows for the modified info. You tell the plugin where that date is with a CSS selector (see [Post Date CSS Selectors](#post-date-css-selectors)). |
 | **Manual (use shortcode)** | Adds nothing on its own. You place the info yourself with the [shortcode](shortcodes.md) where you want it. |
 
 **Before Content** and **After Content** add the info to the post content, the
@@ -61,105 +68,33 @@ text you write in the editor. Your theme decides what is printed around it,
 such as the title and the featured image.
 
 > [!TIP]
-> **Replace Published Date** here is not the same as the **Post Date Time
-> Change or Removal** option on the **Misc.** tab. That option changes the
+> **Replace Published Date** here is not the same as the
+> **Theme's Published Date** option further down the same tab. That option changes the
 > date WordPress gives to your theme. See
 > [Replace the published date](replace-published-date.md) for the
 > difference.
 
-### Modified Info Format for Posts
+### Post Types
 
-How the date is written.
+The [post types](../getting-started/glossary.md#post-type) that get the info.
 
-| Choice | Example output | Notes |
-|---|---|---|
-| **Traditional Format** | March 3, 2026 | A date (and time, if your format includes it). This is the default. |
-| **Human Readable Format** | 3 days | The time since the last change. |
+- **Shown when:** **Display Method** is not
+  **Manual (use shortcode)**.
+- The list includes your site's public post types, such as **Posts**,
+  **Pages** and **Products**. Media files and Elementor templates are not
+  listed.
+- **Default:** **Posts** only, until you first save the settings. After you
+  save, only the types you selected get the info.
 
-> [!IMPORTANT]
-> The human readable format does **not** include the word "ago". Add it to
-> your [HTML template](html-template.md) yourself, for example
-> `Updated %post_modified% ago`. With the default template you would get
-> "Last Updated on 3 days by Jane Doe", which reads oddly.
+This list also decides on which post types the per-post **Hide** option is
+shown in the editor.
 
-### Modified Info Date Time Format
-
-The date format used with **Traditional Format**. It uses the WordPress date
-format letters; the screen links to the WordPress guide "Customize date and
-time format" (**Learn more**).
-
-- **Shown when:** **Modified Info Format for Posts** is **Traditional Format**.
-- **Default:** the date format set in **Settings → General** on your site.
-- **Applies to:** the info added to the post content and the
-  `[lmt-post-modified-info]` shortcode. The **Template Tag** tab has its own
-  format.
-
-Examples:
-
-| Format | Output |
-|---|---|
-| `F j, Y` | March 3, 2026 |
-| `j M Y` | 3 Mar 2026 |
-| `F j, Y @ g:i a` | March 3, 2026 @ 4:05 pm |
-| `d/m/Y` | 03/03/2026 |
-
-If the format contains characters the plugin does not accept, it uses your
-site's date format instead. Allowed are the date letters and these
-separators: space, `-`, `_`, `:`, `.`, `,`, `/`, `(`, `)` and `@`. You can
-print any other letter by putting a backslash before it, for example
-`\o\n` for "on". The characters `< > " ' &` are never accepted, even with a
-backslash.
-
-### Published & Modified Time Gap
-
-Show the info only when the post was changed some time after it was
-published. The screen says: "If modified time is greater than published time +
-gap, then it shows last modified info on frontend."
-
-Choices: **No Gap** (the default), **1 day (24 hours)**, **2 days (48 hours)**,
-**3 days (72 hours)**, **5 days (120 hours)**, **7 days (168 hours)**,
-**15 days (360 hours)** and **30 days (720 hours)**.
-
-Example: you choose **1 day (24 hours)**.
-
-- A post published on May 1 at 9:00 and fixed for a typo at 11:00 the same day
-  shows no modified info.
-- If you update it again on May 4, the info appears.
-
-> [!NOTE]
-> With **No Gap**, the info also shows on posts that were never changed after
-> publishing. On those posts the modified date is the same as the published
-> date. Choose a gap if you want the info only on posts that were really
-> updated.
-
-### Show Last Modified Author as
-
-Which person's name the `%author_name%` [placeholder](html-template.md#placeholders)
-shows.
-
-| Choice | Who is shown |
-|---|---|
-| **Last Modified Author** | The user who last edited the post. If WordPress has no record of that, the post author. This is the default. |
-| **Custom Author** | The same user on every post, chosen in **Set Custom Post Author**. |
-
-### Set Custom Post Author
-
-The user to show on all posts.
-
-- **Shown when:** **Show Last Modified Author as** is **Custom Author**.
-- The list shows the display names of your site's users.
-- If no user is saved here, the plugin falls back to the last editor, as with
-  **Last Modified Author**.
-
-Use this when, for example, you want every post to say "by Editorial Team"
-(create a user with that display name first).
-
-### Disable Output on Archive(s)
+### Hide on Archives
 
 Pages that list many posts, called [archives](../getting-started/glossary.md#archive),
 where you do **not** want the info.
 
-- **Shown when:** **Modified Info Display Method** is **Before Content** or
+- **Shown when:** **Display Method** is **Before Content** or
   **After Content**.
 - Choices: **Home Page**, **Front Page**, **Author Archive**,
   **Post Category Archive**, **Post Tag Archive**, **Search Page**,
@@ -186,14 +121,14 @@ What the choices mean:
 > shows excerpts (for example on archive pages, in search results or in
 > embedded posts), the info does not appear, whatever you choose here.
 
-### Enter the Post Date CSS Selector(s)
+### Post Date CSS Selectors
 
 Tells the plugin which element on the page holds your theme's published date,
 so **Replace Published Date** can swap it out. A
 [CSS selector](../getting-started/glossary.md#css-selector) is a short code
 that points to an element, such as `.posted-on` or `ul li.meta-date`.
 
-- **Shown when:** **Modified Info Display Method** is **Replace Published Date**.
+- **Shown when:** **Display Method** is **Replace Published Date**.
 - **Default:** `ul li.meta-date`. This matches only some themes, so you will
   usually need to change it.
 - You can enter several selectors separated by commas, for example
@@ -219,10 +154,103 @@ How the replacement works:
 - If nothing matches, the post shows no modified info at all.
 
 > [!WARNING]
-> The screen notes that this "may not work for all themes". If you use a
-> caching plugin, clear the cache after you change this field.
+> The screen notes that this does not work with every theme, so check your
+> posts after saving. If you use a caching plugin, clear the cache after you
+> change this field.
 
-### HTML Template to Display
+The **Date and Author** section comes next. Its options also apply to the
+`[lmt-post-modified-info]` shortcode.
+
+### Date Style
+
+How the date is written.
+
+| Choice | Example output | Notes |
+|---|---|---|
+| **Traditional Format** | March 3, 2026 | A date (and time, if your format includes it). This is the default. |
+| **Human Readable Format** | 3 days | The time since the last change. |
+
+> [!IMPORTANT]
+> The human readable format does **not** include the word "ago". Add it to
+> your [HTML template](html-template.md) yourself, for example
+> `Updated %post_modified% ago`. With the default template you would get
+> "Last Updated on 3 days by Jane Doe", which reads oddly.
+
+### Date Time Format
+
+The date format used with **Traditional Format**. It uses the WordPress date
+format letters; the screen links to the WordPress guide "Customize date and
+time format" (**Learn more**).
+
+- **Shown when:** **Date Style** is **Traditional Format**.
+- **Default:** the date format set in **Settings → General** on your site.
+- **Applies to:** the info added to the post content and the
+  `[lmt-post-modified-info]` shortcode. The **Template Tags** tab has its own
+  format.
+
+Examples:
+
+| Format | Output |
+|---|---|
+| `F j, Y` | March 3, 2026 |
+| `j M Y` | 3 Mar 2026 |
+| `F j, Y @ g:i a` | March 3, 2026 @ 4:05 pm |
+| `d/m/Y` | 03/03/2026 |
+
+If the format contains characters the plugin does not accept, it uses your
+site's date format instead. Allowed are the date letters and these
+separators: space, `-`, `_`, `:`, `.`, `,`, `/`, `(`, `)` and `@`. You can
+print any other letter by putting a backslash before it, for example
+`\o\n` for "on". The characters `< > " ' &` are never accepted, even with a
+backslash.
+
+### Published & Modified Time Gap
+
+Show the info only when the post was changed some time after it was
+published. The info shows only when the post was modified at least this long
+after it was published.
+
+Choices: **No Gap** (the default), **1 day (24 hours)**, **2 days (48 hours)**,
+**3 days (72 hours)**, **5 days (120 hours)**, **7 days (168 hours)**,
+**15 days (360 hours)** and **30 days (720 hours)**.
+
+Example: you choose **1 day (24 hours)**.
+
+- A post published on May 1 at 9:00 and fixed for a typo at 11:00 the same day
+  shows no modified info.
+- If you update it again on May 4, the info appears.
+
+> [!NOTE]
+> With **No Gap**, the info also shows on posts that were never changed after
+> publishing. On those posts the modified date is the same as the published
+> date. Choose a gap if you want the info only on posts that were really
+> updated.
+
+### Author to Show
+
+Which person's name the `%author_name%` [placeholder](html-template.md#placeholders)
+shows.
+
+| Choice | Who is shown |
+|---|---|
+| **Last Modified Author** | The user who last edited the post. If WordPress has no record of that, the post author. This is the default. |
+| **Custom Author** | The same user on every post, chosen in **Custom Author**. |
+
+### Custom Author
+
+The user to show on all posts.
+
+- **Shown when:** **Author to Show** is **Custom Author**.
+- The list shows the display names of your site's users.
+- If no user is saved here, the plugin falls back to the last editor, as with
+  **Last Modified Author**.
+
+Use this when, for example, you want every post to say "by Editorial Team"
+(create a user with that display name first).
+
+The **HTML Template** section has one box.
+
+### HTML Template
 
 The text and HTML that is shown, with
 [placeholders](html-template.md#placeholders) such as `%post_modified%` that
@@ -236,25 +264,9 @@ Below the box, the screen lists the placeholders you can click to copy. All
 the details, including more placeholders and examples, are on the
 [HTML template](html-template.md) page.
 
-> [!IMPORTANT]
-> If you empty this box and save, nothing is shown on your posts. The
-> settings screen then displays the default template again, but it is not
-> saved until you click **Save Settings**.
-
-### Enable for Post Type(s)
-
-The [post types](../getting-started/glossary.md#post-type) that get the info.
-
-- **Shown when:** **Modified Info Display Method** is not
-  **Manual (use shortcode)**.
-- The list includes your site's public post types, such as **Posts**,
-  **Pages** and **Products**. Media files and Elementor templates are not
-  listed.
-- **Default:** **Posts** only, until you first save the settings. After you
-  save, only the types you selected get the info.
-
-This list also decides on which post types the per-post **Hide** option is
-shown in the editor.
+> [!NOTE]
+> If you empty this box and save, the plugin uses the default template. To
+> show nothing, turn off **Show Info on Frontend** instead.
 
 ## How the plugin decides when to show the info
 
@@ -262,7 +274,7 @@ With **Before Content** or **After Content**, the info is added to a post
 only when all of these are true:
 
 1. **Show Info on Frontend** is checked.
-2. The post's type is selected in **Enable for Post Type(s)**.
+2. The post's type is selected in **Post Types**.
 3. **Hide on Frontend** is not checked on that post.
 4. The post was modified at least the **Published & Modified Time Gap** after
    it was published.
@@ -270,7 +282,7 @@ only when all of these are true:
    WordPress "loop"). Content shown elsewhere, for example by some widgets,
    does not get the info.
 7. The current page is not one of the pages chosen in
-   **Disable Output on Archive(s)**.
+   **Hide on Archives**.
 
 With **Replace Published Date**, points 1 to 5 apply, the page must be a
 single post or page, and a CSS selector must be entered.
@@ -293,7 +305,7 @@ and template tags still show it."
 
 > [!NOTE]
 > The option appears only when **Show Info on Frontend** is on and the post's
-> type is selected in **Enable for Post Type(s)**. It is not shown on
+> type is selected in **Post Types**. It is not shown on
 > scheduled posts or on a brand-new post before it is first saved. In the
 > classic editor the box is also hidden when the display method is
 > **Manual (use shortcode)**.
@@ -310,10 +322,10 @@ for Elementor's dynamic tags.
 
 **A short line under every post and page, only for real updates**
 
-- **Modified Info Display Method:** **After Content**
+- **Display Method:** **After Content**
 - **Published & Modified Time Gap:** **1 day (24 hours)**
-- **Enable for Post Type(s):** **Posts** and **Pages**
-- **HTML Template to Display:**
+- **Post Types:** **Posts** and **Pages**
+- **HTML Template:**
 
   ```html
   <p class="post-modified-info">Updated on %post_modified%</p>
@@ -321,8 +333,8 @@ for Elementor's dynamic tags.
 
 **"Updated 3 days ago" at the top of posts**
 
-- **Modified Info Format for Posts:** **Human Readable Format**
-- **HTML Template to Display:**
+- **Date Style:** **Human Readable Format**
+- **HTML Template:**
 
   ```html
   <p class="post-modified-info">Updated %post_modified% ago</p>
@@ -330,10 +342,10 @@ for Elementor's dynamic tags.
 
 **Show the date in your theme's date spot instead of the published date**
 
-- **Modified Info Display Method:** **Replace Published Date**
-- **Enter the Post Date CSS Selector(s):** the selector of your theme's date,
+- **Display Method:** **Replace Published Date**
+- **Post Date CSS Selectors:** the selector of your theme's date,
   for example `.posted-on`
-- **HTML Template to Display:**
+- **HTML Template:**
 
   ```html
   <span class="posted-on">Updated %post_modified%</span>
@@ -346,8 +358,8 @@ for Elementor's dynamic tags.
 
 Check, in this order:
 
-1. You clicked **Save Settings**.
-2. The post's type is selected in **Enable for Post Type(s)**.
+1. You clicked **Save Changes**.
+2. The post's type is selected in **Post Types**.
 3. **Hide on Frontend** is not checked on that post.
 4. The post was updated after the **Published & Modified Time Gap**.
 5. With **Replace Published Date**, the CSS selector matches an element on
@@ -361,7 +373,7 @@ More causes are on [Troubleshooting](../help/troubleshooting.md).
 <details>
 <summary>How do I show only the date, without the time?</summary>
 
-Use a **Modified Info Date Time Format** without time letters, such as
+Use a **Date Time Format** without time letters, such as
 `F j, Y`. The default (your site's date format) usually has no time.
 
 </details>
@@ -369,7 +381,7 @@ Use a **Modified Info Date Time Format** without time letters, such as
 <details>
 <summary>Can I show the info on posts but not on pages?</summary>
 
-Yes. In **Enable for Post Type(s)**, select **Posts** and leave **Pages**
+Yes. In **Post Types**, select **Posts** and leave **Pages**
 unselected.
 
 </details>
@@ -378,7 +390,7 @@ unselected.
 <summary>Why does the info appear on my blog page for every post?</summary>
 
 Your theme shows full post content on that page. Select **Home Page** (or the
-matching archive) in **Disable Output on Archive(s)**.
+matching archive) in **Hide on Archives**.
 
 </details>
 
@@ -418,6 +430,6 @@ saved copy of the page, visitors see the text from when the copy was made.
 ---
 
 **Related:** [HTML template](html-template.md) ·
-[Posts tab](../settings/posts-tab.md) ·
+[Display tab](../settings/display-tab.md) ·
 [Hide on frontend](../editor/hide-on-frontend.md) ·
 [Styling](styling.md)

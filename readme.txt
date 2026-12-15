@@ -3,7 +3,7 @@ Contributors: infosatech
 Tags: last modified, timestamp, modified time, post modified, sort by modified
 Requires at least: 4.7
 Tested up to: 7.2
-Stable tag: 1.9.7
+Stable tag: 1.9.8
 Requires PHP: 7.0
 Donate link: https://www.paypal.me/iamsayan/
 License: GPLv3
@@ -63,7 +63,7 @@ Most themes only show the date a post was **published**. If you keep older posts
 1. Go to **Plugins → Add New** and search for "WP Last Modified Info". Or upload the `wp-last-modified-info` folder to `/wp-content/plugins/`.
 2. Activate the plugin from the **Plugins** screen.
 3. Go to **Settings → WP Last Modified Info**.
-4. On the **Posts** tab, turn on **Show Info on Frontend**, check **Enable for Post Type(s)** and click **Save Settings**.
+4. On the **Display** tab, turn on **Show Info on Frontend**, check **Post Types** and click **Save Changes**.
 5. Open a post on your site. The "Last Updated on …" line is above the content.
 
 Nothing is added to your site until you turn it on. The [quick start guide](https://github.com/iamsayan/wp-last-modified-info/blob/master/docs/getting-started/quick-start.md) walks through the next steps.
@@ -72,19 +72,19 @@ Nothing is added to your site until you turn it on. The [quick start guide](http
 
 = Where are the settings? =
 
-Under **Settings → WP Last Modified Info**. The tabs are Posts, Template Tag, Schema, Notification, Misc., Tools and Help.
+Under **Settings → WP Last Modified Info**. The tabs are Display, Template Tags, Schema, Notifications, Editor & Admin, Tools and Help.
 
 = I turned it on but see nothing on my posts. =
 
-Check that **Show Info on Frontend** is on, that the post's type is listed in **Enable for Post Type(s)**, and that **Hide on Frontend** is not checked on that post. Then clear your caching plugin's cache. More causes are in the [troubleshooting guide](https://github.com/iamsayan/wp-last-modified-info/blob/master/docs/help/troubleshooting.md).
+Check that **Show Info on Frontend** is on, that the post's type is listed in **Post Types** on the **Display** tab, and that **Hide on Frontend** is not checked on that post. Then clear your caching plugin's cache. More causes are in the [troubleshooting guide](https://github.com/iamsayan/wp-last-modified-info/blob/master/docs/help/troubleshooting.md).
 
 = Can I change the "Last Updated on" text? =
 
-Yes. Edit **HTML Template to Display** on the **Posts** tab. For example, `<p class="post-modified-info">Updated on %post_modified%</p>` shows the date without the author.
+Yes. Edit **HTML Template** on the **Display** tab. For example, `<p class="post-modified-info">Updated on %post_modified%</p>` shows the date without the author.
 
 = How do I show only the date, without the time? =
 
-Set **Modified Info Date Time Format** on the **Posts** tab to a format without time, for example `F j, Y`. For a shortcode, add `date_format="F j, Y"`.
+Set **Date Time Format** on the **Display** tab to a format without time, for example `F j, Y`. For a shortcode, add `date_format="F j, Y"`.
 
 = How do I show "3 days ago"? =
 
@@ -96,7 +96,7 @@ By default it shows on every post. Set **Published & Modified Time Gap** to, for
 
 = How do I stop small edits from changing the modified date? =
 
-Check **Lock Modified Date** on the post (in the block editor sidebar, the classic editor's publish box or Quick Edit). To lock every new post, turn on **Lock Modified Date of New Posts** on the **Misc.** tab.
+Check **Lock Modified Date** on the post (in the block editor sidebar, the classic editor's publish box or Quick Edit). To lock every new post, turn on **Lock Modified Date of New Posts** on the **Editor & Admin** tab.
 
 = Can I change the modified date by hand? =
 
@@ -113,13 +113,13 @@ Every attribute is explained in the [shortcode guide](https://github.com/iamsaya
 
 = Can I use it in my theme files? =
 
-Yes. `the_last_modified_info()` prints the info and `get_the_last_modified_info()` returns it, using the **Template Tag** tab settings:
+Yes. `the_last_modified_info()` prints the info and `get_the_last_modified_info()` returns it, using the **Template Tags** tab settings:
 
 `<?php if ( function_exists( 'the_last_modified_info' ) ) { the_last_modified_info(); } ?>`
 
 = Can search engines see the date while visitors don't? =
 
-Yes. On the **Schema** tab, choose **Default Mode (CreativeWork)** to add the date as JSON-LD, and leave **Show Info on Frontend** off on the **Posts** tab. Test the page with Google's [Rich Results Test](https://search.google.com/test/rich-results).
+Yes. On the **Schema** tab, choose **Default Mode (CreativeWork)** to add the date as JSON-LD, and leave **Show Info on Frontend** off on the **Display** tab. Test the page with Google's [Rich Results Test](https://search.google.com/test/rich-results).
 
 = Does it work with my SEO plugin? =
 
@@ -127,11 +127,11 @@ Yes. Yoast SEO, Rank Math, All in One SEO and others read WordPress's own modifi
 
 = How do I show only the date in Divi or another page builder? =
 
-Page builders can show the `wp_last_modified_info` custom field (in Divi: Dynamic Content → Custom Field). Set its format in **Custom Field Date Time Format** on the **Misc.** tab, for example `F j, Y`. The change applies to all posts at once.
+Page builders can show the `wp_last_modified_info` custom field (in Divi: Dynamic Content → Custom Field). Set its format in **Custom Field Date Time Format** on the **Display** tab, for example `F j, Y`. The change applies to all posts at once.
 
 = How do I change the style? =
 
-Add CSS to **Custom CSS Code (if required)** on the **Misc.** tab. You don't need a `<style>` tag. The default template uses the `post-modified-info` class.
+Add CSS to **Custom CSS** on the **Display** tab. You don't need a `<style>` tag. The default template uses the `post-modified-info` class.
 
 = Which date and time zone does it use? =
 
@@ -143,7 +143,7 @@ Yes. Each site of the network has its own settings.
 
 = Does it delete my data when I remove it? =
 
-Only if you turn on **Delete Plugin Data upon Uninstallation** on the **Misc.** tab before deleting the plugin.
+Only if you turn on **Delete Data on Uninstall** on the **Editor & Admin** tab before deleting the plugin.
 
 = I found a bug. =
 
@@ -167,19 +167,33 @@ Please post the details in the [support forum](https://wordpress.org/support/plu
 If you like WP Last Modified Info, please take a moment to [give a 5-star rating](https://wordpress.org/support/plugin/wp-last-modified-info/reviews/?rate=5#new-post). It helps to keep development and support going strong. Thank you!
 
 = 1.9.8 =
-Release Date: Unreleased
+Release Date: December 15, 2026
 
 **Security**
 
 * Fixed: The JSON-LD schema of a password-protected post included the start of its protected text as `description`. The description is now left out for such posts.
 * Fixed: The Elementor **Last Modified Author URL** tag with **Author Email** could put any editor's e-mail address on a post written by an author. It now gives the e-mail link only on posts by users who can list users, and the author archive link otherwise.
+* Security: The author link in the HTML template (`%author_url%`) and in the JSON-LD schema pointed to the author archive of the last editor even when that user had never published anything, which revealed their login name (it is part of the archive address). Users without published posts now get their website, or no archive link (the template links to the post instead, the schema leaves `url` out).
+* Security: `[lmt-post-modified-info author_id="…"]` could show the name and archive link of any user. It now accepts only users who have published posts, unless the post's author can list users.
 
 **Improvements**
 
 * Improved: Three schema filters have correctly spelled names: `wplmi/schema_datetime_format`, `wplmi/html_output` and `wplmi/schema_description`. The old names (`wplmi/schema_datetime_fotmat`, `wplmi/html_ouput`, `wplmi/wplmi_schema_description`) still work but are deprecated and show a notice in debug mode.
 * Improved: Activating or updating plugins no longer waits while the **Plugins** screen info is fetched from WordPress.org for each plugin; the fetch runs in the background.
-* Improved: Deactivating the plugin with WP-CLI, or network-deactivating it, now stops the weekly plugin-info check on every site. Uninstalling always removes the plugin's scheduled events, temporary dates and background queue, even when **Delete Plugin Data upon Uninstallation** is off.
+* Improved: Deactivating the plugin with WP-CLI, or network-deactivating it, now stops the weekly plugin-info check on every site. Uninstalling always removes the plugin's scheduled events, temporary dates and background queue, even when **Delete Data on Uninstall** is off.
 * Improved: **Check All** and **Un-Check All** on the **Tools** tab work in chunks, so they finish on large sites instead of timing out halfway.
+* Improved: The JSON-LD schema now names the post's author as `author` and the last editor as a separate `editor`. Before, `author` was whoever edited the post last.
+* Improved: The last modified info is no longer added to RSS and Atom feed items; feed readers show their own dates. The new `wplmi/show_info_in_feed` filter brings it back.
+* Improved: The site modified date (`[lmt-site-modified-info]`, **Site Modified Date** block) changes only when a published post is saved and its date is not locked. Saving drafts, pending and private posts no longer changes it. The new `wplmi/update_site_modified_time` filter can change this.
+* Improved: In the block editor, a modified date earlier than the publish date becomes the publish date as you pick it, and the block editor's **Modified** row is translated.
+* Improved: The **Post Modified Date** block shows the date of each post inside a **Query Loop** in the editor preview, and a short note in Site Editor templates, instead of the date of the page being edited.
+* Improved: The **Import Settings** file field on the **Tools** tab has a label for screen readers.
+* Improved: On WordPress 7.2 and newer, the **Modified** row of the block editor's **Post** sidebar sits right under **Date** and looks like it. It used to be the last row, styled differently. The new `wplmi/post_summary_field` filter brings the old row back.
+* Improved: The settings screen has a new design that matches WordPress. Each tab groups its settings into titled sections, labels and help texts are shorter and clearer, switches and the clickable template tags work with the keyboard, and the documentation and support links sit in a sidebar. No setting was removed and your saved settings are kept.
+* Improved: The settings are grouped by what they affect. The **Posts** tab is now **Display** and also holds **Theme's Published Date**, **Frontend Post Order**, **Custom Field Date Time Format** and **Custom CSS** (before on **Misc.**). **Misc.** is now **Editor & Admin**, with locking, the admin bar, the admin post order, the **Plugins** screen info and uninstall data. **Template Tag** and **Notification** are now **Template Tags** and **Notifications**.
+* Improved: A **Preview** at the top of the **Display** and **Template Tags** tabs shows the info as visitors see it on your most recently updated post, and refreshes after you save.
+* Improved: Settings are saved from a bar that stays at the bottom of the window. It shows **Changes saved.** instead of a pop-up, marks unsaved changes, and the browser warns before you leave the page with unsaved changes. Sections whose settings are all hidden (for example with **Email Notifications** off) are hidden too.
+* Improved: Each settings tab has its own address, such as `options-general.php?page=wp-last-modified-info#schema`, and the browser's back button returns to the previous tab.
 
 **Bug fixes**
 
@@ -192,12 +206,24 @@ Release Date: Unreleased
 * Fixed: `[lmt-post-modified-info id="…"]` stopped with a fatal error on WordPress older than 5.7.
 * Fixed: On WordPress older than 5.3, the `datetime` of the inline schema `<time>` tag and the JSON-LD `dateModified` showed the site's local time marked as UTC. These dates are now written in UTC.
 * Fixed: With Elementor active, `<time>` tags in post content lost attributes such as `class` and `id`.
-* Fixed: **Replace Post Published Date** used no CSS selector when the **CSS Selectors** box had never been saved; it now uses the default `ul li.meta-date`.
+* Fixed: **Replace Published Date** used no CSS selector when **Post Date CSS Selectors** had never been saved; it now uses the default `ul li.meta-date`.
 * Fixed: The weekly **Plugins** screen info check could delete its own new queue right after starting, so the info was never refreshed.
 * Fixed: The **Lock Modified** count on the post list included other users' private posts that the current user cannot see.
 * Fixed: On WordPress 5.8 to 6.5 the blocks did not appear in the editor and the **Modified** row was missing from the block editor sidebar, because they needed a script that WordPress has only from 6.6. The plugin now provides it, and the **Modified** row works from WordPress 5.8.
 * Fixed: On WordPress 4.7 and 4.8 the background check for the **Plugins** screen info stopped with a fatal error, so the info never appeared.
 * Fixed: Before WordPress 6.9 the admin bar tooltip could name the editor of a different post when a theme or widget left another post active on the page.
+* Fixed: Custom post types without the "custom-fields" feature lost their other features (such as title, editor and excerpt support) in the block editor, because the plugin replaced their whole feature list.
+* Fixed: **Lock Modified Date** and the modified date picker did nothing on post types that have an admin screen but are not public (for example private custom post types), and the **Modified** row did not appear for them. WooCommerce variations are handled too.
+* Fixed: WooCommerce product variations kept an old modified date after their price or stock changed, and products saved by WooCommerce itself (not in the editor) kept their old date even when unlocked. Only products with **Lock Modified Date** keep their date now.
+* Fixed: A locked product's date could still change when WooCommerce saved it, because WooCommerce passes the current time with the save.
+* Fixed: With **Default Mode** schema, the plugin renamed the theme's `datePublished` labels to `dateModified` on every page, so search engines read the published date as the modified date. Labels are now renamed only in **Compatibility Mode** or when **Replace Post Published Date** is set to convert, and only on the post types chosen for the schema.
+* Fixed: **Replace Post Published Date** and the schema label change could use the wrong post when a theme or widget loop left another post active at the end of the page.
+* Fixed: Publishing a draft, or moving the publish date forward, could leave a modified date earlier than the publish date (bulk edit, block editor and classic editor). A picked date earlier than the publish date was also silently replaced with the current time in the block editor; it now becomes the publish date.
+* Fixed: A modified date picked in the block editor was reused by any other save of that post in the next minute, for example a second save or another user's save.
+* Fixed: A bulk edit that WordPress skipped for a post (someone else was editing it) still stored the new date, which WooCommerce could restore later.
+* Fixed: Activating several plugins at once queued the first plugins again in every batch of the background **Plugins** screen check. On multisite, sites no longer share one queue.
+* Fixed: Publishing a draft sent an "updated" notification e-mail even when draft notifications were off.
+* Fixed: When a post was given to another author, the author notification e-mail went to the previous author.
 
 = 1.9.7 =
 Release Date: December 14, 2026
@@ -365,6 +391,9 @@ Release Date: March 17, 2024
 * View the <a href="https://plugins.svn.wordpress.org/wp-last-modified-info/trunk/changelog.txt" target="_blank">Changelog</a> file.
 
 == Upgrade Notice ==
+
+= 1.9.8 =
+Security and bug-fix release. The info is no longer added to RSS feeds (use the `wplmi/show_info_in_feed` filter to keep it). The JSON-LD `author` is now the post's author, with the last editor as `editor`. Saving drafts and private posts no longer changes the site modified date. The settings screen is redesigned and regrouped: the Posts tab is now Display and the Misc. tab is now Editor & Admin. All settings are kept.
 
 = 1.9.7 =
 Security and bug-fix release with a new Recently Updated Posts block and widget. Human-readable dates no longer add the word "ago" automatically; add it to your HTML template if you need it. Developers: the shortcode now passes its formatted date to `wplmi/post_formatted_date` instead of `wplmi/post_datetime_format`.

@@ -13,19 +13,20 @@ Before you start:
 
 ## The info does not show on my posts
 
-Go to **Settings → WP Last Modified Info**, **Posts** tab, and check each of
-these in order.
+Go to **Settings → WP Last Modified Info**, **Display** tab. The **Preview**
+box at the top shows the info on your most recently updated post, or says why
+nothing is shown. Then check each of these in order.
 
-1. **Show Info on Frontend is off.** Turn it on and click **Save Settings**.
+1. **Show Info on Frontend is off.** Turn it on and click **Save Changes**.
    It is off after install.
-2. **The display method is not automatic.** **Modified Info Display Method**
+2. **The display method is not automatic.** **Display Method**
    must be **Before Content** or **After Content**. **Manual (use shortcode)**
    adds nothing by itself. **Replace Published Date** needs a working CSS
    selector (see [below](#replace-published-date-does-not-work)).
-3. **The post type is not selected.** **Enable for Post Type(s)** must list the
+3. **The post type is not selected.** **Post Types** must list the
    type of the post, for example **Pages** for a page. Only **Posts** is
    selected by default. If the list is empty, nothing shows anywhere.
-4. **You are on an archive.** **Disable Output on Archive(s)** hides the info
+4. **You are on an archive.** **Hide on Archives** hides the info
    on the listed pages. By default these are **Home Page**, **Author
    Archive**, **Post Category Archive**, **Post Tag Archive** and **Search
    Page**.
@@ -60,7 +61,7 @@ these in order.
 `[lmt-post-modified-info]` (and `[lmt-page-modified-info]`) prints nothing
 when:
 
-- **Show Info on Frontend** on the **Posts** tab is off. The shortcode needs
+- **Show Info on Frontend** on the **Display** tab is off. The shortcode needs
   it on, even with **Manual (use shortcode)**.
 - The `template` attribute is empty.
 - The post is inside the time gap (the `gap` attribute, or **Published &
@@ -74,7 +75,7 @@ The **Hide on Frontend** option of a post does not affect the shortcode. See
 
 ## The template tags or the Modified Date Template block show nothing
 
-These use **HTML Template for Template Tags** on the **Template Tag** tab. If
+These use **HTML Template** on the **Template Tags** tab. If
 that template was never saved, or was saved empty, the default template is
 used. Check that the code or block runs on a post: inside the loop, on a
 single post or page, or inside a **Query Loop**. See
@@ -115,8 +116,8 @@ recorded yet. Save any post or page once.
 - **The plugin shows the last editor.** `%author_name%` is the last user who
   saved the post, not always the writer. This is true even when the date is
   locked. To show the original writer, use `%original_author_name%`. To show
-  one name on every post, set **Show Last Modified Author as** to **Custom
-  Author** and choose **Set Custom Post Author**.
+  one name on every post, set **Author to Show** to **Custom
+  Author** and choose **Custom Author**.
 - **Older posts show a previous editor.** Before version 1.9.7, saves in the
   block editor did not record the editor. Those posts show the right name once
   they are saved again.
@@ -131,36 +132,33 @@ template with a small script. Check:
 
 1. **The CSS selector matches your theme.** The default, `ul li.meta-date`,
    fits only some themes. Right-click the date on your post, choose
-   **Inspect**, and note the element's class. Enter it in **Enter the Post Date
-   CSS Selector(s)**, for example `.entry-meta .posted-on`.
+   **Inspect**, and note the element's class. Enter it in **Post Date CSS Selectors**, for example `.entry-meta .posted-on`.
 2. **You are on a single post.** The replacement runs on single posts and
    pages only, not on archives.
 3. **The post qualifies.** **Show Info on Frontend** must be on, the post type
-   must be in **Enable for Post Type(s)**, and **Hide on Frontend** must be
+   must be in **Post Types**, and **Hide on Frontend** must be
    off for the post.
 4. **Only the first match changes.** If your selector matches a date in a
    "related posts" list first, make the selector more specific.
 5. **Caching or script optimization.** Clear the cache. If an optimization
    plugin delays or combines scripts, exclude the page and test again.
 
-If your theme cannot be matched, try **Convert to Modified Date** under **Post
-Date Time Change or Removal** on the **Misc.** tab instead. See
+If your theme cannot be matched, try **Convert to Modified Date** under **Theme's Published Date** on the **Display** tab instead. See
 [Replace the published date](../show-the-date/replace-published-date.md).
 
 ## Notification e-mails do not arrive
 
-1. **Enable Notification on Post Update?** must be on, on the
-   **Notification** tab.
-2. The post type must be in **Select Post Types for Diff Detection**. Only
+1. **Email Notifications** must be on, on the
+   **Notifications** tab.
+2. The post type must be in **Post Types**. Only
    **Posts** is selected by default.
 3. **The change must be one the plugin compares.** An e-mail is sent only when
    the title, content, excerpt, author, slug, comment status or ping status
    changes. Changing only categories, tags or the featured image sends
    nothing.
 4. **The first save of a new post sends nothing.** Edits after that do.
-5. **Draft-to-draft edits** send nothing unless **Send Notification when Draft
-   Changes?** is on.
-6. **Check the recipients.** **Send Email to these Email Recipient(s)** takes
+5. **Draft-to-draft edits** send nothing unless **Notify on Draft Changes** is on.
+6. **Check the recipients.** **Recipients** takes
    e-mail addresses separated by commas. Invalid addresses are skipped. When
    the field is empty, the site admin e-mail is used.
 7. **Check that your site can send e-mail.** The plugin uses WordPress's own
@@ -171,16 +169,14 @@ See [E-mail notifications](../more-features/email-notifications.md).
 
 ## Search engines do not see the modified date
 
-1. **Schema is off by default.** On the **Schema** tab, **JSON-LD Schema
-   Markup Mode** starts at **Disable Schema Markup**.
+1. **Schema is off by default.** On the **Schema** tab, **Schema Markup Mode** starts at **Disable Schema Markup**.
 2. **Default Mode (CreativeWork)** adds JSON-LD on single posts of the types
-   in **Select Post Types for JSON-LD Markup** only. Only **Posts** is
+   in **Post Types** only. Only **Posts** is
    selected by default. Add **Pages** if needed.
 3. **Inline Mode (MicroData)** adds `itemprop="dateModified"` to the date
    inside the plugin's visible info. It needs the info on the page
    (automatic display or shortcode), and it is not added on archives. If
-   Google finds no page-level schema, turn on **Enable Enhanced Schema
-   Support**.
+   Google finds no page-level schema, turn on **Enhanced Schema Support**.
 4. **Compatibility Mode (Advanced)** adds nothing of its own. It changes the
    dates printed by your SEO plugin or theme into the modified date.
 5. Clear the cache, then test the page again with a structured data testing
@@ -195,7 +191,7 @@ See [Schema](../seo/schema.md) and [SEO plugins](../seo/seo-plugins.md).
   scheduled posts. Save the post as a draft first.
 - **No Modified Info box in the classic editor.** It appears only when **Show
   Info on Frontend** is on, the display method is not **Manual (use
-  shortcode)**, and the post type is in **Enable for Post Type(s)**. It is not
+  shortcode)**, and the post type is in **Post Types**. It is not
   shown on new or scheduled posts. In the block editor the same option is in
   the **Modified** panel instead.
 - **No Modified Date blocks, no block editor control.** You need WordPress 5.8
@@ -225,10 +221,14 @@ listed. See
 
 ## Settings do not save
 
-If you see "We could not process your request. Please reload the page and try
-again.", the save request failed. Reload the settings screen, make your
-changes again and click **Save Settings**. The **Save Settings** button is
-usable again after an error, so you can retry right away.
+If the save bar says "The changes were not saved." and an **Error!** box says
+"We could not process your request. Please reload the page and try again.",
+the save request failed. Reload the settings screen, make your changes again
+and click **Save Changes**. The **Save Changes** button is usable again after
+an error, so you can retry right away.
+
+When saving works, the save bar says "Changes saved." If it still says "You
+have unsaved changes.", your last edits are not saved yet.
 
 ## Still stuck?
 

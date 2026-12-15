@@ -5,7 +5,7 @@
 > each plugin from WordPress.org: when it was last updated, its rating, and
 > the WordPress version it was tested with. Old or untested plugins are
 > marked in red, so you can spot plugins that may be abandoned. It is on by
-> default; you can hide it on the **Misc.** tab.
+> default; you can hide it on the **Editor & Admin** tab.
 
 ## What you see
 
@@ -50,14 +50,15 @@ When you deactivate a plugin, its saved details are removed.
 ## Hide the information
 
 1. Go to **Settings → WP Last Modified Info**.
-2. Open the **Misc.** tab.
-3. Check **Hide Plugins Last Modified Info**. The screen describes it as:
-   "Enable this if you do not want to show last updated info on plugins page."
-4. Click **Save Settings**.
+2. Open the **Editor & Admin** tab.
+3. Turn on **Hide Info on Plugins Screen** in the **Admin Screens** section.
+   The screen describes it as: "Do not show when each plugin was last updated
+   on the Plugins screen."
+4. Click **Save Changes**.
 
 | Setting | Default |
 |---|---|
-| **Hide Plugins Last Modified Info** | Off (the details are shown) |
+| **Hide Info on Plugins Screen** | Off (the details are shown) |
 
 While the option is checked:
 
@@ -66,8 +67,7 @@ While the option is checked:
   not contact WordPress.org.
 
 Details that were already saved stay in the database until you use **Reset
-All Settings** on the **Tools** tab, or uninstall the plugin with **Delete
-Plugin Data upon Uninstallation** checked.
+All Settings** on the **Tools** tab, or uninstall the plugin with **Delete Data on Uninstall** checked.
 
 ## Privacy
 
@@ -81,7 +81,7 @@ To get the details, your site contacts WordPress.org:
   WordPress's own requests to WordPress.org do.
 
 No visitor or customer data is sent. If you do not want these requests, check
-**Hide Plugins Last Modified Info**.
+**Hide Info on Plugins Screen**.
 
 ## Common questions
 
@@ -116,8 +116,7 @@ screen only reads the saved details. Visitors' pages are not affected.
 
 The details are matched by the plugin's folder name. If a plugin that is not
 on WordPress.org uses the same folder name as a plugin that is, you may see
-the other plugin's details. Ignore them, or check **Hide Plugins Last
-Modified Info**.
+the other plugin's details. Ignore them, or check **Hide Info on Plugins Screen**.
 
 </details>
 
@@ -134,6 +133,6 @@ Modified Info**.
 
 ---
 
-**Related:** [Misc. tab](../settings/misc-tab.md) ·
+**Related:** [Editor & Admin tab](../settings/editor-admin-tab.md) ·
 [Tools tab](../settings/tools-tab.md) ·
 [Data reference](../developers/data-reference.md)

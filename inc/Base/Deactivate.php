@@ -52,6 +52,6 @@ class Deactivate
 
 		// Stop the weekly plugin-info fetch and its background queue.
 		wp_clear_scheduled_hook( 'wplmi/fetch_plugin_data' );
-		wp_clear_scheduled_hook( 'wp_wplmi_fetch_plugin_data_cron' );
+		wp_clear_scheduled_hook( 'wp_' . \Wplmi\Core\Backend\PluginsData::queue_action( get_current_blog_id() ) . '_cron' );
 	}
 }

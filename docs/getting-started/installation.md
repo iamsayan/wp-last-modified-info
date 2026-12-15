@@ -33,7 +33,7 @@ manage options can open the plugin settings.
 4. Click **Activate**.
 
 After activation, WordPress shows a green notice: "Thanks for installing
-WP Last Modified Info v1.9.7 plugin. Click here to configure plugin settings."
+WP Last Modified Info v1.9.8 plugin. Click here to configure plugin settings."
 Click **here** to open the settings.
 
 ## Install by uploading the plugin
@@ -62,18 +62,19 @@ The settings screen has seven tabs:
 
 | Tab | What you set there | Reference |
 | --- | --- | --- |
-| **Posts** | The automatic display on posts: on or off, position, date format, time gap, author, archives, HTML template, post types. | [Posts tab](../settings/posts-tab.md) |
-| **Template Tag** | The output of the template tags, the `[lmt-template-tags]` shortcode and the **Modified Date Template** block. | [Template Tag tab](../settings/template-tag-tab.md) |
+| **Display** | What visitors see: the automatic display on posts (on or off, position, post types, archives, date format, time gap, author, HTML template), the published date your theme prints, the order of posts on your site, the custom field format and custom CSS. | [Display tab](../settings/display-tab.md) |
+| **Template Tags** | The output of the template tags, the `[lmt-template-tags]` shortcode and the **Modified Date Template** block. | [Template Tags tab](../settings/template-tags-tab.md) |
 | **Schema** | Structured data for search engines. | [Schema tab](../settings/schema-tab.md) |
-| **Notification** | E-mails sent when someone changes a post. | [Notification tab](../settings/notification-tab.md) |
-| **Misc.** | Admin bar, plugins screen info, sorting, locking new posts, replacing the published date, custom field format, custom CSS, data removal. | [Misc. tab](../settings/misc-tab.md) |
+| **Notifications** | E-mails sent when someone changes a post. | [Notifications tab](../settings/notifications-tab.md) |
+| **Editor & Admin** | Locking new posts, the admin bar, the order of admin post lists, the Plugins screen info and data removal on uninstall. | [Editor & Admin tab](../settings/editor-admin-tab.md) |
 | **Tools** | Lock or unlock all posts, export, import and reset the settings. | [Tools tab](../settings/tools-tab.md) |
-| **Help** | Links to these docs and short answers to common questions. | — |
+| **Help** | Short answers to common questions, with links to these docs, and the author's other plugins. | — |
 
-All five settings tabs (Posts to Misc.) are one form. Click **Save Settings**
-on any of them to save every tab at once. On Windows and Linux you can also
-press **Ctrl+S**, and on a Mac **Cmd+S**. A "Settings Saved Successfully!"
-message confirms the save. See [Settings overview](../settings/overview.md).
+The five settings tabs (**Display** to **Editor & Admin**) are one form.
+Click **Save Changes** in the save bar at the bottom of the window to save
+every tab at once. On Windows and Linux you can also press **Ctrl+S**, and on
+a Mac **⌘S**. "Changes saved." in the save bar confirms the save. See
+[Settings overview](../settings/overview.md).
 
 ## What is on after you install
 
@@ -104,17 +105,17 @@ Some features work right away. Others wait until you turn them on.
 
 | Feature | Setting | Tab |
 | --- | --- | --- |
-| Info on posts for visitors (and the `[lmt-post-modified-info]` shortcode) | **Show Info on Frontend** | **Posts** |
-| Schema markup | **JSON-LD Schema Markup Mode** (default **Disable Schema Markup**) | **Schema** |
-| E-mail notifications | **Enable Notification on Post Update?** | **Notification** |
-| Admin bar item | **Show Modified Info on Admin Bar** | **Misc.** |
-| Lock new posts | **Lock Modified Date of New Posts** | **Misc.** |
-| Sort by modified date | **Default Admin Post Sorting Order** and **Default Frontend Post Sorting Order** (default **Default Order**) | **Misc.** |
-| Replace or remove the published date | **Post Date Time Change or Removal** (default **Disable**) | **Misc.** |
+| Info on posts for visitors (and the `[lmt-post-modified-info]` shortcode) | **Show Info on Frontend** | **Display** |
+| Schema markup | **Schema Markup Mode** (default **Disable Schema Markup**) | **Schema** |
+| E-mail notifications | **Email Notifications** | **Notifications** |
+| Admin bar item | **Show on Admin Bar** | **Editor & Admin** |
+| Lock new posts | **Lock Modified Date of New Posts** | **Editor & Admin** |
+| Sort by modified date | **Frontend Post Order** and **Admin Post Order** (default **Default Order**) | **Display** and **Editor & Admin** |
+| Replace or remove the published date | **Theme's Published Date** (default **Disable**) | **Display** |
 
 > [!NOTE]
 > The template tags and the **Modified Date Template** block use the HTML
-> template from the **Template Tag** tab. They work before you save the
+> template from the **Template Tags** tab. They work before you save the
 > settings: until then, they use the default template shown on that tab.
 
 ## Links on the Plugins screen
@@ -134,11 +135,10 @@ has links to hide it.
 
 - **Deactivating** keeps your settings and post data. It stops the weekly
   check for plugin info and removes the plugin's notice settings.
-- **Deleting** removes the plugin's data only if **Delete Plugin Data upon
-  Uninstallation** is on, on the **Misc.** tab. It is off by default.
+- **Deleting** removes the plugin's data only if **Delete Data on Uninstall** is on, on the **Editor & Admin** tab. It is off by default.
 
 > [!CAUTION]
-> With **Delete Plugin Data upon Uninstallation** on, deleting the plugin
+> With **Delete Data on Uninstall** on, deleting the plugin
 > removes its settings and the lock and "hide" choices of every post. On a
 > multisite network, each site's own setting decides for that site.
 

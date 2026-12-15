@@ -13,12 +13,13 @@ Guide for AI coding agents (and humans) working on **WP Last Modified Info**, a 
 ```
 wp-last-modified-info.php   Bootstrap: version, constants, requirement check, loads vendor/autoload.php
 functions.php               Public template tags: get_the_last_modified_info(), the_last_modified_info()
-uninstall.php               Deletes data only when "Delete Plugin Data upon Uninstallation" is on
+uninstall.php               Deletes data only when "Delete Data on Uninstall" is on
 inc/
   Loader.php                List of service classes; each gets ->register() called on load
   Base/                     Activation, deactivation, assets, notices, settings import/export/reset (PluginTools)
   Api/                      Settings API wrapper and the settings field callbacks
-  Pages/Dashboard.php       Settings page, sections, fields and the save sanitizer
+  Pages/Dashboard.php       Settings page, its tab/section/field layout (get_layout()) and the save sanitizer
+  Pages/Preview.php         Output shown in the settings screen preview (also sent by the wplmi_process_preview AJAX action)
   Helpers/                  Traits: Hooker (hooks), SettingsData (options/meta), HelperFunctions, Ajax, Fields
   Core/
     Frontend/               PostView (auto insert), Shortcode, TemplateTags, Schema (JSON-LD and replacements),
@@ -28,11 +29,12 @@ inc/
     Elementor/              Dynamic tags (only when Elementor Pro is active); date/time tags share Modules/DateTagTrait
     Blocks.php, RestApi.php, AdminBar.php, Notification.php
   compat.php                Fallbacks for WordPress functions newer than 4.7 (for example wp_is_uuid()), each behind function_exists()
-templates/admin.php         Settings page markup
+templates/admin.php         Settings page markup: header, tabs, preview, save bar, Tools, Help and sidebar
 assets/js/*.js              Admin scripts (jQuery). Each has a committed *.min.js that is the file actually enqueued.
                             react-jsx-runtime.js is the stand-in for WordPress 5.8–6.5 (see "How the plugin works")
-assets/css/*.sass           Admin styles, compiled to committed *.min.css
+assets/css/*.sass           Admin styles, compiled to committed *.min.css with `npm run build:css` (or `npm run watch:css` while editing)
 assets/block-editor/src/    Block editor sidebar control (React); built to assets/block-editor/build/ (git-ignored)
+assets/block-editor/entity-fields.js  Hand-written script module of the `modified` post summary field (WordPress 7.2+); not built
 blocks/src/                 Four blocks (post-modified-date, post-template-tag, site-modified-date, recently-updated-posts); built to blocks/build/ (git-ignored).
                             The two date blocks share blocks/src/shared/date-block-edit.js
 docs/                       User documentation (GitHub Markdown), also served as a Docsify site on GitHub Pages; not shipped to wordpress.org
@@ -42,7 +44,7 @@ vendor/                     Committed Composer autoloader and deliciousbrains/wp
 ## Build and check
 
 ```bash
-npm ci && npm run build      # builds assets/block-editor/build and blocks/build
+npm ci && npm run build      # builds assets/block-editor/build, blocks/build and assets/css/*.min.css
 composer dump-autoload       # after adding or renaming a class under inc/
 for f in $(git ls-files '*.php' | grep -v '^vendor/'); do php -l "$f"; done
 ```
@@ -57,6 +59,7 @@ for f in $(git ls-files '*.php' | grep -v '^vendor/'); do php -l "$f"; done
 - **Settings** are one option, `lmt_plugin_global_settings`, an array with keys starting `lmt_`. Read them with `$this->get_data( 'lmt_key', $default )`. `is_enabled( 'key' )` and `is_equal( 'key', $value )` add the `lmt_` prefix themselves, so pass the key **without** it.
 - **A setting that was never saved returns the default you pass to `get_data()`.** Always pass the same default the settings screen shows, and treat an unsaved value as "off" or "default".
 - **Multi-selects** (post type lists, archives) are not sent when empty, so `get_data()` would bring the default back. Read them with `get_list( 'lmt_key', $default )`: the default applies only until the settings are first saved. Use the same default in `ManagerCallbacks` and in the code that reads it.
+- **Settings screen layout:** `Dashboard::get_layout()` lists the tabs (Display, Template Tags, Schema, Notifications, Editor & Admin), their sections and each section's fields (a `ManagerCallbacks` method => label). The same list registers the fields with the Settings API and draws the page (`AdminCallbacks::render_tab()`), so add or move a field there only. Moving a field never changes its option key. A field row is `.wplmi-field.wplmi_el_{method}`; `admin.js` hides rows by `condition`/`show_if` and hides a section when all its rows are hidden. Tools and Help are plain markup in `templates/admin.php`. The tab keys are also the page addresses (`#display`); old `#post` and `#misc` map to Display and Editor & Admin.
 - **Saving settings:** the form, the file import and the paste import all go through `Dashboard::sanitizeOutput()`, which keeps only `lmt_*` keys. Add a key there when it needs more than `sanitize_text_field()`.
 - **Post meta used by the plugin:**
   - `_lmt_disableupdate` (`yes`/`no`): Lock Modified Date. Added to new posts by `EditScreen::lock_new_post()` when `lmt_lock_new_posts` is on; a locked date is never kept earlier than the publish date.
@@ -67,12 +70,15 @@ for f in $(git ls-files '*.php' | grep -v '^vendor/'); do php -l "$f"; done
 - **Saving the modified date:** everything goes through `EditScreen::update_data()` on `wp_insert_post_data`. It handles bulk edit, the block editor (REST fields `modified` and `meta._lmt_disableupdate`, mapped in `BlockEditor::modified_params()`) and the classic editor / quick edit (`wplmi_modified`, `wplmi_change`, `wplmi_disable`, `mmm`, `jjm`, `aam`, `hhm`, `mnm`, `ssm`). The date chosen in the block editor is kept in a one-minute transient (`wplmi_temp_date_{ID}`) so the follow-up meta-box request does not overwrite it.
 - **Time zones:** `post_modified` and `post_date` are site-local; the `_gmt` columns are UTC. `get_post_time( 'U', false )`, `get_post_modified_time( 'U', false )` and `current_time( 'U' )` all return site-local timestamps, so compare them only with each other. Never mix in a `true` (GMT) value.
 - **Templates:** `PostView::generate()` replaces the `%placeholders%` and runs the result through `wp_kses()`. Human-readable dates do not include "ago"; that word belongs in the user's template.
+- **Which post types the plugin manages:** `HelperFunctions::manages_post_type()` (post types with an admin screen and WooCommerce variations, not revisions or orders; filter `wplmi/manages_post_type`). Use it for anything about saving or editing the modified date. `get_post_types()` (public types) is for settings lists and frontend output.
+- **Author links:** use `public_author_url()` / `has_public_posts()` (`HelperFunctions`) for any link to a user. The author archive address contains the login name, so link it only for users who have published posts.
 - **Shared frontend helpers** live in `PostView` (extended by `Shortcode` and `TemplateTags`): `format_modified()` (date or time since the change), `is_past_gap()` (published/modified gap) and `get_author_id()` (last editor, custom author or post author). Use them instead of repeating the logic. Filters: `wplmi/post_datetime_format` receives a date **format**; `wplmi/post_formatted_date` receives the formatted date.
 - **Template placeholders:** `PostView::generate()` escapes text values (names, e-mail) before replacing them, then runs `wp_kses()`; keep new placeholders escaped too, since templates may use them inside attributes.
 - **Shortcode attributes are author input:** any author can type a shortcode, so attributes must not reveal data the visitor or that author could not see (see `Shortcode::render()`: readable posts only, `%author_email%` only for authors who can list users).
 - **Recently updated list:** `RecentlyUpdated::render()` builds the list for the widget, the shortcode and the block (`Blocks::recently_updated()`); add options there and in `defaults()`. Its query sets `wplmi_updated_only`, which the `posts_where` filter turns into `post_modified > post_date`. `RecentlyUpdatedWidget` extends `WP_Widget`, so it is only referenced from `widgets_init`.
 - **Elementor:** Elementor replaces the content of its pages at `the_content` priority 9, so `PostView` inserts the info at priority 5 for normal posts and at priority 20 (`show_info_elementor()`) for Elementor-built ones. The dynamic tags load only with Elementor Pro.
 - **Older WordPress versions:** the blocks and the block editor control are built with `@wordpress/scripts`, whose output depends on the `react-jsx-runtime` script that WordPress has only from 6.6. `Blocks::register_jsx_runtime()` registers `assets/js/react-jsx-runtime.min.js` under that name when WordPress lacks it, so both work from 5.8. In the editor control, read APIs that older versions name differently with a fallback (see the top of `post-modified-field/index.js`), and check each new WordPress API against the oldest supported version before using it. New WordPress PHP functions go in `inc/compat.php` or behind `function_exists()`.
+- **Modified row in the block editor:** on WordPress 7.2+ `BlockEditor` registers a `modified` field with the Entity Fields API (`wp_entity_fields_api_init`) and puts it after `date` in the post summary form (`get_entity_view_config_posttype_{type}` at priority 1, rebuilt from `_wp_get_default_posttype_form()` because the config can only append). Its JS parts are `entityFieldParts` in `post-modified-field/index.js`, exposed on `window.wplmiEntityFields` and read by `entity-fields.js`. Elsewhere (and when `wplmi/post_summary_field` returns false) the same editor is shown through `PluginPostStatusInfo`; the localized `entityField` flag decides which.
 - **Admin scripts:** `assets/js/admin.js` uses `showAlert()` / `showProgress()` for its dialogs; every AJAX call needs `.fail()` handling so a dialog never stays open. `edit.js` depends on core's `inline-edit-post` script.
 
 ## Rules for changes

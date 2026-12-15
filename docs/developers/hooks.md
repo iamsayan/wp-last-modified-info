@@ -82,7 +82,7 @@ add_action( 'wplmi/loaded', function () {
 
 A WP-Cron event scheduled weekly. The plugin hooks its own callback to it to
 refresh the WordPress.org details shown on the **Plugins** screen. It does
-nothing when **Hide Plugins Last Modified Info** is on.
+nothing when **Hide Info on Plugins Screen** is on.
 
 **Parameters:** none.
 
@@ -95,7 +95,7 @@ do_action( 'wplmi/fetch_plugin_data' );
 
 ## Automatic display, shortcode and HTML template
 
-These hooks change the info that the **Posts** tab adds to post content, and
+These hooks change the info that the **Display** tab adds to post content, and
 the output of `[lmt-post-modified-info]` / `[lmt-page-modified-info]`.
 
 ### `wplmi/display_priority` (filter)
@@ -139,6 +139,21 @@ loop (for example in a related-posts widget).
 
 ```php
 add_filter( 'wplmi/disable_post_loop', '__return_false' );
+```
+
+### `wplmi/show_info_in_feed` (filter)
+
+Whether to add the automatic info to RSS and Atom feed items. Feed readers show
+their own dates, so it is left out by default.
+
+| | |
+|---|---|
+| **Runs** | Each time the info would be added to a post's content in a feed. |
+| **Parameters** | `bool $show` — default `false`; `int $post_id`. |
+| **Return** | `bool` — `true` to add the info to feed items. |
+
+```php
+add_filter( 'wplmi/show_info_in_feed', '__return_true' );
 ```
 
 ### `wplmi/post_content_output` (filter)
@@ -301,7 +316,7 @@ These hooks change `the_last_modified_info()`, `get_the_last_modified_info()`,
 
 | | |
 |---|---|
-| **Parameters** | `string $type` — the **Last Modified Info Format for Posts** setting (`default` or `human_readable`); `int $post_id`. |
+| **Parameters** | `string $type` — the **Date Style** setting (`default` or `human_readable`); `int $post_id`. |
 | **Return** | `string` — `default` for a formatted date. |
 
 ### `wplmi/template_tags_datetime_format` (filter)
@@ -310,7 +325,7 @@ Only runs when the type is `default`.
 
 | | |
 |---|---|
-| **Parameters** | `string $format` — the validated **Last Modified Info Date Time Format**; `int $post_id`. |
+| **Parameters** | `string $format` — the validated **Date Time Format**; `int $post_id`. |
 | **Return** | `string` — a PHP date format. |
 
 ```php
@@ -446,7 +461,7 @@ The whole JSON-LD array before it is printed.
 
 | | |
 |---|---|
-| **Parameters** | `array $json` — keys `@context`, `@type`, `dateModified`, `headline`, `description`, `mainEntityOfPage` (not on pages), `author`; `int $post_id`. |
+| **Parameters** | `array $json` — keys `@context`, `@type`, `dateModified`, `headline`, `description`, `mainEntityOfPage` (not on pages), `author` (the post's author), and `editor` (the last editor, only when it is another user); `int $post_id`. |
 | **Return** | `array` — return an empty array to print nothing. |
 
 ```php
@@ -458,9 +473,12 @@ add_filter( 'wplmi/schema_items', function ( $json, $post_id ) {
 
 ### `wplmi/published_schema_replace` (filter)
 
-Whether to change `itemprop="datePublished"` into `itemprop="dateModified"`
-in the page HTML. This runs in every schema mode except
-**Disable Schema Markup**, on single views.
+Whether to change `itemprop="datePublished"` in the page HTML, on single
+views, in every schema mode except **Disable Schema Markup**. It becomes
+`itemprop="dateModified"` in **Inline Mode** and **Compatibility Mode**; in
+**Default Mode** only on the post types chosen for the schema and when
+**Theme's Published Date** converts the published date. When that
+setting hides the date from search engines, the attribute is removed.
 
 | | |
 |---|---|
@@ -551,7 +569,7 @@ Whether new posts start with **Hide on Frontend** checked.
 
 | | |
 |---|---|
-| **Runs** | On `wp_insert_post`, once, when a post of a type in **Enable for Post Type(s)** is created. |
+| **Runs** | On `wp_insert_post`, once, when a post of a type in **Post Types** (Display tab) is created. |
 | **Parameters** | `bool $hide` — default `false`; `WP_Post $post`. |
 | **Return** | `bool` — `true` stores `_lmt_disable = yes` on the new post. |
 
@@ -584,6 +602,7 @@ save through the REST API (the block editor).
 
 How long (in seconds) the date chosen in the block editor is kept for the
 editor's follow-up meta box request, in the transient `wplmi_temp_date_{ID}`.
+Only that request (the one with `meta-box-loader` set) uses it.
 
 | | |
 |---|---|
@@ -610,6 +629,45 @@ The post type arguments after the plugin's change. Only runs when
 |---|---|
 | **Parameters** | `array $args`; `string $post_type`. |
 | **Return** | `array` |
+
+### `wplmi/post_summary_field` (filter)
+
+Whether the post summary in the block editor shows **Modified** as a field
+under **Date** (WordPress 7.2 and newer). The plugin registers a `modified`
+field with the Entity Fields API and places it after `date` in the form. When
+this returns `false`, or on older WordPress versions, the row is added through
+`PluginPostStatusInfo` at the end of the post details instead.
+
+| | |
+|---|---|
+| **Runs** | On `init` and `wp_entity_fields_api_init`, for each post type the plugin manages (not media or the design post types). |
+| **Parameters** | `bool $show` — default `true`; `string $post_type`. |
+| **Return** | `bool` |
+
+```php
+add_filter( 'wplmi/post_summary_field', function ( $show, $post_type ) {
+	return 'page' === $post_type ? false : $show;
+}, 10, 2 );
+```
+
+### `wplmi/manages_post_type` (filter)
+
+Whether the plugin handles the modified date of a post type: locking, the date
+picker, bulk and quick edit, and the block editor's **Modified** row. By
+default these are post types with an admin screen (`show_ui`) and WooCommerce
+product variations; revisions and WooCommerce orders never are.
+
+| | |
+|---|---|
+| **Runs** | When a post is saved, and when the block editor opens. |
+| **Parameters** | `bool $managed`; `string $post_type`. |
+| **Return** | `bool` |
+
+```php
+add_filter( 'wplmi/manages_post_type', function ( $managed, $post_type ) {
+	return 'my_internal_type' === $post_type ? false : $managed;
+}, 10, 2 );
+```
 
 ---
 
@@ -760,8 +818,8 @@ The date format in the "… updated on …" notice shown after you save a post.
 
 ### `wplmi/custom_author_list_selection` (filter)
 
-The `get_users()` arguments for the user lists in **Set Custom Post Author**
-and **Custom Post Author for All Posts**.
+The `get_users()` arguments for the user lists in **Custom Author** on the
+**Display** tab and **Custom Author** on the **Template Tags** tab.
 
 | | |
 |---|---|
@@ -817,6 +875,25 @@ add_filter( 'wplmi/exclude_post_types', function ( $types ) {
 	$types[] = 'my_log_entry';
 	return $types;
 } );
+```
+
+### `wplmi/update_site_modified_time` (filter)
+
+Whether saving a post changes the site's last-modified date
+(`wplmi_site_global_update_info`). By default only a published post whose
+modified date is not locked does.
+
+| | |
+|---|---|
+| **Runs** | On `save_post`, after the excluded and non-viewable post types are skipped. |
+| **Parameters** | `bool $update`; `WP_Post $post`. |
+| **Return** | `bool` |
+
+```php
+// Count private posts too.
+add_filter( 'wplmi/update_site_modified_time', function ( $update, $post ) {
+	return $update || 'private' === $post->post_status;
+}, 10, 2 );
 ```
 
 ---
@@ -902,7 +979,7 @@ WordPress.org details the plugin added.
 
 | | |
 |---|---|
-| **Runs** | On `plugin_row_meta` (priority 99), for plugins with stored details, when **Hide Plugins Last Modified Info** is off. |
+| **Runs** | On `plugin_row_meta` (priority 99), for plugins with stored details, when **Hide Info on Plugins Screen** is off. |
 | **Parameters** | `array $links` |
 | **Return** | `array` |
 

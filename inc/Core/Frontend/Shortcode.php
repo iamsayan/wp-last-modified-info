@@ -72,7 +72,13 @@ class Shortcode extends PostView
 
 		// Resolve the author from the post being displayed (which may differ from the
 		// current post when the `id` attribute is used).
+		// author_id may name only a user whose details are public anyway (who has
+		// published posts), unless the post's author may see all users: an author
+		// could otherwise show any user's name and login-based archive address.
 		$author_id = absint( $atts['author_id'] );
+		if ( $author_id && ! $this->has_public_posts( $author_id ) && ! user_can( (int) $_post->post_author, 'list_users' ) ) {
+			$author_id = 0;
+		}
 		if ( ! $author_id ) {
 			$author_id = $this->get_author_id( $_post->ID, 'show_author_cb', 'lmt_show_author_list' );
 		}

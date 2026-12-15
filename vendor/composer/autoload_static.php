@@ -72,6 +72,7 @@ class ComposerStaticInit864e9b664caffe9d69b14c441bfd3b88
         'Wplmi\\Helpers\\SettingsData' => __DIR__ . '/../..' . '/inc/Helpers/SettingsData.php',
         'Wplmi\\Loader' => __DIR__ . '/../..' . '/inc/Loader.php',
         'Wplmi\\Pages\\Dashboard' => __DIR__ . '/../..' . '/inc/Pages/Dashboard.php',
+        'Wplmi\\Pages\\Preview' => __DIR__ . '/../..' . '/inc/Pages/Preview.php',
     );
 
     public static function getInitializer(ClassLoader $loader)

@@ -1,7 +1,7 @@
-# The Notification tab
+# The Notifications tab
 
 > [!TIP]
-> **In short:** the **Notification** tab sends you an e-mail when someone
+> **In short:** the **Notifications** tab sends you an e-mail when someone
 > changes a post. The e-mail lists what changed (title, content and more).
 > Use it to keep an eye on edits by other users.
 
@@ -11,9 +11,11 @@ For a full guide with testing tips, read
 ## Open the tab
 
 1. Go to **Settings → WP Last Modified Info**.
-2. Open the **Notification** tab. The box is titled **Email Notification**.
-3. Turn on **Enable Notification on Post Update?**. The other fields appear.
-4. Fill in the fields, then click **Save Settings**.
+2. Open the **Notifications** tab.
+3. Turn on **Email Notifications**. The other fields, and the
+   **Email Content** section, appear.
+4. Fill in the fields, then click **Save Changes** in the save bar at the
+   bottom of the window.
 
 > [!CAUTION]
 > Once this is on, an e-mail goes out for every matching change, from any
@@ -21,57 +23,67 @@ For a full guide with testing tips, read
 
 ## All fields at a glance
 
-| Field | Choices | Default |
-|---|---|---|
-| **Enable Notification on Post Update?** | On / off | Off |
-| **Send Notification to Post Author?** | On / off | Off |
-| **Send Notification when Draft Changes?** | On / off | Off |
-| **Send Email to these Email Recipient(s)** | E-mail addresses | Your site's administration e-mail address |
-| **Select Post Types for Diff Detection** | Your public post types | **Posts** |
-| **Enter Email Notification Subject** | Text with placeholders | See below |
-| **Enter Email Notification Message Body** | HTML with placeholders | See below |
+| Section | Field | Choices | Default |
+|---|---|---|---|
+| **Email Notifications** | **Email Notifications** | On / off | Off |
+| | **Recipients** | E-mail addresses | Your site's administration e-mail address |
+| | **Post Types** | Your public post types | **Posts** |
+| | **Notify Post Author** | On / off | Off |
+| | **Notify on Draft Changes** | On / off | Off |
+| **Email Content** | **Email Subject** | Text with placeholders | See below |
+| | **Email Message** | HTML with placeholders | See below |
 
-## Field details
+## Email Notifications
 
-### Enable Notification on Post Update?
+Get an e-mail with the changes whenever someone edits a post.
 
-The main switch. When on, the plugin e-mails the recipients when a post of a
-selected type is changed. The other fields only show when it is on.
+### Email Notifications
 
-**Default:** off.
-
-### Send Notification to Post Author?
-
-Also send the e-mail to the post's author (the user who wrote it), in
-addition to the recipients below.
+The main switch. When on, the plugin e-mails the changes whenever someone
+edits a post of a selected type. While it is off, the other fields and the
+**Email Content** section are hidden.
 
 **Default:** off.
 
-### Send Notification when Draft Changes?
+### Recipients
 
-Also send an e-mail when someone edits a draft and it stays a draft. When
-off, changes to drafts are skipped.
-
-**Default:** off.
-
-### Send Email to these Email Recipient(s)
-
-Who gets the e-mail. Type an address and press Enter to add it. You
-can add several addresses, for example `editor@example.com` and
-`owner@example.com`. Invalid addresses are not accepted.
+The e-mail addresses that get the notifications. Type an address and press
+Enter after each one. You can add several addresses, for example
+`editor@example.com` and `owner@example.com`. Invalid addresses are not
+accepted.
 
 **Default:** the **Administration Email Address** from
 **Settings → General**.
 
-### Select Post Types for Diff Detection
+### Post Types
 
-The [post types](../getting-started/glossary.md#post-type) to watch, such
-as **Posts** or **Pages**. Changes to other types send no e-mail.
+The [post types](../getting-started/glossary.md#post-type) whose changes
+are e-mailed, such as **Posts** or **Pages**. Changes to other types send no
+e-mail.
 
 **Default:** **Posts**. Once you save, the plugin uses exactly what you
 selected.
 
-### Enter Email Notification Subject
+### Notify Post Author
+
+Also e-mail the post's author (the user who wrote it), in addition to the
+**Recipients**.
+
+**Default:** off.
+
+### Notify on Draft Changes
+
+Also e-mail changes to drafts, including when a draft is published. When
+off, changes to drafts and publishing a draft are skipped.
+
+**Default:** off.
+
+## Email Content
+
+The subject and message of the e-mail. Click a placeholder under a box to
+insert it.
+
+### Email Subject
 
 The subject line. You can use these placeholders, listed under the box:
 
@@ -91,7 +103,7 @@ The subject line. You can use these placeholders, listed under the box:
 [%site_name%] A %post_type% of %author_name% has been modified on your blog.
 ```
 
-### Enter Email Notification Message Body
+### Email Message
 
 The text of the e-mail. The e-mails are sent as HTML, so you can use tags
 such as `<p>` and `<strong>`. Placeholders listed under the box:
@@ -148,7 +160,7 @@ e-mail at all. See [Troubleshooting](../help/troubleshooting.md).
 <details>
 <summary>Can I send the e-mail to several people?</summary>
 
-Yes. Add several addresses in **Send Email to these Email Recipient(s)**.
+Yes. Add several addresses in **Recipients**.
 
 </details>
 

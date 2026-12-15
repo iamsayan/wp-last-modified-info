@@ -29,17 +29,26 @@
     }
 
     let $nav = $( '#wplmi-nav-container' );
+    // Tabs renamed in 1.9.8, so a stored or linked old tab still opens the right one.
+    let tabAliases = { post: 'display', misc: 'editor' };
+    let tabKey = ( key ) => tabAliases[ key ] || key;
+
     $nav.find( 'a.wplmi-tab:not(.type-link)' ).on( 'click', function ( e ) {
         e.preventDefault();
 
         let tab_id = $( this ).attr( 'id' ).replace( 'wplmi-tab-', '' );
         // Only the plugin's own tabs: a bare `a.is-active` also matched other links in wp-admin.
-        $nav.find( 'a.is-active' ).removeClass( 'is-active' );
-        $( this ).addClass( 'is-active' );
-        $( '.wplmi-metabox .wplmi-' + tab_id ).removeClass( 'd-none' );
-        $( '.wplmi-metabox .postbox:not(.wplmi-' + tab_id + '), .wplmi-metabox .sub-links:not(.wplmi-' + tab_id + ')' ).addClass( 'd-none' );
+        $nav.find( 'a.is-active' ).removeClass( 'is-active' ).removeAttr( 'aria-current' );
+        $( this ).addClass( 'is-active' ).attr( 'aria-current', 'page' );
+        $( '.wplmi-metabox .wplmi-panel' ).addClass( 'd-none' );
+        $( '.wplmi-metabox .wplmi-panel.wplmi-' + tab_id ).removeClass( 'd-none' );
+        // Tools and Help have no settings, so the save bar is hidden there.
+        $( '.wplmi-savebar' ).toggleClass( 'd-none', [ 'tools', 'help' ].indexOf( tab_id ) !== -1 );
 
         localStorage.setItem( 'wplmi_active_tab', tab_id );
+        if ( window.history && history.replaceState ) {
+            history.replaceState( null, '', '#' + tab_id );
+        }
 
         // A CodeMirror editor that was hidden must be refreshed once it is shown.
         $( '.wplmi-metabox .wplmi-' + tab_id ).find( 'textarea' ).each( function() {
@@ -48,6 +57,20 @@
             }
         } );
     } );
+
+    // Hide a section when all of its fields are hidden by a condition.
+    let updateSections = () => {
+        $( '#wplmi-settings-form .wplmi-section' ).each( function() {
+            let $fields = $( this ).find( '.wplmi-field' );
+            if ( ! $fields.length ) {
+                return;
+            }
+            let visible = $fields.filter( function() {
+                return this.style.display !== 'none' && ! $( this ).hasClass( 'wplmi-c-hide' );
+            } ).length;
+            $( this ).toggleClass( 'wplmi-section--empty', visible === 0 );
+        } );
+    };
 
     // Shared jquery-confirm options and helpers.
     let dialogDefaults = {
@@ -113,10 +136,12 @@
             }
 
             if ( isTrue ) {
-                $( el ).closest( 'tr' ).removeClass( 'wplmi-c-hide' ).addClass( 'wplmi-c-show' ).slideDown();
+                let $field = $( el ).closest( '.wplmi-field' ).removeClass( 'wplmi-c-hide' ).addClass( 'wplmi-c-show' );
+                $field.toggle( ! $field.hasClass( 'wplmi-s-hide' ) );
             } else {
-                $( el ).closest( 'tr' ).removeClass( 'wplmi-c-show' ).addClass( 'wplmi-c-hide' ).hide();
+                $( el ).closest( '.wplmi-field' ).removeClass( 'wplmi-c-show' ).addClass( 'wplmi-c-hide' ).hide();
             }
+            updateSections();
         } ).trigger( 'change' );
     } );
 
@@ -124,21 +149,31 @@
         $( '.wplmi-wrap' ).find( '.wplmi-form-el[data-show-if]' ).each( function( _index, el ) {
             let element = $( el ).data( 'show-if' );
             $( `#wplmi_${element.replace( 'wplmi_', '' )}` ).on( 'change', function() {
-                if ( $( this ).is( ':checked' ) ) {
-                    $( el ).closest( 'tr:not(.wplmi-c-hide)' ).slideDown();
-                } else {
-                    $( el ).closest( 'tr:not(.wplmi-c-hide)' ).hide();
+                let $field = $( el ).closest( '.wplmi-field' );
+                $field.toggleClass( 'wplmi-s-hide', ! $( this ).is( ':checked' ) );
+                if ( ! $field.hasClass( 'wplmi-c-hide' ) ) {
+                    $field.toggle( $( this ).is( ':checked' ) );
                 }
+                updateSections();
             } ).trigger( 'change' );
         } );
-        
-        // Restore the last tab; fall back to the first one ("general" never existed).
-        let $tab = $nav.find( 'a#wplmi-tab-' + ( localStorage.getItem( 'wplmi_active_tab' ) || 'post' ) );
+
+        // Open the tab in the address (#schema), else the last one used, else the first.
+        let wanted = tabKey( window.location.hash.replace( '#', '' ) || localStorage.getItem( 'wplmi_active_tab' ) || 'display' );
+        let $tab = $nav.find( 'a#wplmi-tab-' + wanted );
         if ( ! $tab.length ) {
-            $tab = $nav.find( 'a#wplmi-tab-post' );
+            $tab = $nav.find( 'a.wplmi-tab' ).first();
         }
         $tab.trigger( 'click' );
     }, 50 );
+
+    // Follow links to another tab (#schema) and the back and forward buttons.
+    $( window ).on( 'hashchange', function() {
+        let $tab = $nav.find( 'a#wplmi-tab-' + tabKey( window.location.hash.replace( '#', '' ) ) );
+        if ( $tab.length && ! $tab.hasClass( 'is-active' ) ) {
+            $tab.trigger( 'click' );
+        }
+    } );
 
     if ( highlighting ) {
         Object.keys( editors ).forEach( function ( key ) {
@@ -170,25 +205,84 @@
         } ).trigger( 'change' );
     }
 
-    $( '#wplmi-settings-form' ).on( 'submit', function( e ) {
+    let $form = $( '#wplmi-settings-form' ),
+        $status = $( '.wplmi-savebar__status' ),
+        saving = false;
+
+    // Show "Unsaved changes" once a setting changes, and warn before leaving.
+    let markDirty = () => {
+        if ( saving ) {
+            return;
+        }
+        $form.addClass( 'is-dirty' );
+        $status.removeClass( 'is-saved is-error' ).text( wplmiAdminL10n.unsaved );
+    };
+    setTimeout( () => {
+        $form.on( 'change input', ':input', markDirty );
+        Object.keys( editors ).forEach( ( key ) => editors[ key ].codemirror.on( 'change', markDirty ) );
+    }, 100 );
+
+    $( window ).on( 'beforeunload', function() {
+        if ( $form.hasClass( 'is-dirty' ) ) {
+            return wplmiAdminL10n.unsaved;
+        }
+    } );
+
+    // Refresh the preview with the saved settings.
+    let refreshPreview = () => {
+        let $stages = $( '.wplmi-preview__stage' );
+        if ( ! $stages.length ) {
+            return;
+        }
+        $stages.addClass( 'is-loading' );
+        $.post( wplmiAdminL10n.ajaxurl, { action: 'wplmi_process_preview', security: wplmiAdminL10n.security } )
+            .done( function( response ) {
+                if ( response.success !== true ) {
+                    return;
+                }
+                $stages.each( function() {
+                    let type = $( this ).data( 'preview' );
+                    if ( response.data[ type ] !== undefined ) {
+                        $( this ).html( response.data[ type ] );
+                    }
+                } );
+                $( '.wplmi-preview__source' ).html( response.data.source );
+            } )
+            .always( function() {
+                $stages.removeClass( 'is-loading' );
+            } );
+    };
+
+    $form.on( 'submit', function( e ) {
         e.preventDefault();
+        if ( saving ) {
+            return;
+        }
+        saving = true;
         $( '.wplmi-save' ).addClass( 'disabled' ).val( wplmiAdminL10n.saving );
-        let jd = showProgress( wplmiAdminL10n.saving, wplmiAdminL10n.saving_text );
+        $status.removeClass( 'is-saved is-error' ).text( wplmiAdminL10n.saving );
         $( this ).ajaxSubmit( {
             success: function() {
-                jd.close();
-                showAlert( wplmiAdminL10n.done, wplmiAdminL10n.save_success, 'green' );
+                $form.removeClass( 'is-dirty' );
+                $status.addClass( 'is-saved' ).text( wplmiAdminL10n.save_success );
+                refreshPreview();
             },
             error: function() {
-                jd.close();
+                $status.addClass( 'is-error' ).text( wplmiAdminL10n.save_failed );
                 showAlert( wplmiAdminL10n.error, wplmiAdminL10n.process_failed, 'red' );
             },
             complete: function() {
+                saving = false;
                 // Re-enable the button after an error too; it stayed disabled before.
                 $( '.wplmi-save' ).removeClass( 'disabled' ).val( wplmiAdminL10n.save_button );
             },
         } );
     } );
+
+    // The shortcut hint shows the key of this computer.
+    if ( /Mac|iPhone|iPad/.test( navigator.platform || navigator.userAgent ) ) {
+        $( '.wplmi-savebar__hint' ).text( $( '.wplmi-savebar__hint' ).text().replace( 'Ctrl+S', '\u2318S' ) );
+    }
 
     $( 'input.wplmi-reset' ).on( 'click', function( e ) {
         e.preventDefault();
@@ -210,7 +304,9 @@
                                 if ( response.success === true ) {
                                     showAlert( wplmiAdminL10n.done, el.data( 'success' ), 'green', function () {
                                         if ( response.data && response.data.reload === true ) {
-                                            localStorage.setItem( 'wplmi_active_tab', 'post' );
+                                            localStorage.setItem( 'wplmi_active_tab', 'display' );
+                                            $form.removeClass( 'is-dirty' );
+                                            window.location.hash = '';
                                             location.reload();
                                         }
                                     } );
@@ -289,7 +385,9 @@
                         $.post( wplmiAdminL10n.ajaxurl, { action: 'wplmi_process_import_plugin_data', settings_data: settings_data, security: wplmiAdminL10n.security } )
                             .done( function( response ) {
                                 if ( response.success === true ) {
-                                    localStorage.setItem( 'wplmi_active_tab', 'post' );
+                                    localStorage.setItem( 'wplmi_active_tab', 'display' );
+                                    $form.removeClass( 'is-dirty' );
+                                    window.location.hash = '';
                                     location.reload();
                                     return;
                                 }
@@ -357,7 +455,7 @@
         e.preventDefault();
         // Insert into the field this tag belongs to (the active tab is not enough:
         // tabs without an editor threw an error).
-        let $textarea = $( this ).closest( 'td' ).find( 'textarea' ).first();
+        let $textarea = $( this ).closest( '.wplmi-field__control, td' ).find( 'textarea' ).first();
         let editor = editors[ $textarea.attr( 'id' ) ];
         if ( editor ) {
             insertText( $( this ).text(), editor );
@@ -383,7 +481,7 @@
         let textBefore = v.substring( 0,  cursorPos );
         let textAfter  = v.substring( cursorPos, v.length );
     
-        myField.val( textBefore + myValue + textAfter );
+        myField.val( textBefore + myValue + textAfter ).trigger( 'change' );
     }
 } )( jQuery );
 

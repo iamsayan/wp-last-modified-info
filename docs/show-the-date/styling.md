@@ -2,8 +2,8 @@
 
 > [!TIP]
 > **In short:** change how the modified info looks (color, size, spacing, an
-> icon) by adding CSS in the **Custom CSS Code (if required)** box on the
-> **Misc.** tab. This page lists the CSS classes the plugin prints, with
+> icon) by adding CSS in the **Custom CSS** box on the
+> **Display** tab. This page lists the CSS classes the plugin prints, with
 > copy-and-paste examples.
 
 CSS is the language that controls how a web page looks. You do not need to
@@ -12,15 +12,16 @@ edit theme files: the plugin adds your CSS to every page of your site for you.
 ## Add your own CSS
 
 1. Go to **Settings → WP Last Modified Info**.
-2. Open the **Misc.** tab.
-3. Find **Custom CSS Code (if required)**.
+2. Open the **Display** tab.
+3. Find **Custom CSS** in the **Custom CSS** section, at the bottom of the
+   tab.
 4. Type or paste your CSS.
-5. Click **Save Settings**.
+5. Click **Save Changes**.
 6. Clear your cache if you use a caching plugin, then reload a post.
 
 > [!IMPORTANT]
-> Do not add `<style>` and `</style>` tags. The screen says: "This tag is not
-> required, as it is already added." Type only the CSS rules. Any HTML tags
+> Do not add `<style>` and `</style>` tags; the screen says "Do not add a
+> `<style>` tag." The plugin adds it. Type only the CSS rules. Any HTML tags
 > you type are removed when you save.
 
 The box is empty by default. The plugin prints your CSS in the `<head>` of
@@ -72,7 +73,7 @@ HTML around it.
 
 ### Inline schema mode
 
-When **JSON-LD Schema Markup Mode** on the **Schema** tab is set to **Inline
+When **Schema Markup Mode** on the **Schema** tab is set to **Inline
 Mode (MicroData)**, the date inside your template is wrapped in
 `<time itemprop="dateModified">` on single posts. You can style it with:
 
@@ -136,7 +137,7 @@ active: the avatar is 16 px wide and round. See
 
 ## Examples
 
-All examples go in **Custom CSS Code (if required)**.
+All examples go in **Custom CSS**.
 
 ### Make the line smaller and grey
 
@@ -202,7 +203,7 @@ hide the link with CSS. The word "by" then stays visible.
 ### Hide an empty date label left by your theme
 
 If you use **Hide from Search Engines** in
-[Post Date Time Change or Removal](replace-published-date.md), your theme may
+[Theme's Published Date](replace-published-date.md), your theme may
 leave an empty "Posted on" label. Find its class with your browser's
 **Inspect** tool and hide it, for example:
 
@@ -233,7 +234,7 @@ The class `.posted-on` is only an example. Your theme's class may differ.
 <details>
 <summary>My CSS has no effect. What should I check?</summary>
 
-- Click **Save Settings** after you add the CSS.
+- Click **Save Changes** after you add the CSS.
 - Clear your page cache and your browser cache.
 - Make sure the class exists: open the page, right-click the info and choose
   **Inspect** to see its classes.
@@ -254,7 +255,7 @@ Yes. The plugin removes only HTML tags from the CSS, so selectors such as
 <details>
 <summary>Where can I add a CSS class to the automatic info?</summary>
 
-In the HTML template on the **Posts** tab. Edit the `class="…"` of the
+In the HTML template on the **Display** tab. Edit the `class="…"` of the
 `<p>` or add your own `<span>` elements. See [HTML template](html-template.md).
 
 </details>
@@ -275,4 +276,4 @@ In the HTML template on the **Posts** tab. Edit the `class="…"` of the
 
 **Related:** [HTML template](html-template.md) · [Blocks](blocks.md) ·
 [Replace or remove the published date](replace-published-date.md) ·
-[Misc. tab](../settings/misc-tab.md)
+[Display tab](../settings/display-tab.md)

@@ -24,7 +24,7 @@ published date.
 
 A date written as a time span, such as "3 days" or "2 months", instead of a
 calendar date. Choose **Human Readable Format** on the **Posts** or
-**Template Tag** tab. The plugin prints only the span; write "ago" in your
+**Template Tags** tab. The plugin prints only the span; write "ago" in your
 [template](#template) if you want it ("Updated %post_modified% ago").
 
 ## Date format
@@ -38,7 +38,7 @@ letter as it is, so `\a\t` gives "at". The plugin uses your site's format from
 
 The minimum time between the published date and the modified date before the
 plugin shows the info. Set it in **Published & Modified Time Gap** on the
-**Posts** tab. With **1 day (24 hours)**, a post edited an hour after
+**Display** tab. With **1 day (24 hours)**, a post edited an hour after
 publishing shows no "Last Updated" line.
 
 ## Site modified date
@@ -60,9 +60,8 @@ which may not be the person who wrote the post.
 
 ## Template
 
-The text and HTML the plugin prints, written by you in the **HTML Template to
-Display** box (Posts tab) or **HTML Template for Template Tags** box (Template
-Tag tab). It contains [placeholders](#placeholder). See
+The text and HTML the plugin prints, written by you in the **HTML Template**
+box on the **Display** tab or on the **Template Tags** tab. It contains [placeholders](#placeholder). See
 [HTML template](../show-the-date/html-template.md).
 
 ## Placeholder

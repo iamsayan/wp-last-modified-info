@@ -4,7 +4,7 @@
 > **In short:** template tags are two small PHP functions,
 > `the_last_modified_info()` and `get_the_last_modified_info()`, that you add
 > to your theme's files to show the modified date in an exact spot, such as
-> next to the published date. Their look is set on the **Template Tag** tab.
+> next to the published date. Their look is set on the **Template Tags** tab.
 > If you don't edit theme files, use the [automatic display](automatic-display.md),
 > a [shortcode](shortcodes.md) or a [block](blocks.md) instead.
 
@@ -17,17 +17,21 @@ The same output is also available without editing PHP:
 - the `[lmt-template-tags]` [shortcode](shortcodes.md#lmt-template-tags);
 - the **Post Template Tag** [block](blocks.md).
 
-All of them use the settings on the **Template Tag** tab.
+All of them use the settings on the **Template Tags** tab.
 
-## The Template Tag tab
+## The Template Tags tab
 
-Go to **Settings → WP Last Modified Info** and open the **Template Tag** tab.
-The screen describes it as: "Use the template tag in your theme template
-files or Gutenberg Block on your posts to display last modified info."
+Go to **Settings → WP Last Modified Info** and open the **Template Tags** tab.
+The tab starts with a **Preview** box that shows what the template tags
+print on your most recently updated post. Below it, the options are in two
+sections. The **Date and Author** section is "Used by
+the_last_modified_info(), the [lmt-template-tags] shortcode and the Modified
+Date Template block", as the screen says. The **HTML Template** section holds
+the template.
 
 The options, in screen order:
 
-### Last Modified Info Format for Posts
+### Date Style
 
 How the date is written.
 
@@ -39,46 +43,45 @@ How the date is written.
 The human readable format does not include "ago". Add it to the template, for
 example `Updated %post_modified% ago`.
 
-### Last Modified Info Date Time Format
+### Date Time Format
 
 The date format for **Traditional Format**, using the WordPress date format
 letters.
 
-- **Shown when:** **Last Modified Info Format for Posts** is
+- **Shown when:** **Date Style** is
   **Traditional Format**.
 - **Default:** the date format in **Settings → General**.
-- **Applies to:** "the_last_modified_info(), [lmt-template-tags] and the
-  Template Tag block", as the screen says. The info added to the post content
-  uses the format on the **Posts** tab.
+- **Applies to:** the template tags only. The info added to the post
+  content uses the format on the **Display** tab.
 
 If the format contains characters the plugin does not accept, your site's
 date format is used instead. The rules are the same as for
-[Modified Info Date Time Format](automatic-display.md#modified-info-date-time-format).
+[Date Time Format](automatic-display.md#date-time-format).
 
-### Display Last Modified Author Name
+### Author to Show
 
-Despite its name, this is not an on/off switch. It chooses whose name the
-author [placeholders](html-template.md#placeholders) show.
+It chooses whose name the author
+[placeholders](html-template.md#placeholders) show.
 
 | Choice | Who is shown |
 |---|---|
 | **Last Modified Author** (default) | The user who last edited the post, or the post author if WordPress has no record of the editor. |
-| **Custom Author** | The user chosen in **Custom Post Author for All Posts**, on every post. |
+| **Custom Author** | The user chosen in **Custom Author**, on every post. |
 
 To show no author at all, remove the author placeholders from the template.
 
-### Custom Post Author for All Posts
+### Custom Author
 
 The user to show on every post.
 
-- **Shown when:** **Display Last Modified Author Name** is **Custom Author**.
+- **Shown when:** **Author to Show** is **Custom Author**.
 - If no user is saved here, the last editor is shown.
 
-### HTML Template for Template Tags
+### HTML Template
 
 The text and HTML that the template tags print, with
 [placeholders](html-template.md#placeholders). The default is the same as on
-the **Posts** tab:
+the **Display** tab:
 
 ```html
 <p class="post-modified-info">Last Updated on %post_modified% by <a href="%author_url%" target="_blank" class="last-modified-author">%author_name%</a></p>
@@ -86,11 +89,11 @@ the **Posts** tab:
 
 See [The HTML template](html-template.md) for every placeholder and example.
 
-Click **Save Settings** after you change any of these options.
+Click **Save Changes** after you change any of these options.
 
 You don't have to save the settings before you use a template tag. Until you
 do, the template tags use the default template and options shown on the
-**Template Tag** tab. If you save **HTML Template for Template Tags** empty,
+**Template Tags** tab. If you save **HTML Template** empty,
 the default template is used again.
 
 ## What the template tags ignore
@@ -98,8 +101,8 @@ the default template is used again.
 The template tags have no on/off switch of their own. They show the info for
 the current post whenever your theme calls them. They do not check:
 
-- **Show Info on Frontend** on the **Posts** tab;
-- **Enable for Post Type(s)**;
+- **Show Info on Frontend** on the **Display** tab;
+- **Post Types**;
 - **Published & Modified Time Gap**;
 - **Hide on Frontend** on the post.
 
@@ -135,7 +138,7 @@ Both functions take the same two parameters, in this order:
 
 Notes:
 
-- With `$only_date`, you get the date in the **Template Tag** tab's format
+- With `$only_date`, you get the date in the **Template Tags** tab's format
   (or the human readable time), as plain text. The author setting, the
   template and the search engine markup are not used.
 - With `$escape`, the template is filled in first, then the HTML is removed.
@@ -241,8 +244,8 @@ page). The **Show Info on Frontend** switch does not matter here.
 <details>
 <summary>Why does the template tag use a different date format than my posts?</summary>
 
-The **Template Tag** tab has its own **Last Modified Info Date Time Format**.
-Set it to the same format as the **Posts** tab if you want them to match.
+The **Template Tags** tab has its own **Date Time Format**.
+Set it to the same format as the **Display** tab if you want them to match.
 
 </details>
 
@@ -280,5 +283,5 @@ without PHP.
 ---
 
 **Related:** [HTML template](html-template.md) ·
-[Template Tag tab](../settings/template-tag-tab.md) ·
+[Template Tags tab](../settings/template-tags-tab.md) ·
 [Shortcodes](shortcodes.md) · [Blocks](blocks.md)

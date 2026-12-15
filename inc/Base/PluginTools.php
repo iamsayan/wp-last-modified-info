@@ -36,6 +36,7 @@ class PluginTools
 		$this->ajax( 'process_copy_data', 'copy_data' );
 		$this->ajax( 'process_import_plugin_data', 'import_data' );
 		$this->ajax( 'process_delete_plugin_data', 'remove_settings' );
+		$this->ajax( 'process_preview', 'preview' );
 	}
 
 	/**
@@ -200,6 +201,25 @@ class PluginTools
 	}
 
 	/**
+	 * The settings screen preview, refreshed after the settings are saved.
+	 *
+	 * @since 1.9.8
+	 */
+	public function preview() {
+		$this->verify_nonce();
+		$this->check_capability();
+
+		$preview = new \Wplmi\Pages\Preview();
+		$data    = $preview->data();
+
+		$this->success( [
+			'display'  => $preview->stage( 'display', $data ),
+			'template' => $preview->stage( 'template', $data ),
+			'source'   => $preview->source( $data ),
+		] );
+	}
+
+	/**
      * Process a settings import from ajax request
      */
 	public function import_data() {
@@ -258,7 +278,7 @@ class PluginTools
 		// Frontend" choices are content decisions, not settings: they used to be
 		// deleted here too, which the warning on the Tools tab did not say and
 		// which could not be undone. Uninstall still removes them when the
-		// "Delete Plugin Data upon Uninstallation" setting is on.
+		// "Delete Data on Uninstall" setting is on.
 		delete_option( 'lmt_plugin_global_settings' );
 		delete_option( 'lmt_dashboard_widget_options' );
 		delete_option( 'wplmi_plugin_api_data' ); // cached wordpress.org data, fetched again

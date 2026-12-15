@@ -85,7 +85,7 @@ Class ModifiedDate extends Tag {
     
     public function render() {
         // Read the date directly: get_the_modified_date() returns nothing when the
-        // "Hide from Search Engines" setting (Misc. tab) hides the theme's dates,
+        // "Hide from Search Engines" setting (Display tab) hides the theme's dates,
         // but the plugin's own outputs, like the time tag, still show it.
         $format = $this->get_selected_format();
         $this->print_value( (string) get_post_modified_time( '' !== $format ? $format : get_option( 'date_format' ), false, null, true ) );

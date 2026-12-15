@@ -44,7 +44,7 @@ See the [glossary](glossary.md) for the words used on these pages.
 | Blocks | **Modified Date**, **Modified Date Template** and **Site Modified Date** blocks for the block editor and block themes (WordPress 5.8+). | [Blocks](../show-the-date/blocks.md) |
 | Recently updated posts | A **Recently Updated Posts** widget, block and `[lmt-recently-updated-posts]` shortcode that list your latest updated posts. | [Recently updated posts](../show-the-date/recently-updated-posts.md) |
 | Replace the published date | Makes your theme show the modified date where it normally shows the published date, or removes the dates. | [Replace the published date](../show-the-date/replace-published-date.md) |
-| Styling | A **Custom CSS Code** box and CSS classes to change how the info looks. | [Styling](../show-the-date/styling.md) |
+| Styling | A **Custom CSS** box and CSS classes to change how the info looks. | [Styling](../show-the-date/styling.md) |
 
 ### Control the date in the editor
 
@@ -86,7 +86,7 @@ See the [glossary](glossary.md) for the words used on these pages.
 
 > [!NOTE]
 > The plugin does not show anything to visitors until you turn on
-> **Show Info on Frontend** on the **Posts** tab. The admin tools, such as the
+> **Show Info on Frontend** on the **Display** tab. The admin tools, such as the
 > **Last Modified** column, work right after activation.
 
 ## Common questions
@@ -95,7 +95,7 @@ See the [glossary](glossary.md) for the words used on these pages.
 <summary>Does the plugin change my published date?</summary>
 
 No. The published date stays as it is. The plugin only shows, changes or locks
-the modified date. The **Post Date Time Change or Removal** option can make
+the modified date. The **Theme's Published Date** option can make
 your theme *display* the modified date in place of the published date, but the
 stored published date does not change. See
 [Replace the published date](../show-the-date/replace-published-date.md).

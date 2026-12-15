@@ -35,8 +35,10 @@ SEO plugins.
 ## Change the date in the block editor
 
 1. Open the post in the editor.
-2. In the **Post** sidebar on the right, find the row labeled **Modified**. It
-   sits with the other post details, such as the status and the publish date.
+2. In the **Post** sidebar on the right, find the row labeled **Modified**. On
+   WordPress 7.2 and newer it sits right under **Date** and looks the same.
+   On older versions it is the last of the post details, after **Format** or
+   **Revisions**.
 3. Click the date next to **Modified**. A panel titled **Modified** opens.
 4. Pick a day in the calendar and set the time.
 5. Click **Save** (or **Update**) at the top of the editor.
@@ -52,7 +54,9 @@ date and time zone are shown instead.
 
 The calendar helps you in two ways:
 
-- Days before the published date are greyed out. You cannot pick them.
+- Days before the published date are greyed out. You cannot pick them. If you
+  pick a time on the publish day that is earlier than the publish time, the
+  publish time is used.
 - Small dots mark the days on which other published posts of the same type were
   modified.
 
@@ -65,8 +69,15 @@ The calendar helps you in two ways:
 The same panel also has the **Lock Modified Date** checkbox (see
 [Lock the modified date](lock-modified-date.md)) and, on some post types, the
 **Hide on Frontend** checkbox (see [Hide on frontend](hide-on-frontend.md)).
+Both checkboxes are left out for post types that do not support custom fields
+(the `custom-fields` feature), where WordPress cannot save them from the block
+editor; the date picker still works there.
 
-Small icons next to the **Modified** label show the post's state:
+The **Modified** row appears for every post type with an admin screen,
+including custom post types that are not public.
+
+Small icons show the post's state, next to the date on WordPress 7.2 and newer
+and next to the **Modified** label before:
 
 - a lock icon when **Lock Modified Date** is checked;
 - a crossed-out eye icon when **Hide on Frontend** is checked.
@@ -114,7 +125,9 @@ The plugin checks every date before it saves it:
 
 - **The date must be a real date and time.** An impossible date is ignored.
 - **The modified date cannot be earlier than the published date.** If you pick
-  a date and time before the post was published, the plugin ignores it.
+  a date and time before the post was published, the published date is used.
+  This is checked against the published date being saved, so publishing a
+  draft or moving the published date later in the same save is covered too.
 - **What happens when your date is ignored:** if the post is not locked, it gets
   the current date and time, as WordPress does on every save. If it is locked,
   it keeps its saved modified date.

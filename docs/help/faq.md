@@ -13,14 +13,14 @@
 The info added to your posts already shows the date only by default. It uses
 your site's date format from **Settings → General**.
 
-- **Posts:** set **Modified Info Date Time Format** on the **Posts** tab, for
+- **Posts:** set **Date Time Format** on the **Display** tab, for
   example `F j, Y`.
-- **Template tags:** set **Last Modified Info Date Time Format** on the
-  **Template Tag** tab.
+- **Template tags:** set **Date Time Format** on the
+  **Template Tags** tab.
 - **Site modified date:** the shortcode shows date and time by default. Add a
   format: `[lmt-site-modified-info format="F j, Y"]`.
 - **Page builders (custom field):** set **Custom Field Date Time Format** on
-  the **Misc.** tab, for example `F j, Y`.
+  the **Display** tab, for example `F j, Y`.
 
 See [HTML template](../show-the-date/html-template.md) and
 [Shortcodes](../show-the-date/shortcodes.md).
@@ -30,7 +30,7 @@ See [HTML template](../show-the-date/html-template.md) and
 <details>
 <summary>How do I show the time too?</summary>
 
-Add time codes to **Modified Info Date Time Format** on the **Posts** tab, for
+Add time codes to **Date Time Format** on the **Display** tab, for
 example `F j, Y \a\t g:i a`. This gives "December 14, 2026 at 3:05 pm".
 
 </details>
@@ -38,11 +38,11 @@ example `F j, Y \a\t g:i a`. This gives "December 14, 2026 at 3:05 pm".
 <details>
 <summary>How do I show "Updated 3 days ago"?</summary>
 
-1. On the **Posts** tab, set **Modified Info Format for Posts** to **Human
+1. On the **Display** tab, set **Date Style** to **Human
    Readable Format**.
 2. Write "ago" in the template yourself, for example
    `<p>Updated %post_modified% ago</p>`.
-3. Click **Save Settings**.
+3. Click **Save Changes**.
 
 The plugin prints only "3 days". It does not add "ago", so the same template
 works everywhere. See [HTML template](../show-the-date/html-template.md).
@@ -52,7 +52,7 @@ works everywhere. See [HTML template](../show-the-date/html-template.md).
 <details>
 <summary>Can I change the "Last Updated on" text?</summary>
 
-Yes. Edit **HTML Template to Display** on the **Posts** tab. You can write any
+Yes. Edit **HTML Template** on the **Display** tab. You can write any
 text and HTML and use placeholders such as `%post_modified%` and
 `%author_name%`. See [HTML template](../show-the-date/html-template.md).
 
@@ -61,7 +61,7 @@ text and HTML and use placeholders such as `%post_modified%` and
 <details>
 <summary>How do I show the info only on posts that were really updated?</summary>
 
-Set **Published & Modified Time Gap** on the **Posts** tab. With **1 day (24
+Set **Published & Modified Time Gap** on the **Display** tab. With **1 day (24
 hours)**, the info shows only on posts modified at least one day after they
 were published. The choices go from **No Gap** to **30 days (720 hours)**.
 The `[lmt-post-modified-info]` shortcode has a `gap` attribute (in seconds) for
@@ -73,8 +73,8 @@ the same purpose. See
 <details>
 <summary>Can I show the info on pages and custom post types?</summary>
 
-Yes. Add them to **Enable for Post Type(s)** on the **Posts** tab and click
-**Save Settings**. By default only **Posts** is selected.
+Yes. Add them to **Post Types** on the **Display** tab and click
+**Save Changes**. By default only **Posts** is selected.
 
 </details>
 
@@ -83,10 +83,10 @@ Yes. Add them to **Enable for Post Type(s)** on the **Posts** tab and click
 
 You have two options:
 
-- **Post Date Time Change or Removal** on the **Misc.** tab, set to **Convert
+- **Theme's Published Date** on the **Display** tab, set to **Convert
   to Modified Date**. Wherever your theme asks WordPress for the post date, it
   gets the modified date instead. No selectors needed.
-- **Modified Info Display Method** on the **Posts** tab, set to **Replace
+- **Display Method** on the **Display** tab, set to **Replace
   Published Date**. The plugin finds your theme's date with a CSS selector and
   swaps in your template. It works on single posts only.
 
@@ -97,7 +97,7 @@ See [Replace the published date](../show-the-date/replace-published-date.md).
 <details>
 <summary>Can I put the info somewhere else, such as a sidebar or the post header?</summary>
 
-Yes. Set **Modified Info Display Method** to **Manual (use shortcode)** and
+Yes. Set **Display Method** to **Manual (use shortcode)** and
 place the info yourself with:
 
 - a [shortcode](../show-the-date/shortcodes.md) in a post, page or widget,
@@ -134,7 +134,7 @@ For that, use `[lmt-post-modified-info]` or the **Modified Date** block.
 That is how WordPress works: any save updates the modified date, even a typo
 fix or a new tag. To keep the date, lock the post. Check **Lock Modified
 Date** in the editor, or turn on **Lock Modified Date of New Posts** on the
-**Misc.** tab for all new posts. See
+**Editor & Admin** tab for all new posts. See
 [Lock the modified date](../editor/lock-modified-date.md).
 
 </details>
@@ -185,10 +185,9 @@ No. The stored published date never changes. **Convert to Modified Date** and
 <details>
 <summary>Can I show the date to search engines but hide it from visitors?</summary>
 
-Yes. Leave **Show Info on Frontend** off on the **Posts** tab. On the
-**Schema** tab, set **JSON-LD Schema Markup Mode** to **Default Mode
-(CreativeWork)** and choose the post types in **Select Post Types for JSON-LD
-Markup**. The plugin then adds the `dateModified` data to the page's code
+Yes. Leave **Show Info on Frontend** off on the **Display** tab. On the
+**Schema** tab, set **Schema Markup Mode** to **Default Mode
+(CreativeWork)** and choose the post types in **Post Types**. The plugin then adds the `dateModified` data to the page's code
 only. See [Schema](../seo/schema.md).
 
 </details>
@@ -206,8 +205,8 @@ read as the modified date, use **Compatibility Mode (Advanced)** on the
 <details>
 <summary>Can I list posts by their modified date?</summary>
 
-Yes. On the **Misc.** tab, set **Default Frontend Post Sorting Order** (blog
-home, category and tag pages) or **Default Admin Post Sorting Order** (post
+Yes. On the **Display** tab, set **Frontend Post Order** (blog
+home, category and tag pages) or **Admin Post Order** (post
 lists in the admin) to **Modified Post First**. See
 [Post sorting](../seo/post-sorting.md).
 
@@ -256,7 +255,7 @@ Your own templates are not translated. They show exactly the text you type.
 Yes. Each site of the network has its own settings. Network-activated sites
 behave like new installs until their settings are saved: the display stays
 off and the post order stays unchanged. When the plugin is deleted, each site's
-own **Delete Plugin Data upon Uninstallation** setting decides whether that
+own **Delete Data on Uninstall** setting decides whether that
 site's data is removed.
 
 </details>
@@ -275,8 +274,7 @@ Frontend** choice.
 
 Only for the plugin info on the **Plugins** screen. Once a week, and when you
 activate or update a plugin, it asks WordPress.org about your active plugins.
-These requests include your site's address. Turn on **Hide Plugins Last
-Modified Info** on the **Misc.** tab to stop them. See
+These requests include your site's address. Turn on **Hide Info on Plugins Screen** on the **Editor & Admin** tab to stop them. See
 [Plugins screen info](../more-features/plugins-screen-info.md).
 
 </details>
@@ -284,8 +282,8 @@ Modified Info** on the **Misc.** tab to stop them. See
 <details>
 <summary>What happens to my data if I delete the plugin?</summary>
 
-It stays unless **Delete Plugin Data upon Uninstallation** is on, on the
-**Misc.** tab. With that option on, deleting the plugin removes its settings,
+It stays unless **Delete Data on Uninstall** is on, on the
+**Editor & Admin** tab. With that option on, deleting the plugin removes its settings,
 the lock and hide choices of every post, and its custom field. The modified
 dates of your posts stay; they belong to WordPress.
 

@@ -6,7 +6,7 @@
 > `wp_last_modified_info` that holds the formatted modified date. Page
 > builders such as Divi, and many themes, can show a custom field anywhere in
 > a layout. Set how the date looks with **Custom Field Date Time Format** on
-> the **Misc.** tab.
+> the **Display** tab.
 
 A custom field is an extra piece of information stored with a post. Page
 builders often let you insert a custom field into a text module, which makes
@@ -53,12 +53,13 @@ Any tool that can display a post's custom field can show
 ## Change the date format
 
 1. Go to **Settings → WP Last Modified Info**.
-2. Open the **Misc.** tab.
-3. Find **Custom Field Date Time Format**.
+2. Open the **Display** tab.
+3. Find **Custom Field Date Time Format** in the **Theme and Page Builders**
+   section.
 4. Type a format. Use the letters from
    [Customize date and time format](https://wordpress.org/documentation/article/customize-date-and-time-format/)
    on WordPress.org (the **Learn more** link next to the field).
-5. Click **Save Settings**.
+5. Click **Save Changes**.
 
 The screen describes the field like this: "Format of the
 wp_last_modified_info custom field, which page builders and themes can show
@@ -151,10 +152,10 @@ Elementor **Last Modified Time** tag with **Human Readable**.
   left-out post types with `wplmi/exclude_post_types`. See
   [Hooks](../developers/hooks.md).
 - **Reset All Settings** on the **Tools** tab keeps the stored values.
-  Uninstalling with **Delete Plugin Data upon Uninstallation** checked
+  Uninstalling with **Delete Data on Uninstall** checked
   deletes them.
 
 ---
 
-**Related:** [Elementor](elementor.md) · [Misc. tab](../settings/misc-tab.md) ·
+**Related:** [Elementor](elementor.md) · [Display tab](../settings/display-tab.md) ·
 [Template tags](../show-the-date/template-tags.md)

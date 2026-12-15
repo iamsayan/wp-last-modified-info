@@ -30,6 +30,49 @@ class PluginsData extends WP_Background_Process
 	protected $action = 'wplmi_fetch_plugin_data';
 
 	/**
+	 * Give each site of a network its own queue.
+	 *
+	 * The queue is stored network-wide (site options), but the fetched data is
+	 * saved per site. With one shared queue, one site's weekly restart deleted the
+	 * other sites' batches, and a site could store another site's plugin data.
+	 * The main site keeps the original name.
+	 */
+	public function __construct() {
+		$this->action = self::queue_action( get_current_blog_id() );
+
+		parent::__construct();
+	}
+
+	/**
+	 * Queue name of a site (the identifier is "wp_" plus this).
+	 *
+	 * @since 1.9.8
+	 * @param int $blog_id Site ID.
+	 * @return string
+	 */
+	public static function queue_action( $blog_id ) {
+		$blog_id = (int) $blog_id;
+
+		return ( is_multisite() && $blog_id > 1 ) ? 'wplmi_fetch_plugin_data_' . $blog_id : 'wplmi_fetch_plugin_data';
+	}
+
+	/**
+	 * Save the queued items and empty the list in memory.
+	 *
+	 * WooCommerce loads an older copy of the background processing library that
+	 * does not empty the list, so each save repeated every earlier item: bulk
+	 * activating 20 plugins queued 210 fetches.
+	 *
+	 * @return $this
+	 */
+	public function save() {
+		parent::save();
+		$this->data = [];
+
+		return $this;
+	}
+
+	/**
 	 * Register functions.
 	 */
 	public function register() {

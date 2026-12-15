@@ -3,6 +3,7 @@
  */
 import { __ } from '@wordpress/i18n';
 import ServerSideRender from '@wordpress/server-side-render';
+import { useSelect } from '@wordpress/data';
 import { FontSizePicker, PanelBody, TextControl, SelectControl } from '@wordpress/components';
 import { ColorPaletteControl, InspectorControls, LineHeightControl, useBlockProps } from '@wordpress/block-editor';
 
@@ -23,15 +24,30 @@ const getFontSizes = () => [
  * @param {string} blockName Block name, e.g. "wplmi/post-modified-date".
  * @return {Function} Edit component.
  */
-const createDateBlockEdit = ( blockName ) => ( { attributes, setAttributes } ) => {
+const createDateBlockEdit = ( blockName ) => ( { attributes, setAttributes, context } ) => {
     const fontSizes = getFontSizes();
+
+    // The post modified date belongs to a post: the Query Loop item's (block
+    // context) or the post being edited. The preview used to show the edited
+    // post's date in every loop item, and nothing in Site Editor templates.
+    const isPostBlock = 'wplmi/post-modified-date' === blockName;
+    const contextPostId = Number.isInteger( context?.postId ) ? context.postId : null;
+    const editorPostId = useSelect( ( select ) => select( 'core/editor' )?.getCurrentPostId?.(), [] );
+    const previewPostId = contextPostId || ( Number.isInteger( editorPostId ) ? editorPostId : null );
 
     return (
         <div { ...useBlockProps() }>
-            <ServerSideRender
-                block={ blockName }
-                attributes={ attributes }
-            />
+            { isPostBlock && ! previewPostId ? (
+                <span className="wplmi-block-preview-placeholder">
+                    { __( 'The modified date of each post appears here.', 'wp-last-modified-info' ) }
+                </span>
+            ) : (
+                <ServerSideRender
+                    block={ blockName }
+                    attributes={ attributes }
+                    urlQueryArgs={ isPostBlock ? { post_id: previewPostId } : undefined }
+                />
+            ) }
             <InspectorControls key='settings'>
                 <PanelBody title={ __( 'Options', 'wp-last-modified-info' ) } initialOpen={ false }>
                     <TextControl

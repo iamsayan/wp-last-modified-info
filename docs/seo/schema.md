@@ -29,12 +29,12 @@ Schema comes in a few formats:
 
 1. Go to **Settings → WP Last Modified Info**.
 2. Open the **Schema** tab.
-3. In **JSON-LD Schema Markup Mode**, choose a mode (see below).
+3. In **Schema Markup Mode**, choose a mode (see below).
 4. If you chose **Default Mode (CreativeWork)**, select the post types in
-   **Select Post Types for JSON-LD Markup**.
+   **Post Types**.
 5. If you chose **Inline Mode (MicroData)**, decide on
-   **Enable Enhanced Schema Support**.
-6. Click **Save Settings**.
+   **Enhanced Schema Support**.
+6. Click **Save Changes**.
 7. Clear your cache plugin's cache, if you use one.
 
 ## The modes
@@ -54,12 +54,20 @@ selected post types. It contains:
 | `headline` | The post title |
 | `description` | The excerpt, or the first 60 words of the content when there is no excerpt (shortcodes and HTML removed) |
 | `mainEntityOfPage` | The post's address (not included for pages) |
-| `author` | Name, author archive address and biography of the user who last modified the post (or the post author, if that is unknown) |
+| `author` | Name, link and biography of the post's author |
+| `editor` | Name, link and biography of the user who last modified the post, only when that is someone other than the author |
 
 It does not contain the published date.
 
-This mode also does what **Inline Mode** does (see below): it changes
-`datePublished` labels in your theme's HTML to `dateModified`.
+The link (`url`) is the user's website, or their author archive if they have
+published posts. It is left out for a user with neither, because the archive
+address contains the user's login name.
+
+Your theme's `datePublished` labels are left alone in this mode, because the
+date next to them is still the published date. They are changed to
+`dateModified` only when **Theme's Published Date** on the
+**Display** tab converts the published date to the modified date, and only on
+the post types selected for this mode.
 
 The date is written in UTC (`+00:00`), which search engines read correctly
 whatever your site's time zone. For a
@@ -84,12 +92,18 @@ Example of what the plugin adds:
     "name": "Jane Doe",
     "url": "https://example.com/author/jane/",
     "description": ""
+  },
+  "editor": {
+    "@type": "Person",
+    "name": "Sam Lee",
+    "url": "https://example.com/author/sam/",
+    "description": ""
   }
 }
 ```
 
 The block is preceded by the comment
-`<!-- Last Modified Schema is inserted by the WP Last Modified Info plugin v1.9.7 … -->`,
+`<!-- Last Modified Schema is inserted by the WP Last Modified Info plugin v1.9.8 … -->`,
 so you can find it in the page source.
 
 ### Inline Mode (MicroData)
@@ -104,7 +118,7 @@ search engines to read the date next to it as the modified date.
 This affects every single post, page and custom post, not only the post types
 selected elsewhere.
 
-#### Enable Enhanced Schema Support
+#### Enhanced Schema Support
 
 This option appears only in **Inline Mode (MicroData)**. When checked, the
 plugin adds `itemscope itemtype="https://schema.org/WebPage"` to your page's
@@ -181,9 +195,9 @@ and search for `dateModified`.
 > If you use a cache plugin, clear its cache after you change the mode.
 > Otherwise the test tools may still see the old page.
 
-## How it works with "Post Date Time Change or Removal"
+## How it works with "Theme's Published Date"
 
-The **Misc.** tab has a setting called **Post Date Time Change or Removal**
+The **Display** tab has a setting called **Theme's Published Date**
 (see [Replace the published date](../show-the-date/replace-published-date.md)).
 If you choose **Hide from Search Engines** there, and a schema mode other than
 **Disable Schema Markup** is on, the plugin removes `itemprop="datePublished"`
@@ -197,7 +211,7 @@ The setting's own help text recommends disabling schema while you use it.
 <summary>Can I show the date to search engines but not to visitors?</summary>
 
 Yes. Turn on a schema mode, and turn off **Show Info on Frontend** on the
-**Posts** tab (or hide the info on single posts). The schema doesn't depend on
+**Display** tab (or hide the info on single posts). The schema doesn't depend on
 the visible info.
 
 </details>
@@ -221,7 +235,8 @@ In **Default Mode (CreativeWork)**, pages (the **Pages** post type) get the type
 <details>
 <summary>Which author appears in the schema?</summary>
 
-The user who last modified the post. If that is unknown, the post's author.
+The post's author, as `author`. When someone else edited the post last, they
+appear as `editor`.
 
 </details>
 

@@ -23,7 +23,7 @@ to them.
 
 The column appears on the list screens of all post types, including products and
 other custom post types. It does not depend on the post types you selected on
-the **Posts** tab.
+the **Display** tab.
 
 ### Sort by modified date
 
@@ -31,7 +31,7 @@ Click the **Last Modified** column heading to sort the list by modified date.
 Click it again to reverse the order.
 
 To make the list open sorted by modified date every time, use
-**Default Admin Post Sorting Order**. See
+**Admin Post Order**. See
 [Post sorting](../seo/post-sorting.md#change-the-order-in-the-dashboard).
 
 ### Show or hide the column

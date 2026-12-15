@@ -14,24 +14,24 @@
 ## Step 1: Show the modified info on your posts
 
 1. Go to **Settings → WP Last Modified Info**.
-2. Stay on the **Posts** tab.
+2. Stay on the **Display** tab.
 3. Turn on **Show Info on Frontend**. The other options of the tab appear.
-4. Check **Modified Info Display Method**. Leave it on **Before Content** to
+4. Check **Display Method**. Leave it on **Before Content** to
    show the info above the post text, or pick **After Content** to show it
    below.
-5. Check **Enable for Post Type(s)**. It lists **Posts** by default. Click in
+5. Check **Post Types**. It lists **Posts** by default. Click in
    the box and add **Pages** or other types if you want the info there too.
-6. Click **Save Settings**. Wait for "Settings Saved Successfully!".
+6. Click **Save Changes** at the bottom of the window. Wait for "Changes saved.".
 
 That is all you need. The other options keep their defaults:
 
 | Option | Default |
 | --- | --- |
-| **Modified Info Format for Posts** | **Traditional Format** (a normal date) |
-| **Modified Info Date Time Format** | Your site's date format from **Settings → General** |
+| **Date Style** | **Traditional Format** (a normal date) |
+| **Date Time Format** | Your site's date format from **Settings → General** |
 | **Published & Modified Time Gap** | **No Gap** |
-| **Show Last Modified Author as** | **Last Modified Author** |
-| **Disable Output on Archive(s)** | **Home Page**, **Author Archive**, **Post Category Archive**, **Post Tag Archive**, **Search Page** |
+| **Author to Show** | **Last Modified Author** |
+| **Hide on Archives** | **Home Page**, **Author Archive**, **Post Category Archive**, **Post Tag Archive**, **Search Page** |
 
 ## Step 2: Check it on your site
 
@@ -54,7 +54,7 @@ after publishing. To show it only on posts that really changed, set
 
 ## Step 3: Change the wording
 
-The text comes from the **HTML Template to Display** box on the **Posts** tab.
+The text comes from the **HTML Template** box on the **Display** tab.
 The default template is:
 
 ```html
@@ -67,25 +67,25 @@ date and `%author_name%` the editor's name.
 
 ### Example: date only, no author
 
-1. Go to **Settings → WP Last Modified Info**, **Posts** tab.
+1. Go to **Settings → WP Last Modified Info**, **Display** tab.
 2. Replace the template with:
 
    ```html
    <p class="post-modified-info">Updated on %post_modified%</p>
    ```
 
-3. Click **Save Settings** and reload your post.
+3. Click **Save Changes** and reload your post.
 
 ### Example: "Updated 3 days ago"
 
-1. Set **Modified Info Format for Posts** to **Human Readable Format**.
+1. Set **Date Style** to **Human Readable Format**.
 2. Replace the template with:
 
    ```html
    <p class="post-modified-info">Updated %post_modified% ago</p>
    ```
 
-3. Click **Save Settings**.
+3. Click **Save Changes**.
 
 > [!IMPORTANT]
 > With **Human Readable Format**, `%post_modified%` prints only the time span,
@@ -96,13 +96,13 @@ date and `%author_name%` the editor's name.
 ### Example: date and time
 
 1. Keep **Traditional Format**.
-2. In **Modified Info Date Time Format**, enter:
+2. In **Date Time Format**, enter:
 
    ```text
    F j, Y \a\t g:i a
    ```
 
-3. Click **Save Settings**. The date now reads like "December 14, 2026 at
+3. Click **Save Changes**. The date now reads like "December 14, 2026 at
    3:05 pm".
 
 The letters are WordPress date format codes. A backslash before a letter
@@ -160,8 +160,7 @@ this post. Its tooltip reads "Modified date time update is disabled."
 <summary>Why does the info not show on my blog home page?</summary>
 
 By default the info is hidden on the home page, author archives, category and
-tag archives and search results. Change this in **Disable Output on
-Archive(s)** on the **Posts** tab. See
+tag archives and search results. Change this in **Hide on Archives** on the **Display** tab. See
 [Automatic display](../show-the-date/automatic-display.md).
 
 </details>
@@ -179,8 +178,8 @@ date, and the default **No Gap** shows it anyway. Choose a gap in **Published
 <summary>Who is the author shown in the info?</summary>
 
 The last person who saved the post, not always the person who wrote it. To
-always show one name, set **Show Last Modified Author as** to **Custom Author**
-and pick a user in **Set Custom Post Author**. To show the original writer, use
+always show one name, set **Author to Show** to **Custom Author**
+and pick a user in **Custom Author**. To show the original writer, use
 the `%original_author_name%` placeholder in the template.
 
 </details>
@@ -190,4 +189,4 @@ the `%original_author_name%` placeholder in the template.
 **Related:** [Automatic display](../show-the-date/automatic-display.md) ·
 [HTML template](../show-the-date/html-template.md) ·
 [Lock the modified date](../editor/lock-modified-date.md) ·
-[Posts tab](../settings/posts-tab.md)
+[Display tab](../settings/display-tab.md)

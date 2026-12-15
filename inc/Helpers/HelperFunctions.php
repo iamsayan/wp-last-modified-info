@@ -73,6 +73,69 @@ trait HelperFunctions
 	}
 
 	/**
+	 * Whether the plugin saves and locks the modified date of a post type.
+	 *
+	 * Every post type with an admin screen (where the plugin shows its date and
+	 * lock controls) plus WooCommerce variations, whose date the plugin restores
+	 * after stock changes. Not revisions, menus, the oEmbed cache, Customizer
+	 * changesets or orders.
+	 *
+	 * @since 1.9.8
+	 * @param string $post_type Post type name.
+	 * @return bool
+	 */
+	protected function manages_post_type( $post_type ) {
+		$object = get_post_type_object( (string) $post_type );
+		if ( ! $object || 'revision' === $object->name ) {
+			return false;
+		}
+
+		if ( in_array( $object->name, [ 'shop_order', 'shop_order_refund', 'shop_order_placehold', 'shop_subscription' ], true ) ) {
+			return false;
+		}
+
+		$managed = ! empty( $object->show_ui ) || 'product_variation' === $object->name;
+
+		return (bool) $this->do_filter( 'manages_post_type', $managed, $object->name );
+	}
+
+	/**
+	 * Whether a user has published posts, so their author archive is public anyway.
+	 *
+	 * @since 1.9.8
+	 * @param int $user_id User ID.
+	 * @return bool
+	 */
+	protected function has_public_posts( $user_id ) {
+		$user_id = (int) $user_id;
+		if ( $user_id <= 0 ) {
+			return false;
+		}
+
+		return count_user_posts( $user_id, array_keys( $this->get_post_types() ), true ) > 0;
+	}
+
+	/**
+	 * Link for a user: their website, else their author archive if they have
+	 * published posts, else an empty string.
+	 *
+	 * The archive address contains the user's "nicename", which is usually their
+	 * login name. An editor who never published would otherwise reveal it.
+	 *
+	 * @since 1.9.8
+	 * @param int $user_id User ID.
+	 * @return string URL, not escaped.
+	 */
+	protected function public_author_url( $user_id ) {
+		$website = (string) get_the_author_meta( 'url', $user_id );
+		if ( '' !== $website ) {
+			return $website;
+		}
+
+		return $this->has_public_posts( $user_id ) ? get_author_posts_url( $user_id ) : '';
+	}
+
+	/**
 	 * Display name of the user who last edited a post.
 	 *
 	 * get_the_modified_author() accepts a post only from WordPress 6.9; before,
