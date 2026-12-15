@@ -90,7 +90,7 @@ Release date: December 15, 2026. Tested with WordPress 7.2.
   [WooCommerce](../more-features/woocommerce.md).
 - Schema: with **Default Mode**, the theme's `datePublished` labels are no
   longer renamed to `dateModified` (only in **Compatibility Mode** or when
-  **Replace Post Published Date** converts the date).
+  **Theme's Published Date** is set to **Convert to Modified Date**).
 - Dates: the modified date is never earlier than the publish date after
   publishing a draft or a bulk edit; a date picked in the block editor is no
   longer reused by other saves in the next minute; a skipped bulk edit stores
