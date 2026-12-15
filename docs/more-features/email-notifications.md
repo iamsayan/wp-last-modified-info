@@ -16,14 +16,12 @@
 ## Turn on notifications
 
 1. Go to **Settings → WP Last Modified Info**.
-2. Open the **Notification** tab.
-3. Check **Enable Notification on Post Update?**. The other options appear.
-4. In **Send Email to these Email Recipient(s)**, enter who should get the
-   e-mails.
-5. In **Select Post Types for Diff Detection**, choose which kinds of content
-   to watch.
+2. Open the **Notifications** tab.
+3. Turn on **Email Notifications**. The other options appear.
+4. In **Recipients**, enter who should get the e-mails.
+5. In **Post Types**, choose which kinds of content to watch.
 6. Check the subject and message, or keep the defaults.
-7. Click **Save Settings**.
+7. Click **Save Changes**.
 
 > [!CAUTION]
 > Every update to a watched post sends an e-mail to every recipient. On a busy
@@ -33,21 +31,40 @@
 
 ## The options
 
-The options are listed in the order they appear on the **Notification** tab.
-All of them except the first are shown only after you check **Enable
-Notification on Post Update?**.
+The options are listed in the order they appear on the **Notifications** tab.
+The first five are in the **Email Notifications** section, the subject and
+message in the **Email Content** section. Everything except the first switch
+is hidden until you turn on **Email Notifications**.
 
-### Enable Notification on Post Update?
+### Email Notifications
 
-The main switch. "Enable this if you want to receive email notification if
-anyone makes changes to any post of your blog."
+The main switch: "E-mail the changes whenever someone edits a post."
 
 - **Default:** off.
 
-### Send Notification to Post Author?
+### Recipients
 
-Also sends the e-mail to the author of the post that was changed. "Enable
-this if you want to send notification to the post author."
+Who receives the e-mails.
+
+- **Default:** the site's admin e-mail address (from **Settings → General**).
+- To send to several people, type each address and press Enter after each
+  one, for example `editor@example.com` and `owner@example.com`.
+- Addresses that are not valid e-mail addresses are skipped.
+- If you leave the box empty, the site's admin e-mail address is used.
+
+### Post Types
+
+The kinds of content to watch, for example **Posts**, **Pages** or
+**Products**: "Post types whose changes are e-mailed."
+
+- **Default:** **Posts**.
+- If you remove every post type and save, no e-mails are sent.
+- Media and Elementor templates are not in the list.
+
+### Notify Post Author
+
+Also sends the e-mail to the author of the post that was changed: "Also
+e-mail the post's author."
 
 - **Default:** off.
 - The author is the post's author as set in the post (the **Author** field),
@@ -59,10 +76,9 @@ this if you want to send notification to the post author."
 **Example:** Jane Doe wrote a post. An editor fixes a typo in it. With this
 option on, Jane gets an e-mail showing the change.
 
-### Send Notification when Draft Changes?
+### Notify on Draft Changes
 
-"Enable this if you want to enable notification when anyone makes changes to
-any draft post."
+"Also e-mail changes to drafts, including when a draft is published."
 
 - **Default:** off.
 - While it is off, saving a draft sends no e-mail, and neither does
@@ -71,27 +87,7 @@ any draft post."
 - Only the **Draft** status counts. Posts that are **Pending Review**,
   **Scheduled** or **Private** are treated like published posts.
 
-### Send Email to these Email Recipient(s)
-
-Who receives the e-mails.
-
-- **Default:** the site's admin e-mail address (from **Settings → General**).
-- To send to several people, separate the addresses with commas:
-  `editor@example.com, owner@example.com`.
-- Addresses that are not valid e-mail addresses are skipped.
-- If you leave the box empty, the site's admin e-mail address is used.
-
-### Select Post Types for Diff Detection
-
-The kinds of content to watch, for example **Posts**, **Pages** or
-**Products**. "Select on which post types you want to receive email
-notifications."
-
-- **Default:** **Posts**.
-- If you remove every post type and save, no e-mails are sent.
-- Media and Elementor templates are not in the list.
-
-### Enter Email Notification Subject
+### Email Subject
 
 The e-mail subject. You can use the [placeholders](#placeholders) below.
 
@@ -101,7 +97,7 @@ The e-mail subject. You can use the [placeholders](#placeholders) below.
 **Example result:** "[My Site] A post of Jane Doe has been modified on your
 blog."
 
-### Enter Email Notification Message Body
+### Email Message
 
 The e-mail text. It has a visual editor, so you can format it like a post.
 You can use the [placeholders](#placeholders) below.
@@ -175,16 +171,15 @@ If none of these items changed, **no e-mail is sent**.
 
 No e-mail is sent when:
 
-- **Enable Notification on Post Update?** is off.
-- The post type is not selected in **Select Post Types for Diff Detection**.
+- **Email Notifications** is off.
+- The post type is not selected in **Post Types**.
 - None of the [items above](#what-counts-as-a-change) changed. For example,
   changing only categories, tags, the featured image, the status or the
   modified date sends nothing.
 - A brand-new post is saved for the first time.
 - A post is moved to the trash or restored from it.
 - WordPress autosaves the post while you type.
-- A draft is saved or published and **Send Notification when Draft
-  Changes?** is off.
+- A draft is saved or published and **Notify on Draft Changes** is off.
 - No valid recipient address is left.
 
 E-mails are sent for changes made by anyone, including you, and for changes
@@ -192,8 +187,7 @@ made from the block editor, the classic editor, quick edit and the REST API.
 
 ## Test your setup
 
-1. Save the settings with your own address in **Send Email to these Email
-   Recipient(s)**.
+1. Save the settings with your own address in **Recipients**.
 2. Open a published post of a watched post type.
 3. Change its title, for example by adding "test".
 4. Click **Update**.
@@ -260,6 +254,6 @@ the `wplmi/email_headers` filter. See [Hooks](../developers/hooks.md).
 
 ---
 
-**Related:** [Notification tab](../settings/notification-tab.md) ·
+**Related:** [Notifications tab](../settings/notifications-tab.md) ·
 [Troubleshooting](../help/troubleshooting.md) ·
 [Hooks](../developers/hooks.md)

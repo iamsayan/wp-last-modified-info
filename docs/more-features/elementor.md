@@ -17,8 +17,7 @@ post edited with Elementor:
 
 - **Before Content** puts the info above the whole Elementor layout.
 - **After Content** puts it below the whole Elementor layout.
-- The other rules still apply: the post type must be selected in **Enable for
-  Post Type(s)**, the page must not have **Hide Modified Info on Frontend**
+- The other rules still apply: the post type must be selected in **Post Types**, the page must not have **Hide Modified Info on Frontend**
   checked, and so on.
 
 The info is not shown inside the Elementor editor's preview. Check the result
@@ -26,7 +25,7 @@ on the live page.
 
 > [!TIP]
 > If you want the date at a specific place inside the layout instead of above
-> or below it, set **Modified Info Display Method** to **Manual (use
+> or below it, set **Display Method** to **Manual (use
 > shortcode)** and add a **Shortcode** widget with `[lmt-post-modified-info]`
 > where you want it. Or use the dynamic tags below (Elementor Pro). See
 > [Shortcodes](../show-the-date/shortcodes.md).
@@ -65,8 +64,8 @@ Prints the post's modified date.
 
 - **Default** uses the **Date Format** from **Settings → General**. So does
   **Custom** with an empty **Custom Format**.
-- The tag keeps working when **Post Date Time Change or Removal** on the
-  **Misc.** tab is set to **Hide from Search Engines**.
+- The tag keeps working when **Theme's Published Date** on the
+  **Display** tab is set to **Hide from Search Engines**.
 - The four ready-made formats are `F j, Y`, `Y-m-d`, `m/d/Y` and `d/m/Y`.
   For March 14, 2026 they print "March 14, 2026", "2026-03-14",
   "03/14/2026" and "14/03/2026".

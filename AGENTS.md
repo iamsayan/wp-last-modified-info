@@ -13,12 +13,13 @@ Guide for AI coding agents (and humans) working on **WP Last Modified Info**, a 
 ```
 wp-last-modified-info.php   Bootstrap: version, constants, requirement check, loads vendor/autoload.php
 functions.php               Public template tags: get_the_last_modified_info(), the_last_modified_info()
-uninstall.php               Deletes data only when "Delete Plugin Data upon Uninstallation" is on
+uninstall.php               Deletes data only when "Delete Data on Uninstall" is on
 inc/
   Loader.php                List of service classes; each gets ->register() called on load
   Base/                     Activation, deactivation, assets, notices, settings import/export/reset (PluginTools)
   Api/                      Settings API wrapper and the settings field callbacks
-  Pages/Dashboard.php       Settings page, sections, fields and the save sanitizer
+  Pages/Dashboard.php       Settings page, its tab/section/field layout (get_layout()) and the save sanitizer
+  Pages/Preview.php         Output shown in the settings screen preview (also sent by the wplmi_process_preview AJAX action)
   Helpers/                  Traits: Hooker (hooks), SettingsData (options/meta), HelperFunctions, Ajax, Fields
   Core/
     Frontend/               PostView (auto insert), Shortcode, TemplateTags, Schema (JSON-LD and replacements),
@@ -28,10 +29,10 @@ inc/
     Elementor/              Dynamic tags (only when Elementor Pro is active); date/time tags share Modules/DateTagTrait
     Blocks.php, RestApi.php, AdminBar.php, Notification.php
   compat.php                Fallbacks for WordPress functions newer than 4.7 (for example wp_is_uuid()), each behind function_exists()
-templates/admin.php         Settings page markup
+templates/admin.php         Settings page markup: header, tabs, preview, save bar, Tools, Help and sidebar
 assets/js/*.js              Admin scripts (jQuery). Each has a committed *.min.js that is the file actually enqueued.
                             react-jsx-runtime.js is the stand-in for WordPress 5.8–6.5 (see "How the plugin works")
-assets/css/*.sass           Admin styles, compiled to committed *.min.css
+assets/css/*.sass           Admin styles, compiled to committed *.min.css (`npx sass --no-source-map --style=compressed assets/css/admin.sass assets/css/admin.min.css`)
 assets/block-editor/src/    Block editor sidebar control (React); built to assets/block-editor/build/ (git-ignored)
 assets/block-editor/entity-fields.js  Hand-written script module of the `modified` post summary field (WordPress 7.2+); not built
 blocks/src/                 Four blocks (post-modified-date, post-template-tag, site-modified-date, recently-updated-posts); built to blocks/build/ (git-ignored).
@@ -58,6 +59,7 @@ for f in $(git ls-files '*.php' | grep -v '^vendor/'); do php -l "$f"; done
 - **Settings** are one option, `lmt_plugin_global_settings`, an array with keys starting `lmt_`. Read them with `$this->get_data( 'lmt_key', $default )`. `is_enabled( 'key' )` and `is_equal( 'key', $value )` add the `lmt_` prefix themselves, so pass the key **without** it.
 - **A setting that was never saved returns the default you pass to `get_data()`.** Always pass the same default the settings screen shows, and treat an unsaved value as "off" or "default".
 - **Multi-selects** (post type lists, archives) are not sent when empty, so `get_data()` would bring the default back. Read them with `get_list( 'lmt_key', $default )`: the default applies only until the settings are first saved. Use the same default in `ManagerCallbacks` and in the code that reads it.
+- **Settings screen layout:** `Dashboard::get_layout()` lists the tabs (Display, Template Tags, Schema, Notifications, Editor & Admin), their sections and each section's fields (a `ManagerCallbacks` method => label). The same list registers the fields with the Settings API and draws the page (`AdminCallbacks::render_tab()`), so add or move a field there only. Moving a field never changes its option key. A field row is `.wplmi-field.wplmi_el_{method}`; `admin.js` hides rows by `condition`/`show_if` and hides a section when all its rows are hidden. Tools and Help are plain markup in `templates/admin.php`. The tab keys are also the page addresses (`#display`); old `#post` and `#misc` map to Display and Editor & Admin.
 - **Saving settings:** the form, the file import and the paste import all go through `Dashboard::sanitizeOutput()`, which keeps only `lmt_*` keys. Add a key there when it needs more than `sanitize_text_field()`.
 - **Post meta used by the plugin:**
   - `_lmt_disableupdate` (`yes`/`no`): Lock Modified Date. Added to new posts by `EditScreen::lock_new_post()` when `lmt_lock_new_posts` is on; a locked date is never kept earlier than the publish date.

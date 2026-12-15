@@ -14,14 +14,13 @@ automatically (see [Automatic display](../show-the-date/automatic-display.md)).
 
 The option only appears when all of these are true:
 
-- **Show Info on Frontend** is checked on the **Posts** tab of
+- **Show Info on Frontend** is checked on the **Display** tab of
   **Settings → WP Last Modified Info**.
-- The post's type is selected in **Enable for Post Type(s)** on the same tab.
+- The post's type is selected in **Post Types** on the same tab.
   By default this is **Posts** only.
 - The post has been saved at least once and is not scheduled.
 
-In the classic editor there is one more condition: **Modified Info Display
-Method** must be **Before Content**, **After Content** or **Replace Published
+In the classic editor there is one more condition: **Display Method** must be **Before Content**, **After Content** or **Replace Published
 Date**. With **Manual (use shortcode)** nothing is added automatically, so there
 is nothing to hide.
 
@@ -83,7 +82,8 @@ add_filter( 'wplmi/default_checkbox_check', '__return_true' );
 
 How it behaves:
 
-- It applies to new posts of the types selected in **Enable for Post Type(s)**.
+- It applies to new posts of the types selected in **Post Types** on the
+  **Display** tab.
 - The box is checked when the post is created, in both editors.
 - Authors can still uncheck it on each post.
 - Existing posts are not changed.
@@ -115,7 +115,7 @@ The date probably comes from somewhere else:
 <summary>Why don't I see the Modified Info box in the classic editor?</summary>
 
 Check that **Show Info on Frontend** is on, that the post type is selected in
-**Enable for Post Type(s)**, and that the display method is not
+**Post Types**, and that the display method is not
 **Manual (use shortcode)**. The box also doesn't appear on new, unsaved posts or
 on scheduled posts. You can also check **Screen Options** at the top of the
 editor: the box may be switched off there.

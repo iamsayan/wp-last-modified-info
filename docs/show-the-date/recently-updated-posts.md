@@ -175,8 +175,8 @@ visitors are not sent to the page they are already on.
 ## Style the list
 
 The list is plain HTML that your theme styles like any other list. You can
-add your own CSS in the **Custom CSS Code (if required)** setting on the
-**Misc.** tab. The classes are:
+add your own CSS in the **Custom CSS** setting on the
+**Display** tab. The classes are:
 
 | Class | Where |
 |---|---|
@@ -224,10 +224,10 @@ No. The list is limited to 50 posts.
 </details>
 
 <details>
-<summary>Does the list follow the settings on the Posts tab?</summary>
+<summary>Does the list follow the settings on the Display tab?</summary>
 
 No. The list has its own options. **Show Info on Frontend**, the post types on
-the **Posts** tab and **Hide on Frontend** on a post do not affect it.
+the **Display** tab and **Hide on Frontend** on a post do not affect it.
 
 </details>
 

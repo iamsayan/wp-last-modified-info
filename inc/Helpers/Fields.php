@@ -97,12 +97,11 @@ trait Fields {
 
 		if ( $data['type'] === 'checkbox' ) {
 			$value = ! empty( $value ) ? $value : '1';
-			echo '<label class="switch">';
-				echo '<input type="checkbox" name="' . esc_attr( $this->option_name ) . '[' . esc_attr( $name ) . ']" id="' . esc_attr( $data['id'] ) . '" class="wplmi-form-el" value="' . esc_attr( $value ) . '" ' . wp_kses_post( implode( ' ', array_unique( $attr ) ) ) . ' />
-				<span class="slider">
-					<svg width="3" height="8" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2 6" class="toggle-on" role="img" aria-hidden="true" focusable="false"><path d="M0 0h2v6H0z"></path></svg>
-					<svg width="8" height="8" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 6 6" class="toggle-off" role="img" aria-hidden="true" focusable="false"><path d="M3 1.5c.8 0 1.5.7 1.5 1.5S3.8 4.5 3 4.5 1.5 3.8 1.5 3 2.2 1.5 3 1.5M3 0C1.3 0 0 1.3 0 3s1.3 3 3 3 3-1.3 3-3-1.3-3-3-3z"></path></svg>
-				</span>';
+			// The input stays focusable (it used to be display: none, so the
+			// switches could not be reached with the keyboard).
+			echo '<label class="wplmi-toggle switch">';
+				echo '<input type="checkbox" name="' . esc_attr( $this->option_name ) . '[' . esc_attr( $name ) . ']" id="' . esc_attr( $data['id'] ) . '" class="wplmi-form-el wplmi-toggle__input" value="' . esc_attr( $value ) . '" ' . wp_kses_post( implode( ' ', array_unique( $attr ) ) ) . ' />';
+				echo '<span class="wplmi-toggle__track slider" aria-hidden="true"></span>';
 			echo '</label>' . wp_kses_post( $tooltip );
 			return;
 		}
@@ -128,7 +127,7 @@ trait Fields {
 				}
 			} elseif ( $data['type'] === 'multiple' ) {
 				if ( isset( $data['options'] ) && is_array( $data['options'] ) ) {
-					echo '<select id="' . esc_attr( $data['id'] ) . '" class="' . esc_attr( implode( ' ', array_unique( $class ) ) ) . '" name="' . esc_attr( $this->option_name ) . '[' . esc_attr( $name ) . '][]" multiple="multiple" ' . wp_kses_post( implode( ' ', array_unique( $attr ) ) ) . ' style="width: 90%">';
+					echo '<select id="' . esc_attr( $data['id'] ) . '" class="' . esc_attr( implode( ' ', array_unique( $class ) ) ) . '" name="' . esc_attr( $this->option_name ) . '[' . esc_attr( $name ) . '][]" multiple="multiple" ' . wp_kses_post( implode( ' ', array_unique( $attr ) ) ) . '>';
 					if ( ! empty( $data['options'] ) ) {
 						foreach ( $data['options'] as $key => $option ) {
 							echo '<option value="' . esc_attr( $key ) . '" ' . selected( in_array( $key, (array) $value ), true, false ) . '>' . esc_html( $option ) . '</option>';
@@ -138,7 +137,7 @@ trait Fields {
 				}
 			} elseif ( $data['type'] === 'multiple_tax' ) {
 				if ( isset( $data['options'] ) && is_array( $data['options'] ) ) {
-					echo '<select id="' . esc_attr( $data['id'] ) . '" class="' . esc_attr( implode( ' ', array_unique( $class ) ) ) . '" name="' . esc_attr( $this->option_name ) . '[' . esc_attr( $name ) . '][]" multiple="multiple" ' . wp_kses_post( implode( ' ', array_unique( $attr ) ) ) . ' style="width: 90%">';
+					echo '<select id="' . esc_attr( $data['id'] ) . '" class="' . esc_attr( implode( ' ', array_unique( $class ) ) ) . '" name="' . esc_attr( $this->option_name ) . '[' . esc_attr( $name ) . '][]" multiple="multiple" ' . wp_kses_post( implode( ' ', array_unique( $attr ) ) ) . '>';
 					if ( ! empty( $data['options'] ) ) {
 						foreach ( $data['options'] as $key => $option ) {
 							echo '<optgroup label="' . esc_attr( $option['label'] ) . '">';

@@ -7,14 +7,16 @@
 
 By default WordPress lists posts by **published date**, newest first. If you
 update old posts often, you may want recently **updated** posts to come first
-instead. Both settings are on the **Misc.** tab.
+instead. **Frontend Post Order** is on the **Display** tab, and
+**Admin Post Order** is on the **Editor & Admin** tab.
 
 ## Change the order on your site
 
 1. Go to **Settings → WP Last Modified Info**.
-2. Open the **Misc.** tab.
-3. Choose an option in **Default Frontend Post Sorting Order**.
-4. Click **Save Settings**.
+2. Open the **Display** tab. The setting is in the
+   **Theme and Page Builders** section.
+3. Choose an option in **Frontend Post Order**.
+4. Click **Save Changes**.
 5. Clear your cache plugin's cache, if you use one.
 
 ### Where it applies
@@ -34,9 +36,10 @@ It does not change:
 ## Change the order in the dashboard
 
 1. Go to **Settings → WP Last Modified Info**.
-2. Open the **Misc.** tab.
-3. Choose an option in **Default Admin Post Sorting Order**.
-4. Click **Save Settings**.
+2. Open the **Editor & Admin** tab. The setting is in the
+   **Admin Screens** section.
+3. Choose an option in **Admin Post Order**.
+4. Click **Save Changes**.
 
 ### Where it applies
 
@@ -128,6 +131,7 @@ handles sticky posts.
 
 ---
 
-**Related:** [Misc. tab](../settings/misc-tab.md) ·
+**Related:** [Display tab](../settings/display-tab.md) ·
+[Editor & Admin tab](../settings/editor-admin-tab.md) ·
 [Admin columns](../editor/admin-columns.md) ·
 [Recently updated posts](../show-the-date/recently-updated-posts.md)

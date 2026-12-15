@@ -16,9 +16,9 @@ logged-in users see.
 ### Turn it on
 
 1. Go to **Settings → WP Last Modified Info**.
-2. Open the **Misc.** tab.
-3. Check **Show Modified Info on Admin Bar**.
-4. Click **Save Settings**.
+2. Open the **Editor & Admin** tab.
+3. Check **Show on Admin Bar**.
+4. Click **Save Changes**.
 
 Default: off.
 
@@ -44,7 +44,7 @@ post's latest revision in a new tab, so you can compare what changed.
 - Only on single posts, pages and other single items on your site. It is not
   shown on the home page list, archives or inside the dashboard.
 - It works for every post type. It doesn't depend on the post types selected on
-  the **Posts** tab.
+  the **Display** tab.
 
 ## The Last Updated dashboard widget
 
@@ -158,6 +158,6 @@ See [Hooks](../developers/hooks.md).
 
 ---
 
-**Related:** [Misc. tab](../settings/misc-tab.md) ·
+**Related:** [Editor & Admin tab](../settings/editor-admin-tab.md) ·
 [Admin columns](admin-columns.md) ·
 [Change the modified date](change-modified-date.md)

@@ -15,7 +15,7 @@ Release Date: Unreleased
 
 * Improved: Three schema filters have correctly spelled names: `wplmi/schema_datetime_format`, `wplmi/html_output` and `wplmi/schema_description`. The old names (`wplmi/schema_datetime_fotmat`, `wplmi/html_ouput`, `wplmi/wplmi_schema_description`) still work but are deprecated and show a notice in debug mode.
 * Improved: Activating or updating plugins no longer waits while the **Plugins** screen info is fetched from WordPress.org for each plugin; the fetch runs in the background.
-* Improved: Deactivating the plugin with WP-CLI, or network-deactivating it, now stops the weekly plugin-info check on every site. Uninstalling always removes the plugin's scheduled events, temporary dates and background queue, even when **Delete Plugin Data upon Uninstallation** is off.
+* Improved: Deactivating the plugin with WP-CLI, or network-deactivating it, now stops the weekly plugin-info check on every site. Uninstalling always removes the plugin's scheduled events, temporary dates and background queue, even when **Delete Data on Uninstall** is off.
 * Improved: **Check All** and **Un-Check All** on the **Tools** tab work in chunks, so they finish on large sites instead of timing out halfway.
 * Improved: The JSON-LD schema now names the post's author as `author` and the last editor as a separate `editor`. Before, `author` was whoever edited the post last.
 * Improved: The last modified info is no longer added to RSS and Atom feed items; feed readers show their own dates. The new `wplmi/show_info_in_feed` filter brings it back.
@@ -23,8 +23,13 @@ Release Date: Unreleased
 * Improved: In the block editor, a modified date earlier than the publish date becomes the publish date as you pick it, and the block editor's **Modified** row is translated.
 * Improved: The **Post Modified Date** block shows the date of each post inside a **Query Loop** in the editor preview, and a short note in Site Editor templates, instead of the date of the page being edited.
 * Improved: The **Import Settings** file field on the **Tools** tab has a label for screen readers.
-
 * Improved: On WordPress 7.2 and newer, the **Modified** row of the block editor's **Post** sidebar sits right under **Date** and looks like it. It used to be the last row, styled differently. The new `wplmi/post_summary_field` filter brings the old row back.
+* Improved: The settings screen has a new design that matches WordPress. Each tab groups its settings into titled sections, labels and help texts are shorter and clearer, switches work with the keyboard, and the documentation and support links sit in a sidebar. No setting was removed and your saved settings are kept.
+* Improved: The settings are grouped by what they affect. The **Posts** tab is now **Display** and also holds **Theme's Published Date**, **Frontend Post Order**, **Custom Field Date Time Format** and **Custom CSS** (before on **Misc.**). **Misc.** is now **Editor & Admin**, with locking, the admin bar, the admin post order, the **Plugins** screen info and uninstall data. **Template Tag** and **Notification** are now **Template Tags** and **Notifications**.
+* Improved: A **Preview** at the top of the **Display** and **Template Tags** tabs shows the info as visitors see it on your most recently updated post, and refreshes after you save.
+* Improved: Settings are saved from a bar that stays at the bottom of the window. It shows **Changes saved.** instead of a pop-up, marks unsaved changes, and the browser warns before you leave the page with unsaved changes. Sections whose settings are all hidden (for example with **Email Notifications** off) are hidden too.
+* Improved: Each settings tab has its own address, such as `options-general.php?page=wp-last-modified-info#schema`, and the browser's back button returns to the previous tab.
+
 **Bug fixes**
 
 * Fixed: The last modified info appeared at the start of automatic excerpts (archive pages, search results, embeds). It is no longer added to excerpts.
@@ -36,7 +41,7 @@ Release Date: Unreleased
 * Fixed: `[lmt-post-modified-info id="…"]` stopped with a fatal error on WordPress older than 5.7.
 * Fixed: On WordPress older than 5.3, the `datetime` of the inline schema `<time>` tag and the JSON-LD `dateModified` showed the site's local time marked as UTC. These dates are now written in UTC.
 * Fixed: With Elementor active, `<time>` tags in post content lost attributes such as `class` and `id`.
-* Fixed: **Replace Post Published Date** used no CSS selector when the **CSS Selectors** box had never been saved; it now uses the default `ul li.meta-date`.
+* Fixed: **Replace Published Date** used no CSS selector when **Post Date CSS Selectors** had never been saved; it now uses the default `ul li.meta-date`.
 * Fixed: The weekly **Plugins** screen info check could delete its own new queue right after starting, so the info was never refreshed.
 * Fixed: The **Lock Modified** count on the post list included other users' private posts that the current user cannot see.
 * Fixed: On WordPress 5.8 to 6.5 the blocks did not appear in the editor and the **Modified** row was missing from the block editor sidebar, because they needed a script that WordPress has only from 6.6. The plugin now provides it, and the **Modified** row works from WordPress 5.8.

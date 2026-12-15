@@ -111,7 +111,7 @@ No. …
 - Placeholders such as `%post_modified%` always go in backticks.
 - **Links are relative to the file and end in `.md`:**
   `[Shortcodes](../show-the-date/shortcodes.md)`,
-  `[the Posts tab](../settings/posts-tab.md#display-method)`. Only link to
+  `[the Display tab](../settings/display-tab.md#display-method)`. Only link to
   files in the page list below. Link generously between related pages.
 - End every page with a `---` line and a **Related:** line of 2–4 links.
 - No screenshots yet. Don't add image placeholders.
@@ -125,45 +125,45 @@ them in this order.
 
 ### getting-started/
 1. `introduction.md` — What the plugin does and why the modified date matters (visitors trust fresh content, search engines read `dateModified`). Tour of every feature with links.
-2. `installation.md` — Requirements, install from WordPress.org (Plugins → Add New), activate, where the settings are (**Settings → WP Last Modified Info**), the tabs (Posts, Template Tag, Schema, Notification, Misc., Tools, Help), what is on by default after install, plugin action links.
+2. `installation.md` — Requirements, install from WordPress.org (Plugins → Add New), activate, where the settings are (**Settings → WP Last Modified Info**), the tabs (Display, Template Tags, Schema, Notifications, Editor & Admin, Tools, Help), what is on by default after install, plugin action links.
 3. `quick-start.md` — Show "Last Updated on …" on posts in a few steps, check it on the site, then change the template and lock one post.
 4. `glossary.md` — Plain definitions with `##` headings per term (so pages can link `glossary.md#modified-date`).
 
 ### show-the-date/
-1. `automatic-display.md` — Posts tab in depth: Show Info on Frontend, Display Method (before content, after content, replace original with CSS selectors), date type (date vs human readable), format, Published & Modified Time Gap, author display, custom author, archives, post types; how it decides when to show; Elementor pages; per-post Hide on Frontend.
+1. `automatic-display.md` — Display tab (Automatic Display, Date and Author, HTML Template sections) in depth: Show Info on Frontend, Display Method (before content, after content, replace original with CSS selectors), date type (date vs human readable), format, Published & Modified Time Gap, author display, custom author, archives, post types; how it decides when to show; Elementor pages; per-post Hide on Frontend.
 2. `html-template.md` — The HTML template: every `%placeholder%` (from `PostView::generate()`, Shortcode and TemplateTags), what each prints, escaping, allowed HTML, "ago" belongs in the template, examples (date only, with author link, with icon via CSS class), default template.
 3. `shortcodes.md` — `[lmt-post-modified-info]`, `[lmt-page-modified-info]`, `[lmt-site-modified-info]`, `[lmt-template-tags]`: every attribute, defaults, examples, security limits on `id`, `template`, `author_id` and `%author_email%`; using `do_shortcode()` in a theme.
-4. `template-tags.md` — The Template Tag tab options and the PHP functions `the_last_modified_info()` / `get_the_last_modified_info()` with parameters; where to put them in a theme (single.php etc.); child theme advice.
+4. `template-tags.md` — The Template Tags tab options and the PHP functions `the_last_modified_info()` / `get_the_last_modified_info()` with parameters; where to put them in a theme (single.php etc.); child theme advice.
 5. `blocks.md` — The blocks: Modified Date, Modified Date Template, Site Modified Date (names, settings in the sidebar, use in Query Loop / block themes, styles). Recently Updated Posts block is covered on its own page (link).
 6. `recently-updated-posts.md` — The widget, the `[lmt-recently-updated-posts]` shortcode and the block: every option, defaults, limits, which posts are listed (only posts edited after publishing), styling classes.
-7. `replace-published-date.md` — Misc. tab **Post Date Time Change or Removal**: replace or remove the published date that themes show; how it differs from Display Method "replace original"; theme compatibility notes.
-8. `styling.md` — Custom CSS Code setting, the CSS classes and wrappers the plugin outputs (read the code for each class), examples (hide author, inline, icon), no `<style>` tag needed.
+7. `replace-published-date.md` — Display tab **Theme's Published Date**: replace or remove the published date that themes show; how it differs from Display Method "replace original"; theme compatibility notes.
+8. `styling.md` — Custom CSS setting (Display tab), the CSS classes and wrappers the plugin outputs (read the code for each class), examples (hide author, inline, icon), no `<style>` tag needed.
 
 ### editor/
 1. `change-modified-date.md` — Change the modified date by hand: classic editor (submit box "Updated on: Edit"), block editor (sidebar row), quick edit; rules (not earlier than published date when locked, valid dates only); scheduled and new posts.
-2. `lock-modified-date.md` — Lock Modified Date per post (classic, block editor, quick edit), **Lock Modified Date of New Posts** setting, **Toggle "Lock Modified Date" Option** tool for all posts, **Lock Modified** post list view, WooCommerce stock changes and reviews, what locking does and does not stop.
+2. `lock-modified-date.md` — Lock Modified Date per post (classic, block editor, quick edit), **Lock Modified Date of New Posts** setting, **Lock Modified Date** tool (Check All / Un-Check All) on the Tools tab for all posts, **Lock Modified** post list view, WooCommerce stock changes and reviews, what locking does and does not stop.
 3. `hide-on-frontend.md` — Hide on Frontend per post in classic and block editors; what it hides and what it does not, the `wplmi/default_checkbox_check` filter.
 4. `bulk-edit.md` — Bulk edit on the Posts screen: set modified date and lock status for many posts, "No Change", which posts are skipped.
-5. `admin-columns.md` — The "Last Modified" column on post lists (what it shows, lock icon, sorting, width), the **Lock Modified** view, the Users screen column, Default Admin Post Sorting Order.
-6. `admin-bar-and-dashboard.md` — Show Modified Info on Admin Bar, the "Last Updated" dashboard widget (number of posts, Configure), the "post updated" notice with the modified date.
+5. `admin-columns.md` — The "Last Modified" column on post lists (what it shows, lock icon, sorting, width), the **Lock Modified** view, the Users screen column, Admin Post Order.
+6. `admin-bar-and-dashboard.md` — Show on Admin Bar, the "Last Updated" dashboard widget (number of posts, Configure), the "post updated" notice with the modified date.
 
 ### seo/
-1. `schema.md` — Schema tab: JSON-LD Schema Markup Mode options (what each outputs), post types, Enhanced Schema Support, how to test with Google's Rich Results Test, the inline microdata mode, compatibility with SEO plugins.
+1. `schema.md` — Schema tab: Schema Markup Mode options (what each outputs), post types, Enhanced Schema Support, how to test with Google's Rich Results Test, the inline microdata mode, compatibility with SEO plugins.
 2. `seo-plugins.md` — How the plugin works with Yoast SEO, Rank Math, All in One SEO and others (read `BlockEditor.php`, `Schema.php` and any SEO integration in the code); sitemaps' lastmod and the lock.
-3. `post-sorting.md` — Default Frontend Post Sorting Order and Default Admin Post Sorting Order: what each choice does, where it applies (home, category, tag; admin lists), multisite note.
+3. `post-sorting.md` — Frontend Post Order and Admin Post Order: what each choice does, where it applies (home, category, tag; admin lists), multisite note.
 
 ### more-features/
-1. `email-notifications.md` — Notification tab: every option, the subject and body placeholders, the change diff, who gets it, draft changes, testing tips.
+1. `email-notifications.md` — Notifications tab: every option, the subject and body placeholders, the change diff, who gets it, draft changes, testing tips.
 2. `woocommerce.md` — Products: modified date column, locking products against stock/order/review changes, what is excluded (orders, refunds), HPOS.
 3. `elementor.md` — Auto insert on Elementor-built pages, Elementor Pro dynamic tags (each tag and its settings).
 4. `page-builders-and-custom-field.md` — The `wp_last_modified_info` custom field for Divi Dynamic Content and other builders/themes; **Custom Field Date Time Format** setting.
-5. `plugins-screen-info.md` — **Hide Plugins Last Modified Info**: the update date, rating and "Tested up to" info shown on the Plugins screen, how often it refreshes, privacy (requests to wordpress.org).
+5. `plugins-screen-info.md` — **Hide Info on Plugins Screen**: the update date, rating and "Tested up to" info shown on the Plugins screen, how often it refreshes, privacy (requests to wordpress.org).
 6. `rest-api.md` — The `modified_by` field and the `modified` field in the REST API, for non-developers who connect apps; link to developers.
 
 ### settings/
-One page per tab. Each lists **every** field on that tab in screen order as a table or `###` per field: label, what it does, choices, default, link to the feature page.
-1. `overview.md` — The settings screen: where it is, tabs, saving (**Save Settings** button and notices), who can see it (`manage_options`).
-2. `posts-tab.md` 3. `template-tag-tab.md` 4. `schema-tab.md` 5. `notification-tab.md` 6. `misc-tab.md` 7. `tools-tab.md` (Toggle Lock, Export Settings (download and Copy), Import Settings (file and paste), Reset Settings, and what each touches) .
+One page per tab. Each follows the tab's sections in screen order (`##` per section title) and lists **every** field as a table or `###` per field: label, what it does, choices, default, link to the feature page.
+1. `overview.md` — The settings screen: where it is, header, tabs and their sections, tab addresses (`#display` …), the Preview box, saving (save bar, **Save Changes**, Ctrl+S / ⌘S, status messages), fields and sections that hide, sidebar, who can see it (`manage_options`).
+2. `display-tab.md` 3. `template-tags-tab.md` 4. `schema-tab.md` 5. `notifications-tab.md` 6. `editor-admin-tab.md` 7. `tools-tab.md` (Lock Modified Date, Export Settings (download and Copy), Import Settings (file and paste), Reset Settings, and what each touches) .
 
 ### help/
 1. `faq.md` — Frequent questions in `<details>` blocks: date only without time, hide from visitors but keep for search engines, theme shows published date, caching, translations, multisite, "Updated" appears on every save, show only when modified after a gap, etc. Each answer short with a link.

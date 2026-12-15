@@ -48,9 +48,9 @@ To unlock a post, uncheck **Lock Modified Date** in the same place and save.
 Use this if you want every new post to start locked.
 
 1. Go to **Settings → WP Last Modified Info**.
-2. Open the **Misc.** tab.
+2. Open the **Editor & Admin** tab.
 3. Check **Lock Modified Date of New Posts**.
-4. Click **Save Settings**.
+4. Click **Save Changes**.
 
 What this does:
 
@@ -79,7 +79,7 @@ Default: off.
 
 1. Go to **Settings → WP Last Modified Info**.
 2. Open the **Tools** tab.
-3. Find **Toggle "Lock Modified Date" Option**.
+3. Find the **Lock Modified Date** section.
 4. Click **Check All** to lock all posts, or **Un-Check All** to unlock them.
 5. Read the confirmation message and confirm.
 
@@ -195,11 +195,11 @@ and other tools that read that date see the locked date. See
 </details>
 
 <details>
-<summary>Do "Check All" and "Lock Modified Date of New Posts" use the same post types as the Posts tab?</summary>
+<summary>Do "Check All" and "Lock Modified Date of New Posts" use the same post types as the Display tab?</summary>
 
 No. Both cover all public post types except media and Elementor templates,
-whatever you selected in **Enable for Post Type(s)** on the
-[Posts tab](../settings/posts-tab.md).
+whatever you selected in **Post Types** on the
+[Display tab](../settings/display-tab.md).
 
 </details>
 
@@ -225,5 +225,5 @@ add_filter( 'wplmi/lock_new_post', function ( $lock, $post ) {
 ---
 
 **Related:** [Change the modified date](change-modified-date.md) ·
-[Bulk edit](bulk-edit.md) · [Misc. tab](../settings/misc-tab.md) ·
+[Bulk edit](bulk-edit.md) · [Editor & Admin tab](../settings/editor-admin-tab.md) ·
 [Tools tab](../settings/tools-tab.md)

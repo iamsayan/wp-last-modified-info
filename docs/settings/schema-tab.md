@@ -14,41 +14,45 @@ that describes a page to search engines. One of its fields,
 ## Open the tab
 
 1. Go to **Settings → WP Last Modified Info**.
-2. Open the **Schema** tab. The box is titled **Schema Options**.
-3. Change the fields you need, then click **Save Settings**.
+2. Open the **Schema** tab. Its fields are in the **Structured Data**
+   section.
+3. Change the fields you need, then click **Save Changes** in the save bar
+   at the bottom of the window.
 
 ## All fields at a glance
 
 | Field | Choices | Default |
 |---|---|---|
-| **JSON-LD Schema Markup Mode** | **Default Mode (CreativeWork)**, **Inline Mode (MicroData)**, **Compatibility Mode (Advanced)**, **Disable Schema Markup** | **Disable Schema Markup** |
-| **Select Post Types for JSON-LD Markup** | Your public post types | **Posts** |
-| **Enable Enhanced Schema Support** | On / off | Off |
+| **Schema Markup Mode** | **Default Mode (CreativeWork)**, **Inline Mode (MicroData)**, **Compatibility Mode (Advanced)**, **Disable Schema Markup** | **Disable Schema Markup** |
+| **Post Types** | Your public post types | **Posts** |
+| **Enhanced Schema Support** | On / off | Off |
 
-## Field details
+## Structured Data
 
-### JSON-LD Schema Markup Mode
+Tell search engines when your posts were last updated.
+
+### Schema Markup Mode
 
 Choose how the modified date reaches search engines.
 
 | Mode | What it does |
 |---|---|
 | **Default Mode (CreativeWork)** | Adds a JSON-LD block to the head of single posts of the selected post types. It holds the modified date, title, a short description, the link, the post's author and the last editor. Pages get the type `WebPage`, other posts `CreativeWork`. |
-| **Inline Mode (MicroData)** | Marks the date inside the plugin's own info (from the **Posts** tab, the shortcode and the template tag) as `dateModified`. No separate JSON-LD block is added. |
+| **Inline Mode (MicroData)** | Marks the date inside the plugin's own info (from the **Display** tab, the shortcode and the template tag) as `dateModified`. No separate JSON-LD block is added. |
 | **Compatibility Mode (Advanced)** | Adds no markup of its own. Instead, on single posts and pages it replaces the published date that your SEO plugin or theme prints with the modified date. |
 | **Disable Schema Markup** | The plugin adds and changes no structured data. |
 
 **Default:** **Disable Schema Markup**.
 
-The screen says the compatibility mode was "Tested with Yoast SEO, Rank Math,
-All in One SEO Pack, SEOPress, Schema and many other plugins". The change is
-made when the page is shown; your stored content is not changed.
+The screen says the compatibility mode was tested with Yoast SEO, Rank Math,
+All in One SEO, SEOPress and others. The change is made when the page is
+shown; your stored content is never changed.
 
 In **Inline Mode** and **Compatibility Mode**, the plugin also changes
 `itemprop="datePublished"` to `itemprop="dateModified"` in the HTML of single
 posts and pages. In **Default Mode** it does so only on the selected post
-types, and only when **Post Date Time Change or Removal** on the
-[Misc. tab](misc-tab.md) converts the published date to the modified date (so
+types, and only when **Theme's Published Date** on the
+[Display tab](display-tab.md#themes-published-date) converts the published date to the modified date (so
 the date your theme prints there really is the modified date). If that
 setting is **Hide from Search Engines**, the attribute is removed instead, in
 every mode.
@@ -62,7 +66,7 @@ every mode.
 - You want the date marked up right where visitors see it:
   **Inline Mode (MicroData)**.
 
-### Select Post Types for JSON-LD Markup
+### Post Types
 
 The [post types](../getting-started/glossary.md#post-type) that get the
 JSON-LD block. Only shows with **Default Mode (CreativeWork)**. The list
@@ -71,15 +75,15 @@ shows your public post types, except media and Elementor templates.
 **Default:** **Posts**. Once you save, the plugin uses exactly what you
 selected.
 
-### Enable Enhanced Schema Support
+### Enhanced Schema Support
 
 Adds `itemscope itemtype="https://schema.org/WebPage"` to the `<html>` tag of
 every page, unless it is already there. Only shows with
 **Inline Mode (MicroData)**, and only works in that mode.
 
-The screen advises: turn this on only if your theme does not support schema
-markup. Test your page first with a structured data testing tool. If Google
-already detects schema markup, you don't need it.
+The screen advises: turn this on only if your theme has no schema markup at
+all. Test your page with a structured data tool first. If Google already
+detects schema markup, you don't need it.
 
 **Default:** off.
 
@@ -101,7 +105,7 @@ already detects schema markup, you don't need it.
 <details>
 <summary>Can search engines see the date if I hide it from visitors?</summary>
 
-Yes. Turn **Show Info on Frontend** off on the [Posts tab](posts-tab.md) and
+Yes. Turn **Show Info on Frontend** off on the [Display tab](display-tab.md) and
 choose **Default Mode (CreativeWork)** here. If an SEO plugin already
 outputs schema, choose **Compatibility Mode (Advanced)** instead.
 

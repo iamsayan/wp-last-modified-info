@@ -33,11 +33,11 @@
   - [REST API](/more-features/rest-api.md)
 - **Settings reference**
   - [Settings overview](/settings/overview.md)
-  - [Posts tab](/settings/posts-tab.md)
-  - [Template Tag tab](/settings/template-tag-tab.md)
+  - [Display tab](/settings/display-tab.md)
+  - [Template Tags tab](/settings/template-tags-tab.md)
   - [Schema tab](/settings/schema-tab.md)
-  - [Notification tab](/settings/notification-tab.md)
-  - [Misc. tab](/settings/misc-tab.md)
+  - [Notifications tab](/settings/notifications-tab.md)
+  - [Editor & Admin tab](/settings/editor-admin-tab.md)
   - [Tools tab](/settings/tools-tab.md)
 - **Help**
   - [FAQ](/help/faq.md)

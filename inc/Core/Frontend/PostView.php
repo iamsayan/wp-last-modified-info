@@ -334,7 +334,7 @@ class PostView
 	 * @param int    $post_id
 	 * @param string $timestamp
 	 * @param int    $author_id
-	 * @param string $schema    Optional schema mode; defaults to the "JSON-LD Schema Markup Mode" setting.
+	 * @param string $schema    Optional schema mode; defaults to the "Schema Markup Mode" setting.
 	 * @return string
 	 */
 	protected function generate( $html, $post_id, $timestamp, $author_id, $schema = null ) {

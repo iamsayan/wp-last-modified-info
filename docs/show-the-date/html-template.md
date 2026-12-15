@@ -19,19 +19,19 @@ placeholders.
 
 | Box | Where | Used by |
 |---|---|---|
-| **HTML Template to Display** | **Settings → WP Last Modified Info**, **Posts** tab | The [automatic display](automatic-display.md) and the `[lmt-post-modified-info]` / `[lmt-page-modified-info]` [shortcodes](shortcodes.md) |
-| **HTML Template for Template Tags** | **Settings → WP Last Modified Info**, **Template Tag** tab | The [template tags](template-tags.md) `the_last_modified_info()` and `get_the_last_modified_info()`, the `[lmt-template-tags]` shortcode and the **Post Template Tag** [block](blocks.md) |
+| **HTML Template** | **Settings → WP Last Modified Info**, **Display** tab | The [automatic display](automatic-display.md) and the `[lmt-post-modified-info]` / `[lmt-page-modified-info]` [shortcodes](shortcodes.md) |
+| **HTML Template** | **Settings → WP Last Modified Info**, **Template Tags** tab | The [template tags](template-tags.md) `the_last_modified_info()` and `get_the_last_modified_info()`, the `[lmt-template-tags]` shortcode and the **Post Template Tag** [block](blocks.md) |
 
-The **HTML Template to Display** box is shown only while
+The **HTML Template** box is shown only while
 **Show Info on Frontend** is checked.
 
 ## Edit the template
 
 1. Go to **Settings → WP Last Modified Info**.
-2. Open the **Posts** tab (or the **Template Tag** tab).
+2. Open the **Display** tab (or the **Template Tags** tab).
 3. Change the text in the template box. Click a placeholder below the box to
    copy it, then paste it where you want it.
-4. Click **Save Settings**.
+4. Click **Save Changes**.
 5. Open a post on your site to check the result.
 
 ## The default template
@@ -80,10 +80,10 @@ thing.
 `%author_archive%` all describe the same person. Who that is depends on the
 tab:
 
-- **Posts** tab: **Show Last Modified Author as** and
-  **Set Custom Post Author**.
-- **Template Tag** tab: **Display Last Modified Author Name** and
-  **Custom Post Author for All Posts**.
+- **Display** tab: **Author to Show** and
+  **Custom Author**.
+- **Template Tags** tab: **Author to Show** and
+  **Custom Author**.
 
 With **Last Modified Author**, it is the user who last edited the post. If
 WordPress has no record of who that was, it is the post author. The
@@ -134,7 +134,7 @@ Good to know:
 
 ## Search engine markup in the template
 
-If you set **JSON-LD Schema Markup Mode** on the **Schema** tab to
+If you set **Schema Markup Mode** on the **Schema** tab to
 **Inline Mode (MicroData)**, the plugin wraps the `%post_modified%` date in a
 `<time itemprop="dateModified" datetime="…">` tag. Search engines read this
 tag. It is not added on archive pages, the home page, the front page, search
@@ -178,8 +178,8 @@ results or 404 pages. See [Schema](../seo/schema.md).
 <p class="post-modified-info"><span class="wplmi-icon"></span> Updated %post_modified%</p>
 ```
 
-Then add CSS such as this in **Custom CSS Code (if required)** on the
-**Misc.** tab:
+Then add CSS such as this in **Custom CSS** on the
+**Display** tab:
 
 ```css
 .post-modified-info .wplmi-icon::before {
@@ -233,8 +233,8 @@ if you want only the website.
 ## Technical details
 
 - Templates are stored in the `lmt_plugin_global_settings` option, keys
-  `lmt_last_modified_info_template` (Posts tab) and
-  `lmt_last_modified_info_template_tt` (Template Tag tab). They are cleaned
+  `lmt_last_modified_info_template` (Display tab) and
+  `lmt_last_modified_info_template_tt` (Template Tags tab). They are cleaned
   with `wp_kses_post()` when saved.
 - On output, the plugin decodes HTML entities, replaces the placeholders,
   runs the `wplmi/post_tags` filter, removes line breaks and runs `wp_kses()`

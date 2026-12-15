@@ -3,20 +3,20 @@
 > [!TIP]
 > **In short:** the **Tools** tab has one-click actions: lock or unlock the
 > modified date of all posts, copy your settings to another site, and reset
-> the plugin. These buttons act right away; there is no **Save Settings**
-> step.
+> the plugin. These buttons act right away; there is no save step, and the
+> tab has no save bar.
 
 ## Open the tab
 
 1. Go to **Settings → WP Last Modified Info**.
-2. Open the **Tools** tab. The box is titled **Plugin Tools**.
+2. Open the **Tools** tab.
 
-The tab has four tools, described below in screen order.
+The tab has four sections, described below in screen order.
 
-## Toggle "Lock Modified Date" Option
+## Lock Modified Date
 
-Turns **Lock Modified Date** on or off for all your posts at once. A locked
-post keeps its modified date when you save it.
+Checks or unchecks **Lock Modified Date** on all posts, pages and custom
+posts at once. A locked post keeps its modified date when it is saved.
 
 > [!CAUTION]
 > This changes the lock on every post, page and custom post of your site,
@@ -47,13 +47,14 @@ post keeps its modified date when you save it.
   Trashed posts are skipped.
 
 New posts are not affected. To lock those, turn on
-**Lock Modified Date of New Posts** on the [Misc. tab](misc-tab.md). See
+**Lock Modified Date of New Posts** on the
+[Editor & Admin tab](editor-admin-tab.md). See
 [Lock the modified date](../editor/lock-modified-date.md).
 
 ## Export Settings
 
-Saves the plugin's settings as a `.json` file, so you can load them on
-another site.
+Downloads the plugin's settings as a `.json` file, or copies them, so you
+can use them on another site.
 
 1. Click **Export Settings**.
 2. Your browser downloads a file named after your site and the date, for
@@ -68,7 +69,8 @@ any post data, such as which posts are locked.
 
 ## Import Settings
 
-Loads settings exported from this plugin, on this or another site.
+Replaces the settings with ones exported from this plugin, on this or
+another site: choose the `.json` file, or paste the copied settings.
 
 > [!WARNING]
 > Importing replaces all your current settings. Options that are missing
@@ -93,16 +95,16 @@ import."
 1. Click **Paste**.
 2. In the **Paste Here** box, paste the text you copied with **Copy** on the
    other site.
-3. Click **Import**. The page reloads with the notice "Success! Plugin
-   Settings has been imported successfully."
+3. Click **Import**. The page reloads on the **Display** tab, with the
+   notice "Success! Plugin Settings has been imported successfully."
 
 If the text is not valid, you see "Settings import failed: the data is not
 valid plugin settings."
 
 ## Reset Settings
 
-Puts the plugin settings back to their defaults. The choices you made on
-each post are kept.
+Deletes all your settings and goes back to the defaults. The choices you
+made on each post are kept.
 
 > [!CAUTION]
 > Reset deletes all your settings and cannot be undone. Export your
@@ -114,7 +116,7 @@ each post are kept.
    continue?"
 3. Click **Confirm**.
 4. Wait for "Success! Plugin Settings reset successfully.", then click
-   **OK**. The page reloads on the **Posts** tab.
+   **OK**. The page reloads on the **Display** tab.
 
 ### What reset deletes
 
@@ -148,13 +150,13 @@ No. It only locks the date, so the next saves keep the current date.
 
 Only the plugin's own options, whose names start with `lmt_`. Anything else
 in the file is ignored, and the values are cleaned the same way as when you
-click **Save Settings**.
+click **Save Changes**.
 
 </details>
 
 ---
 
 **Related:** [Lock the modified date](../editor/lock-modified-date.md) ·
-[The Misc. tab](misc-tab.md) ·
+[The Editor & Admin tab](editor-admin-tab.md) ·
 [Data reference](../developers/data-reference.md) ·
 [Settings overview](overview.md)

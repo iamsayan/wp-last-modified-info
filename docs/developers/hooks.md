@@ -82,7 +82,7 @@ add_action( 'wplmi/loaded', function () {
 
 A WP-Cron event scheduled weekly. The plugin hooks its own callback to it to
 refresh the WordPress.org details shown on the **Plugins** screen. It does
-nothing when **Hide Plugins Last Modified Info** is on.
+nothing when **Hide Info on Plugins Screen** is on.
 
 **Parameters:** none.
 
@@ -95,7 +95,7 @@ do_action( 'wplmi/fetch_plugin_data' );
 
 ## Automatic display, shortcode and HTML template
 
-These hooks change the info that the **Posts** tab adds to post content, and
+These hooks change the info that the **Display** tab adds to post content, and
 the output of `[lmt-post-modified-info]` / `[lmt-page-modified-info]`.
 
 ### `wplmi/display_priority` (filter)
@@ -316,7 +316,7 @@ These hooks change `the_last_modified_info()`, `get_the_last_modified_info()`,
 
 | | |
 |---|---|
-| **Parameters** | `string $type` — the **Last Modified Info Format for Posts** setting (`default` or `human_readable`); `int $post_id`. |
+| **Parameters** | `string $type` — the **Date Style** setting (`default` or `human_readable`); `int $post_id`. |
 | **Return** | `string` — `default` for a formatted date. |
 
 ### `wplmi/template_tags_datetime_format` (filter)
@@ -325,7 +325,7 @@ Only runs when the type is `default`.
 
 | | |
 |---|---|
-| **Parameters** | `string $format` — the validated **Last Modified Info Date Time Format**; `int $post_id`. |
+| **Parameters** | `string $format` — the validated **Date Time Format**; `int $post_id`. |
 | **Return** | `string` — a PHP date format. |
 
 ```php
@@ -477,7 +477,7 @@ Whether to change `itemprop="datePublished"` in the page HTML, on single
 views, in every schema mode except **Disable Schema Markup**. It becomes
 `itemprop="dateModified"` in **Inline Mode** and **Compatibility Mode**; in
 **Default Mode** only on the post types chosen for the schema and when
-**Post Date Time Change or Removal** converts the published date. When that
+**Theme's Published Date** converts the published date. When that
 setting hides the date from search engines, the attribute is removed.
 
 | | |
@@ -569,7 +569,7 @@ Whether new posts start with **Hide on Frontend** checked.
 
 | | |
 |---|---|
-| **Runs** | On `wp_insert_post`, once, when a post of a type in **Enable for Post Type(s)** is created. |
+| **Runs** | On `wp_insert_post`, once, when a post of a type in **Post Types** (Display tab) is created. |
 | **Parameters** | `bool $hide` — default `false`; `WP_Post $post`. |
 | **Return** | `bool` — `true` stores `_lmt_disable = yes` on the new post. |
 
@@ -818,8 +818,8 @@ The date format in the "… updated on …" notice shown after you save a post.
 
 ### `wplmi/custom_author_list_selection` (filter)
 
-The `get_users()` arguments for the user lists in **Set Custom Post Author**
-and **Custom Post Author for All Posts**.
+The `get_users()` arguments for the user lists in **Custom Author** on the
+**Display** tab and **Custom Author** on the **Template Tags** tab.
 
 | | |
 |---|---|
@@ -979,7 +979,7 @@ WordPress.org details the plugin added.
 
 | | |
 |---|---|
-| **Runs** | On `plugin_row_meta` (priority 99), for plugins with stored details, when **Hide Plugins Last Modified Info** is off. |
+| **Runs** | On `plugin_row_meta` (priority 99), for plugins with stored details, when **Hide Info on Plugins Screen** is off. |
 | **Parameters** | `array $links` |
 | **Return** | `array` |
 

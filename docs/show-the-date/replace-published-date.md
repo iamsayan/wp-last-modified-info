@@ -2,7 +2,7 @@
 
 > [!TIP]
 > **In short:** many themes show only the date a post was first published.
-> The **Post Date Time Change or Removal** setting can make those theme dates
+> The **Theme's Published Date** setting can make those theme dates
 > show the modified date instead, or remove them from your pages. Use it when
 > you want readers to see "fresh" dates without editing your theme.
 
@@ -18,10 +18,11 @@ the site.
 ## Change the setting
 
 1. Go to **Settings → WP Last Modified Info**.
-2. Open the **Misc.** tab.
-3. Find **Post Date Time Change or Removal**.
+2. Open the **Display** tab.
+3. Find **Theme's Published Date** in the **Theme and Page Builders**
+   section.
 4. Choose one of the options below.
-5. Click **Save Settings**.
+5. Click **Save Changes**.
 6. If you use a caching plugin or a host with page caching, clear the cache.
 7. Open a few posts and your blog page to check the result.
 
@@ -33,10 +34,10 @@ the site.
 | **Convert to Modified Date** | Wherever your theme prints the published date or time, it prints the modified date or time instead. |
 | **Hide from Search Engines** | Your theme's published dates and times, and its modified dates, are removed from the page. |
 
-The screen describes the setting like this: "You can convert original post
-date to modified date or remove published date completely." It also
-recommends hiding any empty icon or label left behind with the Custom CSS
-option, and turning off schema while you use this setting.
+The screen describes the setting like this: "Change the published dates your
+theme prints." It also recommends hiding any empty icon or label left behind
+with **Custom CSS**, and turning off schema markup while you use this
+setting.
 
 ### Convert to Modified Date
 
@@ -88,8 +89,8 @@ What is not removed:
 
 > [!WARNING]
 > Some themes leave an empty "Posted on" label, a calendar icon or a lone
-> separator where the date used to be. Hide those with CSS in **Custom CSS
-> Code (if required)** on the same tab. Use your browser's "Inspect" tool to
+> separator where the date used to be. Hide those with CSS in **Custom CSS**
+> on the same tab. Use your browser's "Inspect" tool to
 > find the element's class. See [Styling](styling.md).
 
 > [!NOTE]
@@ -100,22 +101,22 @@ What is not removed:
 ### About schema
 
 The setting description asks you to disable schema while you use this
-option. Go to the **Schema** tab and set **JSON-LD Schema Markup Mode** to
+option. Go to the **Schema** tab and set **Schema Markup Mode** to
 **Disable Schema Markup** if search tools report conflicting dates. See
 [Schema markup](../seo/schema.md).
 
 ## How this differs from the "Replace Published Date" display method
 
-The **Posts** tab has a **Modified Info Display Method** called **Replace
+The **Display** tab has a **Display Method** called **Replace
 Published Date**. It sounds similar, but it works differently.
 
-| | **Post Date Time Change or Removal** (Misc. tab) | **Replace Published Date** display method (Posts tab) |
+| | **Theme's Published Date** (Display tab) | **Replace Published Date** display method (Display tab) |
 |---|---|---|
 | What appears | Your theme's own date text, with the modified date in it (or nothing). | Your [HTML template](html-template.md), for example "Last Updated on March 3, 2026 by Jane Doe". |
 | Where | Every place the theme or a plugin prints a date with the WordPress date functions: single posts, lists, archives. | Single posts and pages only, in the first element that matches your CSS selector. |
 | How | On the server, before the page is sent. | In the visitor's browser, with a small script that swaps the element. |
 | Needs a CSS selector | No | Yes |
-| Follows the Posts tab (post types, gap, Hide on Frontend) | No | Yes |
+| Follows the Display tab (post types, gap, Hide on Frontend) | No | Yes |
 
 Choose **Convert to Modified Date** when you want a quick, site-wide change
 that keeps your theme's look. Choose the **Replace Published Date** display
@@ -142,7 +143,7 @@ some theme. Please check before using this option."
 
 First clear your cache. If the date still does not change, your theme reads
 the date in a way this option cannot reach. Use the **Replace Published
-Date** display method on the **Posts** tab instead. See
+Date** display method on the **Display** tab instead. See
 [Troubleshooting](../help/troubleshooting.md).
 
 </details>
@@ -191,5 +192,5 @@ option does not change.
 ---
 
 **Related:** [Automatic display](automatic-display.md) ·
-[Styling](styling.md) · [Misc. tab](../settings/misc-tab.md) ·
+[Styling](styling.md) · [Display tab](../settings/display-tab.md) ·
 [Schema markup](../seo/schema.md)

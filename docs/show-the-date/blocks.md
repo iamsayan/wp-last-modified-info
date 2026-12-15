@@ -14,7 +14,7 @@ Modified Info adds four blocks:
 | Block name in the inserter | What it shows |
 |---|---|
 | **Modified Date** | The [modified date](../getting-started/glossary.md#modified-date) of the current post. |
-| **Modified Date Template** | The same text as the [template tags](template-tags.md), built from the **Template Tag** tab settings. |
+| **Modified Date Template** | The same text as the [template tags](template-tags.md), built from the **Template Tags** tab settings. |
 | **Site Modified Date** | The last time any content on your site was saved. |
 | **Recently Updated Posts** | A list of your most recently updated posts. See [Recently updated posts](recently-updated-posts.md). |
 
@@ -25,7 +25,7 @@ its own page.
 
 - WordPress 5.8 or later. On older versions the blocks are not registered.
 - Nothing else. The blocks work even when **Show Info on Frontend** on the
-  **Posts** tab is off.
+  **Display** tab is off.
 
 ## Add a block
 
@@ -137,20 +137,19 @@ Shows the same output as the PHP function `the_last_modified_info()` and the
 use the template tag without editing theme files.
 
 The block has no options of its own. Everything comes from the **Template
-Tag** tab:
+Tags** tab:
 
-1. Go to **Settings → WP Last Modified Info** and open the **Template Tag**
+1. Go to **Settings → WP Last Modified Info** and open the **Template Tags**
    tab.
-2. Set **Last Modified Info Format for Posts**, **Last Modified Info Date Time
-   Format**, the author options and the **HTML Template for Template Tags**.
-3. Click **Save Settings**.
+2. Set **Date Style**, **Date Time Format**, the author options and the **HTML Template**.
+3. Click **Save Changes**.
 
 The block then shows your template, for example "Last Updated on March 3,
 2026 by Jane Doe". See [Template tags](template-tags.md) for every option and
 [HTML template](html-template.md) for the placeholders.
 
 If you have never saved the plugin settings, the block uses the default
-template and options shown on the **Template Tag** tab.
+template and options shown on the **Template Tags** tab.
 
 The **Hide on Frontend** option of a post does not hide this block. It only
 stops the automatic display. See [Hide on frontend](../editor/hide-on-frontend.md).
@@ -247,8 +246,8 @@ The block prints nothing when it has no post to read, for example in a
 template part that is not tied to a post. Place it in a post, in a single
 post template, or inside a **Query Loop**.
 
-The block uses the **HTML Template for Template Tags** from the **Template
-Tag** tab. If you never saved that template, or saved it empty, the block
+The block uses the **HTML Template** from the **Template
+Tags** tab. If you never saved that template, or saved it empty, the block
 uses the default template.
 
 </details>
@@ -262,7 +261,7 @@ Yes. Type a format with time letters in **Format**, for example
 </details>
 
 <details>
-<summary>Do the blocks respect "Hide on Frontend" or the post types on the Posts tab?</summary>
+<summary>Do the blocks respect "Hide on Frontend" or the post types on the Display tab?</summary>
 
 No. Those settings only control the automatic display. A block shows the date
 wherever you place it.

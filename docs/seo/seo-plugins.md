@@ -91,7 +91,7 @@ by SEO plugins normally take that date from the post's modified date.
 
 ## Hide the published date from search engines
 
-The **Misc.** tab setting **Post Date Time Change or Removal** can replace or
+The **Display** tab setting **Theme's Published Date** can replace or
 remove the published date that your theme shows. Its **Hide from Search
 Engines** choice also removes the `itemprop="datePublished"` microdata when a
 schema mode is on. See
@@ -104,7 +104,7 @@ schema mode is on. See
 
 Usually not. Those plugins already add `dateModified` from the post's modified
 date. Use this plugin to control that date (change it, lock it), and leave
-**JSON-LD Schema Markup Mode** on **Disable Schema Markup**, unless you have a
+**Schema Markup Mode** on **Disable Schema Markup**, unless you have a
 reason to change it.
 
 </details>

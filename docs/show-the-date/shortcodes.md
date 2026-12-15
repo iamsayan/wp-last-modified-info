@@ -11,9 +11,9 @@ plugin's output when the page is shown. The plugin has four:
 
 | Shortcode | What it shows |
 |---|---|
-| `[lmt-post-modified-info]` | The modified info of a post, built from the **Posts** tab settings. |
+| `[lmt-post-modified-info]` | The modified info of a post, built from the **Display** tab settings. |
 | `[lmt-page-modified-info]` | Exactly the same as `[lmt-post-modified-info]`. It exists so the name reads well on pages. |
-| `[lmt-template-tags]` | The modified info built from the **Template Tag** tab settings. |
+| `[lmt-template-tags]` | The modified info built from the **Template Tags** tab settings. |
 | `[lmt-site-modified-info]` | The last time any content on your site was saved. |
 
 There is also `[lmt-recently-updated-posts]`, which lists recently updated
@@ -41,27 +41,27 @@ builders that accept shortcodes.
 
 > [!TIP]
 > If you place the shortcode by hand on every post, set
-> **Modified Info Display Method** on the **Posts** tab to
+> **Display Method** on the **Display** tab to
 > **Manual (use shortcode)**. Otherwise the info is also added automatically
 > and appears twice.
 
 ## `[lmt-post-modified-info]` and `[lmt-page-modified-info]`
 
 These two shortcodes are the same. They show the info from the
-**HTML Template to Display** on the **Posts** tab, filled in for the current
+**HTML Template** on the **Display** tab, filled in for the current
 post.
 
 > [!IMPORTANT]
 > These shortcodes show nothing unless **Show Info on Frontend** is checked
-> on the **Posts** tab. Turn it on, and choose
+> on the **Display** tab. Turn it on, and choose
 > **Manual (use shortcode)** if you only want the shortcode output.
 
 They show the info even when:
 
 - **Hide on Frontend** is checked on the post (that option only stops the
   automatic display);
-- the post's type is not selected in **Enable for Post Type(s)**;
-- the page is listed in **Disable Output on Archive(s)**.
+- the post's type is not selected in **Post Types**;
+- the page is listed in **Hide on Archives**.
 
 ### Attributes
 
@@ -72,11 +72,11 @@ you leave out uses the setting shown in the "Default" column.
 | Attribute | What it does | Default |
 |---|---|---|
 | `id` | The ID of the post to show the info for. | The current post. |
-| `template` | The template to use instead of the saved one. | **HTML Template to Display** on the **Posts** tab. |
-| `date_format` | The date format, when `date_type` is `default`. | **Modified Info Date Time Format**, or your site's date format. |
-| `date_type` | `default` for a date, `human_readable` for the time since the change. | **Modified Info Format for Posts**. |
-| `schema` | `inline` wraps the date in search engine markup. Also accepts `enable`, `comp_mode` and `disable`. | **JSON-LD Schema Markup Mode** on the **Schema** tab. |
-| `author_id` | The ID of the user to show as the author. | `0`, which means the **Show Last Modified Author as** setting decides. |
+| `template` | The template to use instead of the saved one. | **HTML Template** on the **Display** tab. |
+| `date_format` | The date format, when `date_type` is `default`. | **Date Time Format**, or your site's date format. |
+| `date_type` | `default` for a date, `human_readable` for the time since the change. | **Date Style**. |
+| `schema` | `inline` wraps the date in search engine markup. Also accepts `enable`, `comp_mode` and `disable`. | **Schema Markup Mode** on the **Schema** tab. |
+| `author_id` | The ID of the user to show as the author. | `0`, which means the **Author to Show** setting decides. |
 | `hide_archive` | Pages where the shortcode shows nothing, as a comma-separated list. | Empty (shown everywhere). |
 | `filter_ids` | Post IDs where the shortcode shows nothing, as a comma-separated list. | Empty. |
 | `gap` | Minimum time in seconds between publishing and the last change. | **Published & Modified Time Gap**. |
@@ -115,7 +115,7 @@ If you pass an empty `template` attribute, the shortcode shows nothing.
 
 Uses the WordPress date format letters. If the format contains characters the
 plugin does not accept, your site's date format is used instead (see
-[Modified Info Date Time Format](automatic-display.md#modified-info-date-time-format)).
+[Date Time Format](automatic-display.md#date-time-format)).
 
 ```text
 [lmt-post-modified-info date_format="F j, Y @ g:i a"]
@@ -225,8 +225,8 @@ what the shortcode can reveal:
 
 ## `[lmt-template-tags]`
 
-Shows the info built from the **Template Tag** tab: its
-**HTML Template for Template Tags**, date format and author setting. See
+Shows the info built from the **Template Tags** tab: its
+**HTML Template**, date format and author setting. See
 [Template tags](template-tags.md).
 
 | Attribute | What it does | Default |
@@ -244,9 +244,9 @@ Use `true` or `false` as values; `escape="false"` counts as off.
 
 > [!NOTE]
 > `[lmt-template-tags]` does not depend on **Show Info on Frontend**,
-> **Hide on Frontend**, **Enable for Post Type(s)** or the time gap. It shows
+> **Hide on Frontend**, **Post Types** or the time gap. It shows
 > the info on any post. Until you save the settings, it uses the default
-> template and options shown on the **Template Tag** tab.
+> template and options shown on the **Template Tags** tab.
 
 ## `[lmt-site-modified-info]`
 
@@ -311,7 +311,7 @@ once. More on [Troubleshooting](../help/troubleshooting.md).
 <details>
 <summary>The date appears twice.</summary>
 
-The automatic display is also on. Set **Modified Info Display Method** to
+The automatic display is also on. Set **Display Method** to
 **Manual (use shortcode)**, or hide the automatic info on that post with
 [Hide on frontend](../editor/hide-on-frontend.md).
 
@@ -320,7 +320,7 @@ The automatic display is also on. Set **Modified Info Display Method** to
 <details>
 <summary>How do I show the date without the time?</summary>
 
-For posts, use `date_format="F j, Y"` or set the format on the **Posts** tab.
+For posts, use `date_format="F j, Y"` or set the format on the **Display** tab.
 For the site date, use `[lmt-site-modified-info format="F j, Y"]`.
 
 </details>

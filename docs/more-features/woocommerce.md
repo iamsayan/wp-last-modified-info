@@ -46,18 +46,18 @@ See [Change the modified date](../editor/change-modified-date.md),
 [Bulk edit](../editor/bulk-edit.md).
 
 To lock every new product automatically, turn on **Lock Modified Date of New
-Posts** on the **Misc.** tab. It applies to products too.
+Posts** on the **Editor & Admin** tab. It applies to products too.
 
 ### Show the date to customers
 
 The display options of the plugin work for products when you add the
 **Products** post type to them:
 
-- **Enable for Post Type(s)** on the **Posts** tab, for the automatic
+- **Post Types** on the **Display** tab, for the automatic
   display. See [Automatic display](../show-the-date/automatic-display.md).
-- **Select Post Types for JSON-LD Markup** on the **Schema** tab. See
+- **Post Types** on the **Schema** tab. See
   [Schema markup](../seo/schema.md).
-- **Select Post Types for Diff Detection** on the **Notification** tab, to get
+- **Post Types** on the **Notifications** tab, to get
   e-mails when a product changes. See
   [Email notifications](email-notifications.md).
 - The **Recently Updated Posts** list, with **Post type** set to **Products**

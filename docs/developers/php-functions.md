@@ -23,7 +23,7 @@ get_the_last_modified_info( bool $escape = false, bool $only_date = false ): str
 ```
 
 Returns the modified info of the current post (`get_post()`), built from the
-**Template Tag** tab settings.
+**Template Tags** tab settings.
 
 | Parameter | Default | Effect |
 |---|---|---|
@@ -32,12 +32,10 @@ Returns the modified info of the current post (`get_post()`), built from the
 
 **Returns** an empty string when there is no current post.
 
-When **HTML Template for Template Tags** was never saved, or was saved empty,
+When **HTML Template** was never saved, or was saved empty,
 the default template (`default_info_template()`) is used.
 
-**Uses:** **Last Modified Info Format for Posts**, **Last Modified Info Date
-Time Format**, **Display Last Modified Author Name**, **Custom Post Author
-for All Posts** and **HTML Template for Template Tags**. With
+**Uses:** **Date Style**, **Date Time Format**, **Author to Show**, **Custom Author** and **HTML Template**. With
 **Inline Mode (MicroData)** on the Schema tab, the date in the template is
 wrapped in `<time itemprop="dateModified">`, except on archive views.
 
@@ -95,11 +93,11 @@ there is no current post.
 | Attribute | Default | Notes |
 |---|---|---|
 | `id` | The current post | Show another post. A post the visitor cannot read (private, someone else's draft) prints nothing. |
-| `template` | **HTML Template to Display** | Your own HTML template. Empty prints nothing. |
-| `date_format` | **Modified Info Date Time Format** | Validated; an invalid format falls back to the site's date format. |
-| `date_type` | **Modified Info Format for Posts** | `default` for a date; any other value (for example `human_readable`) for the time since the change. |
-| `schema` | **JSON-LD Schema Markup Mode** | `enable`, `inline`, `comp_mode` or `disable`. Only `inline` changes the output (adds `<time itemprop="dateModified">`). |
-| `author_id` | `0` | A user ID to show as the author. `0` uses the **Posts** tab author setting for the shown post. |
+| `template` | **HTML Template** | Your own HTML template. Empty prints nothing. |
+| `date_format` | **Date Time Format** | Validated; an invalid format falls back to the site's date format. |
+| `date_type` | **Date Style** | `default` for a date; any other value (for example `human_readable`) for the time since the change. |
+| `schema` | **Schema Markup Mode** | `enable`, `inline`, `comp_mode` or `disable`. Only `inline` changes the output (adds `<time itemprop="dateModified">`). |
+| `author_id` | `0` | A user ID to show as the author. `0` uses the **Display** tab author setting for the shown post. |
 | `hide_archive` | Empty | Comma-separated conditional tags; prints nothing when one is true. Allowed: `is_archive`, `is_tax`, `is_home`, `is_front_page`, `is_search`, `is_404`, `is_author`, `is_category`, `is_tag`. |
 | `filter_ids` | Empty | Comma-separated post IDs. On the single view of one of them, prints nothing. |
 | `gap` | **Published & Modified Time Gap** | Seconds. Prints nothing unless the post was modified at least this long after publishing. |
@@ -110,7 +108,7 @@ Security limits:
   `author_id` attribute is used and the author of the post containing the
   shortcode cannot list users (`list_users`).
 - The shortcode ignores the post's **Hide on Frontend** flag and the
-  **Enable for Post Type(s)** list.
+  **Post Types** list.
 
 The output goes through the `sc` wrapper filters: by default an outer
 `<p>…</p>` is removed, so the result prints inline. See

@@ -49,10 +49,23 @@ Not released yet.
 - Block editor on WordPress 7.2 and newer: the **Modified** row sits right
   under **Date** and looks like it. See
   [Change the modified date](../editor/change-modified-date.md).
+- Settings screen: a new design that matches WordPress, with titled sections,
+  shorter labels and help texts, keyboard-friendly switches and a sidebar of
+  documentation links. No setting was removed and saved settings are kept.
+- Settings are grouped by what they affect: **Posts** is now **Display** (with
+  the theme date, frontend post order, custom field format and custom CSS that
+  were on **Misc.**), **Misc.** is now **Editor & Admin**, and **Template Tag**
+  and **Notification** are **Template Tags** and **Notifications**. See the
+  [settings overview](../settings/overview.md).
+- A **Preview** on the **Display** and **Template Tags** tabs shows the info
+  as visitors see it, and refreshes after you save.
+- A save bar stays at the bottom of the window, shows **Changes saved.**
+  without a pop-up and warns before you leave with unsaved changes. Each tab
+  has its own address, such as `#schema`.
 
 ### Bug fixes
 
-- Display: the info is no longer added to automatic excerpts; **Replace Post
+- Display: the info is no longer added to automatic excerpts; **Replace
   Published Date** uses the default CSS selector until you save one.
 - Custom field: `wp_last_modified_info` is saved to the database again.
 - Editing: a left-over bulk edit date is no longer applied on a later save;

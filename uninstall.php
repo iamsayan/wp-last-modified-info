@@ -3,7 +3,7 @@
  * Fired when the plugin is uninstalled.
  *
  * Deletes the plugin's options, post meta, user meta and cron events, but only
- * when "Delete Plugin Data upon Uninstallation" is on (checked on every site of
+ * when "Delete Data on Uninstall" is on (checked on every site of
  * a multisite network).
  *
  * @since    1.8.8
@@ -43,7 +43,7 @@ wplmi_remove_queue();
 
 /**
  * Removes what only works while the plugin is installed, whatever the
- * "Delete Plugin Data upon Uninstallation" setting: scheduled events and
+ * "Delete Data on Uninstall" setting: scheduled events and
  * temporary values. Runs once per site.
  *
  * @since 1.9.8

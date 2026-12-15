@@ -21,65 +21,65 @@ Before the settings are saved for the first time, the option does not exist
 and the code uses the defaults below. Multi-selects use their default only
 until the first save; after that, a missing key means "nothing selected".
 
-### Posts tab
+### Display tab
 
 | Key | Field | Values | Default |
 |---|---|---|---|
 | `lmt_enable_last_modified_cb` | **Show Info on Frontend** | `1` | off |
-| `lmt_show_last_modified_time_date_post` | **Modified Info Display Method** | `before_content`, `after_content`, `replace_original`, `manual` | `before_content` |
-| `lmt_last_modified_format_post` | **Modified Info Format for Posts** | `default`, `human_readable` | `default` |
-| `lmt_date_time_format` | **Modified Info Date Time Format** | date format | site date format |
+| `lmt_show_last_modified_time_date_post` | **Display Method** | `before_content`, `after_content`, `replace_original`, `manual` | `before_content` |
+| `lmt_custom_post_types_list` | **Post Types** | array of post type names | `post` |
+| `lmt_archives` | **Hide on Archives** | array of `is_home`, `is_front_page`, `is_author`, `is_category`, `is_tag`, `is_search`, `is_archive`, `is_tax` | `is_home`, `is_author`, `is_category`, `is_tag`, `is_search` |
+| `lmt_css_selectors` | **Post Date CSS Selectors** | CSS selector | `ul li.meta-date` |
+| `lmt_last_modified_format_post` | **Date Style** | `default`, `human_readable` | `default` |
+| `lmt_date_time_format` | **Date Time Format** | date format | site date format |
 | `lmt_gap_on_post` | **Published & Modified Time Gap** | seconds: `0`, `86400`, `172800`, `259200`, `432000`, `604800`, `1296000`, `2592000` | `0` |
-| `lmt_show_author_cb` | **Show Last Modified Author as** | `default`, `custom` | `default` |
-| `lmt_show_author_list` | **Set Custom Post Author** | user ID | none |
-| `lmt_archives` | **Disable Output on Archive(s)** | array of `is_home`, `is_front_page`, `is_author`, `is_category`, `is_tag`, `is_search`, `is_archive`, `is_tax` | `is_home`, `is_author`, `is_category`, `is_tag`, `is_search` |
-| `lmt_css_selectors` | **Enter the Post Date CSS Selector(s)** | CSS selector | `ul li.meta-date` |
-| `lmt_last_modified_info_template` | **HTML Template to Display** | HTML | the default template shown on the screen (`default_info_template()`); also used when saved empty |
-| `lmt_custom_post_types_list` | **Enable for Post Type(s)** | array of post type names | `post` |
+| `lmt_show_author_cb` | **Author to Show** | `default`, `custom` | `default` |
+| `lmt_show_author_list` | **Custom Author** | user ID | none |
+| `lmt_last_modified_info_template` | **HTML Template** | HTML | the default template shown on the screen (`default_info_template()`); also used when saved empty |
+| `lmt_replace_published_date` | **Theme's Published Date** | `none`, `replace`, `remove` | `none` |
+| `lmt_default_sort_order` | **Frontend Post Order** | `default`, `modified`, `published` | `default` |
+| `lmt_custom_field_format` | **Custom Field Date Time Format** | date format | site date format + ` @ ` + site time format |
+| `lmt_custom_style_box` | **Custom CSS** | CSS (HTML tags stripped) | empty |
 
-### Template Tag tab
+### Template Tags tab
 
 | Key | Field | Values | Default |
 |---|---|---|---|
-| `lmt_last_modified_format_tt` | **Last Modified Info Format for Posts** | `default`, `human_readable` | `default` |
-| `lmt_tt_set_format_box` | **Last Modified Info Date Time Format** | date format | site date format |
-| `lmt_show_author_tt_cb` | **Display Last Modified Author Name** | `default`, `custom` | `default` |
-| `lmt_show_author_list_tt` | **Custom Post Author for All Posts** | user ID | none |
-| `lmt_last_modified_info_template_tt` | **HTML Template for Template Tags** | HTML | the default template shown on the screen (`default_info_template()`); also used when saved empty |
+| `lmt_last_modified_format_tt` | **Date Style** | `default`, `human_readable` | `default` |
+| `lmt_tt_set_format_box` | **Date Time Format** | date format | site date format |
+| `lmt_show_author_tt_cb` | **Author to Show** | `default`, `custom` | `default` |
+| `lmt_show_author_list_tt` | **Custom Author** | user ID | none |
+| `lmt_last_modified_info_template_tt` | **HTML Template** | HTML | the default template shown on the screen (`default_info_template()`); also used when saved empty |
 
 ### Schema tab
 
 | Key | Field | Values | Default |
 |---|---|---|---|
-| `lmt_enable_jsonld_markup_cb` | **JSON-LD Schema Markup Mode** | `enable`, `inline`, `comp_mode`, `disable` | `disable` |
-| `lmt_enable_jsonld_markup_post_types` | **Select Post Types for JSON-LD Markup** | array of post type names | `post` |
-| `lmt_enable_schema_support_cb` | **Enable Enhanced Schema Support** | `1` | off |
+| `lmt_enable_jsonld_markup_cb` | **Schema Markup Mode** | `enable`, `inline`, `comp_mode`, `disable` | `disable` |
+| `lmt_enable_jsonld_markup_post_types` | **Post Types** | array of post type names | `post` |
+| `lmt_enable_schema_support_cb` | **Enhanced Schema Support** | `1` | off |
 
-### Notification tab
-
-| Key | Field | Values | Default |
-|---|---|---|---|
-| `lmt_enable_notification_cb` | **Enable Notification on Post Update?** | `1` | off |
-| `lmt_enable_author_noti_cb` | **Send Notification to Post Author?** | `1` | off |
-| `lmt_enable_draft_noti_cb` | **Send Notification when Draft Changes?** | `1` | off |
-| `lmt_email_recipient` | **Send Email to these Email Recipient(s)** | comma-separated e-mail addresses | site admin e-mail |
-| `lmt_enable_noti_post_types` | **Select Post Types for Diff Detection** | array of post type names | `post` |
-| `lmt_email_subject` | **Enter Email Notification Subject** | text | the default subject shown on the screen (`default_email_subject()`); also used when saved empty |
-| `lmt_email_message` | **Enter Email Notification Message Body** | HTML | the default body shown on the screen (`default_email_message()`); also used when saved empty |
-
-### Misc. tab
+### Notifications tab
 
 | Key | Field | Values | Default |
 |---|---|---|---|
-| `lmt_enable_on_admin_bar_cb` | **Show Modified Info on Admin Bar** | `1` | off |
-| `lmt_disable_plugin_info` | **Hide Plugins Last Modified Info** | `1` | off |
-| `lmt_admin_default_sort_order` | **Default Admin Post Sorting Order** | `default`, `modified`, `published` | `default` |
-| `lmt_default_sort_order` | **Default Frontend Post Sorting Order** | `default`, `modified`, `published` | `default` |
+| `lmt_enable_notification_cb` | **Email Notifications** | `1` | off |
+| `lmt_email_recipient` | **Recipients** | comma-separated e-mail addresses | site admin e-mail |
+| `lmt_enable_noti_post_types` | **Post Types** | array of post type names | `post` |
+| `lmt_enable_author_noti_cb` | **Notify Post Author** | `1` | off |
+| `lmt_enable_draft_noti_cb` | **Notify on Draft Changes** | `1` | off |
+| `lmt_email_subject` | **Email Subject** | text | the default subject shown on the screen (`default_email_subject()`); also used when saved empty |
+| `lmt_email_message` | **Email Message** | HTML | the default body shown on the screen (`default_email_message()`); also used when saved empty |
+
+### Editor & Admin tab
+
+| Key | Field | Values | Default |
+|---|---|---|---|
 | `lmt_lock_new_posts` | **Lock Modified Date of New Posts** | `1` | off |
-| `lmt_replace_published_date` | **Post Date Time Change or Removal** | `none`, `replace`, `remove` | `none` |
-| `lmt_custom_field_format` | **Custom Field Date Time Format** | date format | site date format + ` @ ` + site time format |
-| `lmt_custom_style_box` | **Custom CSS Code (if required)** | CSS (HTML tags stripped) | empty |
-| `lmt_del_plugin_data_cb` | **Delete Plugin Data upon Uninstallation** | `1` | off |
+| `lmt_enable_on_admin_bar_cb` | **Show on Admin Bar** | `1` | off |
+| `lmt_admin_default_sort_order` | **Admin Post Order** | `default`, `modified`, `published` | `default` |
+| `lmt_disable_plugin_info` | **Hide Info on Plugins Screen** | `1` | off |
+| `lmt_del_plugin_data_cb` | **Delete Data on Uninstall** | `1` | off |
 
 In the sort order keys, `modified` is **Modified Post First** (modified date,
 descending) and `published` is **Modified Post Last** (modified date,
@@ -153,12 +153,12 @@ saves. See [REST API](rest-api.md#how-_edit_last-is-kept-up-to-date).
 
 | Hook | Schedule | Purpose |
 |---|---|---|
-| `wplmi/fetch_plugin_data` | Weekly; scheduled on `init` when missing | Starts the WordPress.org details fetch for active plugins, unless **Hide Plugins Last Modified Info** is on. |
+| `wplmi/fetch_plugin_data` | Weekly; scheduled on `init` when missing | Starts the WordPress.org details fetch for active plugins, unless **Hide Info on Plugins Screen** is on. |
 | `wp_wplmi_fetch_plugin_data_cron` (`wp_wplmi_fetch_plugin_data_{site ID}_cron` on multisite sites other than the main one) | Set by the background processing library while a fetch is queued | Health check that continues the queue. |
 
 Both are cleared on deactivation (also with WP-CLI, and on every site when the
 plugin is network-deactivated) and on uninstall, whatever the
-**Delete Plugin Data upon Uninstallation** setting.
+**Delete Data on Uninstall** setting.
 
 ## Requests to other sites
 
@@ -168,7 +168,7 @@ The Plugins screen feature calls the WordPress.org plugin API
 - The weekly fetch covers every active plugin that lives in its own folder,
   with a 2-second pause between plugins.
 - Activating or updating a plugin fetches that plugin.
-- When **Hide Plugins Last Modified Info** is on, no new fetch is started.
+- When **Hide Info on Plugins Screen** is on, no new fetch is started.
 
 ## AJAX actions
 
@@ -196,7 +196,7 @@ It keeps each post's `_lmt_disableupdate` and `_lmt_disable` choices,
 `_wplmi_last_modified`, `wp_last_modified_info`, the site modified date
 (`wplmi_site_global_update_info`), user meta, the notice options, transients
 and scheduled events. `post_modified` itself is not changed. Uninstall still
-removes the post meta when **Delete Plugin Data upon Uninstallation** is on.
+removes the post meta when **Delete Data on Uninstall** is on.
 
 ## What deactivation deletes
 
@@ -210,7 +210,7 @@ done on every site. Settings and post data stay.
 ## What uninstall deletes
 
 Deleting the plugin from the **Plugins** screen runs `uninstall.php`. It
-deletes data **only** when **Delete Plugin Data upon Uninstallation** is on.
+deletes data **only** when **Delete Data on Uninstall** is on.
 On multisite, each site is checked and cleaned on its own.
 
 Whatever that setting, uninstall always removes what only works while the
@@ -238,5 +238,5 @@ Uninstall does not delete `wplmi_plugin_installed_time_donate`.
 ---
 
 **Related:** [The Tools tab](../settings/tools-tab.md) ·
-[The Misc. tab](../settings/misc-tab.md) · [Hooks](hooks.md) ·
+[The Editor & Admin tab](../settings/editor-admin-tab.md) · [Hooks](hooks.md) ·
 [REST API](rest-api.md)
