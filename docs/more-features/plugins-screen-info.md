@@ -31,19 +31,27 @@ worth checking for a maintained alternative.
 
 ## How often it refreshes
 
-The details are fetched in the background, not when you open the screen:
+The details are fetched by WP-Cron, not when you open the screen:
 
 - **Every week**, for all active plugins that are installed in their own
-  folder.
-- **When you activate a plugin**, for that plugin.
-- **After you update plugins** in WordPress, for the updated plugins.
+  folder (on multisite, network-activated plugins too).
+- **About a minute after you activate or update plugins**, for those plugins.
+  Activating or updating plugins does not wait for this check, and several
+  plugins activated or updated together are checked at once.
 
-Activating or updating plugins does not wait for these checks: they are added
-to the same background queue.
+Each check asks WordPress.org about up to 50 plugins in one request, so it
+takes about a second. Only one check runs at a time. If WordPress.org cannot
+be reached, the saved details are kept and the plugins without an answer are
+checked again an hour later (three tries at most).
+
+WP-Cron runs only when someone visits the site, and not at all when it is
+turned off (`DISABLE_WP_CRON`) without a server cron job. When a check is
+more than ten minutes late, opening the **Plugins** screen runs it instead.
+That page then takes about a second longer, once. Visitors' pages never run
+a check.
 
 The first weekly check starts shortly after you install WP Last Modified
-Info, so the details may take a while to appear. The checks run one plugin at
-a time, with a short pause between them.
+Info, so the details may take a while to appear.
 
 When you deactivate a plugin, its saved details are removed.
 
@@ -73,12 +81,11 @@ All Settings** on the **Tools** tab, or uninstall the plugin with **Delete Data 
 
 To get the details, your site contacts WordPress.org:
 
-- It asks the WordPress.org plugin directory for each plugin's information,
-  the same way WordPress does on its own **Add Plugins** screen. Each request
-  names one plugin.
-- It checks whether the plugin exists at `plugins.svn.wordpress.org`. This
-  request identifies your WordPress version and your site's address, as
-  WordPress's own requests to WordPress.org do.
+- It asks the WordPress.org plugin directory for the information of your
+  plugins, the same way WordPress does on its own **Add Plugins** screen. Each
+  request names up to 50 plugins by their folder names, and identifies your
+  WordPress version and your site's address, as WordPress's own requests to
+  WordPress.org do.
 
 No visitor or customer data is sent. If you do not want these requests, check
 **Hide Info on Plugins Screen**.
@@ -106,8 +113,9 @@ update.
 <details>
 <summary>Does this slow down my site?</summary>
 
-The details are fetched in the background and saved. Opening the **Plugins**
-screen only reads the saved details. Visitors' pages are not affected.
+No. The details are fetched by WP-Cron, about once a week, in one short
+request, and saved. Opening the **Plugins** screen only reads the saved
+details. Visitors' pages are not affected.
 
 </details>
 
@@ -123,9 +131,15 @@ the other plugin's details. Ignore them, or check **Hide Info on Plugins Screen*
 ## Technical details
 
 - Setting key: `lmt_disable_plugin_info`.
-- The weekly check is the `wplmi/fetch_plugin_data` cron event. It runs the
-  fetch as a background process (`wplmi_fetch_plugin_data`), two seconds
-  apart per plugin.
+- The weekly check is the `wplmi/fetch_plugin_data` cron event. The check
+  after activating or updating plugins, and each new try, is a one-off
+  `wplmi/fetch_queued_plugin_data` event with the plugin slugs as argument.
+- Both use the WordPress.org plugin information API (`plugins/info/1.2`), up
+  to 50 plugins per request, with a 10-second timeout (5 seconds when the
+  **Plugins** screen runs a late check).
+- The `wplmi_plugin_api_lock` option makes sure only one check runs at a
+  time; the `wplmi_plugin_api_backoff` transient stops the **Plugins** screen
+  from trying for an hour after WordPress.org could not be reached.
 - Data is saved in the `wplmi_plugin_api_data` option.
 - Developers can change the added items with the `wplmi/plugin_links`
   filter. See [Hooks](../developers/hooks.md) and

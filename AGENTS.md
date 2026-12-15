@@ -38,7 +38,7 @@ assets/block-editor/entity-fields.js  Hand-written script module of the `modifie
 blocks/src/                 Four blocks (post-modified-date, post-template-tag, site-modified-date, recently-updated-posts); built to blocks/build/ (git-ignored).
                             The two date blocks share blocks/src/shared/date-block-edit.js
 docs/                       User documentation (GitHub Markdown), also served as a Docsify site on GitHub Pages; not shipped to wordpress.org
-vendor/                     Committed Composer autoloader and deliciousbrains/wp-background-processing
+vendor/                     Committed Composer autoloader (no third-party packages)
 ```
 
 ## Build and check
@@ -79,6 +79,7 @@ for f in $(git ls-files '*.php' | grep -v '^vendor/'); do php -l "$f"; done
 - **Elementor:** Elementor replaces the content of its pages at `the_content` priority 9, so `PostView` inserts the info at priority 5 for normal posts and at priority 20 (`show_info_elementor()`) for Elementor-built ones. The dynamic tags load only with Elementor Pro.
 - **Older WordPress versions:** the blocks and the block editor control are built with `@wordpress/scripts`, whose output depends on the `react-jsx-runtime` script that WordPress has only from 6.6. `Blocks::register_jsx_runtime()` registers `assets/js/react-jsx-runtime.min.js` under that name when WordPress lacks it, so both work from 5.8. In the editor control, read APIs that older versions name differently with a fallback (see the top of `post-modified-field/index.js`), and check each new WordPress API against the oldest supported version before using it. New WordPress PHP functions go in `inc/compat.php` or behind `function_exists()`.
 - **Modified row in the block editor:** on WordPress 7.2+ `BlockEditor` registers a `modified` field with the Entity Fields API (`wp_entity_fields_api_init`) and puts it after `date` in the post summary form (`get_entity_view_config_posttype_{type}` at priority 1, rebuilt from `_wp_get_default_posttype_form()` because the config can only append). Its JS parts are `entityFieldParts` in `post-modified-field/index.js`, exposed on `window.wplmiEntityFields` and read by `entity-fields.js`. Elsewhere (and when `wplmi/post_summary_field` returns false) the same editor is shown through `PluginPostStatusInfo`; the localized `entityField` flag decides which.
+- **Plugins screen info** (`PluginsData`): one request to the wordpress.org plugin information API for up to 50 slugs, never on visitors' pages and never inside the request that activates or updates plugins (those are scheduled at `shutdown` as one `wplmi/fetch_queued_plugin_data` event). Every fetch holds the `wplmi_plugin_api_lock` option lock (`INSERT IGNORE`), so only one runs at a time; failed slugs are retried an hour later, three tries at most. `catch_up()` runs events that are more than ten minutes overdue when the Plugins screen is opened, for sites where WP-Cron does not run. Do not add loopback or background requests here.
 - **Admin scripts:** `assets/js/admin.js` uses `showAlert()` / `showProgress()` for its dialogs; every AJAX call needs `.fail()` handling so a dialog never stays open. `edit.js` depends on core's `inline-edit-post` script.
 
 ## Rules for changes

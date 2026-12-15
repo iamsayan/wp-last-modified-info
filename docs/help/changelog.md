@@ -10,6 +10,31 @@
 The full history is in [`changelog.txt`](https://github.com/iamsayan/wp-last-modified-info/blob/master/changelog.txt) (1.8.9 and
 earlier) and in the `CHANGELOG.md` file of the plugin.
 
+## 1.9.9
+
+Not released yet.
+
+### Improvements
+
+- The unused background processing library was removed, which makes the
+  plugin smaller.
+
+### Bug fixes
+
+- After plugins were updated or activated, sites could show "503 Service
+  Unavailable" errors for a few minutes, because the **Plugins** screen info
+  was fetched through a chain of background requests, one plugin at a time.
+  It is now fetched by WP-Cron in one short request for up to 50 plugins,
+  about a minute later, and only one check runs at a time. See
+  [Plugins screen info](../more-features/plugins-screen-info.md).
+- On sites where WP-Cron does not run (few visitors, or `DISABLE_WP_CRON`
+  without a server cron job), the **Plugins** screen info was never
+  refreshed. A check that is more than ten minutes late now runs when you
+  open the **Plugins** screen. Plugins that got no answer from WordPress.org
+  are checked again an hour later.
+- On WordPress 4.7 to 5.3 the weekly **Plugins** screen check was never
+  scheduled. On multisite, network-activated plugins are now included.
+
 ## 1.9.8
 
 Release date: December 15, 2026. Tested with WordPress 7.2.

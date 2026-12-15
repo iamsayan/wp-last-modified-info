@@ -107,18 +107,18 @@ escaped `<`, `>`, `"`, `'` or `&`) falls back to a default.
 |---|---|---|
 | `wplmi_site_global_update_info` | Timestamp (site-local) of the last saved post, used by `[lmt-site-modified-info]` and the **Site Modified Date** block. | On `save_post` of a **published** post of a type visitors can view, unless its modified date is locked (filter `wplmi/update_site_modified_time`). Drafts, pending and private posts, revisions, autosaves, excluded order types, menus, Customizer changes and the oEmbed cache do not count. |
 | `lmt_dashboard_widget_options` | `[ 'number' => int ]`, the number of posts in the **Last Updated** dashboard widget (3 to 100). | When the widget's **Configure** form is saved. |
-| `wplmi_plugin_api_data` | WordPress.org details per plugin slug (`version`, `requires`, `tested`, `last_updated`, `rating`, `num_ratings`, `active_installs`, `svn_exists`). | By the weekly fetch, and when a plugin is activated or updated. A plugin's entry is removed when it is deactivated. |
+| `wplmi_plugin_api_data` | WordPress.org details per plugin slug (`version`, `requires`, `tested`, `last_updated`, `rating`, `num_ratings`, `active_installs`, `svn_exists`). | By the weekly fetch (which also removes plugins that are no longer active), and about a minute after a plugin is activated or updated. A plugin's entry is removed when it is deactivated. |
+| `wplmi_plugin_api_lock` | Time a plugin-info check started. Only one check runs while it exists; a lock older than five minutes is taken over. | While a check runs (not autoloaded); deleted when it ends, on deactivation and on uninstall. |
 | `wplmi_plugin_installed_time` | Time the plugin first showed an admin notice; used to time the notices. | First admin page view by an administrator. |
 | `wplmi_plugin_dismiss_rating_notice`, `wplmi_plugin_dismiss_donate_notice` | `"1"` when a notice was dismissed. | When you dismiss a notice. |
 | `wplmi_plugin_no_thanks_rating_notice`, `wplmi_plugin_no_thanks_donate_notice` | `"1"` after "Nope, maybe later". | When you pick that link. |
 | `wplmi_plugin_dismissed_time`, `wplmi_plugin_dismissed_time_donate` | Time of "Nope, maybe later"; the notice returns after 14 or 15 days. | When you pick that link. |
 
-The weekly fetch uses the bundled `deliciousbrains/wp-background-processing`
-library. While it runs, it keeps temporary site options and site transients
-whose names start with `wp_wplmi_fetch_plugin_data` (queue batches, status,
-process lock). On multisite, sites other than the main site use their own
-queue, `wp_wplmi_fetch_plugin_data_{site ID}`, because site options are shared
-by the whole network.
+Until 1.9.8 the fetch ran as a background queue. Its leftovers (site options
+and site transients whose names start with `wp_wplmi_fetch_plugin_data`:
+queue batches, status, process lock; `wp_wplmi_fetch_plugin_data_{site ID}`
+on multisite sites other than the main site) are removed on the first page
+load after updating, and on uninstall.
 
 ## Post meta
 
@@ -148,13 +148,22 @@ saves. See [REST API](rest-api.md#how-_edit_last-is-kept-up-to-date).
 | `wplmi_temp_date_{post ID}` | 60 seconds (filter `wplmi/temp_date_expiration`) | The modified date chosen in the block editor, kept for its follow-up meta box request. Only that request uses it. |
 | `wplmi-show-notice-on-activation` | Until shown | Shows the "Thanks for installing" notice once after activation. |
 | `wplmi_import_db_done` | Until shown | Shows the import success notice once. |
+| `wplmi_plugin_api_backoff` | 1 hour | Set when WordPress.org could not be reached; the **Plugins** screen does not run late plugin-info checks meanwhile. |
 
 ## Scheduled events (WP-Cron)
 
 | Hook | Schedule | Purpose |
 |---|---|---|
-| `wplmi/fetch_plugin_data` | Weekly; scheduled on `init` when missing | Starts the WordPress.org details fetch for active plugins, unless **Hide Info on Plugins Screen** is on. |
-| `wp_wplmi_fetch_plugin_data_cron` (`wp_wplmi_fetch_plugin_data_{site ID}_cron` on multisite sites other than the main one) | Set by the background processing library while a fetch is queued | Health check that continues the queue. |
+| `wplmi/fetch_plugin_data` | Weekly (the plugin adds the `weekly` schedule on WordPress before 5.4); scheduled on `init` when missing | Fetches the WordPress.org details of the active plugins, unless **Hide Info on Plugins Screen** is on. |
+| `wplmi/fetch_queued_plugin_data` | Once: a minute after plugins are activated or updated (one event per request), an hour after a failed check (three tries at most), or two minutes later when another check was running | Fetches the details of the plugins given as first argument; the second argument is the try number. |
+
+When one of these events is more than ten minutes overdue (WP-Cron did not
+run), opening the **Plugins** screen runs it instead.
+
+Until 1.9.8 a `wp_wplmi_fetch_plugin_data_cron` health check
+(`wp_wplmi_fetch_plugin_data_{site ID}_cron` on multisite sites other than
+the main one) ran while the background queue had work; it is removed after
+updating.
 
 Both are cleared on deactivation (also with WP-CLI, and on every site when the
 plugin is network-deactivated) and on uninstall, whatever the
@@ -162,12 +171,15 @@ plugin is network-deactivated) and on uninstall, whatever the
 
 ## Requests to other sites
 
-The Plugins screen feature calls the WordPress.org plugin API
-(`plugins_api()`) and checks `https://plugins.svn.wordpress.org/<slug>/`.
+The Plugins screen feature calls the WordPress.org plugin information API
+(`https://api.wordpress.org/plugins/info/1.2/`), with up to 50 plugin slugs
+per request and a 10-second timeout. If a request fails, the fetch stops and
+the saved details are kept.
 
-- The weekly fetch covers every active plugin that lives in its own folder,
-  with a 2-second pause between plugins.
-- Activating or updating a plugin fetches that plugin.
+- The weekly fetch covers every active plugin that lives in its own folder.
+- Activating or updating plugins fetches those plugins a minute later, in one
+  request.
+- A late check run by the **Plugins** screen uses a 5-second timeout.
 - When **Hide Info on Plugins Screen** is on, no new fetch is started.
 
 ## AJAX actions
@@ -203,8 +215,9 @@ removes the post meta when **Delete Data on Uninstall** is on.
 Deactivating the plugin deletes the notice options
 (`wplmi_plugin_dismiss_*`, `wplmi_plugin_no_thanks_*`,
 `wplmi_plugin_installed_time`, `wplmi_plugin_installed_time_donate`,
-`wplmi_plugin_dismissed_time`, `wplmi_plugin_dismissed_time_donate`) and
-clears both scheduled events. When the plugin is network-deactivated, this is
+`wplmi_plugin_dismissed_time`, `wplmi_plugin_dismissed_time_donate`), the
+`wplmi_plugin_api_lock` option and the `wplmi_plugin_api_backoff` transient,
+and clears both scheduled events. When the plugin is network-deactivated, this is
 done on every site. Settings and post data stay.
 
 ## What uninstall deletes
@@ -215,9 +228,11 @@ On multisite, each site is checked and cleaned on its own.
 
 Whatever that setting, uninstall always removes what only works while the
 plugin is installed: the scheduled events `wplmi/fetch_plugin_data` and
-`wp_wplmi_fetch_plugin_data_cron`, the `wplmi_temp_date_{post ID}`
-transients, and the background queue's entries (`wp_wplmi_fetch_plugin_data`
-batches, status and lock).
+`wplmi/fetch_queued_plugin_data`, the `wplmi_plugin_api_lock` option and
+`wplmi_plugin_api_backoff` transient, the
+`wplmi_temp_date_{post ID}` transients, and anything left by the background
+queue used until 1.9.8 (`wp_wplmi_fetch_plugin_data_cron`, and the
+`wp_wplmi_fetch_plugin_data` batches, status and lock).
 
 When it is on, uninstall deletes:
 
