@@ -13,12 +13,41 @@ earlier) and in the `CHANGELOG.md` file of the plugin.
 
 Not released yet.
 
+### Security
+
+- The schema of a password-protected post no longer includes the start of its
+  protected text. See [Schema markup](../seo/schema.md).
+- The Elementor **Last Modified Author URL** tag gives the **Author Email** link only
+  on posts by users who can list users. See [Elementor](../more-features/elementor.md).
+
 ### Improvements
 
 - Developers: correctly spelled names for three schema filters:
   `wplmi/schema_datetime_format`, `wplmi/html_output` and
   `wplmi/schema_description`. The old names still work but are deprecated.
   See [Hooks](../developers/hooks.md).
+- Activating or updating plugins no longer waits for the **Plugins** screen
+  info; it is fetched in the background.
+- Deactivating with WP-CLI or for a whole network stops the weekly check on
+  every site, and uninstalling always removes scheduled events, temporary
+  dates and the background queue. See [Data reference](../developers/data-reference.md).
+- **Check All** and **Un-Check All** on the **Tools** tab finish on large sites.
+
+### Bug fixes
+
+- Display: the info is no longer added to automatic excerpts; **Replace Post
+  Published Date** uses the default CSS selector until you save one.
+- Custom field: `wp_last_modified_info` is saved to the database again.
+- Editing: a left-over bulk edit date is no longer applied on a later save;
+  autosaves and revisions no longer change the post's stored date or lock.
+- Notifications: trashing or restoring a post sends no e-mail.
+- Site modified date: menus, Customizer changes and the embed cache no longer
+  change it.
+- Compatibility: `[lmt-post-modified-info id="…"]` works on WordPress before
+  5.7; schema dates are correct UTC on WordPress before 5.3; Elementor no
+  longer strips `class` and `id` from `<time>` tags.
+- Plugins screen: the weekly check no longer deletes its own new queue.
+- Post list: the **Lock Modified** count leaves out private posts you cannot see.
 
 ## 1.9.7
 

@@ -133,6 +133,12 @@ class PostView
 			return $content;
 		}
 
+		// WordPress builds an automatic excerpt by running the_content, so the info
+		// would become the start of every excerpt (archives, embeds, search).
+		if ( doing_filter( 'get_the_excerpt' ) ) {
+			return $content;
+		}
+
 		// Skip on archive-like pages when configured
 		foreach ( $this->get_list( 'lmt_archives', self::DEFAULT_ARCHIVES ) as $archive ) {
 			if ( $this->is_archive_page( $archive ) ) {
@@ -170,7 +176,7 @@ class PostView
 			return;
 		}
 
-		$selectors = trim( (string) $this->get_data( 'lmt_css_selectors' ) );
+		$selectors = trim( (string) $this->get_data( 'lmt_css_selectors', 'ul li.meta-date' ) );
 		if ( '' === $selectors || ! $this->can_display( $post->ID ) ) {
 			return;
 		}
@@ -331,7 +337,8 @@ class PostView
 
 		// Inline (microdata) schema: wrap the date in <time itemprop="dateModified">.
 		if ( 'inline' === $schema && ! $this->is_archive() ) {
-			$datetime  = get_post_modified_time( 'Y-m-d\TH:i:sP', false, $post_id );
+			// GMT: before WordPress 5.3 the local time was printed with "+00:00".
+			$datetime  = get_post_modified_time( 'Y-m-d\TH:i:sP', true, $post_id );
 			$timestamp = sprintf(
 				'<time itemprop="dateModified" datetime="%1$s">%2$s</time>',
 				esc_attr( $datetime ),

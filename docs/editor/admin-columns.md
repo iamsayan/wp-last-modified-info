@@ -60,7 +60,8 @@ and **Bulk actions → Edit**:
 
 Above the post list, next to **All**, **Published**, **Drafts** and the other
 views, the plugin adds a **Lock Modified** link. The number in brackets is the
-number of locked posts of that type.
+number of locked posts of that type, counted like **All**: private posts of
+other users are counted only if you can read them.
 
 Click **Lock Modified** to see only the locked posts. This is handy before you
 make a real content update, to check which posts won't get a new date.

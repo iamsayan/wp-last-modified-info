@@ -47,8 +47,13 @@ Class AuthorUrl extends Data_Tag {
 		    } elseif ( 'website' === $this->get_settings( 'url' ) ) {
 		    	// Users without a website get their archive instead of an empty link.
 		    	$value = get_the_author_meta( 'url', $author_id ) ?: get_author_posts_url( $author_id );
-		    } else {
+		    } elseif ( user_can( (int) get_post_field( 'post_author', get_the_ID() ), 'list_users' ) ) {
+		    	// Any author who can use Elementor can add this tag, so the e-mail of
+		    	// the last editor is shown only on posts written by users who can see
+		    	// e-mail addresses anyway (as for %author_email% in the shortcode).
                 $value = 'mailto:' . get_the_author_meta( 'user_email', $author_id );
+		    } else {
+		    	$value = get_author_posts_url( $author_id );
 		    }
         }
         

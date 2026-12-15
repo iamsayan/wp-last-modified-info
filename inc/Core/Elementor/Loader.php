@@ -89,10 +89,11 @@ class Loader
 	 */
     public function wp_kses_post_tags( $tags, $context ) {
         if ( 'post' === $context ) {
-            $tags['time'] = [
+            // Add to core's <time> rule; replacing it removed class, id, style…
+            $tags['time'] = array_merge( isset( $tags['time'] ) ? (array) $tags['time'] : [], [
                 'itemprop' => true,
                 'datetime' => true,
-            ];
+            ] );
         }
     
         return $tags;

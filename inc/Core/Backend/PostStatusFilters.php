@@ -69,12 +69,15 @@ class PostStatusFilters
 		// Check if the current view is active.
 		$current = isset( $_GET['update_locked'] ) && '1' === $_GET['update_locked'] ? ' class="current" aria-current="page"' : '';
 
-		// Count with one SQL query instead of loading every locked post ID. "any"
-		// matches the statuses listed under "All" (everything except trash and
-		// auto-draft), so the count agrees with the list it links to.
+		// Count with one SQL query instead of loading every locked post ID, using the
+		// statuses listed under "All", so the count agrees with the list it links to.
 		$locked = new \WP_Query( [
 			'post_type'              => $typenow,
-			'post_status'            => 'any',
+			// The statuses of the "All" view. An explicit list, because WordPress
+			// ignores "perm" with 'any'; "readable" counts private posts only when
+			// the user can read them, like the core counts.
+			'post_status'            => get_post_stati( [ 'show_in_admin_all_list' => true ] ),
+			'perm'                   => 'readable',
 			'fields'                 => 'ids',
 			'posts_per_page'         => 1,
 			'update_post_meta_cache' => false,

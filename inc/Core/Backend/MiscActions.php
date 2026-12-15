@@ -109,14 +109,20 @@ class MiscActions
 			return;
 		}
 
-		// skip excluded post types (orders and similar)
-		if ( $this->is_excluded( $post ) ) {
+		// skip excluded post types (orders and similar) and types that are not
+		// content visitors can see (menus, Customizer changesets, oEmbed cache…),
+		// so they do not change the site modified date.
+		if ( $this->is_excluded( $post ) || ! is_post_type_viewable( $post->post_type ) ) {
 			return;
 		}
 
 		// Stored for code that reads the database directly; get_post_meta() goes
 		// through custom_field_value() and always uses the current format.
+		// update_post_meta() compares with the old value read through that same
+		// filter, which already returns the new value, so it would never write.
+		$this->remove_filter( 'get_post_metadata', 'custom_field_value', 10 );
 		$this->update_meta( $post_id, 'wp_last_modified_info', $this->format_custom_field( $post_id ) );
+		$this->filter( 'get_post_metadata', 'custom_field_value', 10, 4 );
 
 		// update global site update time
 		update_option( 'wplmi_site_global_update_info', current_time( 'timestamp', 0 ) );

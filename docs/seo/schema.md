@@ -61,13 +61,18 @@ It does not contain the published date.
 This mode also does what **Inline Mode** does (see below): it changes
 `datePublished` labels in your theme's HTML to `dateModified`.
 
+The date is written in UTC (`+00:00`), which search engines read correctly
+whatever your site's time zone. For a
+[password-protected](https://wordpress.org/documentation/article/using-password-protection/)
+post, `description` is left out, so the protected text is not in the page.
+
 Example of what the plugin adds:
 
 ```json
 {
   "@context": "https://schema.org/",
   "@type": "CreativeWork",
-  "dateModified": "2024-03-18T16:05:00+01:00",
+  "dateModified": "2024-03-18T15:05:00+00:00",
   "headline": "How to repot a cactus",
   "description": "Repotting a cactus is easier than it looks…",
   "mainEntityOfPage": {

@@ -120,7 +120,10 @@ A link tag for link fields. It points to the person who last edited the post.
 - **Author Archive** links to the list of that person's posts on your site.
 - **Author Website** links to the website in their user profile. If they have
   none, it links to their author archive instead.
-- **Author Email** creates a `mailto:` link to their e-mail address.
+- **Author Email** creates a `mailto:` link to their e-mail address, but
+  only on posts written by a user who can see other users' e-mail addresses
+  (administrators, by default). On other posts it links to the author
+  archive, so an author cannot put an editor's address on their own post.
 
 If WordPress has not recorded who last edited the post, the link is empty.
 

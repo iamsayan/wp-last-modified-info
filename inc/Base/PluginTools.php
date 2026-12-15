@@ -130,23 +130,58 @@ class PluginTools
 		$action = sanitize_text_field( wp_unslash( $_POST['action_type'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing
 		$value = ( $action == 'check' ) ? 'yes' : 'no';
 
-		$args = [
-			'numberposts' => -1,
-			'post_type'   => array_keys( $this->get_post_types() ),
-			'post_status' => [ 'publish', 'draft', 'pending', 'future', 'private' ],
-			'fields'      => 'ids',
-		];
+		// Large sites: a query per post timed out halfway and left some posts locked
+		// and others not. Work in chunks with two queries each instead.
+		$page = 1;
+		do {
+			$ids = get_posts( [
+				'post_type'        => array_keys( $this->get_post_types() ),
+				'post_status'      => [ 'publish', 'draft', 'pending', 'future', 'private' ],
+				'fields'           => 'ids',
+				'posts_per_page'   => 500,
+				'orderby'          => 'ID',
+				'order'            => 'ASC',
+				'paged'            => $page++,
+				'no_found_rows'    => true,
+			] );
 
-		$posts = get_posts( $args );
-		if ( ! empty( $posts ) ) {
-	    	foreach ( $posts as $post_id ) {
-	    		$this->update_meta( $post_id, '_lmt_disableupdate', $value );
-	    	}
-	    }
+			if ( ! empty( $ids ) ) {
+				$this->set_lock( array_map( 'intval', $ids ), $value );
+			}
+		} while ( count( $ids ) === 500 );
 
 		$this->success( [
 			'reload' => false,
 		] );
+	}
+
+	/**
+	 * Set "Lock Modified Date" on many posts with two queries.
+	 *
+	 * @since 1.9.8
+	 * @param int[]  $ids   Post IDs.
+	 * @param string $value 'yes' or 'no'.
+	 */
+	private function set_lock( array $ids, $value ) {
+		global $wpdb;
+
+		$in = implode( ',', $ids ); // integers only
+
+		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery
+		$wpdb->query( $wpdb->prepare( "UPDATE {$wpdb->postmeta} SET meta_value = %s WHERE meta_key = '_lmt_disableupdate' AND post_id IN ($in)", $value ) );
+		$wpdb->query( $wpdb->prepare(
+			"INSERT INTO {$wpdb->postmeta} (post_id, meta_key, meta_value)
+			SELECT p.ID, '_lmt_disableupdate', %s FROM {$wpdb->posts} p
+			WHERE p.ID IN ($in) AND NOT EXISTS (
+				SELECT 1 FROM {$wpdb->postmeta} m WHERE m.post_id = p.ID AND m.meta_key = '_lmt_disableupdate'
+			)",
+			$value
+		) );
+		// phpcs:enable
+
+		foreach ( $ids as $id ) {
+			wp_cache_delete( $id, 'post_meta' );
+		}
 	}
 
 	/**

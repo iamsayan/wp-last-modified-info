@@ -56,8 +56,8 @@ class Schema extends BaseController
 			return;
 		}
 
-		// Prepare description.
-		$full_content = $post->post_content;
+		// Prepare description (left out below when the post needs a password).
+		$full_content = post_password_required( $post ) ? '' : $post->post_content;
 		$excerpt      = $post->post_excerpt;
 
 		// Strip shortcodes and tags.
@@ -67,7 +67,7 @@ class Schema extends BaseController
 
 		$desc_word_count = (int) $this->do_filter( 'schema_description_word_count', 60 );
 		$short_content   = wp_trim_words( $full_content, $desc_word_count, '' );
-		$short_content   = ( ! empty( $excerpt ) ) ? $excerpt : $short_content;
+		$short_content   = ( ! empty( $excerpt ) && ! post_password_required( $post ) ) ? $excerpt : $short_content;
 
 		// Get modified author ID safely.
 		$author_id = (int) $this->get_meta( $post->ID, '_edit_last' );
@@ -79,7 +79,8 @@ class Schema extends BaseController
 		$json = [
 			'@context'         => 'https://schema.org/',
 			'@type'            => 'CreativeWork',
-			'dateModified'     => get_post_modified_time( 'Y-m-d\TH:i:sP', false, $post ),
+			// GMT: before WordPress 5.3 the local time was printed with "+00:00".
+			'dateModified'     => get_post_modified_time( 'Y-m-d\TH:i:sP', true, $post ),
 			'headline'         => $this->plain_text( get_the_title( $post ) ),
 			'description'      => $this->plain_text( wptexturize( $this->do_filter_renamed( 'wplmi_schema_description', 'schema_description', '1.9.8', $short_content, $post->ID ) ) ),
 			'mainEntityOfPage' => [
@@ -93,6 +94,12 @@ class Schema extends BaseController
 				'description' => $this->plain_text( get_the_author_meta( 'description', $author_id ) ),
 			],
 		];
+
+		// A password-protected post must not reveal its text to visitors who
+		// have not entered the password.
+		if ( post_password_required( $post ) ) {
+			unset( $json['description'] );
+		}
 
 		// Adjust schema for pages.
 		if ( is_page() ) {
@@ -218,7 +225,7 @@ class Schema extends BaseController
 			] );
 			foreach ( $formats as $format ) {
 				if ( $format ) {
-					$html = str_replace( $format, get_post_modified_time( 'Y-m-d\TH:i:sP', false, $post ), $html );
+					$html = str_replace( $format, get_post_modified_time( 'Y-m-d\TH:i:sP', true, $post ), $html );
 				}
 			}
 		}

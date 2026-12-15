@@ -169,9 +169,32 @@ If you like WP Last Modified Info, please take a moment to [give a 5-star rating
 = 1.9.8 =
 Release Date: Unreleased
 
+**Security**
+
+* Fixed: The JSON-LD schema of a password-protected post included the start of its protected text as `description`. The description is now left out for such posts.
+* Fixed: The Elementor **Last Modified Author URL** tag with **Author Email** could put any editor's e-mail address on a post written by an author. It now gives the e-mail link only on posts by users who can list users, and the author archive link otherwise.
+
 **Improvements**
 
 * Improved: Three schema filters have correctly spelled names: `wplmi/schema_datetime_format`, `wplmi/html_output` and `wplmi/schema_description`. The old names (`wplmi/schema_datetime_fotmat`, `wplmi/html_ouput`, `wplmi/wplmi_schema_description`) still work but are deprecated and show a notice in debug mode.
+* Improved: Activating or updating plugins no longer waits while the **Plugins** screen info is fetched from WordPress.org for each plugin; the fetch runs in the background.
+* Improved: Deactivating the plugin with WP-CLI, or network-deactivating it, now stops the weekly plugin-info check on every site. Uninstalling always removes the plugin's scheduled events, temporary dates and background queue, even when **Delete Plugin Data upon Uninstallation** is off.
+* Improved: **Check All** and **Un-Check All** on the **Tools** tab work in chunks, so they finish on large sites instead of timing out halfway.
+
+**Bug fixes**
+
+* Fixed: The last modified info appeared at the start of automatic excerpts (archive pages, search results, embeds). It is no longer added to excerpts.
+* Fixed: The `wp_last_modified_info` custom field was never actually saved to the database, so page builders and queries that read the database directly found nothing. It is stored again on every save.
+* Fixed: A bulk edit date left behind on a post (for example after an error) was applied on a later normal save of that post. It is now used only by the bulk edit that set it.
+* Fixed: Moving a post to the trash or restoring it sent an e-mail notification.
+* Fixed: Saving a menu, Customizer changes and WordPress's embed cache changed the site modified date shown by `[lmt-site-modified-info]` and the **Site Modified Date** block. Only content visitors can view counts now.
+* Fixed: Autosaves and revisions could change the stored modified date and lock settings of the post they belong to, and post types the plugin does not handle went through its date logic.
+* Fixed: `[lmt-post-modified-info id="…"]` stopped with a fatal error on WordPress older than 5.7.
+* Fixed: On WordPress older than 5.3, the `datetime` of the inline schema `<time>` tag and the JSON-LD `dateModified` showed the site's local time marked as UTC. These dates are now written in UTC.
+* Fixed: With Elementor active, `<time>` tags in post content lost attributes such as `class` and `id`.
+* Fixed: **Replace Post Published Date** used no CSS selector when the **CSS Selectors** box had never been saved; it now uses the default `ul li.meta-date`.
+* Fixed: The weekly **Plugins** screen info check could delete its own new queue right after starting, so the info was never refreshed.
+* Fixed: The **Lock Modified** count on the post list included other users' private posts that the current user cannot see.
 
 = 1.9.7 =
 Release Date: December 14, 2026

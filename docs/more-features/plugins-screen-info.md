@@ -38,6 +38,9 @@ The details are fetched in the background, not when you open the screen:
 - **When you activate a plugin**, for that plugin.
 - **After you update plugins** in WordPress, for the updated plugins.
 
+Activating or updating plugins does not wait for these checks: they are added
+to the same background queue.
+
 The first weekly check starts shortly after you install WP Last Modified
 Info, so the details may take a while to appear. The checks run one plugin at
 a time, with a short pause between them.

@@ -95,7 +95,37 @@ class PluginsData extends WP_Background_Process
 	 * Kill process.
 	 */
 	private function kill_process() {
-		$this->cancel_process();
+		// The bundled library (1.4+): cancel_process() only marks the queue as
+		// cancelled, and the next run then deletes every batch, including the one
+		// start_process() saves right after. delete_all() removes them at once.
+		// WooCommerce loads its own older copy of this class first when active; it
+		// has no delete_all(), and its cancel_process() deletes one batch at once.
+		if ( method_exists( $this, 'delete_all' ) ) {
+			$this->delete_all();
+			return;
+		}
+
+		$limit = 100; // never loop forever if a batch cannot be deleted
+		while ( ! $this->is_queue_empty() && $limit-- > 0 ) {
+			$this->cancel_process();
+		}
+	}
+
+	/**
+	 * Fetch the info of some plugins in the background.
+	 *
+	 * Activating or updating plugins used to call the wordpress.org API for each
+	 * plugin inside that request, which made bulk actions slow or time out.
+	 *
+	 * @since 1.9.8
+	 * @param string[] $slugs Plugin slugs.
+	 */
+	private function queue_plugins( array $slugs ) {
+		foreach ( array_unique( array_filter( $slugs ) ) as $slug ) {
+			$this->push_to_queue( $slug );
+		}
+
+		$this->save()->dispatch();
 	}
 
 	/**
@@ -272,7 +302,7 @@ class PluginsData extends WP_Background_Process
 			return;
 		}
 
-		$this->call_api( $this->get_path( $plugin ) );
+		$this->queue_plugins( [ $this->get_path( $plugin ) ] );
 	}
 
 	/**
@@ -306,9 +336,12 @@ class PluginsData extends WP_Background_Process
 			return;
 		}
 
+		$slugs = [];
 		foreach ( $options['plugins'] as $plugin ) {
-			$this->call_api( $this->get_path( $plugin ) );
+			$slugs[] = $this->get_path( $plugin );
 		}
+
+		$this->queue_plugins( $slugs );
 	}
 
 	/**

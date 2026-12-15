@@ -182,8 +182,9 @@ What the choices mean:
   taxonomies (for example product categories).
 
 > [!NOTE]
-> The info is added to the post content. If your theme shows only excerpts on
-> an archive page, the info does not appear there whatever you choose here.
+> The info is added to the post content, not to excerpts. Where your theme
+> shows excerpts (for example on archive pages, in search results or in
+> embedded posts), the info does not appear, whatever you choose here.
 
 ### Enter the Post Date CSS Selector(s)
 

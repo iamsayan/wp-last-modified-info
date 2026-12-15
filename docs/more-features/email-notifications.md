@@ -180,6 +180,7 @@ No e-mail is sent when:
   changing only categories, tags, the featured image, the status or the
   modified date sends nothing.
 - A brand-new post is saved for the first time.
+- A post is moved to the trash or restored from it.
 - WordPress autosaves the post while you type.
 - A draft is saved as a draft and **Send Notification when Draft Changes?**
   is off.

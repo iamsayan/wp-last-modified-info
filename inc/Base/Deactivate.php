@@ -17,12 +17,30 @@ class Deactivate
 {
 	/**
 	 * Run plugin deactivation process.
+	 *
+	 * WordPress runs this only for a real deactivation, so there is no
+	 * capability check: WP-CLI has no current user and would skip the cleanup.
+	 *
+	 * @param bool $network_wide Whether the plugin is deactivated for the whole network.
 	 */
-	public static function deactivate() {
-		if ( ! current_user_can( 'activate_plugins' ) ) {
+	public static function deactivate( $network_wide = false ) {
+		if ( is_multisite() && $network_wide ) {
+			foreach ( get_sites( [ 'fields' => 'ids', 'number' => 0 ] ) as $site_id ) {
+				switch_to_blog( $site_id );
+				self::clean_site();
+				restore_current_blog();
+			}
+
 			return;
 		}
 
+		self::clean_site();
+	}
+
+	/**
+	 * Remove the notices state and the scheduled events of the current site.
+	 */
+	private static function clean_site() {
 		delete_option( 'wplmi_plugin_dismiss_rating_notice' );
 		delete_option( 'wplmi_plugin_dismiss_donate_notice' );
         delete_option( 'wplmi_plugin_no_thanks_rating_notice' );

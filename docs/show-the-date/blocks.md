@@ -160,8 +160,9 @@ up to date. A common place is the site footer.
 
 ### What date it shows
 
-The plugin records the time whenever a post, page or other content item is
-saved, including drafts. WooCommerce orders and refunds do not count. The
+The plugin records the time whenever a post, page or other content item that
+visitors can view is saved, including drafts. WooCommerce orders and refunds,
+menus, Customizer changes and WordPress's own cache of embeds do not count. The
 block shows that recorded time.
 
 - It is the time of the save, not the modified date of any one post. Saving

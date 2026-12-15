@@ -198,8 +198,8 @@ final class WPLMI {
 
 		// Deactivation hook.
 		register_deactivation_hook( WPLMI_FILE,
-			function () {
-				Wplmi\Base\Deactivate::deactivate();
+			function ( $network_wide ) {
+				Wplmi\Base\Deactivate::deactivate( $network_wide );
 			}
 		);
 

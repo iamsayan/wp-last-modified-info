@@ -17,6 +17,7 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 
 $option_name = 'lmt_plugin_global_settings';
 if ( ! is_multisite() ) {
+	wplmi_remove_temporary_data();
 	$options = get_option( $option_name );
 	if ( isset( $options['lmt_del_plugin_data_cb'] ) && $options['lmt_del_plugin_data_cb'] == 1 ) {
 		wplmi_remove_plugin_data();
@@ -27,6 +28,7 @@ if ( ! is_multisite() ) {
 	$blog_ids = $wpdb->get_col( "SELECT blog_id FROM $wpdb->blogs" );
 	foreach ( $blog_ids as $wp_blog_id ) {
 		switch_to_blog( $wp_blog_id );
+		wplmi_remove_temporary_data();
 		$options = get_option( $option_name );
 		if ( isset( $options['lmt_del_plugin_data_cb'] ) && $options['lmt_del_plugin_data_cb'] == 1 ) {
 			wplmi_remove_plugin_data();
@@ -34,6 +36,53 @@ if ( ! is_multisite() ) {
 		// Pop each switch off the stack instead of switching again.
 		restore_current_blog();
 	}
+}
+
+// The plugin-info background queue (stored network-wide on multisite).
+wplmi_remove_queue();
+
+/**
+ * Removes what only works while the plugin is installed, whatever the
+ * "Delete Plugin Data upon Uninstallation" setting: scheduled events and
+ * temporary values. Runs once per site.
+ *
+ * @since 1.9.8
+ */
+function wplmi_remove_temporary_data() {
+	global $wpdb;
+
+	wp_clear_scheduled_hook( 'wplmi/fetch_plugin_data' );
+	wp_clear_scheduled_hook( 'wp_wplmi_fetch_plugin_data_cron' );
+
+	// One-minute dates chosen in the block editor (wplmi_temp_date_{post ID}).
+	$wpdb->query(
+		$wpdb->prepare(
+			"DELETE FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s",
+			$wpdb->esc_like( '_transient_wplmi_temp_date_' ) . '%',
+			$wpdb->esc_like( '_transient_timeout_wplmi_temp_date_' ) . '%'
+		)
+	);
+}
+
+/**
+ * Removes the batches, status and lock of the plugin-info background queue.
+ *
+ * @since 1.9.8
+ */
+function wplmi_remove_queue() {
+	global $wpdb;
+
+	$prefix = 'wp_wplmi_fetch_plugin_data';
+	$like   = $wpdb->esc_like( $prefix . '_batch_' ) . '%';
+
+	if ( is_multisite() ) {
+		$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->sitemeta} WHERE meta_key LIKE %s", $like ) );
+	} else {
+		$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name LIKE %s", $like ) );
+	}
+
+	delete_site_option( $prefix . '_status' );
+	delete_site_transient( $prefix . '_process_lock' );
 }
 
 /**
@@ -54,10 +103,6 @@ function wplmi_remove_plugin_data() {
 	delete_option( 'wplmi_plugin_installed_time' );
 	delete_option( 'wplmi_plugin_dismissed_time' );
 	delete_option( 'wplmi_plugin_dismissed_time_donate' );
-
-	// Remove scheduled events.
-	wp_clear_scheduled_hook( 'wplmi/fetch_plugin_data' );
-	wp_clear_scheduled_hook( 'wp_wplmi_fetch_plugin_data_cron' );
 
 	// Remove post meta.
 	delete_post_meta_by_key( '_lmt_disable' );

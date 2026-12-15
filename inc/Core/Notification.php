@@ -59,6 +59,12 @@ class Notification
 			return;
 		}
 
+		// Moving a post to or from the trash is not an edit (WordPress also changes
+		// its slug, which would show up as a "Link" change).
+		if ( 'trash' === $post_before->post_status || 'trash' === $post_after->post_status ) {
+			return;
+		}
+
 		// Skip if both sides are drafts and draft notifications are disabled.
 		if ( ! $this->is_enabled( 'enable_draft_noti_cb' )
 			&& 'draft' === $post_before->post_status
@@ -214,6 +220,7 @@ class Notification
 				'%admin_email%'    => sanitize_email( get_bloginfo( 'admin_email' ) ),
 				'%post_diff%'      => nl2br( $diff_html ),
 				'%post_title%'     => esc_html( $post->post_title ),
+				'%site_name%'      => esc_html( get_bloginfo( 'name' ) ),
 				'%author_name%'    => esc_html( $this->author_name( $post->post_author ) ),
 				'%modified_author_name%' => esc_html( $this->author_name( $modifier_id ) ),
 			] );

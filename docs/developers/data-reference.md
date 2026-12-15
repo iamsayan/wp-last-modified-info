@@ -105,7 +105,7 @@ escaped `<`, `>`, `"`, `'` or `&`) falls back to a default.
 
 | Option | Contents | Written when |
 |---|---|---|
-| `wplmi_site_global_update_info` | Timestamp (site-local) of the last saved post, used by `[lmt-site-modified-info]` and the **Site Modified Date** block. | On `save_post`, except revisions, autosaves, auto-drafts and excluded order types. |
+| `wplmi_site_global_update_info` | Timestamp (site-local) of the last saved post, used by `[lmt-site-modified-info]` and the **Site Modified Date** block. | On `save_post` of a post type visitors can view, except revisions, autosaves, auto-drafts and excluded order types. Menus, Customizer changes and the oEmbed cache do not count. |
 | `lmt_dashboard_widget_options` | `[ 'number' => int ]`, the number of posts in the **Last Updated** dashboard widget (3 to 100). | When the widget's **Configure** form is saved. |
 | `wplmi_plugin_api_data` | WordPress.org details per plugin slug (`version`, `requires`, `tested`, `last_updated`, `rating`, `num_ratings`, `active_installs`, `svn_exists`). | By the weekly fetch, and when a plugin is activated or updated. A plugin's entry is removed when it is deactivated. |
 | `wplmi_plugin_installed_time` | Time the plugin first showed an admin notice; used to time the notices. | First admin page view by an administrator. |
@@ -126,7 +126,7 @@ process lock).
 | `_lmt_disable` | `yes`, `no` | **Hide on Frontend**. Set by the classic editor's **Modified Info** box, the block editor and the REST API. |
 | `_wplmi_last_modified` | `Y-m-d H:i:s` (site-local) | Copy of `post_modified`, written on every save of a post that is not an auto-draft or scheduled. Bulk edit also writes it. Used to restore the date of WooCommerce products after stock changes. |
 | `wp_last_modified_info` | Formatted date | Custom field for themes and page builders. Stored on `save_post`, but `get_post_meta()` returns it freshly formatted with **Custom Field Date Time Format**. |
-| `wplmi_bulk_update_datetime` | `Y-m-d H:i:s` | One-shot flag from bulk edit; read and deleted on the next save of that post. |
+| `wplmi_bulk_update_datetime` | `Y-m-d H:i:s` | One-shot flag from bulk edit; used only by the bulk edit save that follows it, and deleted on the next save of that post either way. |
 | `wplmi_temp_date` | — | Used by older versions. Deleted on the next save; no longer written. |
 | `wplmi_shortcode` | — | Not used by this version. Only deleted by **Reset All Settings** and uninstall. |
 
@@ -154,7 +154,9 @@ saves. See [REST API](rest-api.md#how-_edit_last-is-kept-up-to-date).
 | `wplmi/fetch_plugin_data` | Weekly; scheduled on `init` when missing | Starts the WordPress.org details fetch for active plugins, unless **Hide Plugins Last Modified Info** is on. |
 | `wp_wplmi_fetch_plugin_data_cron` | Set by the background processing library while a fetch is queued | Health check that continues the queue. |
 
-Both are cleared on deactivation and on uninstall (when data deletion is on).
+Both are cleared on deactivation (also with WP-CLI, and on every site when the
+plugin is network-deactivated) and on uninstall, whatever the
+**Delete Plugin Data upon Uninstallation** setting.
 
 ## Requests to other sites
 
@@ -200,13 +202,20 @@ Deactivating the plugin deletes the notice options
 (`wplmi_plugin_dismiss_*`, `wplmi_plugin_no_thanks_*`,
 `wplmi_plugin_installed_time`, `wplmi_plugin_installed_time_donate`,
 `wplmi_plugin_dismissed_time`, `wplmi_plugin_dismissed_time_donate`) and
-clears both scheduled events. Settings and post data stay.
+clears both scheduled events. When the plugin is network-deactivated, this is
+done on every site. Settings and post data stay.
 
 ## What uninstall deletes
 
 Deleting the plugin from the **Plugins** screen runs `uninstall.php`. It
 deletes data **only** when **Delete Plugin Data upon Uninstallation** is on.
 On multisite, each site is checked and cleaned on its own.
+
+Whatever that setting, uninstall always removes what only works while the
+plugin is installed: the scheduled events `wplmi/fetch_plugin_data` and
+`wp_wplmi_fetch_plugin_data_cron`, the `wplmi_temp_date_{post ID}`
+transients, and the background queue's entries (`wp_wplmi_fetch_plugin_data`
+batches, status and lock).
 
 When it is on, uninstall deletes:
 
@@ -216,15 +225,13 @@ When it is on, uninstall deletes:
   `wplmi_plugin_no_thanks_rating_notice`, `wplmi_plugin_no_thanks_donate_notice`,
   `wplmi_plugin_installed_time`, `wplmi_plugin_dismissed_time`,
   `wplmi_plugin_dismissed_time_donate`.
-- Scheduled events: `wplmi/fetch_plugin_data`, `wp_wplmi_fetch_plugin_data_cron`.
 - Post meta: `_lmt_disable`, `_lmt_disableupdate`, `_wplmi_last_modified`,
   `wp_last_modified_info`, `wplmi_shortcode`, `wplmi_temp_date`,
   `wplmi_bulk_update_datetime`.
 - User meta `profile_last_modified`, on single sites only. On multisite,
   user meta is shared by all sites, so it is kept.
 
-Uninstall does not delete the plugin's transients, the background processing
-entries or `wplmi_plugin_installed_time_donate`.
+Uninstall does not delete `wplmi_plugin_installed_time_donate`.
 
 ---
 

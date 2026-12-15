@@ -341,6 +341,14 @@ class EditScreen
 			return $data;
 		}
 
+		// Revisions (autosaves, previews) and post types the plugin does not manage
+		// (menus, orders, oEmbed cache…). An autosave revision would otherwise write
+		// its own time into the parent post's _wplmi_last_modified meta.
+		$post_type = $data['post_type'] ?? '';
+		if ( 'revision' === $post_type || ! array_key_exists( $post_type, $this->get_post_types() ) ) {
+			return $data;
+		}
+
 		$current_post_id = (int) $postarr['ID'];
 
 		// The stored modified date, used whenever the date must not change.
@@ -351,8 +359,14 @@ class EditScreen
 		    $this->update_meta( $current_post_id, '_edit_last', get_current_user_id() );
 		}
 
-		// Check bulk edit state
+		// Check bulk edit state. The flag is written before WordPress runs the bulk
+		// edit, which may then skip the post (someone else is editing it) or fail, so
+		// a flag is used only by a bulk edit save and is dropped by any other save.
 		$bulk_datetime = $this->get_meta( $current_post_id, 'wplmi_bulk_update_datetime' );
+		if ( ! empty( $bulk_datetime ) && empty( $postarr['bulk_edit'] ) ) {
+			$this->delete_meta( $current_post_id, 'wplmi_bulk_update_datetime' );
+			$bulk_datetime = '';
+		}
 		if ( ! empty( $bulk_datetime ) ) {
 			$data['post_modified']     = $bulk_datetime;
 			$data['post_modified_gmt'] = get_gmt_from_date( $bulk_datetime );
