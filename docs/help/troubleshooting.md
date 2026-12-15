@@ -199,7 +199,7 @@ See [Schema](../seo/schema.md) and [SEO plugins](../seo/seo-plugins.md).
   shown on new or scheduled posts. In the block editor the same option is in
   the **Modified** panel instead.
 - **No Modified Date blocks, no block editor control.** You need WordPress 5.8
-  or newer for the blocks. If you installed the plugin from the GitHub source
+  or newer for both. If you installed the plugin from the GitHub source
   code, the built files are missing. Install it from WordPress.org.
 
 ## The lock does not seem to work

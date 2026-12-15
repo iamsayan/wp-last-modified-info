@@ -76,7 +76,7 @@ class AdminBar
 			esc_html( $pto->labels->singular_name ),
 			$this->get_modified_date( '', $post->ID ),
 			$this->get_modified_date( get_option( 'time_format' ), $post->ID ),
-			esc_html( get_the_modified_author( $post ) )
+			esc_html( $this->get_modified_author_name( $post ) )
 		);
 
 		$wp_admin_bar->add_node( [

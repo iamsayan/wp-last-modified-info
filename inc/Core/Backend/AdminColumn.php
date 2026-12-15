@@ -12,6 +12,7 @@ namespace Wplmi\Core\Backend;
 
 use Wplmi\Helpers\Hooker;
 use Wplmi\Helpers\SettingsData;
+use Wplmi\Helpers\HelperFunctions;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -22,6 +23,7 @@ class AdminColumn
 {
 	use Hooker;
 	use SettingsData;
+	use HelperFunctions;
 
 	/**
 	 * Register hooks.
@@ -68,7 +70,7 @@ class AdminColumn
 		$modified = wp_kses_post( $this->format_modified_date( $post ) ); // the placeholder filter may add simple markup
 
 		$html  = $modified;
-		$author = get_the_modified_author( $post );
+		$author = $this->get_modified_author_name( $post );
 
 		if ( $author ) {
 			$html .= '<br>' . esc_html__( 'by', 'wp-last-modified-info' ) . ' <strong>' . esc_html( $author ) . '</strong>';

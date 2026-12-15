@@ -29,6 +29,8 @@ SEO plugins.
   "auto-draft").
 - The date controls are not shown on **scheduled** posts (posts set to publish
   in the future). See [Scheduled and new posts](#scheduled-and-new-posts).
+- The **Modified** row in the block editor needs WordPress 5.8 or newer. On
+  older versions, use [Quick Edit](#change-the-date-with-quick-edit).
 
 ## Change the date in the block editor
 

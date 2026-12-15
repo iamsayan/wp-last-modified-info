@@ -73,6 +73,33 @@ trait HelperFunctions
 	}
 
 	/**
+	 * Display name of the user who last edited a post.
+	 *
+	 * get_the_modified_author() accepts a post only from WordPress 6.9; before,
+	 * it ignores the argument and reads the global post.
+	 *
+	 * @since 1.9.8
+	 * @param \WP_Post|int|null $post Post.
+	 * @return string Display name, or an empty string if unknown.
+	 */
+	protected function get_modified_author_name( $post = null ) {
+		$post = get_post( $post );
+		if ( ! $post ) {
+			return '';
+		}
+
+		$last_id = (int) get_post_meta( $post->ID, '_edit_last', true );
+		if ( ! $last_id ) {
+			return '';
+		}
+
+		$last_user = get_userdata( $last_id );
+
+		/** This filter is documented in wp-includes/author-template.php */
+		return (string) apply_filters( 'the_modified_author', $last_user ? $last_user->display_name : '' );
+	}
+
+	/**
 	 * Insert the plugins settings in proper place.
 	 *
 	 * @param array $fields    Default setting fields.
@@ -182,12 +209,8 @@ trait HelperFunctions
 			return false;
 		}
 
-		$screen = \get_current_screen();
-		if ( $screen->is_block_editor() ) {
-			return false;
-		}
-
-		return true;
+		// is_block_editor() checks that WP_Screen has the method (WordPress 5.0+).
+		return ! $this->is_block_editor();
 	}
 
 	/**

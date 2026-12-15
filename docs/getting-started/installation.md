@@ -9,7 +9,7 @@
 
 | Requirement | Minimum version | Notes |
 | --- | --- | --- |
-| WordPress | 4.7 | The blocks need WordPress 5.8 or newer. |
+| WordPress | 4.7 | The blocks and the **Modified** row in the block editor need WordPress 5.8 or newer. |
 | PHP | 7.0 | Ask your host if you are not sure which version you have. |
 | Elementor Pro | Any | Only for the Elementor dynamic tags. The automatic display works with the free Elementor too. |
 | WooCommerce | Any | Optional. Only for the product features. |

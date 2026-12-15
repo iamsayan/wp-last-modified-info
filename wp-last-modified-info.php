@@ -182,6 +182,7 @@ final class WPLMI {
 	 * Include the required files.
 	 */
 	private function includes() {
+		include __DIR__ . '/inc/compat.php';
 		include __DIR__ . '/vendor/autoload.php';
 	}
 

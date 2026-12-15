@@ -1,3 +1,13 @@
 .wplmi-modified-edit {
     margin-top: 0;
 }
+/* Popover title on WordPress before 6.2, which has no header component. */
+.wplmi-popover-header {
+	margin-bottom: 12px;
+}
+
+.wplmi-popover-header__title {
+	margin: 0;
+	font-size: 13px;
+	font-weight: 600;
+}

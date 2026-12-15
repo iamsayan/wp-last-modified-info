@@ -152,7 +152,12 @@ class BlockEditor extends BaseController
 	 * Enqueue Block Editor assets.
 	 */
 	public function assets() {
-		global $post;
+		global $post, $wp_version;
+
+		// The control is built for WordPress 5.8 and newer (with fallbacks up to 6.6).
+		if ( version_compare( $wp_version, '5.8', '<' ) ) {
+			return;
+		}
 
 		if ( ! $post instanceof \WP_Post ) {
 			return; // load assets only in post edit screen.
@@ -166,7 +171,13 @@ class BlockEditor extends BaseController
 		$asset_file = include $asset_path;
 
 		wp_enqueue_style( 'wplmi-block-editor', $this->plugin_url . 'assets/block-editor/build/style-index.css', [], $asset_file['version'] );
-		wp_enqueue_script( 'wplmi-block-editor', $this->plugin_url . 'assets/block-editor/build/index.js', $asset_file['dependencies'], $asset_file['version'], true );
+		$dependencies = $asset_file['dependencies'];
+		if ( version_compare( $wp_version, '6.6', '<' ) ) {
+			// Before 6.6 the control's slot comes from wp-edit-post; load it first.
+			$dependencies[] = 'wp-edit-post';
+		}
+
+		wp_enqueue_script( 'wplmi-block-editor', $this->plugin_url . 'assets/block-editor/build/index.js', $dependencies, $asset_file['version'], true );
 		wp_localize_script( 'wplmi-block-editor', 'wplmiBlockEditor', [
 			'postTypes' => $this->get_list( 'lmt_custom_post_types_list', [ 'post' ] ),
 			'isEnabled' => $this->is_enabled( 'enable_last_modified_cb' ),

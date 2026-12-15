@@ -48,6 +48,9 @@ Not released yet.
   longer strips `class` and `id` from `<time>` tags.
 - Plugins screen: the weekly check no longer deletes its own new queue.
 - Post list: the **Lock Modified** count leaves out private posts you cannot see.
+- Older WordPress: the blocks and the **Modified** row in the block editor work
+  again on WordPress 5.8 to 6.5; the **Plugins** screen info works on 4.7 and
+  4.8; before 6.9 the admin bar names the right editor.
 
 ## 1.9.7
 

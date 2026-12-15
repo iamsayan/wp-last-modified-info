@@ -9,8 +9,8 @@ import { parseISO, endOfMonth, startOfMonth } from 'date-fns';
 import { __, _x, isRTL, sprintf } from '@wordpress/i18n';
 import { useSelect, useDispatch } from '@wordpress/data';
 import { useState, useMemo } from '@wordpress/element';
-import { PluginPostStatusInfo } from '@wordpress/editor';
-import { dateI18n, getDate, getSettings } from '@wordpress/date';
+import * as editor from '@wordpress/editor';
+import * as wpDate from '@wordpress/date';
 import {
 	DateTimePicker,
 	Dropdown,
@@ -18,11 +18,42 @@ import {
 	__experimentalHStack as HStack,
 	CheckboxControl,
 } from '@wordpress/components';
-import { __experimentalInspectorPopoverHeader as InspectorPopoverHeader } from '@wordpress/block-editor';
+import * as blockEditor from '@wordpress/block-editor';
 import { store as coreStore } from '@wordpress/core-data';
-import { Icon, lockOutline, unseen } from '@wordpress/icons';
+import { Icon, close, lockOutline, unseen } from '@wordpress/icons';
 
 import './style.css';
+
+// Older WordPress versions (the control supports 5.8 and newer) name or place
+// some of these elsewhere, or lack them.
+const { dateI18n, getDate } = wpDate;
+// WordPress 6.2 renamed __experimentalGetSettings to getSettings.
+const getSettings = wpDate.getSettings || wpDate.__experimentalGetSettings;
+// In @wordpress/editor from WordPress 6.6; in @wordpress/edit-post before. Read at
+// run time, so the script does not depend on wp-edit-post where it is not needed.
+const PluginPostStatusInfo =
+	editor.PluginPostStatusInfo || window.wp?.editPost?.PluginPostStatusInfo;
+
+/**
+ * Popover title with a close button; WordPress 6.2 and newer have their own.
+ *
+ * @param {Object}   props
+ * @param {string}   props.title   Title.
+ * @param {Function} props.onClose Close the popover.
+ */
+const PopoverHeaderFallback = ( { title, onClose } ) => (
+	<HStack className="wplmi-popover-header" alignment="center" justify="space-between">
+		<h2 className="wplmi-popover-header__title">{ title }</h2>
+		<Button
+			icon={ close }
+			label={ __( 'Close', 'wp-last-modified-info' ) }
+			onClick={ onClose }
+		/>
+	</HStack>
+);
+
+const InspectorPopoverHeader =
+	blockEditor.__experimentalInspectorPopoverHeader || PopoverHeaderFallback;
 
 const PostModifiedField = () => {
 	const [ popoverAnchor, setPopoverAnchor ] = useState( null );

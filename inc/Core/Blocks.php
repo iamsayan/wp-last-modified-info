@@ -1,6 +1,6 @@
 <?php
 /**
- * Register Gutenberg Blocks for WP >= 5.8
+ * Register Gutenberg Blocks for WP >= 5.8, and the JSX runtime they need there
  *
  * @since      1.8.0
  * @package    WP Last Modified Info
@@ -28,7 +28,27 @@ class Blocks extends BaseController
 	 * Register functions.
 	 */
 	public function register() {
+		$this->action( 'init', 'register_jsx_runtime', 1 );
 		$this->action( 'init', 'register_blocks' );
+	}
+
+	/**
+	 * Register a stand-in "react-jsx-runtime" script on WordPress 5.8 to 6.5.
+	 *
+	 * The block and block editor scripts are built with the new JSX transform and
+	 * depend on that script, which WordPress has only from 6.6. A script with a
+	 * missing dependency is never printed, so the blocks and the editor control
+	 * were missing on older versions.
+	 *
+	 * @since 1.9.8
+	 */
+	public function register_jsx_runtime() {
+		global $wp_version;
+		if ( version_compare( $wp_version, '5.8', '<' ) || wp_script_is( 'react-jsx-runtime', 'registered' ) ) {
+			return;
+		}
+
+		wp_register_script( 'react-jsx-runtime', $this->plugin_url . 'assets/js/react-jsx-runtime.min.js', [ 'react' ], $this->version, false );
 	}
 
 	/**

@@ -30,6 +30,9 @@ Release Date: Unreleased
 * Fixed: **Replace Post Published Date** used no CSS selector when the **CSS Selectors** box had never been saved; it now uses the default `ul li.meta-date`.
 * Fixed: The weekly **Plugins** screen info check could delete its own new queue right after starting, so the info was never refreshed.
 * Fixed: The **Lock Modified** count on the post list included other users' private posts that the current user cannot see.
+* Fixed: On WordPress 5.8 to 6.5 the blocks did not appear in the editor and the **Modified** row was missing from the block editor sidebar, because they needed a script that WordPress has only from 6.6. The plugin now provides it, and the **Modified** row works from WordPress 5.8.
+* Fixed: On WordPress 4.7 and 4.8 the background check for the **Plugins** screen info stopped with a fatal error, so the info never appeared.
+* Fixed: Before WordPress 6.9 the admin bar tooltip could name the editor of a different post when a theme or widget left another post active on the page.
 
 ## 1.9.7
 Release Date: December 14, 2026

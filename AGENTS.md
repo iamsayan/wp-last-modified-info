@@ -27,8 +27,10 @@ inc/
                             UserColumn, MetaBox, MiscActions, PostStatusFilters, DashboardWidget, PluginsData, WooCommerce
     Elementor/              Dynamic tags (only when Elementor Pro is active); date/time tags share Modules/DateTagTrait
     Blocks.php, RestApi.php, AdminBar.php, Notification.php
+  compat.php                Fallbacks for WordPress functions newer than 4.7 (for example wp_is_uuid()), each behind function_exists()
 templates/admin.php         Settings page markup
-assets/js/*.js              Admin scripts (jQuery). Each has a committed *.min.js that is the file actually enqueued
+assets/js/*.js              Admin scripts (jQuery). Each has a committed *.min.js that is the file actually enqueued.
+                            react-jsx-runtime.js is the stand-in for WordPress 5.8–6.5 (see "How the plugin works")
 assets/css/*.sass           Admin styles, compiled to committed *.min.css
 assets/block-editor/src/    Block editor sidebar control (React); built to assets/block-editor/build/ (git-ignored)
 blocks/src/                 Four blocks (post-modified-date, post-template-tag, site-modified-date, recently-updated-posts); built to blocks/build/ (git-ignored).
@@ -70,6 +72,7 @@ for f in $(git ls-files '*.php' | grep -v '^vendor/'); do php -l "$f"; done
 - **Shortcode attributes are author input:** any author can type a shortcode, so attributes must not reveal data the visitor or that author could not see (see `Shortcode::render()`: readable posts only, `%author_email%` only for authors who can list users).
 - **Recently updated list:** `RecentlyUpdated::render()` builds the list for the widget, the shortcode and the block (`Blocks::recently_updated()`); add options there and in `defaults()`. Its query sets `wplmi_updated_only`, which the `posts_where` filter turns into `post_modified > post_date`. `RecentlyUpdatedWidget` extends `WP_Widget`, so it is only referenced from `widgets_init`.
 - **Elementor:** Elementor replaces the content of its pages at `the_content` priority 9, so `PostView` inserts the info at priority 5 for normal posts and at priority 20 (`show_info_elementor()`) for Elementor-built ones. The dynamic tags load only with Elementor Pro.
+- **Older WordPress versions:** the blocks and the block editor control are built with `@wordpress/scripts`, whose output depends on the `react-jsx-runtime` script that WordPress has only from 6.6. `Blocks::register_jsx_runtime()` registers `assets/js/react-jsx-runtime.min.js` under that name when WordPress lacks it, so both work from 5.8. In the editor control, read APIs that older versions name differently with a fallback (see the top of `post-modified-field/index.js`), and check each new WordPress API against the oldest supported version before using it. New WordPress PHP functions go in `inc/compat.php` or behind `function_exists()`.
 - **Admin scripts:** `assets/js/admin.js` uses `showAlert()` / `showProgress()` for its dialogs; every AJAX call needs `.fail()` handling so a dialog never stays open. `edit.js` depends on core's `inline-edit-post` script.
 
 ## Rules for changes
