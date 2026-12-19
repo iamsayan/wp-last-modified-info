@@ -1,0 +1,16 @@
+{
+    "name": "iamsayan/wp-last-modified-info-tools",
+    "description": "Development tools (PHP_CodeSniffer with the WordPress standards). Kept apart from the plugin's committed vendor/ folder so they are never shipped.",
+    "type": "project",
+    "license": "GPL-3.0",
+    "require": {
+        "wp-coding-standards/wpcs": "^3.1",
+        "phpcompatibility/phpcompatibility-wp": "^2.1"
+    },
+    "config": {
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        },
+        "sort-packages": true
+    }
+}

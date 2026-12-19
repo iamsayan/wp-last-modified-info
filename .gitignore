@@ -3,3 +3,4 @@ todo
 /assets/block-editor/build/
 /blocks/build/
 .idea
+/tools/vendor/

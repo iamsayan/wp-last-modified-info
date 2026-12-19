@@ -39,6 +39,7 @@ blocks/src/                 Four blocks (post-modified-date, post-template-tag, 
                             The two date blocks share blocks/src/shared/date-block-edit.js
 docs/                       User documentation (GitHub Markdown), also served as a Docsify site on GitHub Pages; not shipped to wordpress.org
 vendor/                     Committed Composer autoloader (no third-party packages)
+tools/                      Dev tools with their own composer.json (phpcs, phpcbf, WordPress standards); tools/vendor is git-ignored and tools/ is not shipped
 ```
 
 ## Build and check
@@ -51,8 +52,9 @@ for f in $(git ls-files '*.php' | grep -v '^vendor/'); do php -l "$f"; done
 
 - `assets/js/*.min.js` are not built by npm. After editing `assets/js/edit.js`, `post.js` or `admin.js`, regenerate the matching `.min.js` (for example `npx terser assets/js/edit.js -c -m -o assets/js/edit.min.js`) and commit both.
 - The `build/` folders are git-ignored; CI builds them before deploying. `BlockEditor::assets()` skips enqueueing when the build is missing.
-- `phpcs.xml` holds the coding standard (WordPress rules with some exclusions). There is no automated test suite; check changes by hand on a local WordPress site, with both the classic and block editors.
-- `composer pot` regenerates `languages/wp-last-modified-info.pot` (needs WP-CLI).
+- `phpcs.xml` holds the coding standard (WordPress rules with some exclusions). Run `composer tools` once to install phpcs into `tools/vendor`, then `composer lint` (check) and `composer fix` (phpcbf). Without arguments they take the PHP files changed since `master`; name files to go wider (`composer lint -- inc/Some/File.php`). Never run `composer fix` on the whole plugin: older files would be rewritten everywhere. Never add these tools to the root `composer.json`: its `vendor/` is committed and shipped.
+- There is no automated test suite; check changes by hand on a local WordPress site, with both the classic and block editors.
+- `composer pot` regenerates `languages/wp-last-modified-info.pot` (needs WP-CLI, for example `brew install wp-cli`).
 
 ## How the plugin works
 
@@ -127,7 +129,7 @@ A change is not done until every place that describes it says the same thing. Do
 
 ### Before you call it done
 
-1. `php -l` every PHP file you changed (see "Build and check").
+1. `php -l` every PHP file you changed and run `composer lint` (see "Build and check"). Fix the errors in lines you changed; older ones can stay.
 2. `python3 .github/scripts/check-docs-links.py` reports 0 problems.
 3. Search the docs for the old behavior or label you changed (`grep -rn "old label" docs README.md readme.txt`) and fix what is left.
 4. In your summary, list the docs and changelog files you updated.

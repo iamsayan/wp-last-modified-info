@@ -12,6 +12,7 @@
 /assets/js/react-jsx-runtime.js
 /blocks/src
 /vendor/bin
+/tools
 
 _config.yml
 .distignore

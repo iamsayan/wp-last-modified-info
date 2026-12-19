@@ -30,6 +30,12 @@
 	<!-- Rules -->
 	<rule ref="Squiz">
 		<exclude name="Squiz"/>
+		<!-- Deprecated in PHP_CodeSniffer 3.x and removed in 4.0. -->
+		<exclude name="Generic.Debug.CSSLint"/>
+		<exclude name="Generic.Debug.ESLint"/>
+		<exclude name="Generic.Debug.JSHint"/>
+		<exclude name="Generic.Formatting.NoSpaceAfterCast"/>
+		<exclude name="Generic.Functions.CallTimePassByReference"/>
 		<exclude-pattern>index.php</exclude-pattern>
 	</rule>
 	<rule ref="WordPress">
@@ -54,7 +60,9 @@
 
 	<rule ref="WordPress.WP.I18n">
 		<properties>
-			<property name="text_domain" type="array" value="wp-last-modified-info" />
+			<property name="text_domain" type="array">
+				<element value="wp-last-modified-info"/>
+			</property>
 		</properties>
 	</rule>
 

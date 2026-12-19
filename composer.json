@@ -31,16 +31,25 @@
     },
     "scripts": {
         "build": [
-			"composer dump-autoload"
-		],
-		"analyze": [
+            "composer dump-autoload"
+        ],
+        "analyze": [
             "clear",
-			"vendor/bin/phpstan analyze inc wp-last-modified-info.php"
-		],
-        "pot" : [
+            "vendor/bin/phpstan analyze inc wp-last-modified-info.php"
+        ],
+        "pot": [
             "wp i18n make-pot . languages/wp-last-modified-info.pot --exclude=\"/vendor,/assets,/blocks\""
-        ]
-	},
+        ],
+        "tools": "composer install --working-dir=tools",
+        "lint": "tools/phpcs.sh phpcs",
+        "fix": "tools/phpcs.sh phpcbf"
+    },
+    "scripts-descriptions": {
+        "tools": "Install phpcs, phpcbf and the WordPress coding standards into tools/vendor (not shipped).",
+        "lint": "Check PHP files with phpcs: the changed files, or the ones given after --.",
+        "fix": "Fix what phpcbf can: the changed files, or the ones given after --.",
+        "pot": "Regenerate languages/wp-last-modified-info.pot (needs WP-CLI)."
+    },
     "config": {
         "optimize-autoloader": true
     }
