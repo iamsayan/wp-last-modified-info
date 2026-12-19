@@ -103,7 +103,7 @@ Example of what the plugin adds:
 ```
 
 The block is preceded by the comment
-`<!-- Last Modified Schema is inserted by the WP Last Modified Info plugin v1.9.8 … -->`,
+`<!-- Last Modified Schema is inserted by the WP Last Modified Info plugin v1.9.9 … -->`,
 so you can find it in the page source.
 
 ### Inline Mode (MicroData)
