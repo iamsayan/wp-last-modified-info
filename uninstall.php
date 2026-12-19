@@ -51,9 +51,24 @@ wplmi_remove_queue();
 function wplmi_remove_temporary_data() {
 	global $wpdb;
 
-	// The plugin-info queue: each site of a network has its own (main site: no suffix).
+	// The plugin-info background queue used until 1.9.8: each site of a network
+	// had its own (main site: no suffix).
 	$queue = 'wp_wplmi_fetch_plugin_data' . ( ( is_multisite() && get_current_blog_id() > 1 ) ? '_' . get_current_blog_id() : '' );
 	wp_clear_scheduled_hook( 'wplmi/fetch_plugin_data' );
+	// One-off fetches have arguments; wp_unschedule_hook() is WordPress 4.9+.
+	if ( function_exists( 'wp_unschedule_hook' ) ) {
+		wp_unschedule_hook( 'wplmi/fetch_queued_plugin_data' );
+	} else {
+		foreach ( (array) _get_cron_array() as $timestamp => $hooks ) {
+			if ( ! empty( $hooks['wplmi/fetch_queued_plugin_data'] ) ) {
+				foreach ( $hooks['wplmi/fetch_queued_plugin_data'] as $event ) {
+					wp_unschedule_event( $timestamp, 'wplmi/fetch_queued_plugin_data', $event['args'] );
+				}
+			}
+		}
+	}
+	delete_option( 'wplmi_plugin_api_lock' );
+	delete_transient( 'wplmi_plugin_api_backoff' );
 	wp_clear_scheduled_hook( $queue . '_cron' );
 	delete_site_option( $queue . '_status' );
 	delete_site_transient( $queue . '_process_lock' );

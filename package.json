@@ -1,6 +1,6 @@
 {
 	"name": "wp-last-modified-info",
-	"version": "1.9.8",
+	"version": "1.9.9",
 	"description": "Adds last modified date and time automatically on pages and posts very easily.",
 	"scripts": {
 		"build": "npm run build:be && npm run build:blocks && npm run build:css",

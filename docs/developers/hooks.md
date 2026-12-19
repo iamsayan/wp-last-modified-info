@@ -91,6 +91,22 @@ nothing when **Hide Info on Plugins Screen** is on.
 do_action( 'wplmi/fetch_plugin_data' );
 ```
 
+### `wplmi/fetch_queued_plugin_data` (action, cron event)
+
+A one-off WP-Cron event, scheduled a minute after plugins are activated or
+updated (one event for all the plugins of that request), and again an hour
+later for plugins that got no answer. The plugin hooks its own callback to it
+to fetch their details in one request. It does nothing when **Hide Info on
+Plugins Screen** is on.
+
+**Parameters:** `string[] $slugs` — plugin folder names; `int $attempt` — the
+number of earlier tries (0 to 2).
+
+```php
+// Fetch the details of two plugins now.
+do_action( 'wplmi/fetch_queued_plugin_data', [ 'woocommerce', 'elementor' ], 0 );
+```
+
 ---
 
 ## Automatic display, shortcode and HTML template

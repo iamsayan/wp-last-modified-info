@@ -33,7 +33,7 @@ manage options can open the plugin settings.
 4. Click **Activate**.
 
 After activation, WordPress shows a green notice: "Thanks for installing
-WP Last Modified Info v1.9.8 plugin. Click here to configure plugin settings."
+WP Last Modified Info v1.9.9 plugin. Click here to configure plugin settings."
 Click **here** to open the settings.
 
 ## Install by uploading the plugin
