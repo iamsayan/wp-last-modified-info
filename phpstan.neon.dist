@@ -1,0 +1,30 @@
+# PHPStan settings. Install with `composer tools`, run with `composer analyze`.
+# Errors that were in the code before PHPStan was added are listed in
+# phpstan-baseline.neon, so only new ones are reported.
+includes:
+	- phpstan-baseline.neon
+
+parameters:
+	level: 5
+	# PHPStan cannot go lower than PHP 7.1; the plugin still supports 7.0 (phpcs checks that).
+	phpVersion:
+		min: 70100
+		max: 80599
+	paths:
+		- wp-last-modified-info.php
+		- functions.php
+		- uninstall.php
+		- inc
+	excludePaths:
+		# Elementor and Elementor Pro are not installed here, so their classes are unknown.
+		- inc/Core/Elementor
+	bootstrapFiles:
+		- tools/phpstan-bootstrap.php
+	scanFiles:
+		- tools/vendor/php-stubs/woocommerce-stubs/woocommerce-stubs.php
+	treatPhpDocTypesAsCertain: false
+	ignoreErrors:
+		# Elementor is used only after class_exists() checks.
+		-
+			message: '#unknown class Elementor\\#'
+			identifier: class.notFound

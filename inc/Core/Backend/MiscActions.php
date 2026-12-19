@@ -102,7 +102,7 @@ class MiscActions
 	 * Runs after post save.
 	 *
 	 * @param int      $post_id  Post ID
-	 * @param WP_Post  $post     Post object
+	 * @param \WP_Post $post     Post object
 	 */
 	public function save_post( $post_id, $post ) {
 		if ( ! $post instanceof \WP_Post || wp_is_post_revision( $post_id ) || wp_is_post_autosave( $post_id ) || 'auto-draft' === $post->post_status ) {

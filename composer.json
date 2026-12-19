@@ -33,22 +33,22 @@
         "build": [
             "composer dump-autoload"
         ],
-        "analyze": [
-            "clear",
-            "vendor/bin/phpstan analyze inc wp-last-modified-info.php"
-        ],
+        "analyze": "tools/vendor/bin/phpstan analyse --memory-limit=1G",
         "pot": [
             "wp i18n make-pot . languages/wp-last-modified-info.pot --exclude=\"/vendor,/assets,/blocks\""
         ],
         "tools": "composer install --working-dir=tools",
         "lint": "tools/phpcs.sh phpcs",
-        "fix": "tools/phpcs.sh phpcbf"
+        "fix": "tools/phpcs.sh phpcbf",
+        "analyze-baseline": "tools/vendor/bin/phpstan analyse --memory-limit=1G --generate-baseline"
     },
     "scripts-descriptions": {
-        "tools": "Install phpcs, phpcbf and the WordPress coding standards into tools/vendor (not shipped).",
+        "tools": "Install phpcs, phpcbf, PHPStan and the WordPress coding standards into tools/vendor (not shipped).",
         "lint": "Check PHP files with phpcs: the changed files, or the ones given after --.",
         "fix": "Fix what phpcbf can: the changed files, or the ones given after --.",
-        "pot": "Regenerate languages/wp-last-modified-info.pot (needs WP-CLI)."
+        "pot": "Regenerate languages/wp-last-modified-info.pot (needs WP-CLI).",
+        "analyze": "Find bugs with PHPStan (errors already in phpstan-baseline.neon are skipped).",
+        "analyze-baseline": "Rewrite phpstan-baseline.neon with all current errors. Only after fixing old ones."
     },
     "config": {
         "optimize-autoloader": true

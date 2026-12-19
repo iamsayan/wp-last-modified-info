@@ -21,7 +21,7 @@ trait Ajax {
 	 * Hooks a function on to a specific ajax action
 	 *
 	 * @param string   $tag             The name of the action to which the $function_to_add is hooked.
-	 * @param callable $function_to_add The name of the function you wish to be called.
+	 * @param string|callable $function_to_add The name of the function you wish to be called.
 	 * @param int      $priority        Optional. Used to specify the order in which the functions
 	 *                                  associated with a particular action are executed. Default 10.
 	 *                                  Lower numbers correspond with earlier execution,

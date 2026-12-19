@@ -36,7 +36,7 @@ class MetaBox
 	 * Add meta box.
 	 *
 	 * @param string  $post_type Post type.
-	 * @param WP_Post $post      Post object.
+	 * @param \WP_Post $post      Post object.
 	 */
 	public function meta_box( $post_type, $post ) {
 		// Early bail: the frontend output is off, so there is nothing to hide. (This
@@ -76,7 +76,7 @@ class MetaBox
 	/**
 	 * Render the meta box content.
 	 *
-	 * @param WP_Post $post The post object.
+	 * @param \WP_Post $post The post object.
 	 */
 	public function metabox( $post ) {
 		$disabled = $this->get_meta( $post->ID, '_lmt_disable' );

@@ -146,9 +146,9 @@ class BlockEditor extends BaseController
 	/**
 	 * Append required parameters to REST call.
 	 *
-	 * @param stdClass        $prepared_post An object representing a single post prepared for inserting or updating the database.
-	 * @param WP_REST_Request $request Request object.
-	 * @return stdClass $prepared_post Resulting post object.
+	 * @param \stdClass        $prepared_post An object representing a single post prepared for inserting or updating the database.
+	 * @param \WP_REST_Request $request Request object.
+	 * @return \stdClass $prepared_post Resulting post object.
 	 */
 	public function modified_params( $prepared_post, $request ) {
 		// Only for updates of an existing post (PUT, PATCH or POST to /posts/<id>).

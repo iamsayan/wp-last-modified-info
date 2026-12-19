@@ -24,6 +24,8 @@ composer.lock
 package.json
 package-lock.json
 phpcs.xml
+phpstan.neon.dist
+phpstan-baseline.neon
 README.md
 AGENTS.md
 todo

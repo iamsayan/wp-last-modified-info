@@ -69,7 +69,7 @@ class EditScreen
 	/**
 	 * Post Submit Box HTML output.
 	 *
-	 * @param WP_Post $post WP Post
+	 * @param \WP_Post $post WP Post
 	 */
 	public function submitbox_edit( $post ) {
 		if ( in_array( $post->post_status, [ 'auto-draft', 'future' ] ) ) {

@@ -21,7 +21,7 @@ trait Hooker {
 	 * Hooks a function on to a specific action
 	 *
 	 * @param string   $tag             The name of the action to which the $function_to_add is hooked.
-	 * @param callable $function_to_add The name of the function you wish to be called.
+	 * @param string|callable $function_to_add A method name of this class, or any callable.
 	 * @param int      $priority        Optional. Used to specify the order in which the functions
 	 *                                  associated with a particular action are executed. Default 10.
 	 *                                  Lower numbers correspond with earlier execution,
@@ -38,7 +38,7 @@ trait Hooker {
 	 * Hook a function or method to a specific filter action
 	 *
 	 * @param string   $tag             The name of the filter to hook the $function_to_add callback to.
-	 * @param callable $function_to_add The callback to be run when the filter is applied.
+	 * @param string|callable $function_to_add A method name of this class, or any callable.
 	 * @param int      $priority        Optional. Used to specify the order in which the functions
 	 *                                  associated with a particular action are executed. Default 10.
 	 *                                  Lower numbers correspond with earlier execution,
@@ -55,7 +55,7 @@ trait Hooker {
 	 * Removes a function from a specified action hook
 	 *
 	 * @param string   $tag                The action hook to which the function to be removed is hooked.
-	 * @param callable $function_to_remove The name of the function which should be removed.
+	 * @param string|callable $function_to_remove The name of the function which should be removed.
 	 * @param int      $priority           Optional. The priority of the function. Default 10.
 	 * @return bool Whether the function is removed.
 	 */
@@ -67,7 +67,7 @@ trait Hooker {
 	 * Removes a function from a specified filter hook
 	 *
 	 * @param string   $tag                The filter hook to which the function to be removed is hooked.
-	 * @param callable $function_to_remove The name of the function which should be removed.
+	 * @param string|callable $function_to_remove The name of the function which should be removed.
 	 * @param int      $priority           Optional. The priority of the function. Default 10.
 	 * @return bool    Whether the function existed before it was removed.
 	 */

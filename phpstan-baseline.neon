@@ -1,0 +1,421 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Call to an undefined method Wplmi\\Api\\Callbacks\\AdminCallbacks\:\:do_filter\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: inc/Api/Callbacks/AdminCallbacks.php
+
+		-
+			message: '#^Parameter \#2 \$args of function apply_filters_ref_array expects non\-empty\-list\<mixed\>, array\<int\<1, max\>\|string, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: inc/Api/Callbacks/ManagerCallbacks.php
+
+		-
+			message: '#^Parameter \#2 \$args of function do_action_ref_array expects list\<mixed\>, array\<int\<1, max\>\|string, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: inc/Api/Callbacks/ManagerCallbacks.php
+
+		-
+			message: '#^Parameter \#3 \$settings of function wp_editor expects array\{wpautop\?\: bool, media_buttons\?\: bool, default_editor\?\: string, drag_drop_upload\?\: bool, textarea_name\?\: string, textarea_rows\?\: int, tabindex\?\: int\|string, tabfocus_elements\?\: string, \.\.\.\}, array\{textarea_name\: non\-falsy\-string, textarea_rows\: ''8'', teeny\: true, tinymce\: false, media_buttons\: false\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: inc/Api/Callbacks/ManagerCallbacks.php
+
+		-
+			message: '#^Parameter \#2 \$args of function apply_filters_ref_array expects non\-empty\-list\<mixed\>, array\<int\<1, max\>\|string, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: inc/Api/SettingsApi.php
+
+		-
+			message: '#^Parameter \#2 \$args of function do_action_ref_array expects list\<mixed\>, array\<int\<1, max\>\|string, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: inc/Api/SettingsApi.php
+
+		-
+			message: '#^Parameter \#2 \$args of function apply_filters_ref_array expects non\-empty\-list\<mixed\>, array\<int\<1, max\>\|string, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: inc/Base/AdminNotice.php
+
+		-
+			message: '#^Parameter \#2 \$args of function do_action_ref_array expects list\<mixed\>, array\<int\<1, max\>\|string, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: inc/Base/AdminNotice.php
+
+		-
+			message: '#^Parameter \#2 \$args of function apply_filters_ref_array expects non\-empty\-list\<mixed\>, array\<int\<1, max\>\|string, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: inc/Base/Enqueue.php
+
+		-
+			message: '#^Parameter \#2 \$args of function do_action_ref_array expects list\<mixed\>, array\<int\<1, max\>\|string, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: inc/Base/Enqueue.php
+
+		-
+			message: '#^Parameter \#2 \$args of function apply_filters_ref_array expects non\-empty\-list\<mixed\>, array\<int\<1, max\>\|string, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: inc/Base/Localization.php
+
+		-
+			message: '#^Parameter \#2 \$args of function do_action_ref_array expects list\<mixed\>, array\<int\<1, max\>\|string, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: inc/Base/Localization.php
+
+		-
+			message: '#^Parameter \#2 \$args of function apply_filters_ref_array expects non\-empty\-list\<mixed\>, array\<int\<1, max\>\|string, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: inc/Base/MiscActions.php
+
+		-
+			message: '#^Parameter \#2 \$args of function do_action_ref_array expects list\<mixed\>, array\<int\<1, max\>\|string, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: inc/Base/MiscActions.php
+
+		-
+			message: '#^Parameter \#2 \$args of function apply_filters_ref_array expects non\-empty\-list\<mixed\>, array\<int\<1, max\>\|string, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: inc/Base/PluginTools.php
+
+		-
+			message: '#^Parameter \#2 \$args of function do_action_ref_array expects list\<mixed\>, array\<int\<1, max\>\|string, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: inc/Base/PluginTools.php
+
+		-
+			message: '#^Parameter \#2 \$args of function apply_filters_ref_array expects non\-empty\-list\<mixed\>, array\<int\<1, max\>\|string, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: inc/Core/AdminBar.php
+
+		-
+			message: '#^Parameter \#2 \$args of function do_action_ref_array expects list\<mixed\>, array\<int\<1, max\>\|string, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: inc/Core/AdminBar.php
+
+		-
+			message: '#^Parameter \#2 \$args of function apply_filters_ref_array expects non\-empty\-list\<mixed\>, array\<int\<1, max\>\|string, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: inc/Core/Backend/AdminColumn.php
+
+		-
+			message: '#^Parameter \#2 \$args of function do_action_ref_array expects list\<mixed\>, array\<int\<1, max\>\|string, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: inc/Core/Backend/AdminColumn.php
+
+		-
+			message: '#^Parameter \#2 \$args of function apply_filters_ref_array expects non\-empty\-list\<mixed\>, array\<int\<1, max\>\|string, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: inc/Core/Backend/BlockEditor.php
+
+		-
+			message: '#^Parameter \#2 \$args of function do_action_ref_array expects list\<mixed\>, array\<int\<1, max\>\|string, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: inc/Core/Backend/BlockEditor.php
+
+		-
+			message: '#^Parameter \#2 \$args of function apply_filters_ref_array expects non\-empty\-list\<mixed\>, array\<int\<1, max\>\|string, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: inc/Core/Backend/DashboardWidget.php
+
+		-
+			message: '#^Parameter \#2 \$args of function do_action_ref_array expects list\<mixed\>, array\<int\<1, max\>\|string, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: inc/Core/Backend/DashboardWidget.php
+
+		-
+			message: '#^Parameter \#2 \$gmt of function current_time expects bool, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: inc/Core/Backend/DashboardWidget.php
+
+		-
+			message: '#^Parameter \#2 \$args of function apply_filters_ref_array expects non\-empty\-list\<mixed\>, array\<int\<1, max\>\|string, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: inc/Core/Backend/EditScreen.php
+
+		-
+			message: '#^Parameter \#2 \$args of function do_action_ref_array expects list\<mixed\>, array\<int\<1, max\>\|string, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: inc/Core/Backend/EditScreen.php
+
+		-
+			message: '#^Parameter \#2 \$gmt of function current_time expects bool, int given\.$#'
+			identifier: argument.type
+			count: 3
+			path: inc/Core/Backend/EditScreen.php
+
+		-
+			message: '#^Parameter \#2 \$args of function apply_filters_ref_array expects non\-empty\-list\<mixed\>, array\<int\<1, max\>\|string, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: inc/Core/Backend/MetaBox.php
+
+		-
+			message: '#^Parameter \#2 \$args of function do_action_ref_array expects list\<mixed\>, array\<int\<1, max\>\|string, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: inc/Core/Backend/MetaBox.php
+
+		-
+			message: '#^Property WP_Post\:\:\$post_status \(string\) in isset\(\) is not nullable\.$#'
+			identifier: isset.property
+			count: 1
+			path: inc/Core/Backend/MetaBox.php
+
+		-
+			message: '#^Parameter \#2 \$args of function apply_filters_ref_array expects non\-empty\-list\<mixed\>, array\<int\<1, max\>\|string, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: inc/Core/Backend/MiscActions.php
+
+		-
+			message: '#^Parameter \#2 \$args of function do_action_ref_array expects list\<mixed\>, array\<int\<1, max\>\|string, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: inc/Core/Backend/MiscActions.php
+
+		-
+			message: '#^Parameter \#2 \$gmt of function current_time expects bool, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: inc/Core/Backend/MiscActions.php
+
+		-
+			message: '#^Parameter \#2 \$args of function apply_filters_ref_array expects non\-empty\-list\<mixed\>, array\<int\<1, max\>\|string, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: inc/Core/Backend/PluginsData.php
+
+		-
+			message: '#^Parameter \#2 \$args of function do_action_ref_array expects list\<mixed\>, array\<int\<1, max\>\|string, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: inc/Core/Backend/PluginsData.php
+
+		-
+			message: '#^Parameter \#2 \$gmt of function current_time expects bool, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: inc/Core/Backend/PluginsData.php
+
+		-
+			message: '#^Parameter \#2 \$timestamp_with_offset of function date_i18n expects bool\|int, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: inc/Core/Backend/PluginsData.php
+
+		-
+			message: '#^Parameter \#2 \$args of function apply_filters_ref_array expects non\-empty\-list\<mixed\>, array\<int\<1, max\>\|string, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: inc/Core/Backend/PostStatusFilters.php
+
+		-
+			message: '#^Parameter \#2 \$args of function do_action_ref_array expects list\<mixed\>, array\<int\<1, max\>\|string, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: inc/Core/Backend/PostStatusFilters.php
+
+		-
+			message: '#^Parameter \#2 \$args of function apply_filters_ref_array expects non\-empty\-list\<mixed\>, array\<int\<1, max\>\|string, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: inc/Core/Backend/UserColumn.php
+
+		-
+			message: '#^Parameter \#2 \$args of function do_action_ref_array expects list\<mixed\>, array\<int\<1, max\>\|string, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: inc/Core/Backend/UserColumn.php
+
+		-
+			message: '#^Parameter \#2 \$gmt of function current_time expects bool, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: inc/Core/Backend/UserColumn.php
+
+		-
+			message: '#^Parameter \#2 \$args of function apply_filters_ref_array expects non\-empty\-list\<mixed\>, array\<int\<1, max\>\|string, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: inc/Core/Backend/WooCommerce.php
+
+		-
+			message: '#^Parameter \#2 \$args of function do_action_ref_array expects list\<mixed\>, array\<int\<1, max\>\|string, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: inc/Core/Backend/WooCommerce.php
+
+		-
+			message: '#^Parameter \#2 \$args of function apply_filters_ref_array expects non\-empty\-list\<mixed\>, array\<int\<1, max\>\|string, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: inc/Core/Blocks.php
+
+		-
+			message: '#^Parameter \#2 \$args of function do_action_ref_array expects list\<mixed\>, array\<int\<1, max\>\|string, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: inc/Core/Blocks.php
+
+		-
+			message: '#^Parameter \#2 \$args of function apply_filters_ref_array expects non\-empty\-list\<mixed\>, array\<int\<1, max\>\|string, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: inc/Core/Frontend/PostView.php
+
+		-
+			message: '#^Parameter \#2 \$args of function do_action_ref_array expects list\<mixed\>, array\<int\<1, max\>\|string, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: inc/Core/Frontend/PostView.php
+
+		-
+			message: '#^Parameter \#2 \$replace of function str_replace expects array\<string\>\|string, array\<int, int\|string\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: inc/Core/Frontend/PostView.php
+
+		-
+			message: '#^Parameter \#2 \$args of function apply_filters_ref_array expects non\-empty\-list\<mixed\>, array\<int\<1, max\>\|string, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: inc/Core/Frontend/RecentlyUpdated.php
+
+		-
+			message: '#^Parameter \#2 \$args of function do_action_ref_array expects list\<mixed\>, array\<int\<1, max\>\|string, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: inc/Core/Frontend/RecentlyUpdated.php
+
+		-
+			message: '#^Call to an undefined method Wplmi\\Core\\Frontend\\RecentlyUpdatedWidget\:\:do_filter\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: inc/Core/Frontend/RecentlyUpdatedWidget.php
+
+		-
+			message: '#^Parameter \#2 \$args of function apply_filters_ref_array expects non\-empty\-list\<mixed\>, array\<int\<1, max\>\|string, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: inc/Core/Frontend/Schema.php
+
+		-
+			message: '#^Parameter \#2 \$args of function do_action_ref_array expects list\<mixed\>, array\<int\<1, max\>\|string, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: inc/Core/Frontend/Schema.php
+
+		-
+			message: '#^Parameter \#1 \$user_id of method Wplmi\\Core\\Notification\:\:author_name\(\) expects int, string given\.$#'
+			identifier: argument.type
+			count: 4
+			path: inc/Core/Notification.php
+
+		-
+			message: '#^Parameter \#2 \$args of function apply_filters_ref_array expects non\-empty\-list\<mixed\>, array\<int\<1, max\>\|string, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: inc/Core/Notification.php
+
+		-
+			message: '#^Parameter \#2 \$args of function do_action_ref_array expects list\<mixed\>, array\<int\<1, max\>\|string, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: inc/Core/Notification.php
+
+		-
+			message: '#^Parameter \#2 \$gmt of function current_time expects bool, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: inc/Core/Notification.php
+
+		-
+			message: '#^Parameter \#2 \$user_id of function get_the_author_meta expects int\|false, ''''\|decimal\-int\-string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: inc/Core/Notification.php
+
+		-
+			message: '#^Property WP_Post\:\:\$ID \(int\<0, max\>\) in isset\(\) is not nullable\.$#'
+			identifier: isset.property
+			count: 2
+			path: inc/Core/Notification.php
+
+		-
+			message: '#^Parameter \#2 \$args of function apply_filters_ref_array expects non\-empty\-list\<mixed\>, array\<int\<1, max\>\|string, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: inc/Core/RestApi.php
+
+		-
+			message: '#^Parameter \#2 \$args of function do_action_ref_array expects list\<mixed\>, array\<int\<1, max\>\|string, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: inc/Core/RestApi.php
+
+		-
+			message: '#^Call to function method_exists\(\) with WP_Screen and ''is_block_editor'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: inc/Helpers/HelperFunctions.php
+
+		-
+			message: '#^Property WP_Post_Type\:\:\$labels \(stdClass\) in isset\(\) is not nullable\.$#'
+			identifier: isset.property
+			count: 1
+			path: inc/Helpers/HelperFunctions.php
+
+		-
+			message: '#^Parameter \#2 \$args of function apply_filters_ref_array expects non\-empty\-list\<mixed\>, array\<int\<1, max\>\|string, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: inc/Pages/Dashboard.php
+
+		-
+			message: '#^Parameter \#2 \$args of function do_action_ref_array expects list\<mixed\>, array\<int\<1, max\>\|string, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: inc/Pages/Dashboard.php
+
+		-
+			message: '#^Parameter \#2 \$args of function apply_filters_ref_array expects non\-empty\-list\<mixed\>, array\<int\<1, max\>\|string, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: inc/Pages/Preview.php
+
+		-
+			message: '#^Parameter \#2 \$args of function do_action_ref_array expects list\<mixed\>, array\<int\<1, max\>\|string, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: inc/Pages/Preview.php
+
+		-
+			message: '#^Instanceof between null and WPLMI will always evaluate to false\.$#'
+			identifier: instanceof.alwaysFalse
+			count: 1
+			path: wp-last-modified-info.php
