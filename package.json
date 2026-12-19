@@ -5,6 +5,7 @@
 	"scripts": {
 		"build": "npm run build:be && npm run build:blocks && npm run build:css",
 		"build:css": "sass --no-source-map --no-charset --style=compressed assets/css/admin.sass:assets/css/admin.min.css assets/css/edit.sass:assets/css/edit.min.css assets/css/post.sass:assets/css/post.min.css",
+		"zip": "bash .github/scripts/build-zip.sh",
 		"watch:css": "sass --no-source-map --no-charset --style=compressed --watch assets/css/admin.sass:assets/css/admin.min.css assets/css/edit.sass:assets/css/edit.min.css assets/css/post.sass:assets/css/post.min.css",
 		"start": "npm-run-all -p start:be start:blocks",
 		"build:be": "wp-scripts build --webpack-src-dir=assets/block-editor/src/ --output-path=assets/block-editor/build/",

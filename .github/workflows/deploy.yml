@@ -7,6 +7,8 @@ on:
 jobs:
   deploy:
     name: New release
+    # Pre-releases (such as the dev-build test zip) never go to wordpress.org.
+    if: ${{ !github.event.release.prerelease }}
     runs-on: ubuntu-latest
     environment: wp.org plugin
     permissions:

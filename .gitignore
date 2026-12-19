@@ -4,3 +4,4 @@ todo
 /blocks/build/
 .idea
 /tools/vendor/
+/dist/

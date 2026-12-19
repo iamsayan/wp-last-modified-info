@@ -6,7 +6,8 @@ Guide for AI coding agents (and humans) working on **WP Last Modified Info**, a 
 - PHP namespace: `Wplmi\` (PSR-4, mapped to `inc/`)
 - Hook prefix: `wplmi/` (see "Hooks" below)
 - Requirements: WordPress 4.7+, PHP 7.0+. Tested up to the version in `readme.txt`.
-- Released to wordpress.org by `.github/workflows/deploy.yml` when a GitHub release is published.
+- Released to wordpress.org by `.github/workflows/deploy.yml` when a GitHub release (not a pre-release) is published.
+- Test builds: `.github/workflows/dev-build.yml` puts a zip of every push to `master` on the `dev-build` pre-release (see "Test builds").
 
 ## Project layout
 
@@ -147,9 +148,18 @@ The same Markdown files are also a website on GitHub Pages (repository **Setting
 - Preview locally with `python3 -m http.server 8300 --directory docs` and open `http://127.0.0.1:8300/`.
 - Pages keep using relative `.md` links and GitHub alerts (`> [!TIP]`); Docsify turns both into site links and callout boxes. Do not add front matter or Docsify-only syntax to the pages.
 
+## Test builds
+
+To let someone test a fix before it is released, share the zip of the `dev-build` pre-release: https://github.com/iamsayan/wp-last-modified-info/releases/download/dev-build/wp-last-modified-info.zip
+
+- `.github/workflows/dev-build.yml` rebuilds it on every push to `master` that changes plugin code (not docs or Markdown), and from **Actions → Development build → Run workflow** for any branch. The link stays the same; the tag moves to the new commit.
+- The version inside is the next patch with `-dev.<commit>` (for example `1.9.10-dev.ee7994a`): WordPress does not offer the current release as an update over it, and the next release replaces it.
+- To build the same zip locally: `npm run build && npm run zip`, which writes `dist/wp-last-modified-info.zip` (git-ignored). `npm run zip -- 1.9.10-dev.test` sets a version.
+- `deploy.yml` skips pre-releases, so the `dev-build` release never reaches wordpress.org. Never publish a pre-release meant for wordpress.org; publish a normal release.
+
 ## Releasing
 
 1. Bump the version in `wp-last-modified-info.php` (header and `$version`), `readme.txt` (`Stable tag`), `package.json` and `package-lock.json`.
 2. Update `Tested up to` in `readme.txt` to the latest WordPress release.
 3. Add the entry to `CHANGELOG.md` and to `== Changelog ==` in `readme.txt` (newest first, with a release date). Older 1.8.x entries live in `changelog.txt`. The entries should already be there from each change (see "Keep everything in sync"); add the release date, and update the version in `docs/README.md` and `docs/WRITING.md`.
-4. Publish a GitHub release; the workflow builds the blocks and deploys to wordpress.org. Files listed in `.distignore` (including this file) are not shipped.
+4. Publish a GitHub release (not a pre-release); the workflow builds the blocks and deploys to wordpress.org. Files listed in `.distignore` (including this file) are not shipped.

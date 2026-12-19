@@ -13,6 +13,7 @@
 /blocks/src
 /vendor/bin
 /tools
+/dist
 
 _config.yml
 .distignore

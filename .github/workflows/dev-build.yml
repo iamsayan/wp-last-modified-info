@@ -1,0 +1,102 @@
+name: Development build
+
+# Builds an installable zip of the latest code and puts it on the "dev-build"
+# pre-release, so a fix can be shared for testing before it is released:
+# https://github.com/iamsayan/wp-last-modified-info/releases/download/dev-build/wp-last-modified-info.zip
+#
+# Runs on every push to master that changes plugin code, and by hand from the
+# Actions tab (Run workflow) for any branch. It never deploys to wordpress.org:
+# deploy.yml skips pre-releases.
+
+on:
+  push:
+    branches: [ master ]
+    paths-ignore:
+      - 'docs/**'
+      - '**.md'
+      - '.github/FUNDING.yml'
+      - '.github/banner.png'
+  workflow_dispatch:
+
+# One build at a time; a newer push replaces a build that is still running.
+concurrency:
+  group: dev-build
+  cancel-in-progress: true
+
+permissions:
+  contents: write # move the dev-build tag and upload the zip
+
+env:
+  TAG: dev-build
+
+jobs:
+  build:
+    name: Build and publish the test zip
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Set up Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: 20
+        cache: npm
+
+    - name: Set up PHP
+      uses: shivammathur/setup-php@v2
+      with:
+        php-version: '8.3'
+        tools: none
+
+    - name: Check PHP syntax
+      run: |
+        git ls-files '*.php' | grep -v '^vendor/' | while read -r file; do
+          php -l "$file" > /dev/null || exit 1
+        done
+
+    - name: Build block assets
+      run: |
+        npm ci
+        npm run build
+
+    - name: Build the zip
+      id: zip
+      run: |
+        # The next patch version, marked as a development build: WordPress then
+        # sees it as newer than the current release (so it does not offer that
+        # release as an update) and older than the next one (which replaces it).
+        current=$(sed -nE 's/^ \* Version: *([^ ]+).*/\1/p' wp-last-modified-info.php)
+        next=$(echo "$current" | awk -F. -v OFS=. '{ $NF = $NF + 1; print }')
+        short=$(git rev-parse --short HEAD)
+        version="${next}-dev.${short}"
+        bash .github/scripts/build-zip.sh "$version"
+        echo "version=$version" >> "$GITHUB_OUTPUT"
+        echo "short=$short" >> "$GITHUB_OUTPUT"
+
+    - name: Publish to the dev-build pre-release
+      env:
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        VERSION: ${{ steps.zip.outputs.version }}
+        SHORT: ${{ steps.zip.outputs.short }}
+        BRANCH: ${{ github.ref_name }}
+      run: |
+        # Point the tag at this commit.
+        git tag -f "$TAG"
+        git push -f origin "refs/tags/$TAG"
+
+        notes=$(cat <<NOTES
+        Test build of the latest code, **not a release**. Built from \`$BRANCH\` at $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/commit/$GITHUB_SHA (version \`$VERSION\`).
+
+        **Install:** download \`wp-last-modified-info.zip\` below (do not unzip it), go to **Plugins → Add New Plugin → Upload Plugin**, choose the file and click **Replace current with uploaded**. Settings and post data are kept. The next update from WordPress.org replaces this build.
+        NOTES
+        )
+
+        if gh release view "$TAG" > /dev/null 2>&1; then
+          gh release edit "$TAG" --prerelease --latest=false --title "Development build ($SHORT)" --notes "$notes"
+        else
+          gh release create "$TAG" --prerelease --latest=false --title "Development build ($SHORT)" --notes "$notes" --verify-tag
+        fi
+
+        gh release upload "$TAG" dist/wp-last-modified-info.zip --clobber
