@@ -27,6 +27,9 @@ Not released yet.
   It is now fetched by WP-Cron in one short request for up to 50 plugins,
   about a minute later, and only one check runs at a time. See
   [Plugins screen info](../more-features/plugins-screen-info.md).
+- Updating another plugin from the **Plugins** screen no longer shows "Update
+  failed: -1" (HTTP 403) although the plugin was updated. The background check
+  started after the update stopped WordPress's update request.
 - On sites where WP-Cron does not run (few visitors, or `DISABLE_WP_CRON`
   without a server cron job), the **Plugins** screen info was never
   refreshed. A check that is more than ten minutes late now runs when you

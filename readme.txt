@@ -176,6 +176,7 @@ Release Date: Unreleased
 **Bug fixes**
 
 * Fixed: Sites could show "503 Service Unavailable" errors for a few minutes after plugins were updated or activated. The **Plugins** screen info was fetched through a chain of background requests, one plugin at a time, each with a 2-second pause and two requests to WordPress.org, which could use up a shared host's PHP processes. It is now fetched by WP-Cron in one short request for up to 50 plugins, about a minute after the update, only one check runs at a time, and the old background queue is removed.
+* Fixed: Updating another plugin from the **Plugins** screen showed "Update failed: -1" (HTTP 403 from `admin-ajax.php`) although the plugin was updated, on sites without WooCommerce. The background check that started after the update checked its own security token inside WordPress's update request and stopped it. The check no longer runs inside other requests.
 * Fixed: The **Plugins** screen info was never refreshed on sites where WP-Cron does not run (few visitors, or `DISABLE_WP_CRON` without a server cron job). A check that is more than ten minutes late now runs when you open the **Plugins** screen. When WordPress.org cannot be reached, the plugins without an answer are checked again an hour later.
 * Fixed: On WordPress 4.7 to 5.3 the weekly **Plugins** screen check was never scheduled, because those versions have no weekly schedule. On multisite, network-activated plugins are now included in the weekly check.
 
@@ -406,7 +407,7 @@ Release Date: March 17, 2024
 == Upgrade Notice ==
 
 = 1.9.9 =
-Fixes "503 Service Unavailable" errors that some shared hosts showed for a few minutes after plugins were updated. The Plugins screen info is now fetched in one short request.
+Fixes "Update failed: -1" when updating other plugins, and "503 Service Unavailable" errors that some shared hosts showed for a few minutes after plugins were updated. The Plugins screen info is now fetched in one short request.
 
 = 1.9.8 =
 Security and bug-fix release. The info is no longer added to RSS feeds (use the `wplmi/show_info_in_feed` filter to keep it). The JSON-LD `author` is now the post's author, with the last editor as `editor`. Saving drafts and private posts no longer changes the site modified date. The settings screen is redesigned and regrouped: the Posts tab is now Display and the Misc. tab is now Editor & Admin. All settings are kept.

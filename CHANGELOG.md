@@ -11,6 +11,7 @@ Release Date: Unreleased
 **Bug fixes**
 
 * Fixed: Sites could show "503 Service Unavailable" errors for a few minutes after plugins were updated or activated. The **Plugins** screen info was fetched through a chain of background requests, one plugin at a time, each with a 2-second pause and two requests to WordPress.org, which could use up a shared host's PHP processes. It is now fetched by WP-Cron in one short request for up to 50 plugins, about a minute after the update, only one check runs at a time, and the old background queue is removed.
+* Fixed: Updating another plugin from the **Plugins** screen showed "Update failed: -1" (HTTP 403 from `admin-ajax.php`) although the plugin was updated, on sites without WooCommerce. The background check that started after the update checked its own security token inside WordPress's update request and stopped it. The check no longer runs inside other requests.
 * Fixed: The **Plugins** screen info was never refreshed on sites where WP-Cron does not run (few visitors, or `DISABLE_WP_CRON` without a server cron job). A check that is more than ten minutes late now runs when you open the **Plugins** screen. When WordPress.org cannot be reached, the plugins without an answer are checked again an hour later.
 * Fixed: On WordPress 4.7 to 5.3 the weekly **Plugins** screen check was never scheduled, because those versions have no weekly schedule. On multisite, network-activated plugins are now included in the weekly check.
 
