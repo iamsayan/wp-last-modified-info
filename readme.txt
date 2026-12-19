@@ -166,6 +166,13 @@ Please post the details in the [support forum](https://wordpress.org/support/plu
 
 If you like WP Last Modified Info, please take a moment to [give a 5-star rating](https://wordpress.org/support/plugin/wp-last-modified-info/reviews/?rate=5#new-post). It helps to keep development and support going strong. Thank you!
 
+= 1.9.10 =
+Release Date: Unreleased
+
+**Bug fixes**
+
+* Fixed: The **Modified** row, with **Hide on Frontend** and **Lock Modified Date**, was missing from the block editor sidebar when the Gutenberg plugin is active, as on WordPress.com.
+
 = 1.9.9 =
 Release Date: December 19, 2026
 
@@ -323,6 +330,9 @@ Release Date: March 17, 2024
 * View the <a href="https://plugins.svn.wordpress.org/wp-last-modified-info/trunk/changelog.txt" target="_blank">Changelog</a> file.
 
 == Upgrade Notice ==
+
+= 1.9.10 =
+Brings back the Modified, Hide on Frontend and Lock Modified Date controls in the block editor on sites with the Gutenberg plugin, such as WordPress.com.
 
 = 1.9.9 =
 Fixes "503 Service Unavailable" errors and "Update failed: -1" after updating plugins.

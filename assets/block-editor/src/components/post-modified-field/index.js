@@ -8,7 +8,7 @@ import { parseISO, endOfMonth, startOfMonth } from 'date-fns';
  */
 import { __, _x, isRTL, sprintf } from '@wordpress/i18n';
 import { useSelect, useDispatch } from '@wordpress/data';
-import { useState, useMemo } from '@wordpress/element';
+import { useState, useMemo, useEffect } from '@wordpress/element';
 import * as editor from '@wordpress/editor';
 import * as wpDate from '@wordpress/date';
 import {
@@ -201,12 +201,58 @@ const StateIcons = ( { data } ) => (
 	</>
 );
 
+// ----------------------------------------------------------------------
+// Whether the post summary shows the field
+// ----------------------------------------------------------------------
+
+// The server says whether the post summary lists the `modified` field, but the
+// editor may still not draw it (a plugin or a Gutenberg version that builds the
+// form differently). The summary part says so when it is drawn; until it is,
+// the row of PluginPostStatusInfo stands in for it.
+let summaryShown = 0;
+const summaryListeners = new Set();
+const setSummaryShown = ( change ) => {
+	summaryShown += change;
+	summaryListeners.forEach( ( listener ) => listener( summaryShown > 0 ) );
+};
+
+/**
+ * Whether the `modified` field of the post summary is drawn now.
+ *
+ * @return {boolean} Whether it is drawn.
+ */
+const useSummaryShown = () => {
+	const [ shown, setShown ] = useState( summaryShown > 0 );
+	useEffect( () => {
+		summaryListeners.add( setShown );
+		setShown( summaryShown > 0 );
+		return () => summaryListeners.delete( setShown );
+	}, [] );
+	return shown;
+};
+
+/**
+ * Whether the server expects the post summary to show the field.
+ *
+ * @return {boolean} Whether it does.
+ */
+const expectsEntityField = () =>
+	typeof wplmiBlockEditor !== 'undefined' && !! wplmiBlockEditor.entityField;
+
+// How long the stand-in row waits for the post summary field, in milliseconds.
+const SUMMARY_WAIT = 1500;
+
 /**
  * The value of the Modified row of the post summary (WordPress 7.2 and newer),
  * shown like the publish date next to it.
  */
 const ModifiedSummary = () => {
 	const data = useModifiedData();
+
+	useEffect( () => {
+		setSummaryShown( 1 );
+		return () => setSummaryShown( -1 );
+	}, [] );
 
 	return (
 		<span className="wplmi-modified-summary" title={ data.getFullLabel() }>
@@ -325,6 +371,16 @@ export const entityFieldParts = {
 const PostModifiedField = () => {
 	const [ popoverAnchor, setPopoverAnchor ] = useState( null );
 	const data = useModifiedData();
+	const summaryIsShown = useSummaryShown();
+	// When the summary should show the field, give it a moment to appear.
+	const [ waited, setWaited ] = useState( ! expectsEntityField() );
+	useEffect( () => {
+		if ( waited ) {
+			return undefined;
+		}
+		const timer = setTimeout( () => setWaited( true ), SUMMARY_WAIT );
+		return () => clearTimeout( timer );
+	}, [ waited ] );
 
 	const popoverProps = useMemo(
 		() => ( {
@@ -338,8 +394,8 @@ const PostModifiedField = () => {
 	);
 
 	// On WordPress 7.2 and newer the post summary shows the field instead, under
-	// the publish date.
-	if ( typeof wplmiBlockEditor !== 'undefined' && wplmiBlockEditor.entityField ) {
+	// the publish date. If it does not appear, this row is shown after all.
+	if ( summaryIsShown || ! waited ) {
 		return null;
 	}
 

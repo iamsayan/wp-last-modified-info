@@ -28,3 +28,7 @@ parameters:
 		-
 			message: '#unknown class Elementor\\#'
 			identifier: class.notFound
+		# The Gutenberg plugin's classes are used only when it is active.
+		-
+			message: '#Gutenberg_View_Config_Data#'
+			identifier: class.notFound

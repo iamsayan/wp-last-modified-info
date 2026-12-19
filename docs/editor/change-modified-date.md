@@ -37,8 +37,8 @@ SEO plugins.
 1. Open the post in the editor.
 2. In the **Post** sidebar on the right, find the row labeled **Modified**. On
    WordPress 7.2 and newer it sits right under **Date** and looks the same.
-   On older versions it is the last of the post details, after **Format** or
-   **Revisions**.
+   On older versions, and if another plugin keeps it from appearing there, it
+   is the last of the post details, after **Format** or **Revisions**.
 3. Click the date next to **Modified**. A panel titled **Modified** opens.
 4. Pick a day in the calendar and set the time.
 5. Click **Save** (or **Update**) at the top of the editor.

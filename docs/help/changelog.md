@@ -9,6 +9,16 @@
 The full history is in [`changelog.txt`](https://github.com/iamsayan/wp-last-modified-info/blob/master/changelog.txt) (1.8.9 and
 earlier) and in the `CHANGELOG.md` file of the plugin.
 
+## 1.9.10
+
+Not released yet. See [Change the modified date](../editor/change-modified-date.md).
+
+### Bug fixes
+
+- The **Modified** row, with **Hide on Frontend** and **Lock Modified Date**,
+  was missing from the block editor sidebar when the Gutenberg plugin is
+  active, as on WordPress.com.
+
 ## 1.9.9
 
 Release date: December 19, 2026. Tested with WordPress 7.2. See [Plugins screen info](../more-features/plugins-screen-info.md).

@@ -1,6 +1,13 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+## 1.9.10
+Release Date: Unreleased
+
+**Bug fixes**
+
+* Fixed: The **Modified** row, with **Hide on Frontend** and **Lock Modified Date**, was missing from the block editor sidebar when the Gutenberg plugin is active, as on WordPress.com.
+
 ## 1.9.9
 Release Date: December 19, 2026
 
