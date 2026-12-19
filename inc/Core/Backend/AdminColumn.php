@@ -66,7 +66,10 @@ class AdminColumn
 			return;
 		}
 
-		$disabled = $this->get_meta( $post->ID, '_lmt_disableupdate' ) ?: 'no';
+		$disabled = $this->get_meta( $post->ID, '_lmt_disableupdate' );
+		if ( empty( $disabled ) ) {
+			$disabled = 'no';
+		}
 		$modified = wp_kses_post( $this->format_modified_date( $post ) ); // the placeholder filter may add simple markup
 
 		$html  = $modified;

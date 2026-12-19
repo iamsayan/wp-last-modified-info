@@ -99,7 +99,14 @@ class AdminCallbacks extends BaseController
 				<label for="<?php echo esc_attr( $id ); ?>"><?php echo esc_html( $label ); ?></label>
 			</div>
 			<div class="wplmi-field__control">
-				<?php $this->manager->$field( [ 'label_for' => $id, 'class' => 'wplmi_el_' . $field ] ); ?>
+				<?php
+				$this->manager->$field(
+					[
+						'label_for' => $id,
+						'class'     => 'wplmi_el_' . $field,
+					]
+				);
+				?>
 			</div>
 		</div>
 		<?php

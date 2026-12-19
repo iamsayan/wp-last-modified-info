@@ -36,7 +36,13 @@ class RestApi
 	public function rest_init() {
 		// Public post types in the REST API, not only posts (pages were missing).
 		// Internal types such as templates and navigation menus are left out.
-		$post_types = $this->do_filter( 'rest_post_types', array_values( get_post_types( [ 'show_in_rest' => true, 'public' => true ] ) ) );
+		$rest_types = get_post_types(
+			[
+				'show_in_rest' => true,
+				'public'       => true,
+			]
+		);
+		$post_types = $this->do_filter( 'rest_post_types', array_values( $rest_types ) );
 
 		register_rest_field(
 			(array) $post_types,

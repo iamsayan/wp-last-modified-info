@@ -251,7 +251,8 @@ class PluginsData
 	 */
 	public function catch_up() {
 		// Only a plain view of the screen, not its actions (activate, delete…).
-		if ( ! empty( $_GET['action'] ) || 'GET' !== ( isset( $_SERVER['REQUEST_METHOD'] ) ? $_SERVER['REQUEST_METHOD'] : '' ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$method = isset( $_SERVER['REQUEST_METHOD'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) : '';
+		if ( ! empty( $_GET['action'] ) || 'GET' !== $method ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 			return;
 		}
 
@@ -435,7 +436,13 @@ class PluginsData
 
 		if ( '' !== $this->lock_value ) {
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery
-			$wpdb->delete( $wpdb->options, [ 'option_name' => self::LOCK, 'option_value' => $this->lock_value ] );
+			$wpdb->delete(
+				$wpdb->options,
+				[
+					'option_name'  => self::LOCK,
+					'option_value' => $this->lock_value,
+				]
+			);
 			$this->lock_value = '';
 		}
 	}

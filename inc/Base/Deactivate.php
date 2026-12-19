@@ -25,7 +25,13 @@ class Deactivate
 	 */
 	public static function deactivate( $network_wide = false ) {
 		if ( is_multisite() && $network_wide ) {
-			foreach ( get_sites( [ 'fields' => 'ids', 'number' => 0 ] ) as $site_id ) {
+			$site_ids = get_sites(
+				[
+					'fields' => 'ids',
+					'number' => 0,
+				]
+			);
+			foreach ( $site_ids as $site_id ) {
 				switch_to_blog( $site_id );
 				self::clean_site();
 				restore_current_blog();

@@ -133,7 +133,7 @@ class DashboardWidget
 		// Update widget options
 		if ( 'POST' === $_SERVER['REQUEST_METHOD'] && isset( $_POST['wplmi_widget_options'] ) && is_array( $_POST['wplmi_widget_options'] ) ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotValidated
 			check_admin_referer( 'wplmi-dashboard-widget' );
-			$number = $_POST['wplmi_widget_options']['number'] ?? ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+			$number = isset( $_POST['wplmi_widget_options']['number'] ) ? sanitize_text_field( wp_unslash( $_POST['wplmi_widget_options']['number'] ) ) : '';
 			update_option( 'lmt_dashboard_widget_options', [
 				'number' => '' === $number ? 0 : $this->clamp_number( $number ),
 			], false );
