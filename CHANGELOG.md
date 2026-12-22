@@ -12,6 +12,11 @@ Release Date: Unreleased
 * Fixed: Backslashes were removed from **Custom CSS**, the date templates and the e-mail message, so CSS like `content: "\2014"` or icon font codes stopped working, and the next save removed them for good.
 * Fixed: WooCommerce replaced a modified date picked for an unlocked product in the product editor, **Quick Edit** or **Bulk Edit** with the current time.
 * Fixed: An order brought back an old modified date on unlocked WooCommerce products whose price or stock had changed through the REST API or a sync tool since their last edit; they now keep the date they had before the order.
+* Fixed: **Theme's Published Date** (**Convert to Modified Date** and **Hide from Search Engines**) did not apply to posts a theme loads with "Load more" or infinite scroll.
+* Fixed: `%author_archive%`, `%author_posts_url%` and the Elementor **Last Modified Author URL** tag linked the archive of users who never published a post, whose address contains their login name; they now link the post instead.
+* Fixed: **Email Notifications** sent one e-mail to all recipients, so each recipient (including the post author) saw the other addresses; each recipient now gets their own e-mail.
+* Fixed: The **Custom Author** lists loaded every user, which made the settings screen very slow on shops with many customer accounts; they now list users who can write posts.
+* Fixed: Apps and sync tools that send a whole post back through the REST API, including its old `modified` value, kept the modified date from ever changing.
 
 ## 1.9.9
 Release Date: December 19, 2026

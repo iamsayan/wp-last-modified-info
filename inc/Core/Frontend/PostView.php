@@ -367,7 +367,9 @@ class PostView
 		$author_name   = esc_html( get_the_author_meta( 'display_name', $author_id ) );
 		$author_url    = esc_url( get_the_author_meta( 'url', $author_id ) );
 		$author_email  = esc_html( sanitize_email( get_the_author_meta( 'user_email', $author_id ) ) );
-		$author_posts  = esc_url( get_author_posts_url( $author_id ) );
+		// The archive address contains the user's login-based nicename: only for
+		// users with published posts (whose archive is public anyway).
+		$author_posts  = $this->has_public_posts( $author_id ) ? esc_url( get_author_posts_url( $author_id ) ) : '';
 
 		// Post data
 		$date_format = $this->do_filter( 'post_published_date_format', get_option( 'date_format' ), $post_id );
@@ -385,11 +387,12 @@ class PostView
 			// website, use the archive of a user who has published posts (it is
 			// public anyway), else the post itself, so an editor's login name
 			// (part of the archive address) is not revealed.
-			'%author_url%'           => '' !== $author_url ? $author_url : ( $this->has_public_posts( $author_id ) ? $author_posts : $permalink ),
+			'%author_url%'           => '' !== $author_url ? $author_url : ( '' !== $author_posts ? $author_posts : $permalink ),
 			'%author_website%'       => $author_url,
 			'%author_email%'         => $author_email,
-			'%author_archive%'       => $author_posts,
-			'%author_posts_url%'     => $author_posts,
+			// Without published posts: the post itself, as %author_url% does.
+			'%author_archive%'       => '' !== $author_posts ? $author_posts : $permalink,
+			'%author_posts_url%'     => '' !== $author_posts ? $author_posts : $permalink,
 			'%post_published%'       => $published,
 			'%published_date%'       => $published,
 			'%post_link%'            => $permalink,

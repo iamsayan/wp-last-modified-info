@@ -43,12 +43,12 @@ Class AuthorUrl extends Data_Tag {
 
 		if ( $author_id ) {
 		    if ( 'archive' === $this->get_settings( 'url' ) ) {
-		    	$value = get_author_posts_url( $author_id );
+		    	$value = $this->archive_url( $author_id );
 		    } elseif ( 'website' === $this->get_settings( 'url' ) ) {
 		    	// Users without a website get their archive instead of an empty link.
 		    	$value = get_the_author_meta( 'url', $author_id );
 		    	if ( empty( $value ) ) {
-		    		$value = get_author_posts_url( $author_id );
+		    		$value = $this->archive_url( $author_id );
 		    	}
 		    } elseif ( user_can( (int) get_post_field( 'post_author', get_the_ID() ), 'list_users' ) ) {
 		    	// Any author who can use Elementor can add this tag, so the e-mail of
@@ -56,11 +56,29 @@ Class AuthorUrl extends Data_Tag {
 		    	// e-mail addresses anyway (as for %author_email% in the shortcode).
                 $value = 'mailto:' . get_the_author_meta( 'user_email', $author_id );
 		    } else {
-		    	$value = get_author_posts_url( $author_id );
+		    	$value = $this->archive_url( $author_id );
 		    }
         }
         
 		return $value;
+	}
+
+	/**
+	 * Author archive of a user who has published posts, else the current post.
+	 *
+	 * The archive address contains the user's login-based nicename, so it is not
+	 * shown for an editor who never published anything.
+	 *
+	 * @since 1.9.10
+	 * @param int $author_id User ID.
+	 * @return string
+	 */
+	private function archive_url( $author_id ) {
+		if ( count_user_posts( (int) $author_id, array_values( get_post_types( [ 'public' => true ] ) ), true ) > 0 ) {
+			return get_author_posts_url( (int) $author_id );
+		}
+
+		return (string) get_permalink();
 	}
 
     protected function register_controls() {

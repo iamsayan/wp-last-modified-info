@@ -136,7 +136,11 @@ class Notification
 		$body    = $this->generate_html( (string) $this->get_data( 'lmt_email_message', $this->default_email_message() ), $post_id, $post_after, $text, 'body' );
 		$headers = $this->do_filter( 'email_headers', [ 'Content-Type: text/html; charset=UTF-8' ] );
 
-		wp_mail( $recipients, $subject, $body, $headers );
+		// One e-mail each: a single message showed every address in To:, so an
+		// author saw the site owner's and the other recipients' addresses.
+		foreach ( $recipients as $recipient ) {
+			wp_mail( $recipient, $subject, $body, $headers );
+		}
 	}
 
 	/**

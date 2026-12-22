@@ -76,6 +76,9 @@ Rules:
   works the same way as WordPress's own `date` field.
 - The date must not be earlier than the post's published date. If it is, the
   plugin ignores it.
+- A `modified` value equal to the post's current modified date is not a
+  change. Tools that read a post and send all of it back include that value;
+  the post then gets a new modified date as usual.
 - If the tool sends no `modified` value, the usual rules apply: the date
   becomes "now", unless the post's modified date is
   [locked](../editor/lock-modified-date.md).

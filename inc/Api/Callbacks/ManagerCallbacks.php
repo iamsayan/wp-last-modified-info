@@ -116,6 +116,38 @@ class ManagerCallbacks
 		] );
 	}
 
+	/**
+	 * Users for the Custom Author lists, read once for both.
+	 *
+	 * By default only users who can write posts: all users meant one huge list
+	 * (and two full user queries) on shops with many customer accounts. The
+	 * saved user is always in the list.
+	 *
+	 * @since 1.9.10
+	 * @param mixed $selected Saved user ID.
+	 * @return array ID => display name.
+	 */
+	private function author_options( $selected ) {
+		static $users = null;
+		if ( null === $users ) {
+			$args = $this->do_filter( 'custom_author_list_selection', [] );
+			if ( empty( $args ) ) {
+				// The `capability` argument exists from WordPress 5.9; `who` before.
+				$args = version_compare( get_bloginfo( 'version' ), '5.9', '>=' ) ? [ 'capability' => 'edit_posts' ] : [ 'who' => 'authors' ];
+				$args['orderby'] = 'display_name';
+			}
+			$users = $this->get_users( $args );
+		}
+
+		$options = $users;
+		$user    = $selected ? get_userdata( (int) $selected ) : false;
+		if ( $user && ! isset( $options[ $user->ID ] ) ) {
+			$options[ $user->ID ] = $user->display_name;
+		}
+
+		return $options;
+	}
+
 	public function author_list( $args ) {
 		$this->do_field( [
 			'type'        => 'select',
@@ -123,7 +155,7 @@ class ManagerCallbacks
 			'name'        => 'lmt_show_author_list',
 			'value'       => $this->get_data( 'lmt_show_author_list' ),
 			'description' => __( 'The author shown on every post.', 'wp-last-modified-info' ),
-			'options'     => $this->get_users( $this->do_filter( 'custom_author_list_selection', [] ) ),
+			'options'     => $this->author_options( $this->get_data( 'lmt_show_author_list' ) ),
 			'condition'   => [ 'wplmi_author_display', '=', 'custom' ],
 			'show_if'     => 'wplmi_enable_plugin',
 		] );
@@ -238,7 +270,7 @@ class ManagerCallbacks
 			'name'        => 'lmt_show_author_list_tt',
 			'value'       => $this->get_data( 'lmt_show_author_list_tt' ),
 			'description' => __( 'The author shown on every post.', 'wp-last-modified-info' ),
-			'options'     => $this->get_users( $this->do_filter( 'custom_author_list_selection', [] ) ),
+			'options'     => $this->author_options( $this->get_data( 'lmt_show_author_list_tt' ) ),
 			'condition'   => [ 'wplmi_template_author_display', '=', 'custom' ],
 		] );
 	}

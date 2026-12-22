@@ -18,7 +18,8 @@
 1. Go to **Settings → WP Last Modified Info**.
 2. Open the **Notifications** tab.
 3. Turn on **Email Notifications**. The other options appear.
-4. In **Recipients**, enter who should get the e-mails.
+4. In **Recipients**, enter who should get the e-mails. Each recipient gets
+   their own e-mail, so recipients do not see each other's addresses.
 5. In **Post Types**, choose which kinds of content to watch.
 6. Check the subject and message, or keep the defaults.
 7. Click **Save Changes**.

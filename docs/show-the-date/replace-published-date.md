@@ -187,7 +187,9 @@ option does not change.
   `the_modified_date`, `get_the_date`, `get_the_time` and
   `get_the_modified_date` return nothing. `get_the_modified_time` and
   `get_post_time()` are not filtered.
-- Neither option runs in the admin area (`is_admin()`).
+- Neither option runs in the admin area. An `admin-ajax.php` request sent from
+  a site page (themes that load more posts that way) counts as the site; one
+  from an admin screen, or without a referer, does not.
 
 ---
 

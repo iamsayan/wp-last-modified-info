@@ -839,7 +839,7 @@ The `get_users()` arguments for the user lists in **Custom Author** on the
 
 | | |
 |---|---|
-| **Parameters** | `array $args` — default `[]` (all users; the plugin adds `fields`). |
+| **Parameters** | `array $args` — default `[]`. When the filter returns an empty array, the plugin lists users with the `edit_posts` capability (on WordPress before 5.9, `who => authors`), ordered by display name. Return your own arguments to replace that; the plugin adds `fields`, and the saved user is always added. |
 | **Return** | `array` |
 
 ```php

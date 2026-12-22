@@ -30,6 +30,17 @@ Not released yet. See [Change the modified date](../editor/change-modified-date.
   current time.
 - An order brought back an old modified date on unlocked WooCommerce products
   changed through the REST API since their last edit.
+- **Theme's Published Date** did not apply to posts a theme loads with "Load
+  more" or infinite scroll.
+- `%author_archive%`, `%author_posts_url%` and the Elementor **Last Modified
+  Author URL** tag no longer link the archive of a user who has not published
+  posts, since its address contains their login name.
+- **Email Notifications** sent one e-mail to all recipients, so each one saw
+  the other addresses. Each recipient now gets their own e-mail.
+- The **Custom Author** lists loaded every user, which made the settings
+  screen very slow on shops with many customer accounts.
+- Apps that send a whole post back through the REST API, with its old
+  `modified` value, kept the modified date from changing.
 
 ## 1.9.9
 

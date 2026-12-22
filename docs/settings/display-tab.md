@@ -38,7 +38,7 @@ sections are hidden. They appear when you turn it on.
 | | **Date Time Format** | Any date format | Your site's date format |
 | | **Published & Modified Time Gap** | **No Gap** to **30 days (720 hours)** | **No Gap** |
 | | **Author to Show** | **Last Modified Author**, **Custom Author** | **Last Modified Author** |
-| | **Custom Author** | Any user | None chosen |
+| | **Custom Author** | Users who can write posts | None chosen |
 | **HTML Template** | **HTML Template** | HTML | "Last Updated on … by …" |
 | **Theme and Page Builders** | **Theme's Published Date** | **Disable**, **Convert to Modified Date**, **Hide from Search Engines** | **Disable** |
 | | **Frontend Post Order** | **Default Order**, **Modified Post First**, **Modified Post Last** | **Default Order** |
@@ -204,7 +204,7 @@ each post, or the same author on every post.
 ### Custom Author
 
 The author shown on every post. Only shows when **Author to Show** is
-**Custom Author**. The list contains all users of your site.
+**Custom Author**. The list contains the users who can write posts (authors, editors, administrators and similar roles), plus the user already chosen.
 
 **Default:** none chosen. Until you save one, the last modified author is
 shown.

@@ -67,7 +67,7 @@ thing.
 | `%author_url%` | | The website address from that author's profile. If the profile has no website, the address of the author's post archive when they have published posts, otherwise the link of the post itself. |
 | `%author_website%` | | The website address from that author's profile. Empty if there is none. |
 | `%author_email%` | | That author's e-mail address. |
-| `%author_archive%` | `%author_posts_url%` | The address of the page that lists that author's posts. |
+| `%author_archive%` | `%author_posts_url%` | The address of the page that lists that author's posts, when they have published posts. Otherwise the link of the post itself, because the archive address contains the user's login name. |
 | `%original_author_name%` | `%post_original_author%` | The display name of the person who wrote the post (the post author), whoever edited it last. |
 | `%post_published%` | `%published_date%` | The published date, in the date format from **Settings → General**. |
 | `%post_link%` | | The address (permalink) of the post. |

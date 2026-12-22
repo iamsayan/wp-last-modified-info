@@ -117,8 +117,10 @@ A link tag for link fields. It points to the person who last edited the post.
 | **URL** | **Author Archive**, **Author Website**, **Author Email** | **Author Archive** |
 
 - **Author Archive** links to the list of that person's posts on your site.
+  If they have not published any post, it links to the current post instead,
+  because the archive address contains their login name.
 - **Author Website** links to the website in their user profile. If they have
-  none, it links to their author archive instead.
+  none, it links to their author archive instead (with the same rule).
 - **Author Email** creates a `mailto:` link to their e-mail address, but
   only on posts written by a user who can see other users' e-mail addresses
   (administrators, by default). On other posts it links to the author

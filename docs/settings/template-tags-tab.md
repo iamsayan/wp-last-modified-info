@@ -35,7 +35,7 @@ print on your most recently updated post, with your saved settings. See
 | **Date and Author** | **Date Style** | **Traditional Format**, **Human Readable Format** | **Traditional Format** |
 | | **Date Time Format** | Any date format | Your site's date format |
 | | **Author to Show** | **Last Modified Author**, **Custom Author** | **Last Modified Author** |
-| | **Custom Author** | Any user | None chosen |
+| | **Custom Author** | Users who can write posts | None chosen |
 | **HTML Template** | **HTML Template** | HTML | "Last Updated on … by …" |
 
 ## Date and Author
@@ -79,7 +79,7 @@ the same author on every post.
 ### Custom Author
 
 The author shown on every post. Only shows when **Author to Show** is
-**Custom Author**.
+**Custom Author**. The list contains the users who can write posts (authors, editors, administrators and similar roles), plus the user already chosen.
 
 **Default:** none chosen. Until you save one, the last modified author is
 shown.

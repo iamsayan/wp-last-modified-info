@@ -203,7 +203,7 @@ class MiscActions
 	 * @return string
 	 */
 	public function replace_time( $time, $format = '', $post = null ) {
-		if ( ! $this->is_equal( 'replace_published_date', 'replace' ) || is_admin() ) {
+		if ( ! $this->is_equal( 'replace_published_date', 'replace' ) || ! $this->is_frontend_request() ) {
             return $time;
 		}
 
@@ -224,7 +224,7 @@ class MiscActions
 	 * @return string
 	 */
 	public function replace_date( $date, $format = '', $post = null ) {
-		if ( ! $this->is_equal( 'replace_published_date', 'replace' ) || is_admin() ) {
+		if ( ! $this->is_equal( 'replace_published_date', 'replace' ) || ! $this->is_frontend_request() ) {
             return $date;
 		}
 
@@ -238,7 +238,7 @@ class MiscActions
 	 * Disable Date Time output completely.
 	 */
 	public function disable_date_time() {
-		if ( ! $this->is_equal( 'replace_published_date', 'remove' ) || is_admin() ) {
+		if ( ! $this->is_equal( 'replace_published_date', 'remove' ) || ! $this->is_frontend_request() ) {
             return;
 		}
 

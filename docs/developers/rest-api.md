@@ -96,6 +96,10 @@ Rules:
   not fail; the post then gets the date the normal rules give it.
 - Posts with the status `auto-draft` or `future` are not changed by the
   plugin.
+- A value equal to the stored `post_modified` (after parsing) is ignored, as if
+  no `modified` was sent. Clients that send the whole post back (`wp.api`
+  `model.save()`, sync tools) include the value they read; using it would keep
+  the date from ever moving.
 - The chosen date is kept for 60 seconds (filter
   `wplmi/temp_date_expiration`) in the transient `wplmi_temp_date_{ID}`. The
   block editor's follow-up meta box request then keeps the same date.

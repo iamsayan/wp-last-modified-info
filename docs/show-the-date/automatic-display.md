@@ -241,7 +241,9 @@ shows.
 The user to show on all posts.
 
 - **Shown when:** **Author to Show** is **Custom Author**.
-- The list shows the display names of your site's users.
+- The list shows the display names of the users who can write posts, plus
+  the user already chosen. Developers can change it with the
+  [`wplmi/custom_author_list_selection`](../developers/hooks.md) filter.
 - If no user is saved here, the plugin falls back to the last editor, as with
   **Last Modified Author**.
 

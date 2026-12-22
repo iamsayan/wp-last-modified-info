@@ -159,7 +159,14 @@ class BlockEditor extends BaseController
 		$params = $request->get_params();
 
 		if ( isset( $params['modified'] ) && is_string( $params['modified'] ) ) {
-			$prepared_post->wplmi_modified_rest = sanitize_text_field( $params['modified'] );
+			// Clients that send the whole post back (wp.api, sync tools) include the
+			// `modified` they read: the same date is not a chosen one, or the date
+			// would never move again. The block editor sends it only when changed.
+			$modified = sanitize_text_field( $params['modified'] );
+			$dates    = rest_get_date_with_gmt( $modified );
+			if ( empty( $dates[0] ) || get_post_field( 'post_modified', $prepared_post->ID, 'raw' ) !== $dates[0] ) {
+				$prepared_post->wplmi_modified_rest = $modified;
+			}
 		}
 
 		if ( isset( $params['meta']['_lmt_disableupdate'] ) ) {

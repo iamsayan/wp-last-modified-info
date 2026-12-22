@@ -205,6 +205,34 @@ trait HelperFunctions
 	}
 
 	/**
+	 * Whether the request shows the site to a visitor: any request outside
+	 * wp-admin, and an admin-ajax.php request sent from a site page (themes load
+	 * more posts that way). An AJAX request from an admin screen (quick edit
+	 * redraws the list's Date column) or without a referer is not.
+	 *
+	 * @since 1.9.10
+	 * @return bool
+	 */
+	protected function is_frontend_request() {
+		if ( ! \is_admin() ) {
+			return true;
+		}
+
+		if ( ! wp_doing_ajax() ) {
+			return false;
+		}
+
+		$referer = wp_parse_url( (string) wp_get_raw_referer() );
+		if ( empty( $referer['host'] ) ) {
+			return false;
+		}
+
+		$admin = wp_parse_url( admin_url() );
+
+		return ! ( ( $admin['host'] ?? '' ) === $referer['host'] && 0 === strpos( $referer['path'] ?? '', $admin['path'] ?? '/wp-admin/' ) );
+	}
+
+	/**
 	 * Get users as an ID => display name list.
 	 *
 	 * @param array $args Optional. get_users() arguments.
