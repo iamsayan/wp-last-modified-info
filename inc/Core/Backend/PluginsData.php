@@ -628,7 +628,7 @@ class PluginsData
 	/**
 	 * Append wordpress.org data (last update, ratings, tested up to) to the plugin row meta.
 	 */
-	public function display( $links, $file ) {
+	public function display( $links, $file = '' ) {
 		global $wp_version;
 
 		if ( $this->is_enabled( 'disable_plugin_info' ) ) {
@@ -726,7 +726,7 @@ class PluginsData
 	 * @param \WP_Upgrader $upgrader_object Upgrader instance.
 	 * @param array        $options         Update details.
 	 */
-	public function update_action( $upgrader_object, $options ) {
+	public function update_action( $upgrader_object = null, $options = [] ) {
 		if ( $this->is_enabled( 'disable_plugin_info' ) ) {
 			return;
 		}

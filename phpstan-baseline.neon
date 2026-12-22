@@ -181,12 +181,6 @@ parameters:
 			path: inc/Core/Backend/MetaBox.php
 
 		-
-			message: '#^Property WP_Post\:\:\$post_status \(string\) in isset\(\) is not nullable\.$#'
-			identifier: isset.property
-			count: 1
-			path: inc/Core/Backend/MetaBox.php
-
-		-
 			message: '#^Parameter \#2 \$args of function apply_filters_ref_array expects non\-empty\-list\<mixed\>, array\<int\<1, max\>\|string, mixed\> given\.$#'
 			identifier: argument.type
 			count: 1
@@ -358,12 +352,6 @@ parameters:
 			message: '#^Parameter \#2 \$user_id of function get_the_author_meta expects int\|false, ''''\|decimal\-int\-string given\.$#'
 			identifier: argument.type
 			count: 1
-			path: inc/Core/Notification.php
-
-		-
-			message: '#^Property WP_Post\:\:\$ID \(int\<0, max\>\) in isset\(\) is not nullable\.$#'
-			identifier: isset.property
-			count: 2
 			path: inc/Core/Notification.php
 
 		-

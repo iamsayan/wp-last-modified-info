@@ -26,6 +26,27 @@ class EditScreen
     use HelperFunctions; // includes SettingsData
 
 	/**
+	 * Modified dates chosen or kept by a save in this request, by post ID.
+	 *
+	 * @since 1.9.10
+	 * @var array<int, string>
+	 */
+	private static $kept = [];
+
+	/**
+	 * The modified date a save in this request chose or kept (a picked date, a
+	 * bulk edit date or a locked date), if any. WooCommerce sets the date to
+	 * now again when it saves the product right after, and reads it from here.
+	 *
+	 * @since 1.9.10
+	 * @param int $post_id Post ID.
+	 * @return string Site-local date, or an empty string.
+	 */
+	public static function kept_date( $post_id ) {
+		return isset( self::$kept[ (int) $post_id ] ) ? self::$kept[ (int) $post_id ] : '';
+	}
+
+	/**
 	 * Register functions.
 	 */
 	public function register() {
@@ -48,9 +69,10 @@ class EditScreen
 	 * @since 1.9.7
 	 * @param int      $post_id Post ID.
 	 * @param \WP_Post $post    Post.
-	 * @param bool     $update  Whether an existing post was updated.
+	 * @param bool     $update  Whether an existing post was updated. Left out by old
+	 *                          two-argument calls: then the post counts as existing.
 	 */
-	public function lock_new_post( $post_id, $post, $update ) {
+	public function lock_new_post( $post_id, $post = null, $update = true ) {
 		if ( $update || ! $this->is_enabled( 'lock_new_posts' ) || ! $post instanceof \WP_Post ) {
 			return;
 		}
@@ -160,7 +182,7 @@ class EditScreen
 	 * @param string  $column_name  Current column name
 	 * @param string  $post_type    Post type
 	 */
-	public function quick_edit( $column_name, $post_type ) {
+	public function quick_edit( $column_name, $post_type = '' ) {
 		if ( 'lastmodified' !== $column_name ) {
 			return;
 		} ?>
@@ -205,7 +227,7 @@ class EditScreen
 	 * @param string  $column_name  Current column name
 	 * @param string  $post_type    Post type
 	 */
-	public function bulk_edit( $column_name, $post_type ) {
+	public function bulk_edit( $column_name, $post_type = '' ) {
 		if ( 'lastmodified' !== $column_name ) {
 			return;
 		} ?>
@@ -339,7 +361,7 @@ class EditScreen
 	 *
 	 * @return array
 	 */
-	public function update_data( $data, $postarr ) {
+	public function update_data( $data, $postarr = [] ) {
 		if ( empty( $postarr['ID'] ) || in_array( $postarr['post_status'] ?? '', [ 'auto-draft', 'future' ], true ) ) {
 			return $data;
 		}
@@ -381,12 +403,16 @@ class EditScreen
 
 			$this->delete_meta( $current_post_id, 'wplmi_bulk_update_datetime' );
 			$this->update_meta( $current_post_id, '_wplmi_last_modified', $data['post_modified'] );
+			self::$kept[ $current_post_id ] = $data['post_modified'];
 
 		    return $data;
 		}
 
 		// Get disable state.
 		$disabled = $this->get_meta( $current_post_id, '_lmt_disableupdate' );
+
+		// Whether this save keeps a chosen or locked date instead of "now".
+		$keep = false;
 
 		/**
 		 * Handle post editor save
@@ -403,6 +429,7 @@ class EditScreen
 				$data['post_modified']     = $stored_modified;
 				$data['post_modified_gmt'] = $this->is_valid_datetime( $stored_modified_gmt ) ? $stored_modified_gmt : get_gmt_from_date( $stored_modified );
 				$data                      = $this->not_before_published( $data );
+				$keep                      = true;
 			} else {
 				$data['post_modified']     = current_time( 'mysql' );
 				$data['post_modified_gmt'] = current_time( 'mysql', 1 );
@@ -432,6 +459,7 @@ class EditScreen
 				$data['post_modified']     = gmdate( 'Y-m-d H:i:s', $modified_timestamp );
 				$data['post_modified_gmt'] = $dates[1];
 				$data                      = $this->not_before_published( $data );
+				$keep                      = true;
 
 				set_transient( $temp_key, $data['post_modified'], $this->do_filter( 'temp_date_expiration', MINUTE_IN_SECONDS, $current_post_id ) );
 			} elseif ( ! empty( $temp_date ) && $this->is_valid_datetime( $temp_date ) && isset( $_REQUEST['meta-box-loader'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
@@ -440,6 +468,7 @@ class EditScreen
 				// fix a typo, another user, a plugin) used to get it back too.
 				$data['post_modified']     = $temp_date;
 				$data['post_modified_gmt'] = get_gmt_from_date( $temp_date );
+				$keep                      = true;
 
 				delete_transient( $temp_key );
 			}
@@ -465,6 +494,7 @@ class EditScreen
 				$data['post_modified']     = $modified;
 				$data['post_modified_gmt'] = get_gmt_from_date( $modified );
 				$data                      = $this->not_before_published( $data );
+				$keep                      = true;
 			} else {
 				$data['post_modified']     = current_time( 'mysql' );
 				$data['post_modified_gmt'] = current_time( 'mysql', 1 );
@@ -477,6 +507,7 @@ class EditScreen
 				if ( $this->is_valid_datetime( $newdate ) ) {
 					$data['post_modified']     = $newdate;
 					$data['post_modified_gmt'] = get_gmt_from_date( $newdate );
+					$keep                      = true;
 				}
 			}
 		}
@@ -487,6 +518,12 @@ class EditScreen
 
 		// Update post meta for future reference
 		$this->update_meta( $current_post_id, '_wplmi_last_modified', $data['post_modified'] );
+
+		// Kept for the rest of the request: a nested save without the plugin's
+		// fields (WooCommerce saving the product) must not forget it.
+		if ( $keep ) {
+			self::$kept[ $current_post_id ] = $data['post_modified'];
+		}
 
 		return $data;
 	}

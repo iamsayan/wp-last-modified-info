@@ -168,7 +168,7 @@ class ManagerCallbacks
 			'type'        => 'textarea',
 			'id'          => $args['label_for'],
 			'name'        => 'lmt_last_modified_info_template',
-			'value'       => wp_unslash( $this->get_data( 'lmt_last_modified_info_template', $default ) ),
+			'value'       => $this->get_data( 'lmt_last_modified_info_template', $default ),
 			'description' => $this->generate_template_tags( [ 'author_name', 'author_url', 'author_email', 'author_archive', 'post_published', 'post_link', 'post_modified' ] ),
 			'show_if'     => 'wplmi_enable_plugin',
 		] );
@@ -249,7 +249,7 @@ class ManagerCallbacks
 			'type'        => 'textarea',
 			'id'          => $args['label_for'],
 			'name'        => 'lmt_last_modified_info_template_tt',
-			'value'       => wp_unslash( $this->get_data( 'lmt_last_modified_info_template_tt', $default ) ),
+			'value'       => $this->get_data( 'lmt_last_modified_info_template_tt', $default ),
 			'description' => $this->generate_template_tags( [ 'author_name', 'author_url', 'author_email', 'author_archive', 'post_published', 'post_link', 'post_modified' ] ),
 		] );
 	}
@@ -486,7 +486,7 @@ class ManagerCallbacks
 			'type'        => 'textarea',
 			'id'          => $args['label_for'],
 			'name'        => 'lmt_custom_style_box',
-			'value'       => wp_unslash( (string) $this->get_data( 'lmt_custom_style_box', '' ) ),
+			'value'       => (string) $this->get_data( 'lmt_custom_style_box', '' ),
 			/* translators: %s: Tag */
 			'description' => sprintf( __( 'CSS for the info. Do not add a %s tag.', 'wp-last-modified-info' ), '<code>&lt;style&gt;</code>' ),
 		] );

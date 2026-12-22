@@ -38,7 +38,7 @@ class Notification
 	 * @param \WP_Post $post_before Post object before the update.
 	 * @return void
 	 */
-	public function email( $post_id, $post_after, $post_before ) {
+	public function email( $post_id, $post_after = null, $post_before = null ) {
 		// Early bailouts for common edge cases.
 		if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
 			return;
@@ -189,7 +189,7 @@ class Notification
 	 * @return string
 	 */
 	private function generate_html( $text, $post_id, $post, $diff_html = '', $type = 'subject' ) {
-		$text = stripslashes( (string) $text );
+		$text = (string) $text; // Stored without added slashes: keep real backslashes.
 
 		// Decode the stored template *before* the placeholders are replaced, so that
 		// escaped values (like the content diff) are not turned back into live HTML.

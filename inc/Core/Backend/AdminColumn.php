@@ -56,8 +56,8 @@ class AdminColumn
 	 * @param string $column  Column name.
 	 * @param int    $post_id Post ID.
 	 */
-	public function column_data( $column, $post_id ) {
-		if ( 'lastmodified' !== $column ) {
+	public function column_data( $column, $post_id = 0 ) {
+		if ( 'lastmodified' !== $column || ! $post_id ) {
 			return;
 		}
 

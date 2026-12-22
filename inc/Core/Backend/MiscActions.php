@@ -104,7 +104,7 @@ class MiscActions
 	 * @param int      $post_id  Post ID
 	 * @param \WP_Post $post     Post object
 	 */
-	public function save_post( $post_id, $post ) {
+	public function save_post( $post_id, $post = null ) {
 		if ( ! $post instanceof \WP_Post || wp_is_post_revision( $post_id ) || wp_is_post_autosave( $post_id ) || 'auto-draft' === $post->post_status ) {
 			return;
 		}
@@ -146,7 +146,7 @@ class MiscActions
 	 * @param bool   $single    Whether one value is requested.
 	 * @return mixed
 	 */
-	public function custom_field_value( $value, $object_id, $meta_key, $single ) {
+	public function custom_field_value( $value, $object_id = 0, $meta_key = '', $single = false ) {
 		if ( 'wp_last_modified_info' !== $meta_key || null !== $value ) {
 			return $value;
 		}
@@ -306,7 +306,9 @@ class MiscActions
 
 		if ( ! empty( $css ) ) {
 			// Strip tags only: wp_kses_post() would turn the child combinator `>` into `&gt;` and break the CSS.
-			$css = wp_strip_all_tags( wp_unslash( $css ) );
+			// No wp_unslash(): the option is stored without slashes, and it removed the
+			// backslashes CSS needs (content: "\2014", icon fonts, escaped selectors).
+			$css = wp_strip_all_tags( $css );
 			echo '<style id="wplmi-inline-css">' . "\n" . $css . "\n" . '</style>' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		}
 	}

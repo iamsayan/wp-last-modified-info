@@ -338,7 +338,9 @@ class PostView
 	 * @return string
 	 */
 	protected function generate( $html, $post_id, $timestamp, $author_id, $schema = null ) {
-		$html = htmlspecialchars_decode( wp_unslash( $html ) );
+		// No wp_unslash(): settings, shortcode and block values carry no added slashes,
+		// so it only removed backslashes the template really contains.
+		$html = htmlspecialchars_decode( (string) $html );
 
 		if ( null === $schema ) {
 			$schema = $this->get_data( 'lmt_enable_jsonld_markup_cb', 'disable' );

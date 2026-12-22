@@ -21,6 +21,15 @@ Not released yet. See [Change the modified date](../editor/change-modified-date.
 - A critical error ("Too few arguments to function … replace_date()") when a
   theme, such as The7, reads the post date with fewer details than WordPress
   does.
+- A critical error when another plugin or theme runs a WordPress action, such as
+  `save_post`, with fewer details than WordPress does.
+- Backslashes were removed from **Custom CSS**, the date templates and the
+  e-mail message, so CSS like `content: "\2014"` or icon font codes stopped
+  working.
+- WooCommerce replaced a modified date picked for an unlocked product with the
+  current time.
+- An order brought back an old modified date on unlocked WooCommerce products
+  changed through the REST API since their last edit.
 
 ## 1.9.9
 

@@ -87,7 +87,7 @@ class Loader
 	 * 
 	 * @return array $tags Tags array
 	 */
-    public function wp_kses_post_tags( $tags, $context ) {
+    public function wp_kses_post_tags( $tags, $context = '' ) {
         if ( 'post' === $context ) {
             // Add to core's <time> rule; replacing it removed class, id, style…
             $tags['time'] = array_merge( isset( $tags['time'] ) ? (array) $tags['time'] : [], [

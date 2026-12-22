@@ -53,7 +53,7 @@ class BlockEditor extends BaseController
 	 *
 	 * @return array $args Post type data
 	 */
-	public function post_type_args( $args, $post_type ) {
+	public function post_type_args( $args, $post_type = '' ) {
 		if ( ! $this->do_filter( 'enable_custom_fields_support', true, $post_type ) ) {
 			return $args;
 		}

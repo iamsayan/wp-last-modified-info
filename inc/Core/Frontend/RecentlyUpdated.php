@@ -161,8 +161,8 @@ class RecentlyUpdated
 	 * @param \WP_Query $query Query.
 	 * @return string
 	 */
-	public function updated_only( $where, $query ) {
-		if ( $query->get( 'wplmi_updated_only' ) ) {
+	public function updated_only( $where, $query = null ) {
+		if ( $query instanceof \WP_Query && $query->get( 'wplmi_updated_only' ) ) {
 			global $wpdb;
 			$where .= " AND {$wpdb->posts}.post_modified > {$wpdb->posts}.post_date";
 		}

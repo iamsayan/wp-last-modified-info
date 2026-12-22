@@ -53,7 +53,7 @@ class MiscActions extends BaseController
      * @param string $file  The plugin file.
      * @return array
 	 */
-	public function meta_links( $links, $file ) {
+	public function meta_links( $links, $file = '' ) {
 		if ( $file === $this->plugin ) { // only for this plugin
 			$links[] = '<a href="' . esc_url( $this->docs_url() ) . '" target="_blank" rel="noopener">' . esc_html__( 'Documentation', 'wp-last-modified-info' ) . '</a>';
 			$links[] = '<a href="https://wordpress.org/support/plugin/wp-last-modified-info" target="_blank">' . __( 'Support', 'wp-last-modified-info' ) . '</a>';

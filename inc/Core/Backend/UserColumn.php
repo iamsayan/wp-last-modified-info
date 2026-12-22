@@ -55,7 +55,7 @@ class UserColumn
 	 * @param int    $user_id   User ID.
 	 * @return string
 	 */
-	public function column_data( $value, $column, $user_id ) {
+	public function column_data( $value, $column = '', $user_id = 0 ) {
 		if ( 'last-updated' !== $column ) {
 			return $value;
 		}

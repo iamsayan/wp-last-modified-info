@@ -173,6 +173,10 @@ Release Date: Unreleased
 
 * Fixed: The **Modified** row, with **Hide on Frontend** and **Lock Modified Date**, was missing from the block editor sidebar when the Gutenberg plugin is active, as on WordPress.com.
 * Fixed: A critical error ("Too few arguments to function … replace_date()") when a theme, such as The7, reads the post date with fewer details than WordPress does.
+* Fixed: A critical error when another plugin or theme runs a WordPress action, such as `save_post`, with fewer details than WordPress does (old importers and page builders often do).
+* Fixed: Backslashes were removed from **Custom CSS**, the date templates and the e-mail message, so CSS like `content: "\2014"` or icon font codes stopped working, and the next save removed them for good.
+* Fixed: WooCommerce replaced a modified date picked for an unlocked product in the product editor, **Quick Edit** or **Bulk Edit** with the current time.
+* Fixed: An order brought back an old modified date on unlocked WooCommerce products whose price or stock had changed through the REST API or a sync tool since their last edit; they now keep the date they had before the order.
 
 = 1.9.9 =
 Release Date: December 19, 2026
@@ -333,7 +337,7 @@ Release Date: March 17, 2024
 == Upgrade Notice ==
 
 = 1.9.10 =
-Brings back the Modified, Hide on Frontend and Lock Modified Date controls in the block editor on sites with the Gutenberg plugin, such as WordPress.com, and fixes a critical error with some themes, such as The7.
+Brings back the Modified, Hide on Frontend and Lock Modified Date controls in the block editor on sites with the Gutenberg plugin, such as WordPress.com, fixes critical errors with some themes and plugins, keeps backslashes in Custom CSS, and keeps WooCommerce product dates through orders.
 
 = 1.9.9 =
 Fixes "503 Service Unavailable" errors and "Update failed: -1" after updating plugins.

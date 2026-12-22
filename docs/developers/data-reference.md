@@ -126,7 +126,7 @@ load after updating, and on uninstall.
 |---|---|---|
 | `_lmt_disableupdate` | `yes`, `no` | **Lock Modified Date**. Set by the editors, quick edit, bulk edit, **Check All** / **Un-Check All**, **Lock Modified Date of New Posts** and the REST API. |
 | `_lmt_disable` | `yes`, `no` | **Hide on Frontend**. Set by the classic editor's **Modified Info** box, the block editor and the REST API. |
-| `_wplmi_last_modified` | `Y-m-d H:i:s` (site-local) | Copy of `post_modified`, written on every save of a post that is not an auto-draft or scheduled. Bulk edit also writes it. Used to restore the date of WooCommerce products after stock changes. |
+| `_wplmi_last_modified` | `Y-m-d H:i:s` (site-local) | Copy of `post_modified`, written on every save of a post that is not an auto-draft or scheduled. Bulk edit also writes it. Used to restore the date of locked WooCommerce products after WooCommerce saves them. |
 | `wp_last_modified_info` | Formatted date | Custom field for themes and page builders. Stored on `save_post`, but `get_post_meta()` returns it freshly formatted with **Custom Field Date Time Format**. |
 | `wplmi_bulk_update_datetime` | `Y-m-d H:i:s` | One-shot flag from bulk edit; used only by the bulk edit save that follows it, and deleted on the next save of that post either way. |
 | `wplmi_temp_date` | — | Used by older versions. Deleted on the next save; no longer written. |

@@ -38,7 +38,7 @@ class MetaBox
 	 * @param string  $post_type Post type.
 	 * @param \WP_Post $post      Post object.
 	 */
-	public function meta_box( $post_type, $post ) {
+	public function meta_box( $post_type = '', $post = null ) {
 		// Early bail: the frontend output is off, so there is nothing to hide. (This
 		// was combined with a capability check using `&&`, which showed the box to
 		// most users even when the output was off.) Saving checks `edit_post`.
@@ -132,9 +132,10 @@ class MetaBox
 	 * @since 1.9.7
 	 * @param int      $post_id Post ID.
 	 * @param \WP_Post $post    Post.
-	 * @param bool     $update  Whether an existing post was updated.
+	 * @param bool     $update  Whether an existing post was updated. Left out by old
+	 *                          two-argument calls: then the post counts as existing.
 	 */
-	public function hide_new_post( $post_id, $post, $update ) {
+	public function hide_new_post( $post_id, $post = null, $update = true ) {
 		if ( $update || ! $post instanceof \WP_Post ) {
 			return;
 		}
