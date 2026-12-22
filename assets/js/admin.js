@@ -33,6 +33,12 @@
     let tabAliases = { post: 'display', misc: 'editor' };
     let tabKey = ( key ) => tabAliases[ key ] || key;
 
+    // Find a tab by key without building a selector from the address: a hash
+    // such as #tab=1 made jQuery throw, and the page stayed empty.
+    let findTab = ( key ) => $nav.find( 'a.wplmi-tab' ).filter( function () {
+        return this.id === 'wplmi-tab-' + key;
+    } );
+
     $nav.find( 'a.wplmi-tab:not(.type-link)' ).on( 'click', function ( e ) {
         e.preventDefault();
 
@@ -160,7 +166,7 @@
 
         // Open the tab in the address (#schema), else the last one used, else the first.
         let wanted = tabKey( window.location.hash.replace( '#', '' ) || localStorage.getItem( 'wplmi_active_tab' ) || 'display' );
-        let $tab = $nav.find( 'a#wplmi-tab-' + wanted );
+        let $tab = findTab( wanted );
         if ( ! $tab.length ) {
             $tab = $nav.find( 'a.wplmi-tab' ).first();
         }
@@ -169,7 +175,7 @@
 
     // Follow links to another tab (#schema) and the back and forward buttons.
     $( window ).on( 'hashchange', function() {
-        let $tab = $nav.find( 'a#wplmi-tab-' + tabKey( window.location.hash.replace( '#', '' ) ) );
+        let $tab = findTab( tabKey( window.location.hash.replace( '#', '' ) ) );
         if ( $tab.length && ! $tab.hasClass( 'is-active' ) ) {
             $tab.trigger( 'click' );
         }

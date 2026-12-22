@@ -77,7 +77,7 @@ class EditScreen
 			return;
 		}
 
-		if ( ! array_key_exists( $post->post_type, $this->get_post_types() ) ) {
+		if ( ! in_array( $post->post_type, $this->lockable_post_types(), true ) ) {
 			return;
 		}
 
@@ -541,6 +541,13 @@ class EditScreen
 	private function not_before_published( array $data ): array {
 		$published = $data['post_date'] ?? '';
 		if ( ! $this->is_valid_datetime( $published ) || $data['post_modified'] >= $published ) {
+			return $data;
+		}
+
+		// A draft or pending post without a chosen publish date has no real one
+		// yet: WordPress sets its date to now on every save, so a locked or picked
+		// date was always moved to now. Checked again when the post is published.
+		if ( '0000-00-00 00:00:00' === ( $data['post_date_gmt'] ?? '' ) ) {
 			return $data;
 		}
 

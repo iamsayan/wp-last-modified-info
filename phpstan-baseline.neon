@@ -211,18 +211,6 @@ parameters:
 			path: inc/Core/Backend/PluginsData.php
 
 		-
-			message: '#^Parameter \#2 \$gmt of function current_time expects bool, int given\.$#'
-			identifier: argument.type
-			count: 1
-			path: inc/Core/Backend/PluginsData.php
-
-		-
-			message: '#^Parameter \#2 \$timestamp_with_offset of function date_i18n expects bool\|int, string given\.$#'
-			identifier: argument.type
-			count: 1
-			path: inc/Core/Backend/PluginsData.php
-
-		-
 			message: '#^Parameter \#2 \$args of function apply_filters_ref_array expects non\-empty\-list\<mixed\>, array\<int\<1, max\>\|string, mixed\> given\.$#'
 			identifier: argument.type
 			count: 1

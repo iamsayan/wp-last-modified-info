@@ -42,7 +42,7 @@ posts at once. A locked post keeps its modified date when it is saved.
 
 ### What it touches
 
-- Posts of every public post type, except media and Elementor templates.
+- Posts of every post types with an admin screen (public ones and private ones such as some plugins' records), including WooCommerce products and variations, but not media, patterns, navigation menus, templates or orders.
 - Posts with the status published, draft, pending, scheduled or private.
   Trashed posts are skipped.
 

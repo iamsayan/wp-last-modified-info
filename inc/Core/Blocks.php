@@ -129,7 +129,26 @@ class Blocks extends BaseController
 	 * @return string  Returns the last modified info.
 	 */
 	public function post_template_tag( $attributes, $content, $block ) {
-		return (string) get_the_last_modified_info();
+		// Inside a Query Loop, use the loop item's post when the global post is
+		// another one.
+		$post_id = isset( $block->context['postId'] ) ? absint( $block->context['postId'] ) : 0;
+		if ( ! $post_id || get_the_ID() === $post_id || ! get_post( $post_id ) ) {
+			return (string) get_the_last_modified_info();
+		}
+
+		global $post;
+		$previous = $post;
+		$post     = get_post( $post_id ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+		setup_postdata( $post );
+
+		$output = (string) get_the_last_modified_info();
+
+		$post = $previous; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+		if ( $previous instanceof \WP_Post ) {
+			setup_postdata( $previous );
+		}
+
+		return $output;
 	}
 
 	/**

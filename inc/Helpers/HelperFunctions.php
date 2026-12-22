@@ -100,6 +100,30 @@ trait HelperFunctions
 	}
 
 	/**
+	 * Post types whose posts can be locked: managed types (manages_post_type()),
+	 * which include private types with an admin screen and WooCommerce
+	 * variations, but not WordPress's own types other than posts and pages
+	 * (media, patterns, navigation menus, templates).
+	 *
+	 * @since 1.9.10
+	 * @return string[]
+	 */
+	protected function lockable_post_types() {
+		$types = [];
+		foreach ( get_post_types( [], 'objects' ) as $name => $object ) {
+			if ( ! empty( $object->_builtin ) && ! in_array( $name, [ 'post', 'page' ], true ) ) {
+				continue;
+			}
+
+			if ( $this->manages_post_type( $name ) ) {
+				$types[] = $name;
+			}
+		}
+
+		return $types;
+	}
+
+	/**
 	 * Whether a user has published posts, so their author archive is public anyway.
 	 *
 	 * @since 1.9.8

@@ -14,7 +14,7 @@ next to the version and author, you may see:
 
 | Item | What it means |
 |---|---|
-| **Updated:** | The date the plugin's author last released an update on WordPress.org. Shown in **red** when it is more than one year ago. |
+| **Updated:** | The date the plugin's author last released an update on WordPress.org, in your site's time zone. Shown in **red** when it is more than one year ago. |
 | **Ratings:** | The average star rating out of 5, for example "4.5/5". |
 | **Reviews:** | How many people rated the plugin. |
 | **Requires at least:** | The oldest WordPress version the plugin supports, for example "v5.8". |

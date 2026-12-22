@@ -41,6 +41,20 @@ Not released yet. See [Change the modified date](../editor/change-modified-date.
   screen very slow on shops with many customer accounts.
 - Apps that send a whole post back through the REST API, with its old
   `modified` value, kept the modified date from changing.
+- `[lmt-post-modified-info id="…"]` showed nothing where there is no current
+  post, such as a footer widget on a 404 page.
+- **Inline Mode** schema left out the `dateModified` markup on a static front
+  page.
+- The **Modified Date Template** block showed nothing in the editor; it now
+  previews each post, also inside a **Query Loop**.
+- The settings screen stayed empty when its address ended with an unexpected
+  part such as `#tab=1`.
+- **Lock Modified Date of New Posts**, **Check All** and **Un-Check All**
+  skipped private post types with an admin screen and WooCommerce variations.
+- A locked or picked modified date on a draft was replaced with the current
+  time on every save.
+- The **Updated:** date on the **Plugins** screen could be a day off, or show
+  January 1, 1970 on old WordPress versions.
 
 ## 1.9.9
 

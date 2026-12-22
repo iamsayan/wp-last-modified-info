@@ -136,7 +136,8 @@ class PluginTools
 		$page = 1;
 		do {
 			$ids = get_posts( [
-				'post_type'        => array_keys( $this->get_post_types() ),
+				// Every type that shows the lock, also private ones and variations.
+				'post_type'        => $this->lockable_post_types(),
 				'post_status'      => [ 'publish', 'draft', 'pending', 'future', 'private' ],
 				'fields'           => 'ids',
 				'posts_per_page'   => 500,

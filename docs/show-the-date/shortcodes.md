@@ -85,7 +85,9 @@ you leave out uses the setting shown in the "Default" column.
 
 Shows the info of another post. To find a post's ID, open
 **Posts → All Posts** and hover over the post title: the link shows
-`post=123`.
+`post=123`. This also works where there is no current post, such as a footer
+widget on a 404 or an empty search page; there, `%author_email%` in your own
+`template` is left empty.
 
 ```text
 [lmt-post-modified-info id="123"]

@@ -182,6 +182,13 @@ Release Date: Unreleased
 * Fixed: **Email Notifications** sent one e-mail to all recipients, so each recipient (including the post author) saw the other addresses; each recipient now gets their own e-mail.
 * Fixed: The **Custom Author** lists loaded every user, which made the settings screen very slow on shops with many customer accounts; they now list users who can write posts.
 * Fixed: Apps and sync tools that send a whole post back through the REST API, including its old `modified` value, kept the modified date from ever changing.
+* Fixed: `[lmt-post-modified-info id="…"]` showed nothing where there is no current post, such as a footer widget on a 404 or an empty search page.
+* Fixed: **Inline Mode** schema left out the `dateModified` markup on a static front page.
+* Fixed: The **Modified Date Template** block showed nothing in the block editor and Site Editor; it now previews the post, also inside a **Query Loop**.
+* Fixed: The settings screen stayed empty when its address ended with an unexpected part such as `#tab=1`.
+* Fixed: **Lock Modified Date of New Posts**, **Check All** and **Un-Check All** skipped private post types that have an admin screen, and WooCommerce variations.
+* Fixed: A locked or picked modified date on a draft was replaced with the current time on every save.
+* Fixed: The **Updated:** date on the **Plugins** screen could be a day off, and showed January 1, 1970 on WordPress before 5.3 with a UTC offset time zone.
 
 = 1.9.9 =
 Release Date: December 19, 2026

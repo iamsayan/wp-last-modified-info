@@ -647,10 +647,16 @@ class PluginsData
 		// Build links array once
 		$extra = [];
 
-		if ( ! empty( $plugin['last_updated'] ) ) {
-			$date = get_date_from_gmt( $plugin['last_updated'], 'U' );
-			$diff = strtotime( '-1 year', current_time( 'timestamp', 0 ) );
-			$fmt  = date_i18n( get_option( 'date_format' ), $date );
+		// The API gives "2025-01-07 4:58am GMT". strtotime() reads it as a UTC
+		// timestamp, as WordPress does on its plugin details screen; the old
+		// get_date_from_gmt() mixed UTC and site time (a day off near midnight)
+		// and before WordPress 5.3 could not read it at all (January 1, 1970).
+		$date = ! empty( $plugin['last_updated'] ) ? strtotime( (string) $plugin['last_updated'] ) : false;
+		if ( $date ) {
+			$diff = strtotime( '-1 year' );
+			$fmt  = function_exists( 'wp_date' )
+				? wp_date( get_option( 'date_format' ), $date )
+				: date_i18n( get_option( 'date_format' ), $date + (int) round( (float) get_option( 'gmt_offset' ) * HOUR_IN_SECONDS ) );
 			$span = $diff <= $date
 				? '<span style="font-weight: 600;">%s</span>'
 				: '<span style="font-weight: 600;color: #c30808;">%s</span>';

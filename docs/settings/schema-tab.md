@@ -95,7 +95,8 @@ detects schema markup, you don't need it.
   content.
 - **Inline Mode:** the date becomes
   `<time itemprop="dateModified" datetime="…">…</time>`. This is skipped on
-  archive pages, search results, the blog page, the front page and 404 pages.
+  archive pages, search results, the blog page and 404 pages. A static front
+  page (a page set in **Settings → Reading**) keeps it.
 - **Compatibility Mode:** the plugin looks for the published date in the
   formats used by All in One SEO, Yoast SEO, Rank Math and the Newspaper
   theme, and swaps it for the modified date in the page's HTML.

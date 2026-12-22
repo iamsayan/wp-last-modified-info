@@ -34,7 +34,8 @@ How the modified date behaves when posts are edited.
 ### Lock Modified Date of New Posts
 
 Checks **Lock Modified Date** on every new post, page and custom post when it
-is created. Small changes after publishing, such as a category, a tag or a
+is created (every post type with an admin screen, also private ones, and
+WooCommerce products and variations). Small changes after publishing, such as a category, a tag or a
 typo fix, then do not change the modified date.
 
 - The modified date is set when the post is published.

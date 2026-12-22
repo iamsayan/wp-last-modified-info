@@ -55,10 +55,11 @@ Use this if you want every new post to start locked.
 What this does:
 
 - Every new post, page and custom post starts with **Lock Modified Date**
-  checked. This covers all public post types except media and Elementor
-  templates.
-- When you publish the post, it gets the published date as its modified date,
-  as any new post does.
+  checked. This covers every post type with an admin screen (also private
+  ones) and WooCommerce products and variations, but not media, patterns,
+  navigation menus or templates.
+- While it is a draft, saving it keeps the locked date. When you publish the
+  post, it gets the published date as its modified date, as any new post does.
 - Later small changes don't change the modified date.
 - You can still uncheck the lock on any post.
 - Existing posts are not changed. Use the tool below for those.
@@ -87,7 +88,7 @@ When it is done you see "Success! Requested Action processed successfully."
 
 The tool covers:
 
-- all public post types except media and Elementor templates;
+- all post types with an admin screen (public ones and private ones such as some plugins' records), including WooCommerce products and variations, but not media, patterns, navigation menus, templates or orders;
 - posts with the status published, draft, pending, scheduled or private.
 
 Posts in the trash are not changed. The modified dates themselves are not
@@ -197,8 +198,9 @@ and other tools that read that date see the locked date. See
 <details>
 <summary>Do "Check All" and "Lock Modified Date of New Posts" use the same post types as the Display tab?</summary>
 
-No. Both cover all public post types except media and Elementor templates,
-whatever you selected in **Post Types** on the
+No. Both cover every post type with an admin screen (also private ones) and
+WooCommerce products and variations, but not media, patterns, navigation menus
+or templates, whatever you selected in **Post Types** on the
 [Display tab](../settings/display-tab.md).
 
 </details>

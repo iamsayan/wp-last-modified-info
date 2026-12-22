@@ -474,6 +474,8 @@ class PostView
 	 * @return bool
 	 */
 	private function is_archive() {
-		return is_archive() || is_tax() || is_home() || is_front_page() || is_search() || is_404();
+		// A static front page is a single page (is_front_page() is true for it too),
+		// so it keeps its <time itemprop="dateModified"> markup.
+		return is_archive() || is_tax() || is_home() || ( is_front_page() && ! is_singular() ) || is_search() || is_404();
 	}
 }

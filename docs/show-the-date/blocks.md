@@ -42,9 +42,9 @@ its own page.
 6. Save or update the post or template.
 
 The editor shows a live preview of the block, rendered by your site. Inside a
-**Query Loop**, the **Modified Date** block previews the date of each post in
-the loop. In a Site Editor template, where there is no post yet, it shows a
-short note instead; the real date appears on the site.
+**Query Loop**, the **Modified Date** and **Modified Date Template** blocks
+preview each post in the loop. In a Site Editor template, where there is no
+post yet, they show a short note instead; the real date appears on the site.
 
 > [!NOTE]
 > **Modified Date** and **Modified Date Template** are not offered on the

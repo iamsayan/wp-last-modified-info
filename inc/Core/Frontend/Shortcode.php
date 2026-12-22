@@ -37,9 +37,14 @@ class Shortcode extends PostView
 	 */
 	public function render( $atts ) {
 		$atts_raw = (array) $atts;
-		$post     = get_post();
+		// The post the shortcode is in. There is none in a widget or a template
+		// part on a 404 or empty search page: then only an `id` can name a post.
+		$post = get_post();
 		if ( ! $post instanceof \WP_Post ) {
-			return '';
+			$post = null;
+			if ( empty( $atts_raw['id'] ) ) {
+				return '';
+			}
 		}
 
 		if ( ! $this->is_enabled( 'enable_last_modified_cb' ) ) {
@@ -48,7 +53,7 @@ class Shortcode extends PostView
 
 		$default_format = get_option( 'date_format' );
 		$atts = shortcode_atts( [
-			'id'           => $post->ID,
+			'id'           => $post ? $post->ID : 0,
 			'template'     => $this->get_data( 'lmt_last_modified_info_template', $this->default_info_template() ),
 			'date_format'  => $this->get_data( 'lmt_date_time_format', $default_format ),
 			'date_type'    => $this->get_data( 'lmt_last_modified_format_post', 'default' ),
@@ -66,7 +71,7 @@ class Shortcode extends PostView
 
 		// Any author can type this shortcode, so `id` must not reveal a post the
 		// visitor cannot read (a private post or someone else's draft).
-		if ( $_post->ID !== $post->ID && ! $this->is_public_post( $_post ) && ! current_user_can( 'read_post', $_post->ID ) ) {
+		if ( ( ! $post || $_post->ID !== $post->ID ) && ! $this->is_public_post( $_post ) && ! current_user_can( 'read_post', $_post->ID ) ) {
 			return '';
 		}
 
@@ -109,7 +114,8 @@ class Shortcode extends PostView
 		// contributor cannot use %author_email% (in their own template, or in the
 		// site template with `author_id`) to read other users' addresses.
 		$author_input = isset( $atts_raw['template'] ) || ! empty( $atts_raw['author_id'] );
-		if ( $author_input && false !== strpos( $template, '%author_email%' ) && ! user_can( (int) $post->post_author, 'list_users' ) ) {
+		// Without a post around the shortcode its writer is unknown: no e-mail.
+		if ( $author_input && false !== strpos( $template, '%author_email%' ) && ( ! $post || ! user_can( (int) $post->post_author, 'list_users' ) ) ) {
 			$template = str_replace( '%author_email%', '', $template );
 		}
 
