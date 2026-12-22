@@ -7,6 +7,7 @@ Release Date: Unreleased
 **Bug fixes**
 
 * Fixed: The **Modified** row, with **Hide on Frontend** and **Lock Modified Date**, was missing from the block editor sidebar when the Gutenberg plugin is active, as on WordPress.com.
+* Fixed: A critical error ("Too few arguments to function … replace_date()") when a theme, such as The7, reads the post date with fewer details than WordPress does.
 
 ## 1.9.9
 Release Date: December 19, 2026

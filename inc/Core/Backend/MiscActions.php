@@ -197,16 +197,20 @@ class MiscActions
 	 *
 	 * @param string   $time     Post published time
 	 * @param string   $format   Post date format
-	 * @param int|\WP_Post $post Post ID or object
+	 * @param int|\WP_Post|null $post Post ID or object. Themes that run the filter
+	 *                                themselves may leave it (and the format) out.
 	 *
 	 * @return string
 	 */
-	public function replace_time( $time, $format, $post ) {
+	public function replace_time( $time, $format = '', $post = null ) {
 		if ( ! $this->is_equal( 'replace_published_date', 'replace' ) || is_admin() ) {
             return $time;
 		}
 
-		return get_the_modified_time( $format, $post );
+		$modified = get_the_modified_time( $format, $post );
+
+		// No post to read (a theme called the filter outside the loop): keep the original.
+		return false === $modified ? $time : $modified;
 	}
 
 	/**
@@ -214,16 +218,20 @@ class MiscActions
 	 *
 	 * @param string   $date     Post published date
 	 * @param string   $format   Post date format
-	 * @param int|\WP_Post $post Post ID or object
+	 * @param int|\WP_Post|null $post Post ID or object. Themes that run the filter
+	 *                                themselves may leave it (and the format) out.
 	 *
 	 * @return string
 	 */
-	public function replace_date( $date, $format, $post ) {
+	public function replace_date( $date, $format = '', $post = null ) {
 		if ( ! $this->is_equal( 'replace_published_date', 'replace' ) || is_admin() ) {
             return $date;
 		}
 
-		return get_the_modified_date( $format, $post );
+		$modified = get_the_modified_date( $format, $post );
+
+		// No post to read (a theme called the filter outside the loop): keep the original.
+		return false === $modified ? $date : $modified;
 	}
 
 	/**

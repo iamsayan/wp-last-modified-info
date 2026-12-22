@@ -172,6 +172,7 @@ Release Date: Unreleased
 **Bug fixes**
 
 * Fixed: The **Modified** row, with **Hide on Frontend** and **Lock Modified Date**, was missing from the block editor sidebar when the Gutenberg plugin is active, as on WordPress.com.
+* Fixed: A critical error ("Too few arguments to function … replace_date()") when a theme, such as The7, reads the post date with fewer details than WordPress does.
 
 = 1.9.9 =
 Release Date: December 19, 2026
@@ -332,7 +333,7 @@ Release Date: March 17, 2024
 == Upgrade Notice ==
 
 = 1.9.10 =
-Brings back the Modified, Hide on Frontend and Lock Modified Date controls in the block editor on sites with the Gutenberg plugin, such as WordPress.com.
+Brings back the Modified, Hide on Frontend and Lock Modified Date controls in the block editor on sites with the Gutenberg plugin, such as WordPress.com, and fixes a critical error with some themes, such as The7.
 
 = 1.9.9 =
 Fixes "503 Service Unavailable" errors and "Update failed: -1" after updating plugins.
