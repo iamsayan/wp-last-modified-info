@@ -457,6 +457,14 @@
         window.addEventListener( 'resize', placeSidebar );
     }
 
+    // WordPress measures the page once, to know if the admin menu must stay in
+    // view. The tabs open later and differ in height, so let it measure again;
+    // else a menu taller than the window scrolled away with the page.
+    const main = document.querySelector( '.wplmi-main' );
+    if ( main && window.ResizeObserver ) {
+        new ResizeObserver( () => $( document ).trigger( 'wp-pin-menu' ) ).observe( main );
+    }
+
     $( window ).keydown( function( e ) {
         if ( e.ctrlKey || e.metaKey ) {
             switch ( String.fromCharCode( e.which ).toLowerCase() ) {

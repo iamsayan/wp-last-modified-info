@@ -121,8 +121,12 @@ $bp-small: 782px
 .wplmi-tabs
   display: flex
   gap: 4px
+  // The line under the active tab covers the border of the header. Keep this
+  // margin here: on the tabs it made the bar scroll up and down by 1px.
+  margin-bottom: -1px
   padding: 0 16px
   overflow-x: auto
+  overflow-y: hidden
   scrollbar-width: none
 
   &::-webkit-scrollbar
@@ -142,7 +146,6 @@ $bp-small: 782px
   color: $muted
   text-decoration: none
   border-bottom: 3px solid transparent
-  margin-bottom: -1px
 
   .dashicons
     font-size: 17px
@@ -529,14 +532,25 @@ select.wplmi-form-control
   height: 10px
   cursor: s-resize
 
-// Preview of the output, at the top of the Display and Template Tags tabs.
+// Preview of the output, at the top of the Display and Template Tags tabs. It
+// stays in view below the header while the settings scroll.
 
 .wplmi-preview
+  position: sticky
+  top: 140px
+  z-index: 20
   margin-bottom: 20px
   border: 1px solid $line
   border-radius: $radius
   background: $surface
-  overflow: hidden
+  box-shadow: 0 4px 12px rgba(30, 35, 39, .06)
+
+  // The header scrolls away on small screens, and below 600px the admin bar too.
+  @media screen and (max-width: $bp-small)
+    top: 46px
+
+  @media screen and (max-width: 600px)
+    top: 0
 
 .wplmi-preview__header
   display: flex
@@ -582,6 +596,9 @@ select.wplmi-form-control
     margin: 10px 16px 16px
 
 .wplmi-preview__output
+  // A long template scrolls here, so it does not cover the settings.
+  max-height: 20vh
+  overflow-y: auto
   overflow-wrap: anywhere
 
   p

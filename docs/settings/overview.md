@@ -75,7 +75,8 @@ The **Display** and **Template Tags** tabs start with a **Preview** box. It
 shows the info as visitors see it, using your saved settings. It uses your
 most recently updated published post, among the post types selected in
 **Post Types** on the **Display** tab. A line above the preview names that
-post and links to its edit screen.
+post and links to its edit screen. The box stays in view while you scroll
+through the settings; a long preview scrolls inside it.
 
 - On the **Display** tab, the preview shows what the plugin adds to your
   posts.

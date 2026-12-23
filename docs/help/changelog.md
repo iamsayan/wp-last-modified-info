@@ -19,6 +19,7 @@ Not released yet. See [Change the modified date](../editor/change-modified-date.
   all of it can be reached in small windows.
 - The **Documentation** box on the settings screen also links to the settings
   reference.
+- The **Preview** box on the settings screen stays in view while you scroll.
 
 ### Bug fixes
 
@@ -56,6 +57,10 @@ Not released yet. See [Change the modified date](../editor/change-modified-date.
   previews each post, also inside a **Query Loop**.
 - The settings screen stayed empty when its address ended with an unexpected
   part such as `#tab=1`.
+- On the settings screen, the WordPress admin menu scrolled out of view with
+  the page when it was taller than the window.
+- The tab bar of the settings screen moved up and down when you scrolled over
+  it.
 - **Lock Modified Date of New Posts**, **Check All** and **Un-Check All**
   skipped private post types with an admin screen and WooCommerce variations.
 - A locked or picked modified date on a draft was replaced with the current

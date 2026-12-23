@@ -8,6 +8,7 @@ Release Date: Unreleased
 
 * Improved: The sidebar of the settings screen links to more plugins by the author, and all of it can be reached in small windows.
 * Improved: The **Documentation** box on the settings screen also links to the settings reference.
+* Improved: The **Preview** box on the settings screen stays in view while you scroll.
 
 **Bug fixes**
 
@@ -26,6 +27,8 @@ Release Date: Unreleased
 * Fixed: **Inline Mode** schema left out the `dateModified` markup on a static front page.
 * Fixed: The **Modified Date Template** block showed nothing in the block editor and Site Editor; it now previews the post, also inside a **Query Loop**.
 * Fixed: The settings screen stayed empty when its address ended with an unexpected part such as `#tab=1`.
+* Fixed: On the settings screen, the WordPress admin menu scrolled out of view with the page when it was taller than the window.
+* Fixed: The tab bar of the settings screen moved up and down when you scrolled over it.
 * Fixed: **Lock Modified Date of New Posts**, **Check All** and **Un-Check All** skipped private post types that have an admin screen, and WooCommerce variations.
 * Fixed: A locked or picked modified date on a draft was replaced with the current time on every save.
 * Fixed: The **Updated:** date on the **Plugins** screen could be a day off, and showed January 1, 1970 on WordPress before 5.3 with a UTC offset time zone.
