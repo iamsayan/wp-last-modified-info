@@ -161,6 +161,12 @@ To let someone test a fix before it is released, share the zip of the `dev-build
 - To build the same zip locally: `npm run build && npm run zip`, which writes `dist/wp-last-modified-info.zip` (git-ignored). `npm run zip -- 1.9.10-dev.test` sets a version.
 - `deploy.yml` skips pre-releases, so the `dev-build` release never reaches wordpress.org. Never publish a pre-release meant for wordpress.org; publish a normal release.
 
+## Images on wordpress.org
+
+`.wordpress-org/` holds the banners, icons and screenshots. The SVN `assets/` folder is made identical to it, so **a file removed there is deleted on wordpress.org**. Keep the captions under `== Screenshots ==` in `readme.txt` in the same order.
+
+`.github/workflows/assets.yml` publishes the images and `readme.txt` without a release when an image changes on `master`, or by hand (**Actions → Update images on WordPress.org → Run workflow**). It stops when other shipped files differ from the released version; the images then go out with the next release. It builds the blocks first, like `deploy.yml`.
+
 ## Releasing
 
 1. Bump the version in `wp-last-modified-info.php` (header and `$version`), `readme.txt` (`Stable tag`), `package.json` and `package-lock.json`.
