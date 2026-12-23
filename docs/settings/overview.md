@@ -30,7 +30,7 @@ The same check protects every button on the **Tools** tab.
 - **The tabs** sit below the header. Each tab groups its settings into
   sections with a title and a short description.
 - **The sidebar** on the right has a **Documentation** box with links to
-  **Quick start**, **Documentation**, **FAQ** and **Troubleshooting**, a
+  **Quick start**, **Settings reference**, **FAQ** and **Troubleshooting**, a
   **Buy me a coffee!** box, and a **Spread the word** box with
   **Rate 5 stars** and buttons to share the plugin on X and Facebook.
 - **The save bar** stays at the bottom of the window on the settings tabs.
