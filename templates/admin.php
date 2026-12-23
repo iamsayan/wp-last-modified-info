@@ -248,6 +248,7 @@ $wplmi_date_docs    = 'https://wordpress.org/documentation/article/customize-dat
 					<h2 class="wplmi-card__title"><?php esc_html_e( 'More plugins by the author', 'wp-last-modified-info' ); ?></h2>
 					<ul class="wplmi-card__links">
 						<li><a href="https://wordpress.org/plugins/wp-auto-republish/" target="_blank" rel="noopener">RevivePress</a></li>
+						<li><a href="https://wordpress.org/plugins/remove-wp-meta-tags/" target="_blank" rel="noopener">Easy Header Footer</a></li>
 						<li><a href="https://wordpress.org/plugins/simple-posts-ticker/" target="_blank" rel="noopener">Simple Posts Ticker</a></li>
 						<li><a href="https://wordpress.org/plugins/migrate-wp-cron-to-action-scheduler/" target="_blank" rel="noopener">Advanced Cron Scheduler</a></li>
 						<li><a href="https://wordpress.org/plugins/change-wp-page-permalinks/" target="_blank" rel="noopener">WP Page Permalink Extension</a></li>
