@@ -13,6 +13,11 @@ earlier) and in the `CHANGELOG.md` file of the plugin.
 
 Not released yet. See [Change the modified date](../editor/change-modified-date.md).
 
+### Improvements
+
+- The sidebar of the settings screen links to more plugins by the author, and
+  all of it can be reached in small windows.
+
 ### Bug fixes
 
 - The **Modified** row, with **Hide on Frontend** and **Lock Modified Date**,

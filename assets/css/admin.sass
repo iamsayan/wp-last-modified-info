@@ -607,7 +607,7 @@ select.wplmi-form-control
   align-items: center
   justify-content: flex-end
   gap: 16px
-  margin: 0 0 24px
+  margin: 0 0 20px
   padding: 12px 24px
   background: rgba(255, 255, 255, .96)
   border: 1px solid $line
@@ -760,11 +760,13 @@ select.wplmi-form-control
     font-weight: 600
     text-decoration: none
 
-// Sidebar.
+// Sidebar: stays in view while the settings scroll. The script lowers
+// --wplmi-sidebar-top when the sidebar is taller than the window, so its end
+// can be reached.
 
 .wplmi-sidebar
   position: sticky
-  top: 140px
+  top: var(--wplmi-sidebar-top, 140px)
 
   @media screen and (max-width: $bp-medium)
     position: static
@@ -791,16 +793,33 @@ select.wplmi-form-control
 
   a
     display: block
-    padding: 5px 0
+    padding: 4px 0
     text-decoration: none
+
+.wplmi-card__title + .wplmi-card__links
+  margin-top: 6px
 
 .wplmi-coffee
   display: flex
   gap: 8px
 
+  .coffee-amt,
+  .button.buy-coffee-btn
+    min-height: 36px
+    margin: 0
+    line-height: 34px
+
   .coffee-amt
-    min-height: 32px
-    width: 84px
+    flex: none
+    width: 88px
+    padding: 0 26px 0 10px
+    font-size: 13px
+
+  .button.buy-coffee-btn
+    flex: 1
+    padding: 0 8px
+    text-align: center
+    white-space: nowrap
 
 .wplmi-share
   display: flex
@@ -813,6 +832,7 @@ select.wplmi-form-control
     justify-content: center
     gap: 4px
     min-height: 30px
+    margin: 0
     padding: 0 10px
     line-height: 1
 

@@ -221,9 +221,7 @@ $wplmi_date_docs    = 'https://wordpress.org/documentation/article/customize-dat
 
 				<div class="wplmi-card coffee-box">
 					<h2 class="wplmi-card__title coffee-heading"><?php esc_html_e( 'Buy me a coffee!', 'wp-last-modified-info' ); ?></h2>
-					<p><?php printf(
-						/* translators: %s: plugin name */
-						esc_html__( 'Thank you for using %s. If you found the plugin useful buy me a coffee! Your donation will motivate and make me happy for all the efforts. You can donate via PayPal.', 'wp-last-modified-info' ), '<strong>WP Last Modified Info</strong>' ); ?></p>
+					<p><?php esc_html_e( 'This plugin is free. If it is useful to you, a donation supports its development. You can donate via PayPal.', 'wp-last-modified-info' ); ?></p>
 					<div class="wplmi-coffee coffee-amt-wrap">
 						<label for="wplmi-coffee-amount" class="screen-reader-text"><?php esc_html_e( 'Amount', 'wp-last-modified-info' ); ?></label>
 						<select id="wplmi-coffee-amount" class="coffee-amt">
@@ -244,6 +242,16 @@ $wplmi_date_docs    = 'https://wordpress.org/documentation/article/customize-dat
 						<a class="button share-btn wplmi-share__icon-btn twitter" href="https://twitter.com/intent/tweet?text=Checkout%20WP%20Last%20Modified%20Info%20a%20%23WordPress%20plugin%20that%20shows%20last%20update%20date%20and%20time%20on%20pages%20and%20posts%20very%20easily%20with%20%40Gutenberg%20block%20integration.&tw_p=tweetbutton&url=https://wordpress.org/plugins/wp-last-modified-info/&via=im_sayaan" target="_blank" rel="noopener" title="<?php esc_attr_e( 'Share on X', 'wp-last-modified-info' ); ?>"><svg class="wplmi-share__icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span class="screen-reader-text"><?php esc_html_e( 'Share on X', 'wp-last-modified-info' ); ?></span></a>
 						<a class="button share-btn wplmi-share__icon-btn facebook" href="https://www.facebook.com/sharer/sharer.php?u=https://wordpress.org/plugins/wp-last-modified-info/&quote=Checkout%20WP%20Last%20Modified%20Info%20a%20%23WordPress%20plugin%20that%20shows%20last%20update%20date%20and%20time%20on%20pages%20and%20posts%20very%20easily%20with%20%40Gutenberg%20block%20integration.%20https%3A//wordpress.org/plugins/wp-last-modified-info/" target="_blank" rel="noopener" title="<?php esc_attr_e( 'Share on Facebook', 'wp-last-modified-info' ); ?>"><svg class="wplmi-share__icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.413c0-3.026 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.971H15.83c-1.49 0-1.955.93-1.955 1.886v2.264h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/></svg><span class="screen-reader-text"><?php esc_html_e( 'Share on Facebook', 'wp-last-modified-info' ); ?></span></a>
 					</div>
+				</div>
+
+				<div class="wplmi-card">
+					<h2 class="wplmi-card__title"><?php esc_html_e( 'More plugins by the author', 'wp-last-modified-info' ); ?></h2>
+					<ul class="wplmi-card__links">
+						<li><a href="https://wordpress.org/plugins/simple-posts-ticker/" target="_blank" rel="noopener">Simple Posts Ticker</a></li>
+						<li><a href="https://wordpress.org/plugins/wp-auto-republish/" target="_blank" rel="noopener">RevivePress</a></li>
+						<li><a href="https://wordpress.org/plugins/migrate-wp-cron-to-action-scheduler/" target="_blank" rel="noopener">Advanced Cron Scheduler</a></li>
+						<li><a href="https://wordpress.org/plugins/change-wp-page-permalinks/" target="_blank" rel="noopener">WP Page Permalink Extension</a></li>
+					</ul>
 				</div>
 
 				<p class="wplmi-credits">Developed with <span class="wplmi-credits__heart">♥</span> by <a href="https://www.sayandatta.co.in" target="_blank" rel="noopener">Sayan Datta</a> · <a href="https://www.sayandatta.co.in/contact/" target="_blank" rel="noopener">Hire Me</a> · <a href="https://github.com/iamsayan/wp-last-modified-info" target="_blank" rel="noopener">GitHub</a> · <a href="https://translate.wordpress.org/projects/wp-plugins/wp-last-modified-info" target="_blank" rel="noopener">Translate</a></p>

@@ -446,6 +446,17 @@
         wplmiOpenPopup( $( this ).attr( 'href' ), 'Share Window', 950, 700 );
     } );
 
+    // The sidebar is sticky. When it is taller than the window, let it scroll
+    // until its end is in view, and keep it there.
+    const sidebar = document.querySelector( '.wplmi-sidebar' );
+    if ( sidebar && window.ResizeObserver ) {
+        const placeSidebar = function() {
+            sidebar.style.setProperty( '--wplmi-sidebar-top', Math.min( 140, window.innerHeight - sidebar.offsetHeight ) + 'px' );
+        };
+        new ResizeObserver( placeSidebar ).observe( sidebar );
+        window.addEventListener( 'resize', placeSidebar );
+    }
+
     $( window ).keydown( function( e ) {
         if ( e.ctrlKey || e.metaKey ) {
             switch ( String.fromCharCode( e.which ).toLowerCase() ) {
