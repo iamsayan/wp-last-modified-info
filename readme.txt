@@ -172,6 +172,7 @@ Release Date: Unreleased
 **Improvements**
 
 * Improved: The sidebar of the settings screen links to more plugins by the author, and all of it can be reached in small windows.
+* Improved: The **Documentation** box on the settings screen also links to the settings reference.
 
 **Bug fixes**
 

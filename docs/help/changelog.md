@@ -17,6 +17,8 @@ Not released yet. See [Change the modified date](../editor/change-modified-date.
 
 - The sidebar of the settings screen links to more plugins by the author, and
   all of it can be reached in small windows.
+- The **Documentation** box on the settings screen also links to the settings
+  reference.
 
 ### Bug fixes
 

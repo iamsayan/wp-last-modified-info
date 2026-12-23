@@ -213,7 +213,7 @@ $wplmi_date_docs    = 'https://wordpress.org/documentation/article/customize-dat
 					<p><?php esc_html_e( 'Every feature and setting, explained step by step.', 'wp-last-modified-info' ); ?></p>
 					<ul class="wplmi-card__links wplmi-docs-links">
 						<li><a href="<?php echo esc_url( $this->docs_url( 'getting-started/quick-start.md' ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Quick start', 'wp-last-modified-info' ); ?></a></li>
-						<li><a href="<?php echo esc_url( $this->docs_url() ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Documentation', 'wp-last-modified-info' ); ?></a></li>
+						<li><a href="<?php echo esc_url( $this->docs_url( 'settings/overview.md' ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Settings reference', 'wp-last-modified-info' ); ?></a></li>
 						<li><a href="<?php echo esc_url( $this->docs_url( 'help/faq.md' ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'FAQ', 'wp-last-modified-info' ); ?></a></li>
 						<li><a href="<?php echo esc_url( $this->docs_url( 'help/troubleshooting.md' ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Troubleshooting', 'wp-last-modified-info' ); ?></a></li>
 					</ul>
