@@ -20,6 +20,8 @@ Not released yet. See [Change the modified date](../editor/change-modified-date.
 - The **Documentation** box on the settings screen also links to the settings
   reference.
 - The **Preview** box on the settings screen stays in view while you scroll.
+- The **Save Changes** button on the settings screen has the same size as other
+  WordPress buttons.
 
 ### Bug fixes
 

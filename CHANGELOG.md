@@ -9,6 +9,7 @@ Release Date: Unreleased
 * Improved: The sidebar of the settings screen links to more plugins by the author, and all of it can be reached in small windows.
 * Improved: The **Documentation** box on the settings screen also links to the settings reference.
 * Improved: The **Preview** box on the settings screen stays in view while you scroll.
+* Improved: The **Save Changes** button on the settings screen has the same size as other WordPress buttons.
 
 **Bug fixes**
 
