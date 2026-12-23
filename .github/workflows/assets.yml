@@ -1,0 +1,54 @@
+name: Update images on WordPress.org
+
+# Publishes the images in .wordpress-org/ (banners, icons, screenshots) and
+# readme.txt to wordpress.org without a new release.
+#
+# Runs when an image changes on master, and by hand from the Actions tab (Run
+# workflow), for example after a change to readme.txt only. The action stops
+# without publishing when other plugin files differ from the released version;
+# those images then go out with the next release (deploy.yml).
+#
+# The SVN assets/ folder is made identical to .wordpress-org/: a file removed
+# there is deleted on wordpress.org.
+
+on:
+  push:
+    branches: [ master ]
+    paths:
+      - '.wordpress-org/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  assets:
+    name: Update images and readme
+    # Only from master, also when started by hand.
+    if: ${{ github.ref == 'refs/heads/master' }}
+    runs-on: ubuntu-latest
+    environment: wp.org plugin
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v7
+
+    # The blocks are part of the plugin but not of the repository. Without them
+    # the action sees deleted files and stops.
+    - name: Set up Node.js
+      uses: actions/setup-node@v7
+      with:
+        node-version: 24
+        cache: npm
+
+    - name: Build Block Assets
+      run: |
+        npm ci
+        npm run build
+
+    - name: WordPress.org images and readme update
+      uses: 10up/action-wordpress-plugin-asset-update@stable
+      env:
+        SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+        SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+        SLUG: wp-last-modified-info
