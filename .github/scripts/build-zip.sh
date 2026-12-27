@@ -6,7 +6,7 @@
 # Run `npm run build` first. The zip holds the files that wordpress.org gets
 # (everything not in .distignore) in a `wp-last-modified-info` folder, so
 # "Upload Plugin" replaces the installed copy. With a version (for example
-# 1.9.9-dev.ee7994a), the plugin header and $version are set to it.
+# 1.9.10.1-dev.ee7994a), the plugin header and $version are set to it.
 set -euo pipefail
 
 cd "$(dirname "$0")/../.."

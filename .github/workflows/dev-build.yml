@@ -65,19 +65,20 @@ jobs:
     - name: Build the zip
       id: zip
       run: |
-        # The version of the next release, marked as a development build:
-        # WordPress then sees it as newer than the current release (so it does
-        # not offer that release as an update) and older than the next one
-        # (which replaces it). That is the version in the code until its release
-        # tag exists, and the next patch after that.
+        # Always the version in the plugin file, never the next one: which number
+        # comes next (1.9.11, 1.10.0, 2.0.0) is decided at release time.
+        # - Not released yet: 1.9.10-dev.<commit>, older than 1.9.10, so the
+        #   release replaces it.
+        # - Released: 1.9.10.1-dev.<commit>, newer than 1.9.10, so WordPress does
+        #   not offer 1.9.10 over it, and older than any later release.
         current=$(sed -nE 's/^ \* Version: *([^ ]+).*/\1/p' wp-last-modified-info.php)
-        next="$current"
+        short=$(git rev-parse --short HEAD)
         released=$(git ls-remote --tags origin "refs/tags/v$current")
         if [ -n "$released" ]; then
-          next=$(echo "$current" | awk -F. -v OFS=. '{ $NF = $NF + 1; print }')
+          version="${current}.1-dev.${short}"
+        else
+          version="${current}-dev.${short}"
         fi
-        short=$(git rev-parse --short HEAD)
-        version="${next}-dev.${short}"
         bash .github/scripts/build-zip.sh "$version"
         echo "version=$version" >> "$GITHUB_OUTPUT"
         echo "short=$short" >> "$GITHUB_OUTPUT"
