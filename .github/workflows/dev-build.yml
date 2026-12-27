@@ -65,11 +65,17 @@ jobs:
     - name: Build the zip
       id: zip
       run: |
-        # The next patch version, marked as a development build: WordPress then
-        # sees it as newer than the current release (so it does not offer that
-        # release as an update) and older than the next one (which replaces it).
+        # The version of the next release, marked as a development build:
+        # WordPress then sees it as newer than the current release (so it does
+        # not offer that release as an update) and older than the next one
+        # (which replaces it). That is the version in the code until its release
+        # tag exists, and the next patch after that.
         current=$(sed -nE 's/^ \* Version: *([^ ]+).*/\1/p' wp-last-modified-info.php)
-        next=$(echo "$current" | awk -F. -v OFS=. '{ $NF = $NF + 1; print }')
+        next="$current"
+        released=$(git ls-remote --tags origin "refs/tags/v$current")
+        if [ -n "$released" ]; then
+          next=$(echo "$current" | awk -F. -v OFS=. '{ $NF = $NF + 1; print }')
+        fi
         short=$(git rev-parse --short HEAD)
         version="${next}-dev.${short}"
         bash .github/scripts/build-zip.sh "$version"
