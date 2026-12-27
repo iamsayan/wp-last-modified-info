@@ -33,7 +33,7 @@ manage options can open the plugin settings.
 4. Click **Activate**.
 
 After activation, WordPress shows a green notice: "Thanks for installing
-WP Last Modified Info v1.9.9 plugin. Click here to configure plugin settings."
+WP Last Modified Info v1.9.10 plugin. Click here to configure plugin settings."
 Click **here** to open the settings.
 
 ## Install by uploading the plugin
@@ -68,7 +68,7 @@ The settings screen has seven tabs:
 | **Notifications** | E-mails sent when someone changes a post. | [Notifications tab](../settings/notifications-tab.md) |
 | **Editor & Admin** | Locking new posts, the admin bar, the order of admin post lists, the Plugins screen info and data removal on uninstall. | [Editor & Admin tab](../settings/editor-admin-tab.md) |
 | **Tools** | Lock or unlock all posts, export, import and reset the settings. | [Tools tab](../settings/tools-tab.md) |
-| **Help** | Short answers to common questions, with links to these docs, and the author's other plugins. | — |
+| **Help** | Short answers to common questions, with links to these docs. | — |
 
 The five settings tabs (**Display** to **Editor & Admin**) are one form.
 Click **Save Changes** in the save bar at the bottom of the window to save

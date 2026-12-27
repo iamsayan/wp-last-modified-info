@@ -3,7 +3,7 @@ Contributors: infosatech
 Tags: last modified, timestamp, modified time, post modified, sort by modified
 Requires at least: 4.7
 Tested up to: 7.2
-Stable tag: 1.9.9
+Stable tag: 1.9.10
 Requires PHP: 7.0
 Donate link: https://www.paypal.me/iamsayan/
 License: GPLv3
@@ -167,7 +167,7 @@ Please post the details in the [support forum](https://wordpress.org/support/plu
 If you like WP Last Modified Info, please take a moment to [give a 5-star rating](https://wordpress.org/support/plugin/wp-last-modified-info/reviews/?rate=5#new-post). It helps to keep development and support going strong. Thank you!
 
 = 1.9.10 =
-Release Date: Unreleased
+Release Date: December 27, 2026
 
 **Improvements**
 
@@ -175,6 +175,8 @@ Release Date: Unreleased
 * Improved: The **Documentation** box on the settings screen also links to the settings reference.
 * Improved: The **Preview** box on the settings screen stays in view while you scroll.
 * Improved: The **Save Changes** button on the settings screen has the same size as other WordPress buttons.
+* Improved: The **Help** tab of the settings screen answers more questions, and no longer lists the author's other plugins.
+* Improved: The items in the multi-select boxes on the settings screen, such as **Post Types**, have even spacing.
 
 **Bug fixes**
 
@@ -358,7 +360,7 @@ Release Date: March 17, 2024
 == Upgrade Notice ==
 
 = 1.9.10 =
-Brings back the Modified, Hide on Frontend and Lock Modified Date controls in the block editor on sites with the Gutenberg plugin, such as WordPress.com, fixes critical errors with some themes and plugins, keeps backslashes in Custom CSS, and keeps WooCommerce product dates through orders. Notification e-mails now go to each recipient separately, and the Custom Author lists show only users who can write posts.
+Brings back the Modified row in the block editor on sites with the Gutenberg plugin, fixes critical errors with some themes and plugins, and keeps backslashes in Custom CSS. Notification e-mails now go to each recipient separately, and the Custom Author lists show only users who can write posts.
 
 = 1.9.9 =
 Fixes "503 Service Unavailable" errors and "Update failed: -1" after updating plugins.

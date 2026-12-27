@@ -397,11 +397,19 @@ select.wplmi-form-control
       font-size: 13px
       line-height: 26px !important
 
+  // The same space on every side of the items; selectize has its own padding.
+  &.multi .selectize-input.has-items
+    display: flex
+    flex-wrap: wrap
+    align-items: center
+    gap: 4px
+    padding: 4px
+
   &.multi .selectize-input > .item,
   &.multi .selectize-input.has-items > .item
-    margin: 2px 4px 2px 0
+    margin: 0
     padding: 0 4px 0 8px !important
-    line-height: 24px
+    line-height: 20px
     color: $ink
     background: $line-soft
     border: 1px solid $line
@@ -749,28 +757,12 @@ select.wplmi-form-control
     padding-left: 24px
 
   p
-    max-width: 72ch
     margin: 0 0 12px
     color: $muted
 
   code
     font-size: 12px
     overflow-wrap: anywhere
-
-.wplmi-plugin-list
-  margin: 0
-  padding-top: 12px
-  padding-bottom: 12px
-
-  li
-    margin: 0
-    padding: 8px 0
-    color: $muted
-
-  a
-    display: block
-    font-weight: 600
-    text-decoration: none
 
 // Sidebar: stays in view while the settings scroll. The script lowers
 // --wplmi-sidebar-top when the sidebar is taller than the window, so its end

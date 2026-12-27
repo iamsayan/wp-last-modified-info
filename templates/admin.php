@@ -155,6 +155,38 @@ $wplmi_date_docs    = 'https://wordpress.org/documentation/article/customize-dat
 								<p><?php esc_html_e( 'Yes. Only the Replace Published Date display method depends on your theme: it needs a CSS selector of the date your theme prints. Check your posts after you choose it.', 'wp-last-modified-info' ); ?></p>
 							</details>
 							<details>
+								<summary><?php esc_html_e( 'Can I show the info on pages and custom post types?', 'wp-last-modified-info' ); ?></summary>
+								<p><?php esc_html_e( 'Yes. Add them to Post Types on the Display tab and save. By default only Posts is selected.', 'wp-last-modified-info' ); ?></p>
+							</details>
+							<details>
+								<summary><?php esc_html_e( 'Can I put the info somewhere else, such as a sidebar or the post header?', 'wp-last-modified-info' ); ?></summary>
+								<p><?php esc_html_e( 'Yes. Set Display Method to Manual (use shortcode) on the Display tab, then place the info yourself with a shortcode, a block or a template tag.', 'wp-last-modified-info' ); ?></p>
+							</details>
+							<details>
+								<summary><?php esc_html_e( 'How do I hide the info on a single post?', 'wp-last-modified-info' ); ?></summary>
+								<p><?php esc_html_e( 'Edit the post and check Hide on Frontend. To hide it on the home page, category pages and similar, use Hide on Archives on the Display tab.', 'wp-last-modified-info' ); ?></p>
+							</details>
+							<details>
+								<summary><?php esc_html_e( 'How do I show the info only on posts that were really updated?', 'wp-last-modified-info' ); ?></summary>
+								<p><?php esc_html_e( 'Set Published & Modified Time Gap on the Display tab. With 1 day (24 hours), the info shows only on posts modified at least one day after they were published.', 'wp-last-modified-info' ); ?></p>
+							</details>
+							<details>
+								<summary><?php esc_html_e( 'My theme still shows the published date. How do I show the modified date there?', 'wp-last-modified-info' ); ?></summary>
+								<p><?php esc_html_e( 'Set Theme\'s Published Date on the Display tab to Convert to Modified Date. Where your theme prints the published date, visitors then see the modified date. The stored published date never changes.', 'wp-last-modified-info' ); ?></p>
+							</details>
+							<details>
+								<summary><?php esc_html_e( 'Can I change the "Last Updated on" text?', 'wp-last-modified-info' ); ?></summary>
+								<p><?php printf(
+									/* translators: 1: %post_modified% placeholder, 2: %author_name% placeholder. */
+									esc_html__( 'Yes. Edit HTML Template on the Display tab. You can write any text and HTML, and use placeholders such as %1$s and %2$s.', 'wp-last-modified-info' ), '<code>%post_modified%</code>', '<code>%author_name%</code>' ); ?></p>
+							</details>
+							<details>
+								<summary><?php esc_html_e( 'How do I show "Updated 3 days ago"?', 'wp-last-modified-info' ); ?></summary>
+								<p><?php printf(
+									/* translators: %s: Example template. */
+									esc_html__( 'Set Date Style to Human Readable Format on the Display tab, and write "ago" in HTML Template yourself, for example %s.', 'wp-last-modified-info' ), '<code>&lt;p&gt;Updated %post_modified% ago&lt;/p&gt;</code>' ); ?></p>
+							</details>
+							<details>
 								<summary><?php printf(
 									/* translators: %s: code html tag */
 									esc_html__( 'Do I need to add a %s tag to the custom CSS?', 'wp-last-modified-info' ), '<code>&lt;style&gt;</code>' ); ?></summary>
@@ -185,24 +217,48 @@ $wplmi_date_docs    = 'https://wordpress.org/documentation/article/customize-dat
 									esc_html__( 'Add a format to the site shortcode, for example %1$s. For the info of a post or page, set %2$s on the Display tab, or use the date_format attribute of the post shortcode.', 'wp-last-modified-info' ), '<code>[lmt-site-modified-info format="F j, Y"]</code>', '<strong>' . esc_html__( 'Date Time Format', 'wp-last-modified-info' ) . '</strong>' ); ?></p>
 							</details>
 							<details>
+								<summary><?php esc_html_e( 'Can I list my recently updated posts?', 'wp-last-modified-info' ); ?></summary>
+								<p><?php printf(
+									/* translators: %s: Shortcode. */
+									esc_html__( 'Yes. Use the Recently Updated Posts block or widget, or the %s shortcode. Only posts edited after they were published are listed.', 'wp-last-modified-info' ), '<code>[lmt-recently-updated-posts]</code>' ); ?></p>
+							</details>
+							<details>
+								<summary><?php esc_html_e( 'Why does the modified date change every time I save?', 'wp-last-modified-info' ); ?></summary>
+								<p><?php esc_html_e( 'That is how WordPress works: every save updates it, even a typo fix. To keep the date, check Lock Modified Date in the editor. To lock all new posts, turn on Lock Modified Date of New Posts on the Editor & Admin tab.', 'wp-last-modified-info' ); ?></p>
+							</details>
+							<details>
+								<summary><?php esc_html_e( 'Can I change the modified date by hand?', 'wp-last-modified-info' ); ?></summary>
+								<p><?php esc_html_e( 'Yes, in the block editor (the Modified row), in the classic editor (Updated on) and in Quick Edit. The new date cannot be earlier than the published date.', 'wp-last-modified-info' ); ?></p>
+							</details>
+							<details>
+								<summary><?php esc_html_e( 'Can I lock or change many posts at once?', 'wp-last-modified-info' ); ?></summary>
+								<p><?php esc_html_e( 'Yes. Use Bulk Edit in the post list to set the date or the lock of the selected posts, or lock and unlock every post with Check All and Un-Check All on the Tools tab.', 'wp-last-modified-info' ); ?></p>
+							</details>
+							<details>
 								<summary><?php esc_html_e( 'Can search engines see the modified date while visitors do not?', 'wp-last-modified-info' ); ?></summary>
 								<p><?php esc_html_e( 'Yes. Turn off Show Info on Frontend on the Display tab, choose Default Mode on the Schema tab, and save.', 'wp-last-modified-info' ); ?></p>
 							</details>
+							<details>
+								<summary><?php esc_html_e( 'I use Yoast SEO, Rank Math or All in One SEO. Which schema mode do I need?', 'wp-last-modified-info' ); ?></summary>
+								<p><?php esc_html_e( 'These plugins already add structured data. Choose Compatibility Mode (Advanced) on the Schema tab, so the published date they print becomes the modified date, instead of adding a second schema block.', 'wp-last-modified-info' ); ?></p>
+							</details>
+							<details>
+								<summary><?php esc_html_e( 'Does it work with Elementor, Divi and other page builders?', 'wp-last-modified-info' ); ?></summary>
+								<p><?php esc_html_e( 'Yes. The info appears on Elementor pages by itself, and Elementor Pro also gets dynamic tags. In Divi and other builders, show the custom field wp_last_modified_info.', 'wp-last-modified-info' ); ?></p>
+							</details>
+							<details>
+								<summary><?php esc_html_e( 'Do WooCommerce orders change the modified date of my products?', 'wp-last-modified-info' ); ?></summary>
+								<p><?php esc_html_e( 'No. When an order changes the stock, the product keeps its date. Other changes, such as a new price or a review, update it unless the product is locked.', 'wp-last-modified-info' ); ?></p>
+							</details>
+							<details>
+								<summary><?php esc_html_e( 'I changed a setting, but my site still shows the old info. Why?', 'wp-last-modified-info' ); ?></summary>
+								<p><?php esc_html_e( 'Your site probably shows a cached page. Clear the cache of your caching plugin, host or CDN after you change the settings or the date of a post.', 'wp-last-modified-info' ); ?></p>
+							</details>
+							<details>
+								<summary><?php esc_html_e( 'What happens to my data if I delete the plugin?', 'wp-last-modified-info' ); ?></summary>
+								<p><?php esc_html_e( 'It stays, unless Delete Data on Uninstall is on (Editor & Admin tab). The modified dates of your posts always stay, because they belong to WordPress.', 'wp-last-modified-info' ); ?></p>
+							</details>
 						</div>
-					</section>
-
-					<section class="wplmi-section">
-						<div class="wplmi-section__header">
-							<h2 class="wplmi-section__title"><?php esc_html_e( 'My Other WordPress Plugins', 'wp-last-modified-info' ); ?></h2>
-							<p class="wplmi-section__description"><?php esc_html_e( 'Like this plugin? Check out my other WordPress plugins:', 'wp-last-modified-info' ); ?></p>
-						</div>
-						<ul class="wplmi-section__body wplmi-plugin-list my-plugins">
-							<li><a href="https://wordpress.org/plugins/wp-auto-republish/" target="_blank" rel="noopener">RevivePress - Keep your Old Content Evergreen</a> <?php esc_html_e( 'Automatically republish your old evergreen content to grab better SEO and share it on social media to boost your traffic.', 'wp-last-modified-info' ); ?></li>
-							<li><a href="https://wordpress.org/plugins/migrate-wp-cron-to-action-scheduler/" target="_blank" rel="noopener">Advanced Cron Scheduler for WordPress</a> <?php esc_html_e( 'It alters the way that WordPress core runs cron events using the Action Scheduler Library.', 'wp-last-modified-info' ); ?></li>
-							<li><a href="https://wordpress.org/plugins/ultimate-facebook-comments/" target="_blank" rel="noopener">Ultimate Social Comments - Notification & Lazy Load</a> <?php esc_html_e( 'Ultimate Facebook Comment Solution with instant email notification for any WordPress Website.', 'wp-last-modified-info' ); ?></li>
-							<li><a href="https://wordpress.org/plugins/change-wp-page-permalinks/" target="_blank" rel="noopener">WP Page Permalink Extension</a> <?php esc_html_e( 'Add any page extension like .html, .php, .aspx, .htm, .asp, .shtml only to WordPress pages very easily.', 'wp-last-modified-info' ); ?></li>
-							<li><a href="https://wordpress.org/plugins/simple-posts-ticker/" target="_blank" rel="noopener">Simple Posts Ticker - Easy, Lightweight & Flexible</a> <?php esc_html_e( 'Simple Posts Ticker is a small tool that shows your most recent posts in a marquee style.', 'wp-last-modified-info' ); ?></li>
-						</ul>
 					</section>
 				</div>
 			</div>

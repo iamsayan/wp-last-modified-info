@@ -11,7 +11,7 @@ earlier) and in the `CHANGELOG.md` file of the plugin.
 
 ## 1.9.10
 
-Not released yet. See [Change the modified date](../editor/change-modified-date.md).
+Release date: December 27, 2026. Tested with WordPress 7.2. See [Change the modified date](../editor/change-modified-date.md).
 
 ### Improvements
 
@@ -22,6 +22,10 @@ Not released yet. See [Change the modified date](../editor/change-modified-date.
 - The **Preview** box on the settings screen stays in view while you scroll.
 - The **Save Changes** button on the settings screen has the same size as other
   WordPress buttons.
+- The **Help** tab of the settings screen answers more questions, and no longer
+  lists the author's other plugins.
+- The items in the multi-select boxes on the settings screen, such as **Post
+  Types**, have even spacing.
 
 ### Bug fixes
 

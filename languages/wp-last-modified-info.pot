@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-19T03:30:07+00:00\n"
-"Project-Id-Version: WP Last Modified Info 1.9.9\n"
+"POT-Creation-Date: 2026-12-27T08:58:24+00:00\n"
+"Project-Id-Version: WP Last Modified Info 1.9.10\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wp-last-modified-info\n"
 "X-Domain: wp-last-modified-info\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -67,17 +67,17 @@ msgid "Manual (use shortcode)"
 msgstr ""
 
 #: inc/Api/Callbacks/ManagerCallbacks.php:62
-#: inc/Api/Callbacks/ManagerCallbacks.php:201
+#: inc/Api/Callbacks/ManagerCallbacks.php:233
 msgid "Traditional shows a date, such as \"December 14, 2026\". Human readable shows the time since the change, such as \"3 days\"."
 msgstr ""
 
 #: inc/Api/Callbacks/ManagerCallbacks.php:64
-#: inc/Api/Callbacks/ManagerCallbacks.php:203
+#: inc/Api/Callbacks/ManagerCallbacks.php:235
 msgid "Traditional Format"
 msgstr ""
 
 #: inc/Api/Callbacks/ManagerCallbacks.php:65
-#: inc/Api/Callbacks/ManagerCallbacks.php:204
+#: inc/Api/Callbacks/ManagerCallbacks.php:236
 msgid "Human Readable Format"
 msgstr ""
 
@@ -88,8 +88,8 @@ msgid "Date format of the info and of the [lmt-post-modified-info] shortcode. Th
 msgstr ""
 
 #: inc/Api/Callbacks/ManagerCallbacks.php:77
-#: inc/Api/Callbacks/ManagerCallbacks.php:215
-#: inc/Api/Callbacks/ManagerCallbacks.php:479
+#: inc/Api/Callbacks/ManagerCallbacks.php:247
+#: inc/Api/Callbacks/ManagerCallbacks.php:511
 msgid "Learn more"
 msgstr ""
 
@@ -130,208 +130,208 @@ msgid "30 days (720 hours)"
 msgstr ""
 
 #: inc/Api/Callbacks/ManagerCallbacks.php:110
-#: inc/Api/Callbacks/ManagerCallbacks.php:226
+#: inc/Api/Callbacks/ManagerCallbacks.php:258
 msgid "Show the user who last edited each post, or the same author on every post."
 msgstr ""
 
 #: inc/Api/Callbacks/ManagerCallbacks.php:112
-#: inc/Api/Callbacks/ManagerCallbacks.php:228
+#: inc/Api/Callbacks/ManagerCallbacks.php:260
 #: inc/Core/Elementor/Modules/AuthorName.php:32
 msgid "Last Modified Author"
 msgstr ""
 
 #: inc/Api/Callbacks/ManagerCallbacks.php:113
-#: inc/Api/Callbacks/ManagerCallbacks.php:229
+#: inc/Api/Callbacks/ManagerCallbacks.php:261
 #: inc/Pages/Dashboard.php:217
 #: inc/Pages/Dashboard.php:256
 msgid "Custom Author"
 msgstr ""
 
-#: inc/Api/Callbacks/ManagerCallbacks.php:125
-#: inc/Api/Callbacks/ManagerCallbacks.php:240
+#: inc/Api/Callbacks/ManagerCallbacks.php:157
+#: inc/Api/Callbacks/ManagerCallbacks.php:272
 msgid "The author shown on every post."
 msgstr ""
 
-#: inc/Api/Callbacks/ManagerCallbacks.php:138
+#: inc/Api/Callbacks/ManagerCallbacks.php:170
 msgid "Archive pages where the info is not added."
 msgstr ""
 
-#: inc/Api/Callbacks/ManagerCallbacks.php:140
+#: inc/Api/Callbacks/ManagerCallbacks.php:172
 msgid "Home Page"
 msgstr ""
 
-#: inc/Api/Callbacks/ManagerCallbacks.php:141
+#: inc/Api/Callbacks/ManagerCallbacks.php:173
 msgid "Front Page"
 msgstr ""
 
-#: inc/Api/Callbacks/ManagerCallbacks.php:142
-#: inc/Core/Elementor/Modules/AuthorUrl.php:71
+#: inc/Api/Callbacks/ManagerCallbacks.php:174
+#: inc/Core/Elementor/Modules/AuthorUrl.php:92
 msgid "Author Archive"
 msgstr ""
 
-#: inc/Api/Callbacks/ManagerCallbacks.php:143
+#: inc/Api/Callbacks/ManagerCallbacks.php:175
 msgid "Post Category Archive"
 msgstr ""
 
-#: inc/Api/Callbacks/ManagerCallbacks.php:144
+#: inc/Api/Callbacks/ManagerCallbacks.php:176
 msgid "Post Tag Archive"
 msgstr ""
 
-#: inc/Api/Callbacks/ManagerCallbacks.php:145
+#: inc/Api/Callbacks/ManagerCallbacks.php:177
 msgid "Search Page"
 msgstr ""
 
-#: inc/Api/Callbacks/ManagerCallbacks.php:146
+#: inc/Api/Callbacks/ManagerCallbacks.php:178
 msgid "All Post Archives"
 msgstr ""
 
-#: inc/Api/Callbacks/ManagerCallbacks.php:147
+#: inc/Api/Callbacks/ManagerCallbacks.php:179
 msgid "All Post Type Archives"
 msgstr ""
 
-#: inc/Api/Callbacks/ManagerCallbacks.php:159
+#: inc/Api/Callbacks/ManagerCallbacks.php:191
 msgid "CSS selector of the published date your theme prints; the info replaces it. It does not work with every theme, so check your posts after saving, and clear your cache."
 msgstr ""
 
-#: inc/Api/Callbacks/ManagerCallbacks.php:183
+#: inc/Api/Callbacks/ManagerCallbacks.php:215
 msgid "Post types that get the info."
 msgstr ""
 
 #. translators: %s: Link to the date format documentation.
-#: inc/Api/Callbacks/ManagerCallbacks.php:215
+#: inc/Api/Callbacks/ManagerCallbacks.php:247
 #, php-format
 msgid "Date format of the template tags only. The Display tab has its own. %s"
 msgstr ""
 
-#: inc/Api/Callbacks/ManagerCallbacks.php:267
+#: inc/Api/Callbacks/ManagerCallbacks.php:299
 msgid "Default Mode adds a JSON-LD block with the modified date. Inline Mode marks the date in the info as the modified date. Compatibility Mode replaces the published date that your SEO plugin or theme prints with the modified date (tested with Yoast SEO, Rank Math, All in One SEO, SEOPress and others). Your stored content is never changed."
 msgstr ""
 
-#: inc/Api/Callbacks/ManagerCallbacks.php:269
+#: inc/Api/Callbacks/ManagerCallbacks.php:301
 msgid "Default Mode (CreativeWork)"
 msgstr ""
 
-#: inc/Api/Callbacks/ManagerCallbacks.php:270
+#: inc/Api/Callbacks/ManagerCallbacks.php:302
 msgid "Inline Mode (MicroData)"
 msgstr ""
 
-#: inc/Api/Callbacks/ManagerCallbacks.php:271
+#: inc/Api/Callbacks/ManagerCallbacks.php:303
 msgid "Compatibility Mode (Advanced)"
 msgstr ""
 
-#: inc/Api/Callbacks/ManagerCallbacks.php:272
+#: inc/Api/Callbacks/ManagerCallbacks.php:304
 msgid "Disable Schema Markup"
 msgstr ""
 
-#: inc/Api/Callbacks/ManagerCallbacks.php:283
+#: inc/Api/Callbacks/ManagerCallbacks.php:315
 msgid "Post types that get the JSON-LD block."
 msgstr ""
 
-#: inc/Api/Callbacks/ManagerCallbacks.php:296
+#: inc/Api/Callbacks/ManagerCallbacks.php:328
 msgid "Adds the WebPage schema type to the page's html tag. Turn it on only if your theme has no schema markup at all; test your page with a structured data tool first."
 msgstr ""
 
-#: inc/Api/Callbacks/ManagerCallbacks.php:311
+#: inc/Api/Callbacks/ManagerCallbacks.php:343
 msgid "E-mail the changes whenever someone edits a post."
 msgstr ""
 
-#: inc/Api/Callbacks/ManagerCallbacks.php:321
+#: inc/Api/Callbacks/ManagerCallbacks.php:353
 msgid "Also e-mail the post's author."
 msgstr ""
 
-#: inc/Api/Callbacks/ManagerCallbacks.php:332
+#: inc/Api/Callbacks/ManagerCallbacks.php:364
 msgid "Also e-mail changes to drafts, including when a draft is published."
 msgstr ""
 
-#: inc/Api/Callbacks/ManagerCallbacks.php:342
+#: inc/Api/Callbacks/ManagerCallbacks.php:374
 msgid "E-mail addresses that get the notifications. Press Enter after each one."
 msgstr ""
 
-#: inc/Api/Callbacks/ManagerCallbacks.php:356
+#: inc/Api/Callbacks/ManagerCallbacks.php:388
 msgid "Post types whose changes are e-mailed."
 msgstr ""
 
-#: inc/Api/Callbacks/ManagerCallbacks.php:400
+#: inc/Api/Callbacks/ManagerCallbacks.php:432
 msgid "Show the last modified date on the admin bar when you view a post on your site."
 msgstr ""
 
-#: inc/Api/Callbacks/ManagerCallbacks.php:410
+#: inc/Api/Callbacks/ManagerCallbacks.php:442
 msgid "Check Lock Modified Date on every new post, page and custom post, so small changes after publishing (a category, a tag, a typo) do not change the modified date. You can uncheck it on each post. Existing posts are not changed; use Check All on the Tools tab for those."
 msgstr ""
 
-#: inc/Api/Callbacks/ManagerCallbacks.php:420
+#: inc/Api/Callbacks/ManagerCallbacks.php:452
 msgid "Do not show when each plugin was last updated on the Plugins screen."
 msgstr ""
 
-#: inc/Api/Callbacks/ManagerCallbacks.php:430
+#: inc/Api/Callbacks/ManagerCallbacks.php:462
 msgid "Order of the post lists in the admin."
 msgstr ""
 
-#: inc/Api/Callbacks/ManagerCallbacks.php:432
-#: inc/Api/Callbacks/ManagerCallbacks.php:447
+#: inc/Api/Callbacks/ManagerCallbacks.php:464
+#: inc/Api/Callbacks/ManagerCallbacks.php:479
 msgid "Default Order"
 msgstr ""
 
-#: inc/Api/Callbacks/ManagerCallbacks.php:433
-#: inc/Api/Callbacks/ManagerCallbacks.php:448
+#: inc/Api/Callbacks/ManagerCallbacks.php:465
+#: inc/Api/Callbacks/ManagerCallbacks.php:480
 msgid "Modified Post First"
 msgstr ""
 
-#: inc/Api/Callbacks/ManagerCallbacks.php:434
-#: inc/Api/Callbacks/ManagerCallbacks.php:449
+#: inc/Api/Callbacks/ManagerCallbacks.php:466
+#: inc/Api/Callbacks/ManagerCallbacks.php:481
 msgid "Modified Post Last"
 msgstr ""
 
-#: inc/Api/Callbacks/ManagerCallbacks.php:445
+#: inc/Api/Callbacks/ManagerCallbacks.php:477
 msgid "Order of posts on your blog page and on category and tag archives."
 msgstr ""
 
-#: inc/Api/Callbacks/ManagerCallbacks.php:460
+#: inc/Api/Callbacks/ManagerCallbacks.php:492
 msgid "Change the published dates your theme prints. Convert to Modified Date shows the modified date in their place. Hide from Search Engines removes them from the page. If an empty icon or label is left, hide it with Custom CSS. Turn off schema markup while you use this."
 msgstr ""
 
-#: inc/Api/Callbacks/ManagerCallbacks.php:462
+#: inc/Api/Callbacks/ManagerCallbacks.php:494
 msgid "Disable"
 msgstr ""
 
-#: inc/Api/Callbacks/ManagerCallbacks.php:463
+#: inc/Api/Callbacks/ManagerCallbacks.php:495
 msgid "Convert to Modified Date"
 msgstr ""
 
-#: inc/Api/Callbacks/ManagerCallbacks.php:464
+#: inc/Api/Callbacks/ManagerCallbacks.php:496
 msgid "Hide from Search Engines"
 msgstr ""
 
 #. translators: 1: Custom field name, 2: Example date-only format, 3: Link to the date format documentation.
-#: inc/Api/Callbacks/ManagerCallbacks.php:476
+#: inc/Api/Callbacks/ManagerCallbacks.php:508
 #, php-format
 msgid "Format of the %1$s custom field, which page builders and themes can show (for example with Divi Dynamic Content or Elementor). Use %2$s to show the date only. Applies to all posts at once. %3$s"
 msgstr ""
 
 #. translators: %s: Tag
-#: inc/Api/Callbacks/ManagerCallbacks.php:491
+#: inc/Api/Callbacks/ManagerCallbacks.php:523
 #, php-format
 msgid "CSS for the info. Do not add a %s tag."
 msgstr ""
 
-#: inc/Api/Callbacks/ManagerCallbacks.php:501
+#: inc/Api/Callbacks/ManagerCallbacks.php:533
 msgid "Delete the plugin's settings and post data when you delete the plugin."
 msgstr ""
 
-#: inc/Api/Callbacks/ManagerCallbacks.php:518
+#: inc/Api/Callbacks/ManagerCallbacks.php:550
 msgid "Click a tag to insert it at the cursor."
 msgstr ""
 
-#: inc/Api/Callbacks/ManagerCallbacks.php:520
+#: inc/Api/Callbacks/ManagerCallbacks.php:552
 msgid "What each tag shows"
 msgstr ""
 
-#: inc/Api/Callbacks/ManagerCallbacks.php:521
+#: inc/Api/Callbacks/ManagerCallbacks.php:553
 msgid "Examples"
 msgstr ""
 
 #. translators: %s: Template tag, such as %post_title%.
-#: inc/Api/Callbacks/ManagerCallbacks.php:544
+#: inc/Api/Callbacks/ManagerCallbacks.php:576
 #, php-format
 msgid "Insert %s"
 msgstr ""
@@ -438,7 +438,7 @@ msgid "Your browser blocked the clipboard. Please use the Export Settings button
 msgstr ""
 
 #: inc/Base/Enqueue.php:77
-#: inc/Core/Backend/EditScreen.php:150
+#: inc/Core/Backend/EditScreen.php:172
 msgid "OK"
 msgstr ""
 
@@ -447,7 +447,7 @@ msgid "Confirm"
 msgstr ""
 
 #: inc/Base/Enqueue.php:79
-#: inc/Core/Backend/EditScreen.php:151
+#: inc/Core/Backend/EditScreen.php:173
 msgid "Cancel"
 msgstr ""
 
@@ -477,8 +477,7 @@ msgstr ""
 
 #: inc/Base/MiscActions.php:58
 #: templates/admin.php:37
-#: templates/admin.php:212
-#: templates/admin.php:216
+#: templates/admin.php:268
 msgid "Documentation"
 msgstr ""
 
@@ -504,15 +503,15 @@ msgstr ""
 msgid "Please upload a file to import."
 msgstr ""
 
-#: inc/Base/PluginTools.php:234
+#: inc/Base/PluginTools.php:235
 msgid "Settings import failed: the data is not valid plugin settings."
 msgstr ""
 
-#: inc/Base/PluginTools.php:301
+#: inc/Base/PluginTools.php:302
 msgid "Error: You are not allowed to perform this action."
 msgstr ""
 
-#: inc/Base/PluginTools.php:310
+#: inc/Base/PluginTools.php:311
 msgid "Success! Plugin Settings has been imported successfully."
 msgstr ""
 
@@ -539,37 +538,37 @@ msgstr ""
 msgid "Updated %s ago"
 msgstr ""
 
-#: inc/Core/Backend/AdminColumn.php:76
+#: inc/Core/Backend/AdminColumn.php:79
 msgid "by"
 msgstr ""
 
-#: inc/Core/Backend/AdminColumn.php:83
+#: inc/Core/Backend/AdminColumn.php:86
 msgid "Modified date time update is disabled."
 msgstr ""
 
 #. translators: 1: Post modified date, 2: Post modified time.
-#: inc/Core/Backend/AdminColumn.php:129
+#: inc/Core/Backend/AdminColumn.php:132
 #, php-format
 msgid "%1$s at %2$s"
 msgstr ""
 
 #. translators: Post modified date format. See https://www.php.net/manual/datetime.format.php
-#: inc/Core/Backend/AdminColumn.php:131
+#: inc/Core/Backend/AdminColumn.php:134
 msgid "Y/m/d"
 msgstr ""
 
 #. translators: Post modified time format. See https://www.php.net/manual/datetime.format.php
-#: inc/Core/Backend/AdminColumn.php:133
+#: inc/Core/Backend/AdminColumn.php:136
 msgid "g:i a"
 msgstr ""
 
-#: inc/Core/Backend/AdminColumn.php:144
+#: inc/Core/Backend/AdminColumn.php:147
 msgid "Last Modified"
 msgstr ""
 
-#: inc/Core/Backend/BlockEditor.php:280
-#: inc/Core/Backend/EditScreen.php:169
-#: inc/Core/Backend/EditScreen.php:215
+#: inc/Core/Backend/BlockEditor.php:287
+#: inc/Core/Backend/EditScreen.php:191
+#: inc/Core/Backend/EditScreen.php:237
 msgid "Modified"
 msgstr ""
 
@@ -627,97 +626,97 @@ msgstr ""
 msgid "Number of Posts to Display"
 msgstr ""
 
-#: inc/Core/Backend/EditScreen.php:91
-#: inc/Core/Backend/EditScreen.php:96
+#: inc/Core/Backend/EditScreen.php:113
+#: inc/Core/Backend/EditScreen.php:118
 msgid "Updated on:"
 msgstr ""
 
 #. translators: Post modified date and time format. See https://www.php.net/manual/datetime.format.php
-#: inc/Core/Backend/EditScreen.php:93
+#: inc/Core/Backend/EditScreen.php:115
 msgid "M j, Y \\a\\t H:i"
 msgstr ""
 
-#: inc/Core/Backend/EditScreen.php:95
+#: inc/Core/Backend/EditScreen.php:117
 msgid "Edit"
 msgstr ""
 
-#: inc/Core/Backend/EditScreen.php:95
+#: inc/Core/Backend/EditScreen.php:117
 msgid "Edit modified date and time"
 msgstr ""
 
-#: inc/Core/Backend/EditScreen.php:96
-#: inc/Core/Backend/EditScreen.php:111
-#: inc/Core/Backend/EditScreen.php:183
-#: inc/Core/Backend/EditScreen.php:230
+#: inc/Core/Backend/EditScreen.php:118
+#: inc/Core/Backend/EditScreen.php:133
+#: inc/Core/Backend/EditScreen.php:205
+#: inc/Core/Backend/EditScreen.php:252
 msgid "at"
 msgstr ""
 
-#: inc/Core/Backend/EditScreen.php:97
+#: inc/Core/Backend/EditScreen.php:119
 msgid "Last modified date and time"
 msgstr ""
 
-#: inc/Core/Backend/EditScreen.php:100
-#: inc/Core/Backend/EditScreen.php:172
-#: inc/Core/Backend/EditScreen.php:218
+#: inc/Core/Backend/EditScreen.php:122
+#: inc/Core/Backend/EditScreen.php:194
+#: inc/Core/Backend/EditScreen.php:240
 msgid "Month"
 msgstr ""
 
-#: inc/Core/Backend/EditScreen.php:106
-#: inc/Core/Backend/EditScreen.php:178
-#: inc/Core/Backend/EditScreen.php:225
-#: inc/Core/Backend/EditScreen.php:226
+#: inc/Core/Backend/EditScreen.php:128
+#: inc/Core/Backend/EditScreen.php:200
+#: inc/Core/Backend/EditScreen.php:247
+#: inc/Core/Backend/EditScreen.php:248
 msgid "Day"
 msgstr ""
 
-#: inc/Core/Backend/EditScreen.php:109
-#: inc/Core/Backend/EditScreen.php:181
-#: inc/Core/Backend/EditScreen.php:228
-#: inc/Core/Backend/EditScreen.php:229
+#: inc/Core/Backend/EditScreen.php:131
+#: inc/Core/Backend/EditScreen.php:203
+#: inc/Core/Backend/EditScreen.php:250
+#: inc/Core/Backend/EditScreen.php:251
 msgid "Year"
 msgstr ""
 
-#: inc/Core/Backend/EditScreen.php:112
-#: inc/Core/Backend/EditScreen.php:184
-#: inc/Core/Backend/EditScreen.php:231
-#: inc/Core/Backend/EditScreen.php:232
+#: inc/Core/Backend/EditScreen.php:134
+#: inc/Core/Backend/EditScreen.php:206
+#: inc/Core/Backend/EditScreen.php:253
+#: inc/Core/Backend/EditScreen.php:254
 msgid "Hour"
 msgstr ""
 
-#: inc/Core/Backend/EditScreen.php:114
+#: inc/Core/Backend/EditScreen.php:136
 msgid ":"
 msgstr ""
 
-#: inc/Core/Backend/EditScreen.php:115
-#: inc/Core/Backend/EditScreen.php:187
-#: inc/Core/Backend/EditScreen.php:234
+#: inc/Core/Backend/EditScreen.php:137
+#: inc/Core/Backend/EditScreen.php:209
+#: inc/Core/Backend/EditScreen.php:256
 msgid "Minute"
 msgstr ""
 
-#: inc/Core/Backend/EditScreen.php:119
+#: inc/Core/Backend/EditScreen.php:141
 msgid "Keep this checked, if you do not want to change modified date and time on this post."
 msgstr ""
 
-#: inc/Core/Backend/EditScreen.php:120
-#: inc/Core/Backend/EditScreen.php:191
-#: inc/Core/Backend/EditScreen.php:240
+#: inc/Core/Backend/EditScreen.php:142
+#: inc/Core/Backend/EditScreen.php:213
+#: inc/Core/Backend/EditScreen.php:262
 #: templates/admin.php:87
 msgid "Lock Modified Date"
 msgstr ""
 
-#: inc/Core/Backend/EditScreen.php:220
-#: inc/Core/Backend/EditScreen.php:239
+#: inc/Core/Backend/EditScreen.php:242
+#: inc/Core/Backend/EditScreen.php:261
 msgid "No Change"
 msgstr ""
 
-#: inc/Core/Backend/EditScreen.php:235
+#: inc/Core/Backend/EditScreen.php:257
 msgid "Min"
 msgstr ""
 
-#: inc/Core/Backend/EditScreen.php:237
+#: inc/Core/Backend/EditScreen.php:259
 msgid "Update Status"
 msgstr ""
 
-#: inc/Core/Backend/EditScreen.php:241
+#: inc/Core/Backend/EditScreen.php:263
 msgid "Un-Lock Modified Date"
 msgstr ""
 
@@ -747,36 +746,36 @@ msgstr ""
 msgid "Once Weekly"
 msgstr ""
 
-#: inc/Core/Backend/PluginsData.php:650
+#: inc/Core/Backend/PluginsData.php:663
 #, php-format
 msgid "Updated: %s"
 msgstr ""
 
-#: inc/Core/Backend/PluginsData.php:654
+#: inc/Core/Backend/PluginsData.php:667
 #, php-format
 msgid "Ratings: %s"
 msgstr ""
 
-#: inc/Core/Backend/PluginsData.php:658
+#: inc/Core/Backend/PluginsData.php:671
 #, php-format
 msgid "Reviews: %s"
 msgstr ""
 
-#: inc/Core/Backend/PluginsData.php:662
+#: inc/Core/Backend/PluginsData.php:675
 #, php-format
 msgid "Requires at least: v%s"
 msgstr ""
 
-#: inc/Core/Backend/PluginsData.php:668
+#: inc/Core/Backend/PluginsData.php:681
 #, php-format
 msgid "Tested upto: %s"
 msgstr ""
 
-#: inc/Core/Backend/PluginsData.php:676
+#: inc/Core/Backend/PluginsData.php:689
 msgid "Status:"
 msgstr ""
 
-#: inc/Core/Backend/PluginsData.php:680
+#: inc/Core/Backend/PluginsData.php:693
 msgid "Available"
 msgstr ""
 
@@ -800,15 +799,15 @@ msgstr ""
 msgid "Last Modified Author URL"
 msgstr ""
 
-#: inc/Core/Elementor/Modules/AuthorUrl.php:67
+#: inc/Core/Elementor/Modules/AuthorUrl.php:88
 msgid "URL"
 msgstr ""
 
-#: inc/Core/Elementor/Modules/AuthorUrl.php:72
+#: inc/Core/Elementor/Modules/AuthorUrl.php:93
 msgid "Author Website"
 msgstr ""
 
-#: inc/Core/Elementor/Modules/AuthorUrl.php:73
+#: inc/Core/Elementor/Modules/AuthorUrl.php:94
 msgid "Author Email"
 msgstr ""
 
@@ -846,7 +845,7 @@ msgstr ""
 
 #: inc/Core/Elementor/Modules/ModifiedDate.php:67
 #: inc/Core/Elementor/Modules/ModifiedTime.php:67
-#: templates/admin.php:233
+#: templates/admin.php:287
 msgid "Custom"
 msgstr ""
 
@@ -943,24 +942,24 @@ msgstr ""
 msgid "Ping Status"
 msgstr ""
 
-#: inc/Core/Notification.php:154
+#: inc/Core/Notification.php:158
 msgid "Old:"
 msgstr ""
 
-#: inc/Core/Notification.php:155
+#: inc/Core/Notification.php:159
 msgid "New:"
 msgstr ""
 
-#: inc/Core/Notification.php:168
+#: inc/Core/Notification.php:172
 msgid "Unknown"
 msgstr ""
 
 #. translators: Date and time of the change in notification e-mails. See https://www.php.net/manual/datetime.format.php
-#: inc/Core/Notification.php:212
+#: inc/Core/Notification.php:216
 msgid "j F, Y @ g:i a"
 msgstr ""
 
-#: inc/Core/RestApi.php:47
+#: inc/Core/RestApi.php:53
 msgid "Display name of the user who last modified the post."
 msgstr ""
 
@@ -973,25 +972,25 @@ msgid "Error: Requested actions not found!"
 msgstr ""
 
 #. translators: 1: The %post_modified% tag (modified date), 2: Link to the author with the %author_name% tag.
-#: inc/Helpers/HelperFunctions.php:365
+#: inc/Helpers/HelperFunctions.php:417
 #, php-format
 msgid "Last Updated on %1$s by %2$s"
 msgstr ""
 
 #. translators: 1: The %site_name% tag, 2: The %post_type% tag, 3: The %author_name% tag.
-#: inc/Helpers/HelperFunctions.php:398
+#: inc/Helpers/HelperFunctions.php:450
 #, php-format
 msgid "[%1$s] A %2$s of %3$s has been modified on your blog."
 msgstr ""
 
 #. translators: 1: The %post_type% tag, 2: The %modified_author_name% tag.
-#: inc/Helpers/HelperFunctions.php:414
+#: inc/Helpers/HelperFunctions.php:466
 #, php-format
 msgid "The following changes are made on a %1$s of your blog by %2$s"
 msgstr ""
 
 #. translators: %s: The %post_title% tag.
-#: inc/Helpers/HelperFunctions.php:419
+#: inc/Helpers/HelperFunctions.php:471
 #, php-format
 msgid "Post: %s"
 msgstr ""
@@ -1047,7 +1046,7 @@ msgstr ""
 #. translators: 1: Example shortcode, 2: Name of the "Date Time Format" setting.
 #: inc/Pages/Dashboard.php:214
 #: inc/Pages/Dashboard.php:254
-#: templates/admin.php:185
+#: templates/admin.php:217
 msgid "Date Time Format"
 msgstr ""
 
@@ -1379,155 +1378,267 @@ msgstr ""
 msgid "Yes. Only the Replace Published Date display method depends on your theme: it needs a CSS selector of the date your theme prints. Check your posts after you choose it."
 msgstr ""
 
+#: templates/admin.php:158
+msgid "Can I show the info on pages and custom post types?"
+msgstr ""
+
+#: templates/admin.php:159
+msgid "Yes. Add them to Post Types on the Display tab and save. By default only Posts is selected."
+msgstr ""
+
+#: templates/admin.php:162
+msgid "Can I put the info somewhere else, such as a sidebar or the post header?"
+msgstr ""
+
+#: templates/admin.php:163
+msgid "Yes. Set Display Method to Manual (use shortcode) on the Display tab, then place the info yourself with a shortcode, a block or a template tag."
+msgstr ""
+
+#: templates/admin.php:166
+msgid "How do I hide the info on a single post?"
+msgstr ""
+
+#: templates/admin.php:167
+msgid "Edit the post and check Hide on Frontend. To hide it on the home page, category pages and similar, use Hide on Archives on the Display tab."
+msgstr ""
+
+#: templates/admin.php:170
+msgid "How do I show the info only on posts that were really updated?"
+msgstr ""
+
+#: templates/admin.php:171
+msgid "Set Published & Modified Time Gap on the Display tab. With 1 day (24 hours), the info shows only on posts modified at least one day after they were published."
+msgstr ""
+
+#: templates/admin.php:174
+msgid "My theme still shows the published date. How do I show the modified date there?"
+msgstr ""
+
+#: templates/admin.php:175
+msgid "Set Theme's Published Date on the Display tab to Convert to Modified Date. Where your theme prints the published date, visitors then see the modified date. The stored published date never changes."
+msgstr ""
+
+#: templates/admin.php:178
+msgid "Can I change the \"Last Updated on\" text?"
+msgstr ""
+
+#. translators: 1: %post_modified% placeholder, 2: %author_name% placeholder.
+#: templates/admin.php:181
+#, php-format
+msgid "Yes. Edit HTML Template on the Display tab. You can write any text and HTML, and use placeholders such as %1$s and %2$s."
+msgstr ""
+
+#: templates/admin.php:184
+msgid "How do I show \"Updated 3 days ago\"?"
+msgstr ""
+
+#. translators: %s: Example template.
+#: templates/admin.php:187
+#, php-format
+msgid "Set Date Style to Human Readable Format on the Display tab, and write \"ago\" in HTML Template yourself, for example %s."
+msgstr ""
+
 #. translators: %s: code html tag
-#: templates/admin.php:160
+#: templates/admin.php:192
 #, php-format
 msgid "Do I need to add a %s tag to the custom CSS?"
 msgstr ""
 
-#: templates/admin.php:161
+#: templates/admin.php:193
 msgid "No. The plugin adds it for you; enter only the CSS rules."
 msgstr ""
 
-#: templates/admin.php:164
+#: templates/admin.php:196
 msgid "How do I set a custom date and time format?"
 msgstr ""
 
 #. translators: 1: Opening link tag, 2: Closing link tag.
-#: templates/admin.php:167
+#: templates/admin.php:199
 #, php-format
 msgid "Enter it in Date Time Format, using the %1$sWordPress date and time syntax%2$s."
 msgstr ""
 
-#: templates/admin.php:170
+#: templates/admin.php:202
 msgid "How do I use the template tags?"
 msgstr ""
 
-#: templates/admin.php:171
+#: templates/admin.php:203
 msgid "Edit your theme's template files, such as single.php or page.php, and add one of these where you want the info:"
 msgstr ""
 
-#: templates/admin.php:172
+#: templates/admin.php:204
 msgid "Prints the info:"
 msgstr ""
 
-#: templates/admin.php:173
+#: templates/admin.php:205
 msgid "Returns the info:"
 msgstr ""
 
-#: templates/admin.php:176
+#: templates/admin.php:208
 msgid "How do I use the shortcodes?"
 msgstr ""
 
 #. translators: 1: Post shortcode, 2: PHP do_shortcode() example, 3: Site shortcode.
-#: templates/admin.php:179
+#: templates/admin.php:211
 #, php-format
 msgid "Add %1$s to a post, page or custom post to show its info. In a theme file, use %2$s. Use %3$s to show when your site was last updated."
 msgstr ""
 
-#: templates/admin.php:182
+#: templates/admin.php:214
 msgid "How do I show only the date, without the time?"
 msgstr ""
 
 #. translators: 1: Example shortcode, 2: Name of the "Date Time Format" setting.
-#: templates/admin.php:185
+#: templates/admin.php:217
 #, php-format
 msgid "Add a format to the site shortcode, for example %1$s. For the info of a post or page, set %2$s on the Display tab, or use the date_format attribute of the post shortcode."
 msgstr ""
 
-#: templates/admin.php:188
+#: templates/admin.php:220
+msgid "Can I list my recently updated posts?"
+msgstr ""
+
+#. translators: %s: Shortcode.
+#: templates/admin.php:223
+#, php-format
+msgid "Yes. Use the Recently Updated Posts block or widget, or the %s shortcode. Only posts edited after they were published are listed."
+msgstr ""
+
+#: templates/admin.php:226
+msgid "Why does the modified date change every time I save?"
+msgstr ""
+
+#: templates/admin.php:227
+msgid "That is how WordPress works: every save updates it, even a typo fix. To keep the date, check Lock Modified Date in the editor. To lock all new posts, turn on Lock Modified Date of New Posts on the Editor & Admin tab."
+msgstr ""
+
+#: templates/admin.php:230
+msgid "Can I change the modified date by hand?"
+msgstr ""
+
+#: templates/admin.php:231
+msgid "Yes, in the block editor (the Modified row), in the classic editor (Updated on) and in Quick Edit. The new date cannot be earlier than the published date."
+msgstr ""
+
+#: templates/admin.php:234
+msgid "Can I lock or change many posts at once?"
+msgstr ""
+
+#: templates/admin.php:235
+msgid "Yes. Use Bulk Edit in the post list to set the date or the lock of the selected posts, or lock and unlock every post with Check All and Un-Check All on the Tools tab."
+msgstr ""
+
+#: templates/admin.php:238
 msgid "Can search engines see the modified date while visitors do not?"
 msgstr ""
 
-#: templates/admin.php:189
+#: templates/admin.php:239
 msgid "Yes. Turn off Show Info on Frontend on the Display tab, choose Default Mode on the Schema tab, and save."
 msgstr ""
 
-#: templates/admin.php:196
-msgid "My Other WordPress Plugins"
+#: templates/admin.php:242
+msgid "I use Yoast SEO, Rank Math or All in One SEO. Which schema mode do I need?"
 msgstr ""
 
-#: templates/admin.php:197
-msgid "Like this plugin? Check out my other WordPress plugins:"
+#: templates/admin.php:243
+msgid "These plugins already add structured data. Choose Compatibility Mode (Advanced) on the Schema tab, so the published date they print becomes the modified date, instead of adding a second schema block."
 msgstr ""
 
-#: templates/admin.php:200
-msgid "Automatically republish your old evergreen content to grab better SEO and share it on social media to boost your traffic."
+#: templates/admin.php:246
+msgid "Does it work with Elementor, Divi and other page builders?"
 msgstr ""
 
-#: templates/admin.php:201
-msgid "It alters the way that WordPress core runs cron events using the Action Scheduler Library."
+#: templates/admin.php:247
+msgid "Yes. The info appears on Elementor pages by itself, and Elementor Pro also gets dynamic tags. In Divi and other builders, show the custom field wp_last_modified_info."
 msgstr ""
 
-#: templates/admin.php:202
-msgid "Ultimate Facebook Comment Solution with instant email notification for any WordPress Website."
+#: templates/admin.php:250
+msgid "Do WooCommerce orders change the modified date of my products?"
 msgstr ""
 
-#: templates/admin.php:203
-msgid "Add any page extension like .html, .php, .aspx, .htm, .asp, .shtml only to WordPress pages very easily."
+#: templates/admin.php:251
+msgid "No. When an order changes the stock, the product keeps its date. Other changes, such as a new price or a review, update it unless the product is locked."
 msgstr ""
 
-#: templates/admin.php:204
-msgid "Simple Posts Ticker is a small tool that shows your most recent posts in a marquee style."
+#: templates/admin.php:254
+msgid "I changed a setting, but my site still shows the old info. Why?"
 msgstr ""
 
-#: templates/admin.php:210
+#: templates/admin.php:255
+msgid "Your site probably shows a cached page. Clear the cache of your caching plugin, host or CDN after you change the settings or the date of a post."
+msgstr ""
+
+#: templates/admin.php:258
+msgid "What happens to my data if I delete the plugin?"
+msgstr ""
+
+#: templates/admin.php:259
+msgid "It stays, unless Delete Data on Uninstall is on (Editor & Admin tab). The modified dates of your posts always stay, because they belong to WordPress."
+msgstr ""
+
+#: templates/admin.php:266
 msgid "Help and support"
 msgstr ""
 
-#: templates/admin.php:213
+#: templates/admin.php:269
 msgid "Every feature and setting, explained step by step."
 msgstr ""
 
-#: templates/admin.php:215
+#: templates/admin.php:271
 msgid "Quick start"
 msgstr ""
 
-#: templates/admin.php:217
+#: templates/admin.php:272
+msgid "Settings reference"
+msgstr ""
+
+#: templates/admin.php:273
 msgid "FAQ"
 msgstr ""
 
-#: templates/admin.php:218
+#: templates/admin.php:274
 msgid "Troubleshooting"
 msgstr ""
 
-#: templates/admin.php:223
-#: templates/admin.php:235
+#: templates/admin.php:279
+#: templates/admin.php:289
 msgid "Buy me a coffee!"
 msgstr ""
 
-#. translators: %s: plugin name
-#: templates/admin.php:226
-#, php-format
-msgid "Thank you for using %s. If you found the plugin useful buy me a coffee! Your donation will motivate and make me happy for all the efforts. You can donate via PayPal."
+#: templates/admin.php:280
+msgid "This plugin is free. If it is useful to you, a donation supports its development. You can donate via PayPal."
 msgstr ""
 
-#: templates/admin.php:228
+#: templates/admin.php:282
 msgid "Amount"
 msgstr ""
 
-#: templates/admin.php:240
+#: templates/admin.php:294
 msgid "Spread the word"
 msgstr ""
 
-#: templates/admin.php:241
+#: templates/admin.php:295
 msgid "A review or a share helps others find the plugin."
 msgstr ""
 
-#: templates/admin.php:243
+#: templates/admin.php:297
 msgid "Please rate 5 stars if you like WP Last Modified Info"
 msgstr ""
 
-#: templates/admin.php:243
+#: templates/admin.php:297
 msgid "Rate 5 stars"
 msgstr ""
 
-#: templates/admin.php:244
+#: templates/admin.php:298
 msgid "Share on X"
 msgstr ""
 
-#: templates/admin.php:245
+#: templates/admin.php:299
 msgid "Share on Facebook"
+msgstr ""
+
+#: templates/admin.php:304
+msgid "More plugins by the author"
 msgstr ""
 
 #. translators: WordPress Version

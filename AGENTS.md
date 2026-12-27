@@ -157,8 +157,8 @@ The same Markdown files are also a website on GitHub Pages (repository **Setting
 To let someone test a fix before it is released, share the zip of the `dev-build` pre-release: https://github.com/iamsayan/wp-last-modified-info/releases/download/dev-build/wp-last-modified-info.zip
 
 - `.github/workflows/dev-build.yml` rebuilds it on every push to `master` that changes plugin code (not docs or Markdown), and from **Actions → Development build → Run workflow** for any branch. The link stays the same; the tag moves to the new commit.
-- The version inside is the next patch with `-dev.<commit>` (for example `1.9.10-dev.ee7994a`): WordPress does not offer the current release as an update over it, and the next release replaces it.
-- To build the same zip locally: `npm run build && npm run zip`, which writes `dist/wp-last-modified-info.zip` (git-ignored). `npm run zip -- 1.9.10-dev.test` sets a version.
+- The version inside is the next patch with `-dev.<commit>` (for example `1.9.11-dev.ee7994a`): WordPress does not offer the current release as an update over it, and the next release replaces it.
+- To build the same zip locally: `npm run build && npm run zip`, which writes `dist/wp-last-modified-info.zip` (git-ignored). `npm run zip -- 1.9.11-dev.test` sets a version.
 - `deploy.yml` skips pre-releases, so the `dev-build` release never reaches wordpress.org. Never publish a pre-release meant for wordpress.org; publish a normal release.
 
 ## Images on wordpress.org

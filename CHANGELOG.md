@@ -2,7 +2,7 @@
 All notable changes to this project will be documented in this file.
 
 ## 1.9.10
-Release Date: Unreleased
+Release Date: December 27, 2026
 
 **Improvements**
 
@@ -10,6 +10,8 @@ Release Date: Unreleased
 * Improved: The **Documentation** box on the settings screen also links to the settings reference.
 * Improved: The **Preview** box on the settings screen stays in view while you scroll.
 * Improved: The **Save Changes** button on the settings screen has the same size as other WordPress buttons.
+* Improved: The **Help** tab of the settings screen answers more questions, and no longer lists the author's other plugins.
+* Improved: The items in the multi-select boxes on the settings screen, such as **Post Types**, have even spacing.
 
 **Bug fixes**
 

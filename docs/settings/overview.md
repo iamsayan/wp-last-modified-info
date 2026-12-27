@@ -46,7 +46,7 @@ The same check protects every button on the **Tools** tab.
 | **Notifications** | **Email Notifications**, **Email Content** | E-mails sent when someone changes a post. See [the Notifications tab](notifications-tab.md). |
 | **Editor & Admin** | **Editing**, **Admin Screens**, **Plugin Data** | Locking new posts, the admin bar, the order of admin post lists, the Plugins screen info and what happens to your data on uninstall. See [the Editor & Admin tab](editor-admin-tab.md). |
 | **Tools** | **Lock Modified Date**, **Export Settings**, **Import Settings**, **Reset Settings** | Lock or unlock all posts, export, import and reset settings. See [the Tools tab](tools-tab.md). |
-| **Help** | **Frequently Asked Questions**, **My Other WordPress Plugins** | Short answers to common questions, which you click to expand, with links to the [FAQ](../help/faq.md) and [Troubleshooting](../help/troubleshooting.md) pages, and a list of the author's other plugins. |
+| **Help** | **Frequently Asked Questions** | Short answers to common questions, which you click to expand, with links to the [FAQ](../help/faq.md) and [Troubleshooting](../help/troubleshooting.md) pages. |
 
 The screen remembers the last tab you opened. Next time, it opens on that
 tab.
